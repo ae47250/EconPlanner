@@ -63,8 +63,8 @@ test("zero-course input: all three checklists use validated future assignments, 
     assert.ok(html.includes("We don’t know if there are open seats in "));
     const capstone = checklist.rows.find(row => row.id === "eco-461");
     if (plan.id === "one-year-early") {
-      assert.deepEqual(capstone.markers, ["Approval needed", "Ask your advisor and the Registrar to confirm senior standing."]);
-      assert.ok(checklist.rows.find(row => row.id === "eco-213").markers.includes("Approval needed"));
+      assert.deepEqual(capstone.markers, ["ECO 461 instructor approval needed", "Ask your advisor and the Registrar to confirm senior standing."]);
+      assert.ok(!checklist.rows.find(row => row.id === "eco-213").markers.some(marker => /approval needed/i.test(marker)), "only ECO 461 carries the approval tag");
       assert.ok(plan.planConditions.some(item => item.message === "Taking ECO 213 and ECO 461 together in Winter 2028 needs approval from the ECO 461 instructor before you register."));
       assert.ok(plan.planConditions.some(item => /This plan assumes you will have senior standing in 2027–2028\./.test(item.message)));
       assert.ok(!html.includes("This plan assumes you will have senior standing in your final year."));

@@ -41,7 +41,7 @@ GRID ROW: ECO 321-J ▾ | Money and Financial Markets
 NOTE: Seat availability not confirmed
 GRID ROW: ECO 461-J | Senior Seminar: Econometrics
 NOTE: Seat availability not confirmed
-NOTE: Approval needed
+NOTE: ECO 461 instructor approval needed
 NOTE: Offered only in Winter. This is the last Winter before you graduate.
 GRID ROW: MAT 113-J ▾ | Essential Pre-Calculus
 NOTE: Seat availability not confirmed
@@ -84,7 +84,7 @@ CHECKLIST ROW: ECO 213 ECO 213 ✓ Completed MAT 113 or MAT 121 isn’t marked c
 CHECKLIST ROW: ECO 214 ECO 214 — Winter 2027 ○ Planned Approval needed
 CHECKLIST ROW: Statistics MAT 217 ✓ Completed
 CHECKLIST ROW: Finance ECO 321 — Winter 2027 ○ Planned
-CHECKLIST ROW: ECO 461 / Senior Seminar ECO 461 — Winter 2027 ○ Planned Approval needed
+CHECKLIST ROW: ECO 461 / Senior Seminar ECO 461 — Winter 2027 ○ Planned ECO 461 instructor approval needed
 CHECKLIST ROW: Economics elective 1 ECO 234 ✓ Completed
 CHECKLIST ROW: Economics elective 2 ECO 333 ✓ Completed
 CHECKLIST ROW: Economics elective 3 ECO 221 — Winter 2027 ○ Planned
@@ -147,7 +147,7 @@ NOTE: Approval needed
 GRID ROW: ECO 221-J
 GRID ROW: ECO 321-J
 GRID ROW: ECO 461-J
-NOTE: Approval needed
+NOTE: ECO 461 instructor approval needed
 GRID ROW: MAT 113-J
 NOTE: Approval needed
 NOTE: MAT 113 comes before ECO 213, which you marked completed. Check with your advisor.
@@ -206,7 +206,7 @@ CHECKLIST CELL: ECO 321 — Winter 2027
 CHECKLIST CELL: Planned
 CHECKLIST CELL: ECO 461 / Senior Seminar
 CHECKLIST CELL: ECO 461 — Winter 2027
-CHECKLIST CELL: Planned Approval needed
+CHECKLIST CELL: Planned ECO 461 instructor approval needed
 CHECKLIST CELL: Economics elective 1
 CHECKLIST CELL: ECO 234
 CHECKLIST CELL: Completed

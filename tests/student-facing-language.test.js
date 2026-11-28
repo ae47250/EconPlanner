@@ -9,7 +9,7 @@ import { loadEconomicsPolicyCompatibility, runtimePolicyBundle } from "../lib/po
 import { loadPolicyBundle } from "../lib/policy/load-bundle.js";
 import { renderEconomicsHtml } from "../lib/reports/economics-html.js";
 import { resolveCatalogApplicability } from "../lib/catalog/applicability.js";
-import { isUnpublishedScheduleCondition, preliminaryScheduleExplanation, studentDisplayMessages, studentFriendlyMoveCondition } from "../lib/planning/student-language.js";
+import { courseApprovalTag, isUnpublishedScheduleCondition, preliminaryScheduleExplanation, studentDisplayMessages, studentFriendlyMoveCondition } from "../lib/planning/student-language.js";
 
 const policyBundle = runtimePolicyBundle();
 const displayMessages = studentDisplayMessages(policyBundle);
@@ -271,8 +271,8 @@ test("making room is suggested for capacity, never as a workaround for offering 
 
  test("concurrent move warning says what permission is for", async () => {
   const { studentFriendlyMoveCondition } = await import("../lib/planning/student-language.js");
-  assert.equal(studentFriendlyMoveCondition({ requiredApprovals: [{ type: "instructor", course: "ECO 213", prerequisite: "MAT 113", term: "Winter 2028" }] }, "MAT 113", displayMessages), "MAT 113 comes before ECO 213. Taking both in Winter 2028 needs the ECO 213 instructor’s approval.");
-  assert.equal(studentFriendlyMoveCondition({ label: "2027/2028 Fall", requiredApprovals: [{ type: "instructor", course: "ECO 213", prerequisite: "MAT 113" }] }, "ECO 213", displayMessages), "MAT 113 comes before ECO 213. Taking both in Fall 2027 needs the ECO 213 instructor’s approval.");
+  assert.equal(studentFriendlyMoveCondition({ requiredApprovals: [{ type: "instructor", course: "ECO 213", prerequisite: "MAT 113", term: "Winter 2028" }] }, "MAT 113", displayMessages), "MAT 113 comes before ECO 213. Taking both in Winter 2028 needs the ECO 213 instructor’s approval. Choose this only if no other term works.");
+  assert.equal(studentFriendlyMoveCondition({ label: "2027/2028 Fall", requiredApprovals: [{ type: "instructor", course: "ECO 213", prerequisite: "MAT 113" }] }, "ECO 213", displayMessages), "MAT 113 comes before ECO 213. Taking both in Fall 2027 needs the ECO 213 instructor’s approval. Choose this only if no other term works.");
 });
 
 test("moving a prerequisite explains which dependent course needs to move", () => {
@@ -299,6 +299,7 @@ test("every owner-approved D1 message has text in the active display catalog", (
     "move.mayOnlyUnconfirmed",
     "move.mayOnlyUnconfirmedTermUnknown",
     "move.sameTermPrerequisiteApproval",
+    "course.approvalTagByAuthority",
     "move.sameTermPrerequisiteOtherApproval",
     "move.intermediateSeparateTerms",
     "move.notOfferedInMay",
@@ -338,4 +339,16 @@ test("move wording names the course and never says this class", () => {
   for (const item of items) assert.doesNotMatch(studentFriendlyUnavailableReason(item, displayMessages), /this class/i);
   assert.equal(studentFriendlyUnavailableReason(items[3], displayMessages), "ECO 333 has a prerequisite that must come first.");
   assert.equal(studentFriendlyUnavailableReason(items[4], displayMessages), "ECO 333 isn’t offered or allowed in May 2028.");
+});
+
+test("the approval tag names the ECO 461 instructor only when that is the one approval ECO 461 needs", () => {
+  const messages = studentDisplayMessages(runtimePolicyBundle());
+  const instructor = { authority: "ECO 461 instructor", type: "instructor", prerequisite: "ECO 214" };
+  assert.equal(courseApprovalTag({ course: "ECO 461", approvalRequired: [instructor] }, messages), "ECO 461 instructor approval needed");
+  assert.equal(courseApprovalTag({ code: "ECO 461", approvalRequired: [instructor] }, messages), "ECO 461 instructor approval needed");
+  // Another approval on the same course: the plain tag, so one approver is not named while another is hidden.
+  assert.equal(courseApprovalTag({ course: "ECO 461", approvalRequired: [instructor, { authority: "Economics Department" }] }, messages), "Approval needed");
+  assert.equal(courseApprovalTag({ course: "ECO 461", approvalRequired: [] }, messages), "Approval needed");
+  assert.equal(courseApprovalTag({ course: "ECO 214", approvalRequired: [instructor] }, messages), "Approval needed");
+  assert.equal(courseApprovalTag({ course: "ECO 213" }, messages), "Approval needed");
 });

@@ -783,6 +783,8 @@ for (const authority of ["ECO 213 instructor", "ECO 461 instructor"]) {
     const term = instructor ? "Fall 2027" : "Winter 2027";
     const approver = /instructor/i.test(authority) ? `the ${course} instructor` : `the ${authority}`;
     const message = `Taking ${prerequisite} and ${course} together in ${term} needs approval from ${approver} before you register.`;
+    // Only ECO 461 carries the tag in an ECO 461 pairing, and it names the approver.
+    const tag = instructor ? "Approval needed" : "ECO 461 instructor approval needed";
     await resetPlanner(page);
     await chooseStanding(page, instructor ? "freshman" : "senior");
     await page.locator("details.more-details > summary").first().click();
@@ -803,7 +805,7 @@ for (const authority of ["ECO 213 instructor", "ECO 461 instructor"]) {
       await card.getByRole("button", { name: "Change ECO 213", exact: true }).click();
       const actions = card.locator('.plan-course-actions[aria-label="Changes for ECO 213"]');
       await actions.locator('[data-change-choice="move:fall-2027"]').click();
-      await expect(actions).toContainText("MAT 113 comes before ECO 213. Taking both in Fall 2027 needs the ECO 213 instructor’s approval.");
+      await expect(actions).toContainText("MAT 113 comes before ECO 213. Taking both in Fall 2027 needs the ECO 213 instructor’s approval. Choose this only if no other term works.");
       const responsePromise = page.waitForResponse(response => response.url().endsWith("/api/majors/map") && response.request().postDataJSON()?.action === "validate-plan");
       await actions.getByRole("button", { name: "Apply change", exact: true }).click();
       const response = await responsePromise;
@@ -812,11 +814,16 @@ for (const authority of ["ECO 213 instructor", "ECO 461 instructor"]) {
     }
     expect(selectedPlan.feasibilityStatus).toBe("CONDITIONALLY_FEASIBLE");
     await expect(card.locator("[data-plan-conditions]")).toContainText(message);
-    const badges = card.locator(".plan-course-approval").filter({ hasText: "Approval needed" });
+    const badges = card.locator(".plan-course-approval").filter({ hasText: tag });
     expect(await badges.count()).toBeGreaterThan(0);
-    for (const badge of await badges.all()) await expect(badge).toContainText("Approval needed");
+    for (const badge of await badges.all()) await expect(badge).toContainText(tag);
+    if (!instructor) {
+      // Only ECO 461 is tagged: no plain "Approval needed" anywhere on the plan, and ECO 214's checklist row has none.
+      await expect(card.locator(".plan-course-approval").filter({ hasText: /^Approval needed$/ })).toHaveCount(0);
+      await expect(card.locator('[data-requirement-checklist-id="eco-214"] .checklist-marker').filter({ hasText: /approval needed/i })).toHaveCount(0);
+    }
     await expect(card.locator("[data-plan-conditions]")).toContainText(approver);
-    await expect(card.locator(`[data-requirement-checklist-id="${course.toLowerCase().replace(" ", "-")}"] .checklist-marker`).filter({ hasText: "Approval needed" })).toHaveCount(1);
+    await expect(card.locator(`[data-requirement-checklist-id="${course.toLowerCase().replace(" ", "-")}"] .checklist-marker`).filter({ hasText: tag })).toHaveCount(1);
     await expect(page.locator("body")).not.toContainText("Advisor approval needed");
     await page.screenshot({ path: testInfo.outputPath("approval-ui.png"), fullPage: true });
     const htmlResponse = await page.request.post("/api/reports/economics", { data: { student, selectedPlan, preparedDate: student.planCreationDate, format: "html" } });
@@ -824,15 +831,15 @@ for (const authority of ["ECO 213 instructor", "ECO 461 instructor"]) {
     const renderer = await browser.newPage();
     try {
       await renderer.setContent(await htmlResponse.text(), { waitUntil: "load" });
-      await expect(renderer.locator(`.approval-marker[data-approval-authority="${authority}"][data-approval-prerequisite="${prerequisite}"]`)).toHaveText("Approval needed");
+      await expect(renderer.locator(`.approval-marker[data-approval-authority="${authority}"][data-approval-prerequisite="${prerequisite}"]`)).toHaveText(tag);
       const bytes = await renderer.pdf({ path: testInfo.outputPath("approval-report.pdf"), format: "Letter", printBackground: true,
         margin: { top: "0.42in", right: "0.42in", bottom: "0.42in", left: "0.42in" } });
       const text = execFileSync(process.env.PDFTOTEXT || "pdftotext", ["-", "-"], { input: bytes }).toString().replace(/\s+/g, " ");
       expect(text).toContain(message);
       expect(text).not.toContain("Advisor approval needed");
       const [grid, checklist] = text.split("Your Economics major checklist");
-      expect(grid).toContain("Approval needed");
-      expect(checklist).toContain("Approval needed");
+      expect(grid).toContain(tag);
+      expect(checklist).toContain(tag);
     } finally {
       await renderer.close();
     }

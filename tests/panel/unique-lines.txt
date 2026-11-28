@@ -31,7 +31,7 @@
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Add Econ course
 05, 46	AP credit Confirm with your advisor that it counts.
 05, 46	AP credit Planned
-10, 11, 19, 21, 28, 30, 32	Approval needed
+10, 19, 32	Approval needed
 02, 03, 07, 08	Ask your advisor and the Registrar to confirm senior standing
 02, 03, 07, 08	Ask your advisor and the Registrar to confirm senior standing.
 05, 18, 19, 32, 46, 47	Ask your advisor to review the notes below before relying on this plan.
@@ -202,8 +202,7 @@
 02, 03, 05, 09, 10, 11, 13, 14, 15, 17, 46, 47, 48, 49	ECO 213 ECO 213 — Fall 2027 ○ Planned
 01, 02	ECO 213 ECO 213 — Fall 2028 ○ Planned
 19	ECO 213 ECO 213 — Taking now ◐ In progress Approval needed
-01, 02, 03	ECO 213 ECO 213 — Winter 2028 ○ Planned
-21	ECO 213 ECO 213 — Winter 2028 ○ Planned Approval needed
+01, 02, 03, 21	ECO 213 ECO 213 — Winter 2028 ○ Planned
 07, 08, 12, 22, 23, 24, 25, 26, 27, 28, 30, 36, 39, 42, 44	ECO 213 ECO 213 ✓ Completed
 18	ECO 213 ECO 213 ✓ Completed ECO 113 is marked Taking now, but ECO 213 needs it done first. Ask your advisor to check.
 16	ECO 213 ECO 213 ✓ Completed ECO 113 isn’t marked completed, and ECO 213 needs it first. Ask your advisor to check.
@@ -227,10 +226,9 @@
 16, 18, 19, 21	ECO 214 ECO 214 — Fall 2027 ○ Planned
 01, 02, 03, 46	ECO 214 ECO 214 — Fall 2028 ○ Planned
 17	ECO 214 ECO 214 — Taking now ◐ In progress ECO 114 isn’t marked completed, and ECO 214 needs it first. Ask your advisor to check.
-09, 13, 14, 15, 47, 49	ECO 214 ECO 214 — Winter 2027 ○ Planned
-10, 28, 30, 32	ECO 214 ECO 214 — Winter 2027 ○ Planned Approval needed
-02, 03, 05, 19, 46, 48, 49	ECO 214 ECO 214 — Winter 2028 ○ Planned
-11	ECO 214 ECO 214 — Winter 2028 ○ Planned Approval needed
+09, 13, 14, 15, 28, 30, 47, 49	ECO 214 ECO 214 — Winter 2027 ○ Planned
+10, 32	ECO 214 ECO 214 — Winter 2027 ○ Planned Approval needed
+02, 03, 05, 11, 19, 46, 48, 49	ECO 214 ECO 214 — Winter 2028 ○ Planned
 01, 02	ECO 214 ECO 214 — Winter 2029 ○ Planned
 07, 08, 12, 22, 23, 24, 25, 26, 27, 36, 39, 42, 44	ECO 214 ECO 214 ✓ Completed
 17	ECO 214 is not on the Fall 2026 schedule. If you are taking it at another school, your advisor will check whether it counts.
@@ -284,16 +282,17 @@
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 46, 47, 48, 49	ECO 461 · Senior Seminar: Econometrics — Mon/Wed/Fri, 10:40–11:50 a.m.
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	ECO 461 / Senior Seminar
 22, 23, 24, 25, 26, 27, 36, 39, 42, 44	ECO 461 / Senior Seminar ECO 461 — Winter 2027 ○ Planned
-28, 30, 32	ECO 461 / Senior Seminar ECO 461 — Winter 2027 ○ Planned Approval needed
 07, 08	ECO 461 / Senior Seminar ECO 461 — Winter 2027 ○ Planned Ask your advisor and the Registrar to confirm senior standing.
+28, 30, 32	ECO 461 / Senior Seminar ECO 461 — Winter 2027 ○ Planned ECO 461 instructor approval needed
 08, 09, 10, 12, 13, 14, 15, 16, 17, 18	ECO 461 / Senior Seminar ECO 461 — Winter 2028 ○ Planned
-11, 21	ECO 461 / Senior Seminar ECO 461 — Winter 2028 ○ Planned Approval needed
+11, 21	ECO 461 / Senior Seminar ECO 461 — Winter 2028 ○ Planned ECO 461 instructor approval needed
 05, 19, 47, 48, 49	ECO 461 / Senior Seminar ECO 461 — Winter 2029 ○ Planned
 02, 03	ECO 461 / Senior Seminar ECO 461 — Winter 2029 ○ Planned Ask your advisor and the Registrar to confirm senior standing.
 01, 02, 46	ECO 461 / Senior Seminar ECO 461 — Winter 2030 ○ Planned
 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 46, 47, 48, 49	ECO 461 | Senior Seminar: Econometrics
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	ECO 461 also counts toward your Writing 2 (W2) requirement.
 04, 06	ECO 461 cannot fit before this graduation target without senior standing.
+11, 21, 28, 30, 32	ECO 461 instructor approval needed
 35, 43	ECO 461 is offered only in Winter. To finish by May 2027, you must take it in Winter 2027. Statistics (ECO 257 or MAT 217 or PSY 217) must be done first. Your answers do not show statistics completed. There is no earlier term left. Check your statistics answer or ask your advisor about a later graduation date.
 04, 06	ECO 461 requires senior standing and is offered only in Winter. Your graduation year alone does not establish senior standing. Ask your advisor and the Registrar to confirm it, or choose a later graduation year.
 07, 08, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44	ECO 461-J
@@ -568,9 +567,10 @@
 22, 23, 36, 39, 42	Past Winter schedules included: ECO 337, ECO 357.
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Plan Notes
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Planned
-10, 11, 21, 28, 30, 32	Planned Approval needed
+10, 32	Planned Approval needed
 42	Planned Check enrollment for MAT 217.
 11, 16, 39	Planned Counts as your one 100-level elective.
+11, 21, 28, 30, 32	Planned ECO 461 instructor approval needed
 25	Planning information
 01, 02, 03, 05, 19, 46, 47, 48, 49	Plans fewer major classes this year than Balanced. Classes that need another class first are scheduled later.
 02, 08	Possible
