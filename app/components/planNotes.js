@@ -97,13 +97,17 @@ function PlanConditions({ plan, catalog, showPlanName = false, hideHeading = fal
   const visibleNotices = notices.filter(item => !replacesLegacyCatalogNotice(plan?.planningContext)
     || !["FLEXIBLE_MAJOR_REQUIREMENTS_SAC_PETITION_NOTICE", "FLEXIBLE_MAJOR_REQUIREMENTS_INCOMING_YEAR_UNKNOWN"].includes(item.code));
   if (!conditions.length && !visibleNotices.length && !catalogNote) return null;
+  // The sentence alone tells the student nothing to check, so it sits outside the advisor list. When the note
+  // carries petition or evaluation text, that text still needs the advisor and stays in the list.
+  const catalogNoteNeedsAdvisor = Boolean(catalogNote?.details?.length);
   return <section className="plan-notes upfront-conditions" data-plan-conditions>
     {!hideHeading && <h2>Things to keep in mind{showPlanName && ` — ${plan.label}`}</h2>}
+    {catalogNote && !catalogNoteNeedsAdvisor && <p className="plan-requirements-note" data-plan-requirements-note>{catalogNote.heading}</p>}
     {prerequisiteConditions.length > 0 && <div><h3>Classes to finish first</h3><ul>{prerequisiteConditions.map(item => <li key={item.id}>{item.message}</li>)}</ul></div>}
     {seatConditions.length > 0 && <div><h3>Before you register</h3><ul>{seatConditions.map(item => <li key={item.id}>{item.message}</li>)}</ul></div>}
-    {(otherConditions.length > 0 || visibleNotices.length > 0 || catalogNote) && <div><h3>Check with your advisor</h3><ul>
+    {(otherConditions.length > 0 || visibleNotices.length > 0 || catalogNoteNeedsAdvisor) && <div><h3>Check with your advisor</h3><ul>
       {otherConditions.map(item => <li key={item.id}>{item.message}</li>)}
-      {catalogNote && <li><strong>{catalogNote.heading}</strong> {catalogNote.details.join(" ")}</li>}
+      {catalogNoteNeedsAdvisor && <li><strong>{catalogNote.heading}</strong> {catalogNote.details.join(" ")}</li>}
       {visibleNotices.map((item, index) => <li key={item.noticeId || `${item.code}-${index}`}>{item.code === "FLEXIBLE_MAJOR_REQUIREMENTS_SAC_PETITION_NOTICE"
         ? <><strong>Ask your advisor whether a catalog petition is needed.</strong><details><summary>Catalog details</summary><p>{item.message}</p></details></>
         : item.message}</li>)}

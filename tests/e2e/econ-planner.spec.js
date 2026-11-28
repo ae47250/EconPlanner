@@ -782,7 +782,7 @@ for (const authority of ["ECO 213 instructor", "ECO 461 instructor"]) {
     const prerequisite = instructor ? "MAT 113" : "ECO 214";
     const term = instructor ? "Fall 2027" : "Winter 2027";
     const approver = /instructor/i.test(authority) ? `the ${course} instructor` : `the ${authority}`;
-    const message = `Taking ${prerequisite} and ${course} together in ${term} needs approval from ${approver} before you register.`;
+    const message = `Taking ${prerequisite} and ${course} together in ${term} needs approval from ${approver}.`;
     // Only ECO 461 carries the tag in an ECO 461 pairing, and it names the approver.
     const tag = instructor ? "Approval needed" : "ECO 461 instructor approval needed";
     await resetPlanner(page);
