@@ -105,7 +105,7 @@ test("early sophomore abroad plan shows consistent prerequisite and approval sen
   const card = await visitPlan(page, "one-year-early");
   await card.locator("summary").filter({ hasText: "Things to keep in mind" }).click();
   const notes = card.locator("[data-plan-conditions]");
-  await expect(notes).toContainText("Taking ECO 213 and ECO 461 together in Winter 2028 needs approval from the ECO 461 instructor before you register.");
+  await expect(notes).toContainText("Taking ECO 213 and ECO 461 together in Winter 2028 needs approval from the ECO 461 instructor.");
   await expect(notes).toContainText("Before taking ECO 214 in Winter 2027 and ECO 222 in May 2027, finish ECO 114.");
   await expect(notes).toContainText("Winter 2028 has 3 Economics courses. The department recommends no more than 2.");
   await expect(notes).not.toContainText("Complete ECO 114 before taking");
@@ -125,10 +125,28 @@ test("junior plan notes name the catalog difference instead of the generic petit
   await card.locator("summary").filter({ hasText: "Things to keep in mind" }).click();
   const notes = card.locator("[data-plan-conditions]");
   await expect(notes).toContainText("This plan uses the current Economics major requirements.");
+  // With petition text the sentence stays in the advisor list and is not also a plain line.
+  await expect(notes.locator("li").filter({ hasText: "This plan uses the current Economics major requirements." })).toHaveCount(1);
+  await expect(notes.locator("[data-plan-requirements-note]")).toHaveCount(0);
   await expect(notes).toContainText("Your plan counts BUSN 323. Your 2024–25 catalog does not accept it.");
   await expect(notes).toContainText("Ask your advisor to help you file a routine petition with the Student Academic Assistance Committee.");
   await expect(notes).not.toContainText("Forms are at");
   await expect(notes).not.toContainText("Please help the student submit the routine SAC petition");
+});
+
+test("the catalog sentence is a plain line, not an item under Check with your advisor, when it has nothing to file", async ({ page }) => {
+  const sentence = "This plan uses the current Economics major requirements.";
+  await resetPlanner(page);
+  await chooseStanding(page, "junior");
+  await page.getByRole("button", { name: "I’d like to graduate next year", exact: true }).click();
+  await continueToCourses(page);
+  for (const code of ["ECO 113", "ECO 114", "MAT 121", "MAT 217"]) await setCourseStatus(page, code, "Completed");
+  await generatePlans(page);
+  const card = await visitPlan(page, "balanced");
+  await card.locator("summary").filter({ hasText: "Things to keep in mind" }).click();
+  const notes = card.locator("[data-plan-conditions]");
+  await expect(notes.locator("[data-plan-requirements-note]")).toHaveText(sentence);
+  await expect(notes.locator("li").filter({ hasText: sentence })).toHaveCount(0);
 });
 
 // Final sweep, 2026-11-26: on screen, the plan table and the checklist tag the same courses "Approval needed".

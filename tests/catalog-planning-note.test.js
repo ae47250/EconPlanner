@@ -65,6 +65,10 @@ test("API plan and PDF explain older catalogs once and omit the box for recent c
       const studentSection = html.match(/<section class="year-block plan-conditions"[\s\S]*?<\/section>/)?.[0] || "";
       assert.ok(studentSection.includes("<h3>Check with your advisor</h3>"));
       for (const term of expected) assert.ok(studentSection.includes(term));
+      // With petition or evaluation text the sentence stays in the advisor list, with that text, and is not also a plain line.
+      const advisorList = studentSection.match(/<h3>Check with your advisor<\/h3><ul>[\s\S]*?<\/ul>/)?.[0] || "";
+      assert.ok(advisorList.includes(note.heading), "the sentence stays in the advisor list");
+      assert.ok(!studentSection.includes("data-plan-requirements-note"), "and is not also shown as a plain line");
       assert.doesNotMatch(html, /Please help the student submit the routine SAC petition/);
       assert.match(studentSection, /Student Academic Assistance Committee\./);
       assert.doesNotMatch(studentSection, /Forms are at/);
@@ -97,4 +101,22 @@ test("older-catalog wording names only the courses the plan actually counts", ()
   assert.doesNotMatch(note.details[0], /BUSN 323|\bSAC\b|;/);
   assert.equal(note.details[0], "Your plan counts PSY 217. Your 2023–24 catalog does not accept it. Ask your advisor to help you file a routine petition with the Student Academic Assistance Committee.");
   assert.equal(note.details[1], "Your 2023–24 catalog also required a comprehensive evaluation in Economics. The current major does not. Ask your advisor whether you still need to take it.");
+});
+
+test("the catalog sentence stands alone, outside the advisor list, unless it carries petition or evaluation text", async () => {
+  const student = { academicStanding: "junior", planningPace: "one_year_early", planCreationDate: date,
+    courses: ["ECO 113", "ECO 114", "MAT 121", "MAT 217"].map(code => ({ code, status: "completed" })) };
+  const response = await POST(new Request("http://localhost/api/majors/map", {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ student })
+  }));
+  const plans = (await response.json()).programs.find(item => item.program?.id === "economics-base").economicsPlans;
+  const plan = plans[0];
+  const note = planningRequirementsNote(plan.planningContext, plan);
+  assert.ok(note && note.details.length === 0, "this student's plan uses no course the older catalog refuses, so the note is only the sentence");
+  const html = renderEconomicsHtml(await buildEconomicsReportFromStudent(student, student.planCreationDate, plan, plans), template);
+  const section = html.match(/<section class="year-block plan-conditions"[\s\S]*?<\/section>/)?.[0] || "";
+  assert.match(section, /<p data-plan-warning data-plan-requirements-note>This plan uses the current Economics major requirements\.<\/p>/);
+  const advisorList = section.match(/<h3>Check with your advisor<\/h3><ul>[\s\S]*?<\/ul>/)?.[0] || "";
+  assert.ok(!advisorList.includes(note.heading), "the sentence is not listed under Check with your advisor");
+  assert.equal(html.split(note.heading).length - 1, 1, "and it appears once");
 });

@@ -411,7 +411,7 @@ for (const authority of ["ECO 213 instructor", "ECO 461 instructor"]) {
     const term = instructor ? "Fall 2027" : "Winter 2028";
     const tag = courseCode === "ECO 461" ? "ECO 461 instructor approval needed" : "Approval needed";
     const approver = /instructor/i.test(authority) ? `the ${courseCode} instructor` : `the ${authority}`;
-    const message = `Taking ${prerequisite} and ${courseCode} together in ${term} needs approval from ${approver} before you register.`;
+    const message = `Taking ${prerequisite} and ${courseCode} together in ${term} needs approval from ${approver}.`;
     assert.equal(selectedPlan.feasibilityStatus, "CONDITIONALLY_FEASIBLE");
     const course = selectedPlan.terms.flatMap(term => term.courses).find(course => course.course === courseCode);
     assert.ok(course.approvalRequired.some(item => item.authority === authority && item.prerequisite === prerequisite));

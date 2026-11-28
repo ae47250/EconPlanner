@@ -148,7 +148,7 @@ test("sophomore early abroad plan uses consistent prerequisite and department-ap
   // instructor of the later course, so check the shared wording rather than one specific pairing.
   const approvals = plan.planConditions.filter(item => item.kind === "approval");
   assert.ok(approvals.length > 0);
-  assert.ok(approvals.every(item => /^Taking .+ together in .+ needs approval from the .+ instructor before you register\.$/.test(item.message)));
+  assert.ok(approvals.every(item => /^Taking .+ together in .+ needs approval from the .+ instructor\.$/.test(item.message)));
   const prerequisites = plan.planConditions.filter(item => item.kind === "prerequisite");
   assert.ok(prerequisites.length > 0);
   assert.ok(prerequisites.every(item => /^Before taking .+, finish .+\.$/.test(item.message)));

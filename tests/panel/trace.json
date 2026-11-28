@@ -1195,10 +1195,7 @@
         "09",
         "10",
         "11",
-        "12",
         "13",
-        "14",
-        "15",
         "16",
         "17",
         "18",
@@ -6933,7 +6930,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "Taking ECO 213 and ECO 461 together in Winter 2028 needs approval from the ECO 461 instructor before you register.",
+      "sentence": "Taking ECO 213 and ECO 461 together in Winter 2028 needs approval from the ECO 461 instructor.",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6944,7 +6941,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "Taking ECO 214 and ECO 461 together in Winter 2027 needs approval from the ECO 461 instructor before you register.",
+      "sentence": "Taking ECO 214 and ECO 461 together in Winter 2027 needs approval from the ECO 461 instructor.",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6957,7 +6954,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "Taking ECO 214 and ECO 461 together in Winter 2028 needs approval from the ECO 461 instructor before you register.",
+      "sentence": "Taking ECO 214 and ECO 461 together in Winter 2028 needs approval from the ECO 461 instructor.",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6968,7 +6965,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "Taking MAT 113 and ECO 214 together in Winter 2027 needs approval from the ECO 214 instructor before you register.",
+      "sentence": "Taking MAT 113 and ECO 214 together in Winter 2027 needs approval from the ECO 214 instructor.",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -9627,10 +9624,7 @@
         "09",
         "10",
         "11",
-        "12",
         "13",
-        "14",
-        "15",
         "16",
         "17",
         "18",
@@ -15124,7 +15118,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "Taking ECO 213 and ECO 461 together in Winter 2028 needs approval from the ECO 461 instructor before you register.",
+      "sentence": "Taking ECO 213 and ECO 461 together in Winter 2028 needs approval from the ECO 461 instructor.",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -15135,7 +15129,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "Taking ECO 214 and ECO 461 together in Winter 2027 needs approval from the ECO 461 instructor before you register.",
+      "sentence": "Taking ECO 214 and ECO 461 together in Winter 2027 needs approval from the ECO 461 instructor.",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -15148,7 +15142,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "Taking ECO 214 and ECO 461 together in Winter 2028 needs approval from the ECO 461 instructor before you register.",
+      "sentence": "Taking ECO 214 and ECO 461 together in Winter 2028 needs approval from the ECO 461 instructor.",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -15159,7 +15153,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "Taking MAT 113 and ECO 214 together in Winter 2027 needs approval from the ECO 214 instructor before you register.",
+      "sentence": "Taking MAT 113 and ECO 214 together in Winter 2027 needs approval from the ECO 214 instructor.",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
