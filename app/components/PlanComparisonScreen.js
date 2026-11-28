@@ -7,7 +7,7 @@ import { joinStudyAbroadTerms, studyAbroadAdvisorContext, studyAbroadTermIds } f
 import { noPlanPresentation, noPlanStatusLabel } from "../../lib/planning/no-plan-presentation.js";
 import { courseOfferingLines, oneYearEarlyPlanOffered, planStatusExplanation, planTermsWithCurrentCourses } from "../../lib/planning/plan-display.js";
 import { summerLastResortNote } from "../../lib/planning/summer-note.js";
-import { courseNeedsApproval, displayMessage, preliminaryScheduleExplanation, studentFriendlyCourseMarker, studentFriendlyUnavailableReason, studentStandingSummary, studentTermLabel } from "../../lib/planning/student-language.js";
+import { courseApprovalTag, courseNeedsApproval, displayMessage, preliminaryScheduleExplanation, studentFriendlyCourseMarker, studentFriendlyUnavailableReason, studentStandingSummary, studentTermLabel } from "../../lib/planning/student-language.js";
 import { comparisonStyles } from "../styles/comparisonStyles";
 import { COURSE_CATALOG, COURSE_PREREQUISITES, isTaken, courseTitle, economicsResult, planCourseIdentity, formatAcademicYear, planningSlotsLabel, compactPlanCourse, planReadinessLabel } from "../plannerShared.js";
 import { AdvisorAttention, PlanConditions, MajorRequirementsChecklist } from "./planNotes.js";
@@ -319,7 +319,7 @@ function PlanComparisonScreen({
                                     {course.source === "summer-last-resort" && <span className="summer-term-note">{summerLastResortNote()}</span>}
                                     {course.preliminaryScheduleEvidence && <span>{preliminaryScheduleExplanation(course.preliminaryScheduleEvidence.issuedOn, policyMessages)}</span>}
                                     {courseNeedsApproval(course) && <div className="plan-course-approval" key="approval">
-                                      <strong>Approval needed</strong>
+                                      <strong>{courseApprovalTag(course, policyMessages)}</strong>
                                     </div>}
                                     {(course.planningMarkers || []).filter(marker => marker !== "Approval required")
                                       .map(marker => <span className="plan-course-approval" key={marker}>{studentFriendlyCourseMarker(marker)}</span>)}

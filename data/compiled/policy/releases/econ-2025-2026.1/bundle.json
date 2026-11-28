@@ -3,7 +3,7 @@
   "catalogApplicability": [
     "2025-2026"
   ],
-  "contentHash": "sha256:82207fd24902ce1a3fe0f6aad3878f2c6868822972f7c920f9035ceb37714652",
+  "contentHash": "sha256:f09c62f56876b482bb1ef9089b2e67919002f106dfeca438fa58b43c094fc8fc",
   "indexes": {
     "byCourse": {
       "BUSN 323": [
@@ -7040,6 +7040,7 @@
     "checklist.prerequisiteTakingNow": "{prerequisite} is marked Taking now, but {course} needs it done first. Ask your advisor to check.",
     "checklist.reviewRecord": "Ask your advisor to review the record for {course}.",
     "checklist.statisticsAlreadyFilled": "{course} isn’t needed for the major, because {statisticsCourse} already fills your Statistics requirement.",
+    "course.approvalTagByAuthority": "{authority} approval needed",
     "electivePlanning.limit": "At most one Economics elective may be planned in an unpublished Fall, Winter or May term. Extra electives require matching verified sections and all academic checks.",
     "electivePlanning.named": "This named future course needs a matching verified offering. Use an eligible elective slot or confirm the finance requirement with your advisor.",
     "electives.extraNeededMany": "You need {count} more Economics electives than the usual schedule offers to finish by {term}. An extra Economics elective in Fall or Winter may be possible but isn’t confirmed, so ask your advisor.",
@@ -7102,7 +7103,7 @@
     "move.notOfferedOrAllowed": "{course} isn’t offered or allowed in {term}.",
     "move.prerequisiteMustComeFirst": "{course} has a prerequisite that must come first.",
     "move.requirementUnmet": "After this move, one of your major requirements would no longer be met.",
-    "move.sameTermPrerequisiteApproval": "{prerequisite} comes before {course}. Taking both in {term} needs the {course} instructor’s approval.",
+    "move.sameTermPrerequisiteApproval": "{prerequisite} comes before {course}. Taking both in {term} needs the {course} instructor’s approval. Choose this only if no other term works.",
     "move.sameTermPrerequisiteOtherApproval": "{prerequisite} comes before {course}. Taking both in {term} needs {authority} approval.",
     "move.seniorWinterOnly": "{course} must be in the Winter term of your senior year.",
     "move.statisticsFirst": "{course} needs a statistics course first.",

@@ -409,6 +409,7 @@ for (const authority of ["ECO 213 instructor", "ECO 461 instructor"]) {
     const courseCode = instructor ? "ECO 213" : "ECO 461";
     const prerequisite = instructor ? "MAT 113" : "ECO 214";
     const term = instructor ? "Fall 2027" : "Winter 2028";
+    const tag = courseCode === "ECO 461" ? "ECO 461 instructor approval needed" : "Approval needed";
     const approver = /instructor/i.test(authority) ? `the ${courseCode} instructor` : `the ${authority}`;
     const message = `Taking ${prerequisite} and ${courseCode} together in ${term} needs approval from ${approver} before you register.`;
     assert.equal(selectedPlan.feasibilityStatus, "CONDITIONALLY_FEASIBLE");
@@ -418,13 +419,13 @@ for (const authority of ["ECO 213 instructor", "ECO 461 instructor"]) {
     assert.equal(condition.message, message);
     assert.equal(condition.authority, authority);
     assert.equal(condition.prerequisite, prerequisite);
-    assert.ok(selectedPlan.majorRequirementsChecklist.rows.find(row => row.course === courseCode || row.id === course.requirementId).markers.includes("Approval needed"));
+    assert.ok(selectedPlan.majorRequirementsChecklist.rows.find(row => row.course === courseCode || row.id === course.requirementId).markers.includes(tag));
     const original = structuredClone(selectedPlan);
     const json = await reportJson(student, selectedPlan);
     const html = await reportHtml(student, selectedPlan);
     const pdfRequest = await reportPdf(student, selectedPlan);
     assert.ok(json.planConditions.some(item => item.message === message));
-    assert.match(html, new RegExp(`data-approval-authority="${authority}" data-approval-prerequisite="${prerequisite}">Approval needed</span>`));
+    assert.match(html, new RegExp(`data-approval-authority="${authority}" data-approval-prerequisite="${prerequisite}">${tag}</span>`));
     assert.ok(html.includes(message));
     assert.ok(!html.includes("Advisor approval needed"));
     const expected = projectSelectedPlanArtifact(selectedPlan, { advisorNotices: json.catalog?.advisorAttention || [] });
@@ -435,3 +436,38 @@ for (const authority of ["ECO 213 instructor", "ECO 461 instructor"]) {
     assert.deepEqual(selectedPlan, original, "Presentation must not mutate approval evidence or academic decisions.");
   });
 }
+
+test("in an ECO 461 pairing only ECO 461 carries the approval tag, on the plan, the checklist and the report", async () => {
+  const student = { academicStanding: "junior", planCreationDate: PREPARED_DATE, courses: completed(["MAT 113", "MAT 217", "ECO 161", "ECO 221"]) };
+  const economics = await generateEconomics(student);
+  const generated = economics.economicsPlans.find(plan => plan.id === "balanced");
+  const { response, data } = await postJson(majorPost, "http://localhost/api/majors/map", {
+    action: "validate-plan", student, plan: generated, plans: economics.economicsPlans,
+    edit: { type: "move", planId: "balanced", fromTermId: "winter-2027", courseId: "eco-214", toTermId: "winter-2028" }
+  });
+  assert.equal(response.status, 200, JSON.stringify(data));
+  const plan = data.plan;
+  const courses = plan.terms.flatMap(term => term.courses);
+  const intermediate = courses.find(course => course.course === "ECO 214");
+  const capstone = courses.find(course => course.course === "ECO 461");
+  const sameTerm = plan.terms.find(term => term.courses.some(course => course.course === "ECO 461"));
+  assert.ok(sameTerm.courses.some(course => course.course === "ECO 214"), "the test needs ECO 214 and ECO 461 in one term");
+
+  // The plan: one tagged course, and it is ECO 461.
+  assert.ok(capstone.planningMarkers.includes("Approval required"));
+  assert.ok(!intermediate.planningMarkers.includes("Approval required"));
+  assert.ok(!intermediate.approvalRequired?.length);
+
+  // The checklist: the same one course, with the approver named.
+  const rows = plan.majorRequirementsChecklist.rows;
+  const approvalMarkers = row => (row.markers || []).filter(marker => /approval needed/i.test(marker));
+  assert.deepEqual(approvalMarkers(rows.find(row => row.id === "eco-461")), ["ECO 461 instructor approval needed"]);
+  assert.deepEqual(approvalMarkers(rows.find(row => row.id === "eco-214")), []);
+
+  // The report: the schedule and the checklist each show one tag, both on ECO 461 (it was four tags before).
+  const html = await reportHtml(student, plan);
+  assert.equal((html.match(/approval needed<\/span>/gi) || []).length, 2, "the report shows the tag twice: once in the schedule and once in the checklist, both on ECO 461");
+  const entry = code => html.split('<div class="course-entry">').find(part => part.includes(`data-course-code="${code}"`)) || "";
+  assert.match(entry("ECO 461"), /ECO 461 instructor approval needed<\/span>/);
+  assert.doesNotMatch(entry("ECO 214"), /class="course-requirement approval-marker"/);
+});

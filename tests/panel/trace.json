@@ -87,6 +87,18 @@
       ]
     },
     {
+      "messageKey": "course.approvalTagByAuthority",
+      "studentIds": [
+        "10",
+        "11",
+        "19",
+        "21",
+        "28",
+        "30",
+        "32"
+      ]
+    },
+    {
       "messageKey": "electives.extraNeededMany",
       "studentIds": [
         "41"
@@ -2789,22 +2801,6 @@
     },
     {
       "section": "PDF",
-      "sentence": "CHECKLIST CELL: Planned Approval needed",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "10",
-        "11",
-        "21",
-        "28",
-        "30",
-        "32"
-      ]
-    },
-    {
-      "section": "PDF",
       "sentence": "CHECKLIST CELL: Planned Check enrollment for MAT 217.",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -2896,17 +2892,6 @@
         "18",
         "19",
         "36"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "CHECKLIST CELL: Taking now Approval needed",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "19"
       ]
     },
     {
@@ -5113,23 +5098,6 @@
         "47",
         "48",
         "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "NOTE: Approval needed",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "10",
-        "11",
-        "19",
-        "21",
-        "28",
-        "30",
-        "32"
       ]
     },
     {
@@ -9897,17 +9865,6 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: ECO 213 ECO 213 — Taking now ◐ In progress Approval needed",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "19"
-      ]
-    },
-    {
-      "section": "SCREEN",
       "sentence": "CHECKLIST ROW: ECO 213 ECO 213 — Winter 2028 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -9916,17 +9873,7 @@
       "studentIds": [
         "01",
         "02",
-        "03"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: ECO 213 ECO 213 — Winter 2028 ○ Planned Approval needed",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
+        "03",
         "21"
       ]
     },
@@ -9995,22 +9942,10 @@
         "13",
         "14",
         "15",
-        "47",
-        "49"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: ECO 214 ECO 214 — Winter 2027 ○ Planned Approval needed",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "10",
         "28",
         "30",
-        "32"
+        "47",
+        "49"
       ]
     },
     {
@@ -10024,21 +9959,11 @@
         "02",
         "03",
         "05",
+        "11",
         "19",
         "46",
         "48",
         "49"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: ECO 214 ECO 214 — Winter 2028 ○ Planned Approval needed",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "11"
       ]
     },
     {
@@ -10098,19 +10023,6 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: ECO 461 / Senior Seminar ECO 461 — Winter 2027 ○ Planned Approval needed",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "28",
-        "30",
-        "32"
-      ]
-    },
-    {
-      "section": "SCREEN",
       "sentence": "CHECKLIST ROW: ECO 461 / Senior Seminar ECO 461 — Winter 2027 ○ Planned Ask your advisor and the Registrar to confirm senior standing.",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -10139,18 +10051,6 @@
         "16",
         "17",
         "18"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: ECO 461 / Senior Seminar ECO 461 — Winter 2028 ○ Planned Approval needed",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "11",
-        "21"
       ]
     },
     {
@@ -10859,18 +10759,6 @@
         "03",
         "11",
         "48"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Mathematics MAT 113 — Winter 2027 ○ Planned Approval needed",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "10",
-        "32"
       ]
     },
     {
@@ -14213,23 +14101,6 @@
         "40",
         "43",
         "45"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "NOTE: Approval needed",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "10",
-        "11",
-        "19",
-        "21",
-        "28",
-        "30",
-        "32"
       ]
     },
     {

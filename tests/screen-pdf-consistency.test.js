@@ -128,7 +128,7 @@ test("the PDF grid tags a course 'Approval needed' exactly when the shared rule 
       const entry = grid.match(new RegExp(`<div class="course-entry"><span class="course" data-course-code="${item.course}"[\\s\\S]*?</div>`))?.[0] || "";
       if (item.course === "ECO elective") continue;
       assert.ok(entry, `${plan.id} ${item.course} is in the PDF grid`);
-      assert.equal(entry.includes(">Approval needed<"), courseNeedsApproval(item), `${plan.id} ${item.course}`);
+      assert.equal(/>(?:ECO 461 instructor approval|Approval) needed</.test(entry), courseNeedsApproval(item), `${plan.id} ${item.course}`);
       if (courseNeedsApproval(item)) tagged++;
     }
   }

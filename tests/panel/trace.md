@@ -10,6 +10,7 @@ Rule or reason code → policy message keys → panel students.
 - **checklist.prerequisiteNotCompleted** → 16, 17, 18, 32
 - **checklist.prerequisiteTakingNow** → 16, 17, 18, 32
 - **checklist.statisticsAlreadyFilled** → 27, 49
+- **course.approvalTagByAuthority** → 10, 11, 19, 21, 28, 30, 32
 - **electives.extraNeededMany** → 41
 - **electives.extraNeededOne** → 41
 - **history.completedMissingOne** → 31
@@ -169,13 +170,11 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 05, 10, 13, 14, 15, 16, 17, 18, 19, 46, 47, 48): CHECKLIST CELL: MAT 217 — Winter 2027
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): CHECKLIST CELL: Mathematics
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): CHECKLIST CELL: Planned
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 10, 11, 21, 28, 30, 32): CHECKLIST CELL: Planned Approval needed
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 42): CHECKLIST CELL: Planned Check enrollment for MAT 217.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11, 16, 39): CHECKLIST CELL: Planned Counts as your one 100-level elective.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 23, 24): CHECKLIST CELL: PSY 217
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): CHECKLIST CELL: Statistics
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 17, 18, 19, 36): CHECKLIST CELL: Taking now
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 19): CHECKLIST CELL: Taking now Approval needed
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 47): CHECKLIST CELL: Transfer credit Confirm with your advisor that it counts.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 39, 42, 44, 48, 49): Completed Planned
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 17, 18, 19, 36): Completed Taking now Planned
@@ -269,7 +268,6 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 10, 13, 14, 15, 16, 17, 18, 19, 21, 36, 42, 46, 47, 48): MAT 217 — Applied Statistics
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Math choices: MAT 113 or MAT 121.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): May 2027:
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 10, 11, 19, 21, 28, 30, 32): NOTE: Approval needed
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 07, 08): NOTE: Ask your advisor and the Registrar to confirm senior standing
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 42): NOTE: Check enrollment for MAT 217.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 17, 18, 19, 36): NOTE: Taking now
@@ -540,23 +538,17 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 09, 10, 12, 13, 14, 15, 16, 18, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 47, 48, 49): CHECKLIST ROW: ECO 114 ECO 114 ✓ Completed
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 05, 09, 10, 11, 13, 14, 15, 17, 46, 47, 48, 49): CHECKLIST ROW: ECO 213 ECO 213 — Fall 2027 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02): CHECKLIST ROW: ECO 213 ECO 213 — Fall 2028 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 19): CHECKLIST ROW: ECO 213 ECO 213 — Taking now ◐ In progress Approval needed
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03): CHECKLIST ROW: ECO 213 ECO 213 — Winter 2028 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 21): CHECKLIST ROW: ECO 213 ECO 213 — Winter 2028 ○ Planned Approval needed
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 21): CHECKLIST ROW: ECO 213 ECO 213 — Winter 2028 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 12, 22, 23, 24, 25, 26, 27, 28, 30, 36, 39, 42, 44): CHECKLIST ROW: ECO 213 ECO 213 ✓ Completed
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 16, 18, 19, 21): CHECKLIST ROW: ECO 214 ECO 214 — Fall 2027 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 46): CHECKLIST ROW: ECO 214 ECO 214 — Fall 2028 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 09, 13, 14, 15, 47, 49): CHECKLIST ROW: ECO 214 ECO 214 — Winter 2027 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 10, 28, 30, 32): CHECKLIST ROW: ECO 214 ECO 214 — Winter 2027 ○ Planned Approval needed
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 05, 19, 46, 48, 49): CHECKLIST ROW: ECO 214 ECO 214 — Winter 2028 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 11): CHECKLIST ROW: ECO 214 ECO 214 — Winter 2028 ○ Planned Approval needed
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 09, 13, 14, 15, 28, 30, 47, 49): CHECKLIST ROW: ECO 214 ECO 214 — Winter 2027 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 05, 11, 19, 46, 48, 49): CHECKLIST ROW: ECO 214 ECO 214 — Winter 2028 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02): CHECKLIST ROW: ECO 214 ECO 214 — Winter 2029 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 12, 22, 23, 24, 25, 26, 27, 36, 39, 42, 44): CHECKLIST ROW: ECO 214 ECO 214 ✓ Completed
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 22, 23, 24, 25, 26, 27, 36, 39, 42, 44): CHECKLIST ROW: ECO 461 / Senior Seminar ECO 461 — Winter 2027 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 28, 30, 32): CHECKLIST ROW: ECO 461 / Senior Seminar ECO 461 — Winter 2027 ○ Planned Approval needed
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08): CHECKLIST ROW: ECO 461 / Senior Seminar ECO 461 — Winter 2027 ○ Planned Ask your advisor and the Registrar to confirm senior standing.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 08, 09, 10, 12, 13, 14, 15, 16, 17, 18): CHECKLIST ROW: ECO 461 / Senior Seminar ECO 461 — Winter 2028 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 11, 21): CHECKLIST ROW: ECO 461 / Senior Seminar ECO 461 — Winter 2028 ○ Planned Approval needed
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05, 19, 47, 48, 49): CHECKLIST ROW: ECO 461 / Senior Seminar ECO 461 — Winter 2029 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03): CHECKLIST ROW: ECO 461 / Senior Seminar ECO 461 — Winter 2029 ○ Planned Ask your advisor and the Registrar to confirm senior standing.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 46): CHECKLIST ROW: ECO 461 / Senior Seminar ECO 461 — Winter 2030 ○ Planned
@@ -606,7 +598,6 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 14, 25, 26): CHECKLIST ROW: Finance ECO 321 ✓ Completed
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03): CHECKLIST ROW: Mathematics MAT 113 — Fall 2027 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 11, 48): CHECKLIST ROW: Mathematics MAT 113 — Winter 2027 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 10, 32): CHECKLIST ROW: Mathematics MAT 113 — Winter 2027 ○ Planned Approval needed
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02): CHECKLIST ROW: Mathematics MAT 113 — Winter 2028 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 49): CHECKLIST ROW: Mathematics MAT 113 ✓ Completed
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 19): CHECKLIST ROW: Mathematics MAT 121 — Taking now ◐ In progress
@@ -758,7 +749,6 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 20): No plan fits with these study-abroad terms.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50): None
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 04, 06, 33, 34, 35, 37, 38, 40, 43, 45): Not possible
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 10, 11, 19, 21, 28, 30, 32): NOTE: Approval needed
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 07, 08): NOTE: Ask your advisor and the Registrar to confirm senior standing
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 42): NOTE: Check enrollment for MAT 217.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): NOTE: Offered only in Winter.
