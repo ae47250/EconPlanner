@@ -56,6 +56,13 @@
               "section": null,
               "status": "Planned",
               "requirementId": "eco-213"
+            },
+            {
+              "course": "ECO elective",
+              "title": "Pick a course when the schedule comes out.",
+              "section": null,
+              "status": "Planned",
+              "requirementId": "eco-elective-2"
             }
           ]
         },
@@ -77,15 +84,7 @@
           "termId": "spring-2028",
           "term": "Spring/May",
           "academicYear": "2027/2028",
-          "courses": [
-            {
-              "course": "ECO elective",
-              "title": "Pick a course when the schedule comes out.",
-              "section": null,
-              "status": "Planned",
-              "requirementId": "eco-elective-2"
-            }
-          ]
+          "courses": []
         },
         {
           "termId": "fall-2028",
@@ -112,14 +111,7 @@
               "section": null,
               "status": "Planned",
               "requirementId": "eco-461"
-            }
-          ]
-        },
-        {
-          "termId": "spring-2029",
-          "term": "Spring/May",
-          "academicYear": "2028/2029",
-          "courses": [
+            },
             {
               "course": "ECO elective",
               "title": "Pick a course when the schedule comes out.",
@@ -128,6 +120,12 @@
               "requirementId": "eco-elective-4"
             }
           ]
+        },
+        {
+          "termId": "spring-2029",
+          "term": "Spring/May",
+          "academicYear": "2028/2029",
+          "courses": []
         }
       ]
     },
@@ -177,6 +175,13 @@
               "section": null,
               "status": "Planned",
               "requirementId": "eco-213"
+            },
+            {
+              "course": "MAT 217",
+              "title": "Applied Statistics",
+              "section": null,
+              "status": "Planned",
+              "requirementId": "statistics"
             }
           ]
         },
@@ -198,15 +203,7 @@
           "termId": "spring-2028",
           "term": "Spring/May",
           "academicYear": "2027/2028",
-          "courses": [
-            {
-              "course": "MAT 217",
-              "title": "Applied Statistics",
-              "section": null,
-              "status": "Planned",
-              "requirementId": "statistics"
-            }
-          ]
+          "courses": []
         },
         {
           "termId": "fall-2028",
@@ -240,14 +237,7 @@
               "section": null,
               "status": "Planned",
               "requirementId": "eco-461"
-            }
-          ]
-        },
-        {
-          "termId": "spring-2029",
-          "term": "Spring/May",
-          "academicYear": "2028/2029",
-          "courses": [
+            },
             {
               "course": "ECO elective",
               "title": "Pick a course when the schedule comes out.",
@@ -256,6 +246,12 @@
               "requirementId": "eco-elective-4"
             }
           ]
+        },
+        {
+          "termId": "spring-2029",
+          "term": "Spring/May",
+          "academicYear": "2028/2029",
+          "courses": []
         }
       ]
     }

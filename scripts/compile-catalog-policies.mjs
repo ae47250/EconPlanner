@@ -231,7 +231,8 @@ function validatePlanningFlexibilityPolicy(policy) {
     || balancedPreferences?.annualCapacityBasis !== "ACTUAL_REMAINING_USABLE_CAPACITY_AFTER_FIXED_AND_RESERVED_OCCUPANCY"
     || balancedPreferences?.termTarget !== "CAPACITY_AWARE_LEGAL_SHAPES"
     || balancedPreferences?.termShapePreferences?.springMayPreferredMaximum !== 1
-    || JSON.stringify(balancedPreferences?.termShapePreferences?.fourCourses) !== JSON.stringify([[1, 2, 1], [2, 1, 1]])
+    || balancedPreferences?.termShapePreferences?.mayPlacement !== "LAST_RESORT"
+    || JSON.stringify(balancedPreferences?.termShapePreferences?.fourCourses) !== JSON.stringify([[[2, 2, 0]], [[1, 2, 1], [2, 1, 1]]])
     || explorePreferences?.annualCapacityBasis !== balancedPreferences.annualCapacityBasis
     || explorePreferences?.termTarget !== "CAPACITY_AWARE_LEGAL_SHAPES"
     || JSON.stringify(explorePreferences?.firstFullYearTwoCourseShapeTiers) !== JSON.stringify([

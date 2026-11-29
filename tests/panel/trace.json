@@ -661,18 +661,6 @@
     },
     {
       "section": "PDF",
-      "sentence": "Before taking ECO 213 in Fall 2028, finish ECO 113 and MAT 113.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02"
-      ]
-    },
-    {
-      "section": "PDF",
       "sentence": "Before taking ECO 213 in Winter 2028, finish ECO 113 and MAT 113.",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -719,29 +707,6 @@
         "02",
         "03",
         "11"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "Before taking ECO 214 in Winter 2028, finish ECO 114 and MAT 121.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "19"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "Before taking ECO 214 in Winter 2029, finish ECO 114 and MAT 113.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02"
       ]
     },
     {
@@ -1166,6 +1131,7 @@
         "03",
         "05",
         "19",
+        "46",
         "47",
         "48"
       ]
@@ -1179,8 +1145,7 @@
       },
       "studentIds": [
         "01",
-        "02",
-        "46"
+        "02"
       ]
     },
     {
@@ -1435,7 +1400,8 @@
       "studentIds": [
         "11",
         "16",
-        "39"
+        "39",
+        "42"
       ]
     },
     {
@@ -1505,18 +1471,6 @@
         "47",
         "48",
         "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "CHECKLIST CELL: ECO 213 — Fall 2028",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02"
       ]
     },
     {
@@ -1613,8 +1567,7 @@
       "studentIds": [
         "01",
         "02",
-        "03",
-        "46"
+        "03"
       ]
     },
     {
@@ -1660,22 +1613,9 @@
         "03",
         "05",
         "11",
-        "19",
         "46",
         "48",
         "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "CHECKLIST CELL: ECO 214 — Winter 2029",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02"
       ]
     },
     {
@@ -1752,7 +1692,6 @@
         "32",
         "36",
         "39",
-        "42",
         "44",
         "47",
         "48"
@@ -1995,8 +1934,11 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
+        "01",
         "02",
         "03",
+        "05",
+        "08",
         "09",
         "10",
         "12",
@@ -2006,7 +1948,11 @@
         "16",
         "17",
         "18",
-        "21"
+        "19",
+        "21",
+        "47",
+        "48",
+        "49"
       ]
     },
     {
@@ -2017,6 +1963,7 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
+        "01",
         "02",
         "03",
         "05",
@@ -2048,27 +1995,14 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "08",
         "09",
         "10",
         "11",
-        "12",
         "13",
-        "14",
         "15",
         "16",
         "17",
-        "18",
-        "19",
-        "21",
-        "46",
-        "47",
-        "48",
-        "49"
+        "21"
       ]
     },
     {
@@ -2079,28 +2013,8 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
-        "01",
-        "02",
         "03",
-        "05",
-        "19",
-        "46",
-        "47",
-        "48",
         "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "CHECKLIST CELL: Economics elective (200 level or higher) — May 2030",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "46"
       ]
     },
     {
@@ -2111,10 +2025,16 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
+        "02",
+        "03",
+        "05",
         "09",
         "10",
+        "12",
         "13",
+        "14",
         "15",
+        "18",
         "19",
         "21",
         "47",
@@ -2131,8 +2051,26 @@
       "studentIds": [
         "01",
         "02",
+        "03",
+        "05",
+        "19",
         "46",
+        "47",
+        "48",
         "49"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "CHECKLIST CELL: Economics elective (200 level or higher) — Winter 2030",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "01",
+        "02",
+        "46"
       ]
     },
     {
@@ -2402,18 +2340,6 @@
     },
     {
       "section": "PDF",
-      "sentence": "CHECKLIST CELL: MAT 113 — Winter 2028",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02"
-      ]
-    },
-    {
-      "section": "PDF",
       "sentence": "CHECKLIST CELL: MAT 121",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -2503,7 +2429,8 @@
         "03",
         "05",
         "19",
-        "21"
+        "21",
+        "48"
       ]
     },
     {
@@ -2518,18 +2445,6 @@
         "02",
         "03",
         "46"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "CHECKLIST CELL: MAT 217 — May 2028",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "47",
-        "48"
       ]
     },
     {
@@ -2563,6 +2478,17 @@
         "46",
         "47",
         "48"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "CHECKLIST CELL: MAT 217 — Winter 2028",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "47"
       ]
     },
     {
@@ -2676,7 +2602,8 @@
       "studentIds": [
         "11",
         "16",
-        "39"
+        "39",
+        "42"
       ]
     },
     {
@@ -3066,7 +2993,8 @@
       "studentIds": [
         "11",
         "16",
-        "39"
+        "39",
+        "42"
       ]
     },
     {
@@ -3079,7 +3007,8 @@
       "studentIds": [
         "11",
         "16",
-        "39"
+        "39",
+        "42"
       ]
     },
     {
@@ -3265,7 +3194,6 @@
         "32",
         "36",
         "39",
-        "42",
         "44",
         "47",
         "48"
@@ -3735,6 +3663,8 @@
         "14",
         "15",
         "16",
+        "18",
+        "19",
         "21",
         "22",
         "23",
@@ -3746,6 +3676,7 @@
         "30",
         "32",
         "39",
+        "42",
         "44",
         "46",
         "47",
@@ -3852,7 +3783,8 @@
       "studentIds": [
         "11",
         "16",
-        "39"
+        "39",
+        "42"
       ]
     },
     {
@@ -3984,7 +3916,6 @@
         "32",
         "36",
         "39",
-        "42",
         "44",
         "47",
         "48"
@@ -4358,7 +4289,6 @@
         "30",
         "32",
         "36",
-        "42",
         "44",
         "46",
         "47",
@@ -4377,6 +4307,7 @@
         "16",
         "27",
         "39",
+        "42",
         "48"
       ]
     },
@@ -6770,6 +6701,7 @@
         "03",
         "05",
         "19",
+        "46",
         "47",
         "48"
       ]
@@ -6783,8 +6715,7 @@
       },
       "studentIds": [
         "01",
-        "02",
-        "46"
+        "02"
       ]
     },
     {
@@ -6960,6 +6891,17 @@
       "studentIds": [
         "05",
         "19"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "We don’t know if there are open seats in ECO 161 and ECO 461.",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "42"
       ]
     },
     {
@@ -7188,8 +7130,7 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
-        "36",
-        "42"
+        "36"
       ]
     },
     {
@@ -7561,6 +7502,7 @@
         "23",
         "32",
         "39",
+        "42",
         "46",
         "47",
         "48",
@@ -8021,18 +7963,6 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "Before taking ECO 213 in Fall 2028, finish ECO 113 and MAT 113.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02"
-      ]
-    },
-    {
-      "section": "SCREEN",
       "sentence": "Before taking ECO 213 in Winter 2028, finish ECO 113 and MAT 113.",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -8079,29 +8009,6 @@
         "02",
         "03",
         "11"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "Before taking ECO 214 in Winter 2028, finish ECO 114 and MAT 121.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "19"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "Before taking ECO 214 in Winter 2029, finish ECO 114 and MAT 113.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02"
       ]
     },
     {
@@ -8745,18 +8652,6 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: ECO 213 ECO 213 — Fall 2028 ○ Planned",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02"
-      ]
-    },
-    {
-      "section": "SCREEN",
       "sentence": "CHECKLIST ROW: ECO 213 ECO 213 — Winter 2028 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -8818,8 +8713,7 @@
       "studentIds": [
         "01",
         "02",
-        "03",
-        "46"
+        "03"
       ]
     },
     {
@@ -8852,22 +8746,9 @@
         "03",
         "05",
         "11",
-        "19",
         "46",
         "48",
         "49"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: ECO 214 ECO 214 — Winter 2029 ○ Planned",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02"
       ]
     },
     {
@@ -9084,8 +8965,11 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
+        "01",
         "02",
-        "03"
+        "03",
+        "47",
+        "49"
       ]
     },
     {
@@ -9096,33 +8980,9 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
-        "46"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 1 Economics elective (200 level or higher) — May 2028 ○ Planned",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
         "01",
         "02",
-        "46",
-        "49"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 1 Economics elective (200 level or higher) — Winter 2028 ○ Planned",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "47",
-        "49"
+        "46"
       ]
     },
     {
@@ -9195,11 +9055,15 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
+        "05",
         "09",
         "10",
         "13",
         "15",
-        "21"
+        "19",
+        "21",
+        "47",
+        "48"
       ]
     },
     {
@@ -9210,36 +9074,9 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
-        "49"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 2 Economics elective (200 level or higher) — May 2028 ○ Planned",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "02",
-        "03",
-        "05",
-        "19",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 2 Economics elective (200 level or higher) — May 2029 ○ Planned",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
         "01",
-        "02"
+        "02",
+        "49"
       ]
     },
     {
@@ -9250,8 +9087,12 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
+        "02",
+        "03",
+        "05",
         "19",
-        "47"
+        "47",
+        "49"
       ]
     },
     {
@@ -9381,30 +9222,6 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 3 Economics elective (200 level or higher) — May 2028 ○ Planned",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "19"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 3 Economics elective (200 level or higher) — May 2029 ○ Planned",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "46"
-      ]
-    },
-    {
-      "section": "SCREEN",
       "sentence": "CHECKLIST ROW: Economics elective 3 Economics elective (200 level or higher) — Winter 2028 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -9415,6 +9232,7 @@
         "10",
         "13",
         "15",
+        "19",
         "21"
       ]
     },
@@ -9426,7 +9244,20 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
+        "01",
+        "02",
         "49"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "CHECKLIST ROW: Economics elective 4 ECO 161 — Winter 2027 ○ Planned Counts as your one 100-level elective.",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "42"
       ]
     },
     {
@@ -9450,8 +9281,41 @@
         "32",
         "36",
         "39",
-        "42",
         "44"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — Fall 2027 ○ Planned",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "08"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — Fall 2028 ○ Planned",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "19"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — Fall 2029 ○ Planned",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "01",
+        "02"
       ]
     },
     {
@@ -9462,23 +9326,44 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
-        "08",
         "09",
         "10",
         "11",
-        "12",
         "13",
-        "14",
         "15",
         "16",
         "17",
-        "18",
         "21"
       ]
     },
     {
       "section": "SCREEN",
       "sentence": "CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — May 2029 ○ Planned",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "03",
+        "49"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — Winter 2028 ○ Planned",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "12",
+        "14",
+        "18"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — Winter 2029 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -9495,7 +9380,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — May 2030 ○ Planned",
+      "sentence": "CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — Winter 2030 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -9531,6 +9416,7 @@
         "03",
         "05",
         "19",
+        "46",
         "47",
         "48"
       ]
@@ -9544,8 +9430,7 @@
       },
       "studentIds": [
         "01",
-        "02",
-        "46"
+        "02"
       ]
     },
     {
@@ -9655,18 +9540,6 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Mathematics MAT 113 — Winter 2028 ○ Planned",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02"
-      ]
-    },
-    {
-      "section": "SCREEN",
       "sentence": "CHECKLIST ROW: Mathematics MAT 113 ✓ Completed",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -9768,7 +9641,8 @@
         "03",
         "05",
         "19",
-        "21"
+        "21",
+        "48"
       ]
     },
     {
@@ -9783,18 +9657,6 @@
         "02",
         "03",
         "46"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Statistics MAT 217 — May 2028 ○ Planned",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "47",
-        "48"
       ]
     },
     {
@@ -9828,6 +9690,17 @@
         "46",
         "47",
         "48"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "CHECKLIST ROW: Statistics MAT 217 — Winter 2028 ○ Planned",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "47"
       ]
     },
     {
@@ -10602,7 +10475,8 @@
       "studentIds": [
         "11",
         "16",
-        "39"
+        "39",
+        "42"
       ]
     },
     {
@@ -11355,7 +11229,8 @@
       "studentIds": [
         "11",
         "16",
-        "39"
+        "39",
+        "42"
       ]
     },
     {
@@ -11507,7 +11382,6 @@
         "32",
         "36",
         "39",
-        "42",
         "44",
         "47",
         "48"
@@ -11765,7 +11639,16 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
+        "01",
+        "02",
+        "03",
+        "05",
         "08",
+        "12",
+        "14",
+        "18",
+        "19",
+        "42",
         "46",
         "47",
         "48",
@@ -11836,7 +11719,6 @@
         "30",
         "32",
         "36",
-        "42",
         "44",
         "46",
         "47",
@@ -11855,6 +11737,7 @@
         "16",
         "27",
         "39",
+        "42",
         "48"
       ]
     },
@@ -13012,7 +12895,6 @@
         "18",
         "19",
         "21",
-        "42",
         "46",
         "47",
         "48",
@@ -13971,6 +13853,7 @@
         "03",
         "05",
         "19",
+        "46",
         "47",
         "48"
       ]
@@ -13984,8 +13867,7 @@
       },
       "studentIds": [
         "01",
-        "02",
-        "46"
+        "02"
       ]
     },
     {
@@ -14194,6 +14076,17 @@
       "studentIds": [
         "05",
         "19"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "We don’t know if there are open seats in ECO 161 and ECO 461.",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "42"
       ]
     },
     {
@@ -14422,8 +14315,7 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
-        "36",
-        "42"
+        "36"
       ]
     },
     {

@@ -209,7 +209,7 @@ test("W2 course wording follows catalog cohort while actual course status stays 
   }
 });
 
-function rankingPlan(loads, course = { course: "ECO 260", source: "catalog-statement" }) {
+function rankingPlan(loads, course = { course: "ECO 260", source: "catalog-statement", requirementId: "eco-elective-1" }) {
   const keys = ["Fall", "Winter", "May"];
   return {
     terms: keys.map((termKey, termIndex) => ({
@@ -226,12 +226,12 @@ function rankingPlan(loads, course = { course: "ECO 260", source: "catalog-state
   };
 }
 
-test("named evidence and May-positive four-course shapes rank ahead of generic 2/2/0", () => {
+test("four-course years rank 2/2/0 ahead of May-using shapes, and named evidence ranks ahead of generic", () => {
   const oneTwoOne = rankingPlan([1, 2, 1]);
   const twoOneOne = rankingPlan([2, 1, 1]);
   const twoTwoZero = rankingPlan([2, 2, 0]);
-  assert.ok(compareEconomicsPlans(oneTwoOne, twoTwoZero) < 0);
-  assert.ok(compareEconomicsPlans(twoOneOne, twoTwoZero) < 0);
+  assert.ok(compareEconomicsPlans(twoTwoZero, oneTwoOne) < 0);
+  assert.ok(compareEconomicsPlans(twoTwoZero, twoOneOne) < 0);
 
   const named = rankingPlan([0, 0, 1]);
   const generic = rankingPlan([0, 0, 1], { course: "ECO elective", source: "requirement-placeholder" });

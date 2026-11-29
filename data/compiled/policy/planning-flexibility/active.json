@@ -1,8 +1,8 @@
 {
   "activationStatus": "OWNER_APPROVED",
   "activeRuntimeMappingChanged": false,
-  "bundleVersion": "econ-planning-flexibility.16",
-  "contentHash": "sha256:c0f8884bc6978b96a0f1d2c561b60157a74366e5b10a581cf9de7bbb6cb72660",
+  "bundleVersion": "econ-planning-flexibility.17",
+  "contentHash": "sha256:f3c28bffb4d331f7c819c28d1bd5f38635117ebdafae88ef9b50f84f349597e0",
   "policy": {
     "acceleratedSeniorStanding": {
       "basis": "accelerated_plan_assumes_senior_standing_in_final_year",
@@ -85,32 +85,78 @@
             "termShapePreferences": {
               "fiveCourses": [
                 [
-                  2,
-                  2,
-                  1
+                  [
+                    2,
+                    2,
+                    1
+                  ]
                 ]
               ],
               "fourCourses": [
                 [
-                  1,
-                  2,
-                  1
+                  [
+                    2,
+                    2,
+                    0
+                  ]
                 ],
                 [
-                  2,
-                  1,
-                  1
+                  [
+                    1,
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1,
+                    1
+                  ]
                 ]
               ],
+              "mayPlacement": "LAST_RESORT",
               "springMayPreferredMaximum": 1,
               "threeCourses": [
                 [
-                  1,
-                  1,
-                  1
+                  [
+                    2,
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    2,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    1,
+                    1,
+                    1
+                  ]
                 ]
               ],
-              "twoCourses": "SPREAD_ACROSS_TWO_TERMS_WHEN_FEASIBLE"
+              "twoCourses": [
+                [
+                  [
+                    1,
+                    1,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    1,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    1
+                  ]
+                ]
+              ]
             },
             "termTarget": "CAPACITY_AWARE_LEGAL_SHAPES",
             "yearlyTargetFitPrecedesPreferredFinanceCourse": true
@@ -443,7 +489,7 @@
       "sourceRef": "OWNER-PANEL-REVIEW-2026-11-22#OD8",
       "spreadExceptionNote": false
     },
-    "policyVersion": "econ-planning-flexibility.16",
+    "policyVersion": "econ-planning-flexibility.17",
     "schemaVersion": "1.0.0",
     "sourceRefs": [
       "HANOVER-CATALOG-2026-2027#Hanover-Core-Curriculum",
@@ -466,7 +512,8 @@
       "OWNER-PANEL-REVIEW-2026-11-22#OD7",
       "OWNER-PANEL-REVIEW-2026-11-22#OD8",
       "OWNER-PANEL-REVIEW-2026-11-22#OD3-clarification",
-      "OWNER-PLAN-RANKING-2026-11-23#Yearly-target-before-verified-count"
+      "OWNER-PLAN-RANKING-2026-11-23#Yearly-target-before-verified-count",
+      "OWNER-MAY-LAST-2026-11-29#May-last"
     ],
     "status": "OWNER_APPROVED",
     "supportingCoursePlacement": {
@@ -496,7 +543,7 @@
     }
   },
   "provenance": {
-    "provenancePath": "policy/provenance/planning-flexibility.16.json",
+    "provenancePath": "policy/provenance/planning-flexibility.17.json",
     "sourcePath": "policy/rules/planning-flexibility.json",
     "sourceRefs": [
       "HANOVER-CATALOG-2026-2027#Hanover-Core-Curriculum",
@@ -519,7 +566,8 @@
       "OWNER-PANEL-REVIEW-2026-11-22#OD7",
       "OWNER-PANEL-REVIEW-2026-11-22#OD8",
       "OWNER-PANEL-REVIEW-2026-11-22#OD3-clarification",
-      "OWNER-PLAN-RANKING-2026-11-23#Yearly-target-before-verified-count"
+      "OWNER-PLAN-RANKING-2026-11-23#Yearly-target-before-verified-count",
+      "OWNER-MAY-LAST-2026-11-29#May-last"
     ],
     "sources": [
       {
@@ -637,6 +685,24 @@
         "sourceId": "OWNER-FINANCE-ELECTIVE-2026-10-31",
         "sourceType": "OWNER_CONFIRMATION",
         "supersedes": "Automatic ECO 321 elective credit when BUSN 323 fills finance"
+      },
+      {
+        "anchors": [
+          "May-last"
+        ],
+        "authority": "Project owner, explicit term-shape decision",
+        "authorityBoundary": "ECONOMICS_NONACADEMIC_PLANNING_STRATEGY_RANKING_ONLY",
+        "confirmedOn": "2026-11-29",
+        "effective": {
+          "from": "2026-11-29",
+          "through": null
+        },
+        "path": "policy/provenance/owner-may-last-2026-11-29.md",
+        "reviewer": "Project owner",
+        "sha256": "14c61e5f35b4e7a3bfce33964690322d27b72e5c362e50e41b8359c0daf61e0a",
+        "sourceId": "OWNER-MAY-LAST-2026-11-29",
+        "sourceType": "OWNER_CONFIRMATION",
+        "supersedes": "The 2026-08-10 Balanced term shapes of 1/1/1, 1/2/1 or 2/1/1, and 2/2/1 as first choices; those shapes stay as the next choice"
       },
       {
         "authority": "Project owner and Economics Department domain expert",

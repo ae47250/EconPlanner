@@ -70,14 +70,18 @@ test("fixed tracked occupancy balances total load while assigning only unresolve
 
 test("shared legal term shapes match the owner-approved contract", () => {
   const expected = new Map([
-    [3, [[1, 1, 1]]],
-    [4, [[1, 2, 1], [2, 1, 1]]],
+    [3, [[1, 2, 0], [2, 1, 0]]],
+    [4, [[2, 2, 0]]],
     [5, [[2, 2, 1]]]
   ]);
   for (const [total, shapes] of expected) {
     const result = model({ unresolvedCount: total, yearCount: 1 });
     assert.deepEqual(result.preferredTermShapeTiersByYear[0].equallyPreferred, shapes);
     assert.ok(result.preferredTermShapeTiersByYear[0].selected[2] <= 1);
+  }
+  // May is the last place: with three or four courses it is used only when Fall and Winter are full.
+  for (const total of [3, 4]) {
+    assert.equal(model({ unresolvedCount: total, yearCount: 1 }).preferredTermShapeTiersByYear[0].selected[2], 0);
   }
 });
 

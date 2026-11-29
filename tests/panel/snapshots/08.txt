@@ -36,12 +36,12 @@ GRID ROW: No Economics course this term
 TERM: 2026/2027 May
 GRID ROW: ECO 222-S ▾ | Economics of the European Union
 TERM: 2027/2028 Fall
-GRID ROW: No Economics course this term
+GRID ROW: Economics elective (200 level or higher) ▾
 TERM: 2027/2028 Winter
 GRID ROW: ECO 461 | Senior Seminar: Econometrics
 NOTE: Offered only in Winter. This is the last Winter before you graduate.
 TERM: 2027/2028 May
-GRID ROW: Economics elective (200 level or higher) ▾
+GRID ROW: No Economics course this term
 SCREEN > Plan: Balanced > More
 Add Econ course
 SCREEN > Plan: Balanced > More
@@ -68,7 +68,7 @@ CHECKLIST ROW: ECO 461 / Senior Seminar ECO 461 — Winter 2028 ○ Planned
 CHECKLIST ROW: Economics elective 1 ECO 234 ✓ Completed
 CHECKLIST ROW: Economics elective 2 ECO 333 ✓ Completed
 CHECKLIST ROW: Economics elective 3 ECO 222 — May 2027 ○ Planned
-CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — May 2028 ○ Planned
+CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — Fall 2027 ○ Planned
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257, MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
 ✓ Completed
 ○ Planned
@@ -165,14 +165,14 @@ GRID ROW: -
 TERM: 2026/2027 May
 GRID ROW: ECO 222-S
 TERM: 2027/2028 Fall
-GRID ROW: -
+GRID ROW: Economics elective (200 level or higher)
 TERM: 2027/2028 Winter
 GRID ROW: ECO 461
 TERM: 2027/2028 May
-GRID ROW: Economics elective (200 level or higher)
+GRID ROW: -
 ECO 222 — Economics of the European Union
-ECO 461 — Senior Seminar: Econometrics Offered only in Winter.
 Economics elective (200 level or higher) — Pick a course when the schedule comes out.
+ECO 461 — Senior Seminar: Econometrics Offered only in Winter.
 PDF > Plan: Balanced > What to check for this plan
 What to check for this plan
 Before you register
@@ -218,7 +218,7 @@ CHECKLIST CELL: Economics elective 3
 CHECKLIST CELL: ECO 222 — May 2027
 CHECKLIST CELL: Planned
 CHECKLIST CELL: Economics elective 4
-CHECKLIST CELL: Economics elective (200 level or higher) — May 2028
+CHECKLIST CELL: Economics elective (200 level or higher) — Fall 2027
 CHECKLIST CELL: Planned
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257 or MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
 Completed Planned

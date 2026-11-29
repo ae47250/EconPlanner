@@ -38,17 +38,19 @@ TERM: 2026/2027 May
 GRID ROW: No Economics course this term
 TERM: 2027/2028 Fall
 GRID ROW: ECO 213 ▾ | Intermediate Microeconomics
+GRID ROW: Economics elective (200 level or higher) ▾
 TERM: 2027/2028 Winter
 GRID ROW: ECO 214 ▾ | Intermediate Macroeconomics
 TERM: 2027/2028 May
-GRID ROW: Economics elective (200 level or higher) ▾
+GRID ROW: No Economics course this term
 TERM: 2028/2029 Fall
 GRID ROW: Economics elective (200 level or higher) ▾
 TERM: 2028/2029 Winter
 GRID ROW: ECO 461 | Senior Seminar: Econometrics
 NOTE: Offered only in Winter. This is the last Winter before you graduate.
-TERM: 2028/2029 May
 GRID ROW: Economics elective (200 level or higher) ▾
+TERM: 2028/2029 May
+GRID ROW: No Economics course this term
 SCREEN > Plan: Balanced > More
 ECO 213: Previously offered in Fall and Winter.
 ECO 214: Previously offered in Fall and Winter.
@@ -77,9 +79,9 @@ CHECKLIST ROW: Statistics MAT 217 — Winter 2027 ○ Planned
 CHECKLIST ROW: Finance ECO 321 — Winter 2027 ○ Planned
 CHECKLIST ROW: ECO 461 / Senior Seminar ECO 461 — Winter 2029 ○ Planned
 CHECKLIST ROW: Economics elective 1 ECO 161 ✓ Completed Counts as your one 100-level elective.
-CHECKLIST ROW: Economics elective 2 Economics elective (200 level or higher) — May 2028 ○ Planned
+CHECKLIST ROW: Economics elective 2 Economics elective (200 level or higher) — Fall 2027 ○ Planned
 CHECKLIST ROW: Economics elective 3 Economics elective (200 level or higher) — Fall 2028 ○ Planned
-CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — May 2029 ○ Planned
+CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — Winter 2029 ○ Planned
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257, MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
 ✓ Completed
 ○ Planned
@@ -112,18 +114,20 @@ TERM: 2026/2027 May
 GRID ROW: ECO 222-S ▾ | Economics of the European Union
 TERM: 2027/2028 Fall
 GRID ROW: ECO 213 ▾ | Intermediate Microeconomics
+GRID ROW: MAT 217 ▾ | Applied Statistics
 TERM: 2027/2028 Winter
 GRID ROW: ECO 214 ▾ | Intermediate Macroeconomics
 TERM: 2027/2028 May
-GRID ROW: MAT 217 ▾ | Applied Statistics
+GRID ROW: No Economics course this term
 TERM: 2028/2029 Fall
 GRID ROW: BUSN 323 ▾ | Investments
 GRID ROW: Economics elective (200 level or higher) ▾
 TERM: 2028/2029 Winter
 GRID ROW: ECO 461 | Senior Seminar: Econometrics
 NOTE: Offered only in Winter. This is the last Winter before you graduate.
-TERM: 2028/2029 May
 GRID ROW: Economics elective (200 level or higher) ▾
+TERM: 2028/2029 May
+GRID ROW: No Economics course this term
 SCREEN > Plan: Explore the Major > More
 ECO 213: Previously offered in Fall and Winter.
 ECO 214: Previously offered in Fall and Winter.
@@ -148,13 +152,13 @@ CHECKLIST ROW: ECO 114 ECO 114 ✓ Completed
 CHECKLIST ROW: Mathematics MAT 113 — Winter 2027 ○ Planned
 CHECKLIST ROW: ECO 213 ECO 213 — Fall 2027 ○ Planned
 CHECKLIST ROW: ECO 214 ECO 214 — Winter 2028 ○ Planned
-CHECKLIST ROW: Statistics MAT 217 — May 2028 ○ Planned
+CHECKLIST ROW: Statistics MAT 217 — Fall 2027 ○ Planned
 CHECKLIST ROW: Finance BUSN 323 — Fall 2028 ○ Planned
 CHECKLIST ROW: ECO 461 / Senior Seminar ECO 461 — Winter 2029 ○ Planned
 CHECKLIST ROW: Economics elective 1 ECO 161 ✓ Completed Counts as your one 100-level elective.
 CHECKLIST ROW: Economics elective 2 ECO 222 — May 2027 ○ Planned
 CHECKLIST ROW: Economics elective 3 Economics elective (200 level or higher) — Fall 2028 ○ Planned
-CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — May 2029 ○ Planned
+CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — Winter 2029 ○ Planned
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257, MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
 ✓ Completed
 ○ Planned
@@ -198,22 +202,24 @@ TERM: 2026/2027 May
 GRID ROW: -
 TERM: 2027/2028 Fall
 GRID ROW: ECO 213
+GRID ROW: Economics elective (200 level or higher)
 TERM: 2027/2028 Winter
 GRID ROW: ECO 214
 TERM: 2027/2028 May
-GRID ROW: Economics elective (200 level or higher)
+GRID ROW: -
 TERM: 2028/2029 Fall
 GRID ROW: Economics elective (200 level or higher)
 TERM: 2028/2029 Winter
 GRID ROW: ECO 461
-TERM: 2028/2029 May
 GRID ROW: Economics elective (200 level or higher)
+TERM: 2028/2029 May
+GRID ROW: -
 ECO 321 — Money and Financial Markets
 MAT 113 — Essential Pre-Calculus
 MAT 217 — Applied Statistics
 ECO 213 — Intermediate Microeconomics Previously offered in Fall and Winter.
-ECO 214 — Intermediate Macroeconomics Previously offered in Fall and Winter.
 Economics elective (200 level or higher) — Pick a course when the schedule comes out.
+ECO 214 — Intermediate Macroeconomics Previously offered in Fall and Winter.
 ECO 461 — Senior Seminar: Econometrics Offered only in Winter.
 PDF > Plan: Balanced > What to check for this plan
 What to check for this plan
@@ -255,13 +261,13 @@ CHECKLIST CELL: Economics elective 1
 CHECKLIST CELL: ECO 161
 CHECKLIST CELL: Completed Counts as your one 100-level elective.
 CHECKLIST CELL: Economics elective 2
-CHECKLIST CELL: Economics elective (200 level or higher) — May 2028
+CHECKLIST CELL: Economics elective (200 level or higher) — Fall 2027
 CHECKLIST CELL: Planned
 CHECKLIST CELL: Economics elective 3
 CHECKLIST CELL: Economics elective (200 level or higher) — Fall 2028
 CHECKLIST CELL: Planned
 CHECKLIST CELL: Economics elective 4
-CHECKLIST CELL: Economics elective (200 level or higher) — May 2029
+CHECKLIST CELL: Economics elective (200 level or higher) — Winter 2029
 CHECKLIST CELL: Planned
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257 or MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
 Completed Planned
@@ -306,22 +312,24 @@ TERM: 2026/2027 May
 GRID ROW: ECO 222-S
 TERM: 2027/2028 Fall
 GRID ROW: ECO 213
+GRID ROW: MAT 217
 TERM: 2027/2028 Winter
 GRID ROW: ECO 214
 TERM: 2027/2028 May
-GRID ROW: MAT 217
+GRID ROW: -
 TERM: 2028/2029 Fall
 GRID ROW: BUSN 323
 GRID ROW: Economics elective (200 level or higher)
 TERM: 2028/2029 Winter
 GRID ROW: ECO 461
-TERM: 2028/2029 May
 GRID ROW: Economics elective (200 level or higher)
+TERM: 2028/2029 May
+GRID ROW: -
 MAT 113 — Essential Pre-Calculus
 ECO 222 — Economics of the European Union
 ECO 213 — Intermediate Microeconomics Previously offered in Fall and Winter.
-ECO 214 — Intermediate Macroeconomics Previously offered in Fall and Winter.
 MAT 217 — Applied Statistics
+ECO 214 — Intermediate Macroeconomics Previously offered in Fall and Winter.
 BUSN 323 — Investments
 Economics elective (200 level or higher) — Pick a course when the schedule comes out.
 ECO 461 — Senior Seminar: Econometrics Offered only in Winter.
@@ -353,7 +361,7 @@ CHECKLIST CELL: ECO 214
 CHECKLIST CELL: ECO 214 — Winter 2028
 CHECKLIST CELL: Planned
 CHECKLIST CELL: Statistics
-CHECKLIST CELL: MAT 217 — May 2028
+CHECKLIST CELL: MAT 217 — Fall 2027
 CHECKLIST CELL: Planned
 CHECKLIST CELL: Finance
 CHECKLIST CELL: BUSN 323 — Fall 2028
@@ -371,7 +379,7 @@ CHECKLIST CELL: Economics elective 3
 CHECKLIST CELL: Economics elective (200 level or higher) — Fall 2028
 CHECKLIST CELL: Planned
 CHECKLIST CELL: Economics elective 4
-CHECKLIST CELL: Economics elective (200 level or higher) — May 2029
+CHECKLIST CELL: Economics elective (200 level or higher) — Winter 2029
 CHECKLIST CELL: Planned
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257 or MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
 Completed Planned
