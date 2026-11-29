@@ -72,7 +72,7 @@ for (const [device, viewport] of [['desktop', {width:1440,height:900}], ['mobile
         await expect(rendered.locator('.checklist-status')).toContainText(row.statusLabel);
         for (const marker of row.markers) await expect(rendered).toContainText(marker);
       }
-      await expect(card.locator('.comparison-course-meta .plan-course-availability').first()).toHaveText('Seat availability not confirmed');
+      await expect(card.locator('.comparison-course-meta .plan-course-availability')).toHaveCount(0);
       await expect(card.locator('[data-plan-conditions]')).toHaveCount(1);
       await expect(page.locator('main')).not.toContainText('This plan assumes you will have senior standing in your final year.');
       if (plan.id === 'one-year-early') {
@@ -229,7 +229,9 @@ test('actual completed and current checklist credit stays distinct from future a
     const card = await visitPlan(page, plan.id);
     const history = plan.planNotes.find(note => note.id === 'history');
     expect(history).toBeTruthy();
-    expect(JSON.stringify(history)).toContain('ECO 160');
+    // The bare past-course lists are gone (owner-approved 2026-11-29); the ECO 213/214 order sentence is the only history item.
+    expect(JSON.stringify(history)).toContain('ECO 213 and ECO 214 switch between Fall and Winter from year to year.');
+    expect(JSON.stringify(history)).not.toContain('schedules included');
     const checklist=card.locator('[data-major-requirements-checklist]');
     await expect(checklist.locator('[data-requirement-checklist-id="eco-113"] .checklist-status')).toHaveText('✓ Completed');
     await expect(checklist.locator('[data-requirement-checklist-id="eco-114"] .checklist-status')).toHaveText('◐ In progress');

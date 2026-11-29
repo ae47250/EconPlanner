@@ -92,13 +92,19 @@ test("fictional PDF sample: all plans preserve requirements, generic future elec
     assert.ok(plan.terms.some(term => term.courses.some(course => course.course === "BUSN 323")));
     assert.deepEqual(plan.planNotes.map(note => note.id), ["ccr-ace", "history", "upcoming", "future"]);
     const history = plan.planNotes.find(note => note.id === "history");
-    assert.equal(history.items.length, 3);
-    assert.equal(history.items[1].text, "Past Fall schedules included: ECO 333, ECO 357. Past Winter schedules included: ECO 221, ECO 337, ECO 357.");
-    assert.deepEqual(history.items[1].lines, ["Past Fall schedules included: ECO 333, ECO 357.", "Past Winter schedules included: ECO 221, ECO 337, ECO 357."]);
-    assert.equal(history.items[2].text, "Past May schedules included: ECO 160, ECO 161, ECO 222, ECO 224, ECO 234, ECO 331.");
+    // Owner-approved 2026-11-29: the bare lists of past course codes are gone; only the ECO 213/214 order sentence stays.
+    assert.equal(history.items.length, 1);
+    assert.equal(history.items[0].text, "ECO 213 and ECO 214 switch between Fall and Winter from year to year.");
+    assert.ok(!JSON.stringify(plan.planNotes).includes("schedules included"));
     const upcoming = plan.planNotes.find(note => note.id === "upcoming");
     assert.equal(upcoming.title, "Published schedules as of the plan date (September 28, 2026)");
-    assert.deepEqual(upcoming.items.map(item => item.label), ["Winter 2027", "May 2027"]);
+    assert.deepEqual(upcoming.items.map(item => item.label), ["Winter 2027"]);
+    // Owner approval 2026-11-29: only the courses the student plans to take are listed (every Economics course stays in a term that still has an elective to pick).
+    for (const item of upcoming.items) {
+      const plannedCodes = (plan.terms.find(term => term.term === item.label)?.courses || []).map(course => course.course);
+      const electiveToPick = plannedCodes.includes("ECO elective");
+      for (const line of item.lines) assert.ok(electiveToPick || plannedCodes.includes(line.split(" ").slice(0, 2).join(" ")), `${item.label}: ${line.slice(0, 40)} is not in the plan`);
+    }
     assert.ok(upcoming.items[0].lines.some(line => line === "ECO 113 · Principles of Microeconomics — Section J: Tue/Thu, 10:00–11:45 a.m.; Section K: Mon/Wed/Fri, 8:00–9:10 a.m."));
     const report = await buildEconomicsReportFromStudent(sample, sample.planCreationDate, plan, result.economicsPlans);
     assert.deepEqual(report.planNotes, plan.planNotes);
@@ -124,8 +130,9 @@ test("completed filtering removes course-pattern advice and finance advice witho
   const result = economics((await post({ student })).data);
   for (const plan of result.economicsPlans) {
     const history = plan.planNotes.find(note => note.id === "history");
-    assert.ok(!history.items.some(item => item.text.includes("ECO 213")));
-    assert.ok(!history.items.some(item => item.text.includes("ECO 161") || item.text.includes("ECO 234")));
+    // With ECO 213 done and no past-course lists any more, there is no history note at all.
+    assert.ok(!(history?.items || []).some(item => item.text.includes("ECO 213")));
+    assert.ok(!(history?.items || []).some(item => item.text.includes("ECO 161") || item.text.includes("ECO 234")));
     assert.ok(!plan.planNotes.find(note => note.id === "future")?.items.some(item => item.text.includes("BUSN 323")));
   }
   assert.equal(bundle.provenance.historicalOfferingContract.activationStatus, "INACTIVE_NO_APPROVED_DATA");
@@ -139,7 +146,8 @@ test("upcoming notes include every exact ECO section and never borrow a missing 
   const section = winter.sections.find(row => row.course === "ECO 113" && row.sectionId.endsWith("-J"));
   delete section.meeting.startTime;
   delete section.meeting.endTime;
-  const notes = buildEconomicsPlanNotes({ plan: { terms: [] }, student: sample, courseCatalog: economicsCourses,
+  const plannedTerms = [{ term: "Winter 2027", courses: [{ course: "ECO 113" }] }, { term: "May 2027", courses: [{ course: "ECO 222" }] }];
+  const notes = buildEconomicsPlanNotes({ plan: { terms: plannedTerms }, student: sample, courseCatalog: economicsCourses,
     mapping: { requirements: [], optimistic: { unresolved: [] } }, policyBundle: withMissingTime });
   const upcoming = notes.find(note => note.id === "upcoming");
   const lines = upcoming.items.find(item => item.label === "Winter 2027").lines;
@@ -150,8 +158,11 @@ test("upcoming notes include every exact ECO section and never borrow a missing 
   for (const item of upcoming.items) {
     const termId = `${item.label.split(" ")[1]}-${item.label.split(" ")[0].toUpperCase()}`;
     const eco = withMissingTime.indexes.offeringByTerm[termId].sections.filter(row => row.course.startsWith("ECO "));
-    assert.equal(item.lines.length, new Set(eco.map(row => row.course)).size);
-    for (const row of eco) {
+    // Only the planned course is listed (owner approval 2026-11-29), with every one of its sections.
+    const plannedHere = plannedTerms.find(term => term.term === item.label).courses.map(course => course.course);
+    assert.equal(item.lines.length, plannedHere.length);
+    assert.ok(item.lines.every(line => plannedHere.includes(line.split(" ").slice(0, 2).join(" "))));
+    for (const row of eco.filter(row => plannedHere.includes(row.course))) {
       const line = item.lines.find(text => text.startsWith(`${row.course} ·`));
       const sameCourseSections = eco.filter(candidate => candidate.course === row.course);
       if (sameCourseSections.length > 1) assert.ok(line.includes(`Section ${row.sectionId.split("-").at(-1)}:`));
@@ -162,7 +173,7 @@ test("upcoming notes include every exact ECO section and never borrow a missing 
 });
 
 test("published schedule notes identify the plan-date snapshot used to include Fall 2026", () => {
-  const notes = buildEconomicsPlanNotes({ plan: { terms: [] }, student: { planCreationDate: "2026-07-30" },
+  const notes = buildEconomicsPlanNotes({ plan: { terms: [{ term: "Fall 2026", courses: [{ course: "ECO elective" }] }] }, student: { planCreationDate: "2026-07-30" },
     courseCatalog: economicsCourses, mapping: { requirements: [] }, policyBundle: bundle });
   const upcoming = notes.find(note => note.id === "upcoming");
   assert.equal(upcoming.title, "Published schedules as of the plan date (July 30, 2026)");

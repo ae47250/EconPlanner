@@ -53,7 +53,7 @@ test("panel:lint counts course codes and titles in a 30-word sentence", async ()
     const sentence = "ECO 113 and ECO 114 Principles of Macroeconomics appear with MAT 121 in this long sentence so the panel counts course code and course title while reviewing a student's plan.";
     assert.equal(sentence.match(/[\p{L}\p{N}]+(?:[’'/-][\p{L}\p{N}]+)*/gu)?.length, 30);
     await writeFile(path.join(snapshotDir, "15.txt"), [
-      "SCREEN", "SCREEN > Plan: Balanced", "STATUS: Ready to plan", sentence, "PDF", ""
+      "SCREEN", "SCREEN > Plan: Balanced", "STATUS: Plan meets the major rules", sentence, "PDF", ""
     ].join("\n"));
     const result = invoke(lintScript, ["--snapshots-dir", snapshotDir]);
     assert.equal(result.status, 1, result.stdout + result.stderr);
@@ -79,7 +79,7 @@ test("panel lint ignores schedule and grid repetition but catches a planted dupl
     const snapshotDir = path.join(temporary, "snapshots");
     await mkdir(snapshotDir);
     const lines = [
-      "SCREEN", "SCREEN > Plan: Balanced", "STATUS: Ready to plan",
+      "SCREEN", "SCREEN > Plan: Balanced", "STATUS: Plan meets the major rules",
       "SCREEN > Plan: Balanced > Grid",
       "GRID ROW: ECO 113 | Principles of Microeconomics",
       "GRID ROW: ECO 113 | Principles of Microeconomics",
@@ -177,7 +177,7 @@ test("panel lint rejects conflicting status labels within one plan", async () =>
     const snapshotDir = path.join(temporary, "snapshots");
     await mkdir(snapshotDir);
     await writeFile(path.join(snapshotDir, "01.txt"), [
-      "SCREEN", "SCREEN > Plan: Balanced", "STATUS: Ready to plan",
+      "SCREEN", "SCREEN > Plan: Balanced", "STATUS: Plan meets the major rules",
       "Plan feasibility: Conditional plan", "PDF", ""
     ].join("\n"));
     const planted = invoke(lintScript, ["--snapshots-dir", snapshotDir]);

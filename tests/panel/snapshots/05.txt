@@ -19,7 +19,6 @@ Taking now
 None
 Status
 Needs advisor attention
-Each plan’s status below says what it needs.
 Why: Your advisor needs to confirm that your AP credit for ECO 113 and MAT 121 counts toward the major.
 Compare your course plans
 Click a course to see where it can move. You can also drag it by the ⠿ handle.
@@ -30,17 +29,13 @@ STATUS: Needs advisor attention
 Balanced
 Spreads the required classes you still need across the years before you graduate.
 Status: Needs advisor attention
-Ask your advisor to review the notes below before relying on this plan.
 SCREEN > Plan: Balanced > Grid
 Year | Term | Courses
 TERM: 2026/2027 Winter
 GRID ROW: ECO 114-J ▾ | Principles of Macroeconomics
-NOTE: Seat availability not confirmed
 GRID ROW: MAT 217-J ▾ | Applied Statistics
-NOTE: Seat availability not confirmed
 TERM: 2026/2027 May
 GRID ROW: ECO 222-S ▾ | Economics of the European Union
-NOTE: Seat availability not confirmed
 TERM: 2027/2028 Fall
 GRID ROW: ECO 213 ▾ | Intermediate Microeconomics
 TERM: 2027/2028 Winter
@@ -56,12 +51,8 @@ NOTE: Offered only in Winter. This is the last Winter before you graduate.
 TERM: 2028/2029 May
 GRID ROW: Economics elective (200 level or higher) ▾
 SCREEN > Plan: Balanced > More
-ECO 114: Previously offered in Fall and Winter.
-ECO 222: Previously offered in May.
 ECO 213: Previously offered in Fall and Winter.
 ECO 214: Previously offered in Fall and Winter.
-Economics elective (200 level or higher): Future offering unconfirmed.
-ECO 461: Offered only in Winter.
 SCREEN > Plan: Balanced > More
 Add Econ course
 SCREEN > Plan: Balanced > More
@@ -95,52 +86,31 @@ CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) —
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257, MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
 ? AP credit
 ○ Planned
-Future schedules can change. Check the published schedule before you register.
 SCREEN > Plan: Balanced > Notes: More about this plan
 More about this plan
 Other graduation requirements
-HS ECO 113 and ECO 114 can each count toward Historical and Social Perspectives (HS), but only one of them can count. Your other HS course must be from a different discipline.
+HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
 ECO 461 also counts toward your Writing 2 (W2) requirement.
 Published schedules as of the plan date (November 22, 2026)
 Winter 2027:
-ECO 113 · Principles of Microeconomics
-— Section J: Tue/Thu, 10:00–11:45 a.m.; Section K: Mon/Wed/Fri, 8:00–9:10 a.m.
 ECO 114 · Principles of Macroeconomics
 — Tue/Thu, 8:00–9:45 a.m.
-ECO 161 · Foundations of Economics
-— Tue/Thu, 12:20–2:05 p.m.
-ECO 214 · Intermediate Macroeconomics
-— Tue/Thu, 10:00–11:45 a.m.
-ECO 221 · Environmental Economics
-— Mon/Wed/Fri, 9:20–10:30 a.m.
-ECO 321 · Money and Financial Markets
-— Tue/Thu, 12:20–2:05 p.m.
-ECO 461 · Senior Seminar: Econometrics
-— Mon/Wed/Fri, 10:40–11:50 a.m.
-May 2027:
-ECO 222 · Economics of the European Union
-— Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
-ECO 224 · Introduction to Sustainability
-— Mon/Tue/Wed/Thu/Fri, 8:00–10:15 a.m.
-ECO 234 · Rational Choices
-— Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
+MAT 217 · Applied Statistics
+— Section J: Mon/Wed/Fri, 9:20–10:30 a.m.; Section K: Mon/Wed/Fri, 10:40–11:50 a.m.; Section L: Tue/Thu, 10:00–11:45 a.m.; Section M: Tue/Thu, 12:20–2:05 p.m.
 Courses in future years
-For terms without a published schedule, this plan assumes no more than one Economics elective per term. Actual offerings may differ.
+Terms without a published schedule are planned from past years, with no more than one Economics elective per term. Pick courses when the schedule is published.
 This plan places BUSN 323 in Fall 2028. Its future offering is not confirmed.
 SCREEN > Plan: Explore the Major
 STATUS: Needs advisor attention
 Explore the Major
 Plans fewer major classes this year than Balanced. Classes that need another class first are scheduled later.
 Status: Needs advisor attention
-Ask your advisor to review the notes below before relying on this plan.
 SCREEN > Plan: Explore the Major > Grid
 Year | Term | Courses
 TERM: 2026/2027 Winter
 GRID ROW: ECO 114-J ▾ | Principles of Macroeconomics
-NOTE: Seat availability not confirmed
 TERM: 2026/2027 May
 GRID ROW: ECO 222-S ▾ | Economics of the European Union
-NOTE: Seat availability not confirmed
 TERM: 2027/2028 Fall
 GRID ROW: ECO 213 ▾ | Intermediate Microeconomics
 GRID ROW: MAT 217 ▾ | Applied Statistics
@@ -157,12 +127,8 @@ NOTE: Offered only in Winter. This is the last Winter before you graduate.
 TERM: 2028/2029 May
 GRID ROW: Economics elective (200 level or higher) ▾
 SCREEN > Plan: Explore the Major > More
-ECO 114: Previously offered in Fall and Winter.
-ECO 222: Previously offered in May.
 ECO 213: Previously offered in Fall and Winter.
 ECO 214: Previously offered in Fall and Winter.
-Economics elective (200 level or higher): Future offering unconfirmed.
-ECO 461: Offered only in Winter.
 SCREEN > Plan: Explore the Major > More
 Add Econ course
 SCREEN > Plan: Explore the Major > More
@@ -196,37 +162,17 @@ CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) —
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257, MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
 ? AP credit
 ○ Planned
-Future schedules can change. Check the published schedule before you register.
 SCREEN > Plan: Explore the Major > Notes: More about this plan
 More about this plan
 Other graduation requirements
-HS ECO 113 and ECO 114 can each count toward Historical and Social Perspectives (HS), but only one of them can count. Your other HS course must be from a different discipline.
+HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
 ECO 461 also counts toward your Writing 2 (W2) requirement.
 Published schedules as of the plan date (November 22, 2026)
 Winter 2027:
-ECO 113 · Principles of Microeconomics
-— Section J: Tue/Thu, 10:00–11:45 a.m.; Section K: Mon/Wed/Fri, 8:00–9:10 a.m.
 ECO 114 · Principles of Macroeconomics
 — Tue/Thu, 8:00–9:45 a.m.
-ECO 161 · Foundations of Economics
-— Tue/Thu, 12:20–2:05 p.m.
-ECO 214 · Intermediate Macroeconomics
-— Tue/Thu, 10:00–11:45 a.m.
-ECO 221 · Environmental Economics
-— Mon/Wed/Fri, 9:20–10:30 a.m.
-ECO 321 · Money and Financial Markets
-— Tue/Thu, 12:20–2:05 p.m.
-ECO 461 · Senior Seminar: Econometrics
-— Mon/Wed/Fri, 10:40–11:50 a.m.
-May 2027:
-ECO 222 · Economics of the European Union
-— Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
-ECO 224 · Introduction to Sustainability
-— Mon/Tue/Wed/Thu/Fri, 8:00–10:15 a.m.
-ECO 234 · Rational Choices
-— Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
 Courses in future years
-For terms without a published schedule, this plan assumes no more than one Economics elective per term. Actual offerings may differ.
+Terms without a published schedule are planned from past years, with no more than one Economics elective per term. Pick courses when the schedule is published.
 This plan places BUSN 323 in Fall 2028. Its future offering is not confirmed.
 SCREEN > Other details
 SCREEN > Other details
@@ -238,7 +184,6 @@ Your Economics major plan
 Panel Student 05 | Balanced | Prepared November 22, 2026 | Class standing: Sophomore
 This plan covers Winter 2027 through May 2029.
 Status: Needs advisor attention
-Ask your advisor to review the notes below before relying on this plan.
 Graduation target: May 2029
 PDF > Plan: Balanced > Grid
 Your plan by term
@@ -266,12 +211,12 @@ TERM: 2028/2029 Winter
 GRID ROW: ECO 461
 TERM: 2028/2029 May
 GRID ROW: Economics elective (200 level or higher)
-ECO 114 — Principles of Macroeconomics Previously offered in Fall and Winter.
+ECO 114 — Principles of Macroeconomics
 MAT 217 — Applied Statistics
-ECO 222 — Economics of the European Union Previously offered in May.
+ECO 222 — Economics of the European Union
 ECO 213 — Intermediate Microeconomics Previously offered in Fall and Winter.
 ECO 214 — Intermediate Macroeconomics Previously offered in Fall and Winter.
-Economics elective (200 level or higher) — Pick a course when the schedule comes out. Future offering unconfirmed.
+Economics elective (200 level or higher) — Pick a course when the schedule comes out.
 BUSN 323 — Investments
 ECO 461 — Senior Seminar: Econometrics Offered only in Winter.
 PDF > Plan: Balanced > What to check for this plan
@@ -329,38 +274,24 @@ CHECKLIST CELL: Economics elective (200 level or higher) — May 2029
 CHECKLIST CELL: Planned
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257 or MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
 AP credit Planned
-Future schedules can change. Check the published schedule before you register.
 PDF > Plan: Balanced > Plan Notes
 Plan Notes
 Panel Student 05 | Balanced | Prepared November 22, 2026
 PDF > Plan: Balanced > Notes: Hanover Core
 Hanover Core
-HS ECO 113 and ECO 114 can each count toward Historical and Social Perspectives (HS), but only one of them can count. Your other HS course must be from a different discipline.
+HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
 ECO 461 also counts toward your Writing 2 (W2) requirement.
 PDF > Plan: Balanced > Notes: Past Economics course offerings
 Past Economics course offerings
-In past schedules, ECO 213 and ECO 214 were offered in different Fall or Winter terms. Their order changed from year to year. A published schedule may differ.
-Past Fall schedules included: ECO 333, ECO 357.
-Past Winter schedules included: ECO 221, ECO 337, ECO 357.
-Past May schedules included: ECO 160, ECO 161, ECO 222, ECO 224, ECO 234, ECO 331.
-A past schedule does not guarantee a course will be offered again.
+ECO 213 and ECO 214 switch between Fall and Winter from year to year.
 PDF > Plan: Balanced > Notes: Published schedules as of the plan date (November 22, 2026)
 Published schedules as of the plan date (November 22, 2026)
 Winter 2027:
-ECO 113 · Principles of Microeconomics — Section J: Tue/Thu, 10:00–11:45 a.m.; Section K: Mon/Wed/Fri, 8:00–9:10 a.m.
 ECO 114 · Principles of Macroeconomics — Tue/Thu, 8:00–9:45 a.m.
-ECO 161 · Foundations of Economics — Tue/Thu, 12:20–2:05 p.m.
-ECO 214 · Intermediate Macroeconomics — Tue/Thu, 10:00–11:45 a.m.
-ECO 221 · Environmental Economics — Mon/Wed/Fri, 9:20–10:30 a.m.
-ECO 321 · Money and Financial Markets — Tue/Thu, 12:20–2:05 p.m.
-ECO 461 · Senior Seminar: Econometrics — Mon/Wed/Fri, 10:40–11:50 a.m.
-May 2027:
-ECO 222 · Economics of the European Union — Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
-ECO 224 · Introduction to Sustainability — Mon/Tue/Wed/Thu/Fri, 8:00–10:15 a.m.
-ECO 234 · Rational Choices — Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
+MAT 217 · Applied Statistics — Section J: Mon/Wed/Fri, 9:20–10:30 a.m.; Section K: Mon/Wed/Fri, 10:40–11:50 a.m.; Section L: Tue/Thu, 10:00–11:45 a.m.; Section M: Tue/Thu, 12:20–2:05 p.m.
 PDF > Plan: Balanced > Notes: Future years
 Future years
-For terms without a published schedule, this plan assumes no more than one Economics elective per term. Actual offerings may differ.
+Terms without a published schedule are planned from past years, with no more than one Economics elective per term. Pick courses when the schedule is published.
 This plan places BUSN 323 in Fall 2028. Its future offering is not confirmed.
 PDF > Plan: Explore the Major > Your Economics major plan
 Hanover College · Economics
@@ -368,7 +299,6 @@ Your Economics major plan
 Panel Student 05 | Explore the Major | Prepared November 22, 2026 | Class standing: Sophomore
 This plan covers Winter 2027 through May 2029.
 Status: Needs advisor attention
-Ask your advisor to review the notes below before relying on this plan.
 Graduation target: May 2029
 PDF > Plan: Explore the Major > Grid
 Your plan by term
@@ -396,12 +326,12 @@ TERM: 2028/2029 Winter
 GRID ROW: ECO 461
 TERM: 2028/2029 May
 GRID ROW: Economics elective (200 level or higher)
-ECO 114 — Principles of Macroeconomics Previously offered in Fall and Winter.
-ECO 222 — Economics of the European Union Previously offered in May.
+ECO 114 — Principles of Macroeconomics
+ECO 222 — Economics of the European Union
 ECO 213 — Intermediate Microeconomics Previously offered in Fall and Winter.
 MAT 217 — Applied Statistics
 ECO 214 — Intermediate Macroeconomics Previously offered in Fall and Winter.
-Economics elective (200 level or higher) — Pick a course when the schedule comes out. Future offering unconfirmed.
+Economics elective (200 level or higher) — Pick a course when the schedule comes out.
 BUSN 323 — Investments
 ECO 461 — Senior Seminar: Econometrics Offered only in Winter.
 PDF > Plan: Explore the Major > What to check for this plan
@@ -459,36 +389,21 @@ CHECKLIST CELL: Economics elective (200 level or higher) — May 2029
 CHECKLIST CELL: Planned
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257 or MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
 AP credit Planned
-Future schedules can change. Check the published schedule before you register.
 PDF > Plan: Explore the Major > Plan Notes
 Plan Notes
 Panel Student 05 | Explore the Major | Prepared November 22, 2026
 PDF > Plan: Explore the Major > Notes: Hanover Core
 Hanover Core
-HS ECO 113 and ECO 114 can each count toward Historical and Social Perspectives (HS), but only one of them can count. Your other HS course must be from a different discipline.
+HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
 ECO 461 also counts toward your Writing 2 (W2) requirement.
 PDF > Plan: Explore the Major > Notes: Past Economics course offerings
 Past Economics course offerings
-In past schedules, ECO 213 and ECO 214 were offered in different Fall or Winter terms. Their order changed from year to year. A published schedule may differ.
-Past Fall schedules included: ECO 333, ECO 357.
-Past Winter schedules included: ECO 221, ECO 337, ECO 357.
-Past May schedules included: ECO 160, ECO 161, ECO 222, ECO 224, ECO 234, ECO 331.
-A past schedule does not guarantee a course will be offered again.
+ECO 213 and ECO 214 switch between Fall and Winter from year to year.
 PDF > Plan: Explore the Major > Notes: Published schedules as of the plan date (November 22, 2026)
 Published schedules as of the plan date (November 22, 2026)
 Winter 2027:
-ECO 113 · Principles of Microeconomics — Section J: Tue/Thu, 10:00–11:45 a.m.; Section K: Mon/Wed/Fri, 8:00–9:10 a.m.
 ECO 114 · Principles of Macroeconomics — Tue/Thu, 8:00–9:45 a.m.
-ECO 161 · Foundations of Economics — Tue/Thu, 12:20–2:05 p.m.
-ECO 214 · Intermediate Macroeconomics — Tue/Thu, 10:00–11:45 a.m.
-ECO 221 · Environmental Economics — Mon/Wed/Fri, 9:20–10:30 a.m.
-ECO 321 · Money and Financial Markets — Tue/Thu, 12:20–2:05 p.m.
-ECO 461 · Senior Seminar: Econometrics — Mon/Wed/Fri, 10:40–11:50 a.m.
-May 2027:
-ECO 222 · Economics of the European Union — Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
-ECO 224 · Introduction to Sustainability — Mon/Tue/Wed/Thu/Fri, 8:00–10:15 a.m.
-ECO 234 · Rational Choices — Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
 PDF > Plan: Explore the Major > Notes: Future years
 Future years
-For terms without a published schedule, this plan assumes no more than one Economics elective per term. Actual offerings may differ.
+Terms without a published schedule are planned from past years, with no more than one Economics elective per term. Pick courses when the schedule is published.
 This plan places BUSN 323 in Fall 2028. Its future offering is not confirmed.

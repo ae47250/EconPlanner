@@ -1,4 +1,4 @@
-import { seatStatusPresentation } from "../../lib/planning/seat-status.js";
+import { seatStatusPresentation, SEAT_NOT_CONFIRMED_LABEL as NOT_CONFIRMED_SEATS } from "../../lib/planning/seat-status.js";
 
 function academicYearKey(value) {
   return String(value || "").replace("/", "-");
@@ -36,6 +36,8 @@ function CourseAvailabilityStatus({ course, term, schedule, referenceDate }) {
   if (course?.fixedInProgress) return null;
   if (academicYearKey(term?.academicYear) !== academicYearKey(schedule?.academicYear)) return null;
   const selectedSection = exactPublishedScheduleSection(course, term, schedule);
+  // "Seat availability not confirmed" is said once, in the "Before you register" note, not on every row.
+  if (courseAvailabilityLabel(selectedSection, Boolean(selectedSection), referenceDate) === NOT_CONFIRMED_SEATS) return null;
   return <span className={`plan-course-availability ${availabilityClassName(selectedSection, Boolean(selectedSection), referenceDate)}`}>{courseAvailabilityLabel(selectedSection, Boolean(selectedSection), referenceDate)}</span>;
 }
 

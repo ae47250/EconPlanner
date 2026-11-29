@@ -302,7 +302,7 @@ test("intake and generated results survive a normal reload", async ({ page }) =>
   await generatePlans(page);
   await expect(page.getByRole("heading", { name: /Your plan|Compare your course plans/ })).toBeVisible();
   await page.reload();
-  await expect(page.locator(".result-status-value")).toHaveText("Ready to plan");
+  await expect(page.locator(".result-status-value")).toHaveText("Plan meets the major rules");
   await expect(page.getByText("EconPlanner is a planning guide, not an official degree audit.", { exact: true })).toHaveCount(1);
 });
 
@@ -313,7 +313,7 @@ test("Clear all cancels safely and then removes intake and generated state", asy
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole("button", { name: "Cancel", exact: true })).toBeFocused();
   await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
-  await expect(page.locator(".result-status-value")).toHaveText("Ready to plan");
+  await expect(page.locator(".result-status-value")).toHaveText("Plan meets the major rules");
 
   await page.getByRole("button", { name: "Clear all", exact: true }).click();
   await dialog.getByRole("button", { name: "Clear all", exact: true }).click();
@@ -466,15 +466,21 @@ test("accelerated results expose the backend Possible, Not possible, and More in
       await expect(earlyPlan).toContainText("This plan");
       await expect(earlyPlan).toContainText("May 2029");
       // The sentence comes from the plan's status (owner request 2026-11-27); this fixture plan is ready.
-      await expect(earlyPlan.locator(".comparison-plan-summary > p:not(.plan-feasibility-value)")).toHaveText("The plan meets the major rules. Check seats and future schedules before you register.");
+      await expect(earlyPlan.locator(".comparison-plan-summary > p:not(.plan-feasibility-value)")).toHaveCount(0);
     } else {
       await expect(page.locator(".accelerated-result-status")).toHaveText(label);
       const result = page.locator('.accelerated-result[aria-labelledby="accelerated-result-heading"]');
       await expect(result).toContainText(`Backend accelerated finding: ${label}.`);
-      await expect(result).toContainText("Standard target");
-      await expect(result).toContainText("One-year-early target");
-      await expect(result).toContainText("May 2030");
-      await expect(result).toContainText("May 2029");
+      // "Not possible" shows the sentence and the course count, not two target boxes (owner-approved 2026-11-29).
+      if (status === "NOT_POSSIBLE") {
+        await expect(result).toContainText("You cannot finish by May 2029. The plan below is for May 2030.");
+        await expect(result).not.toContainText("Standard target");
+      } else {
+        await expect(result).toContainText("Standard target");
+        await expect(result).toContainText("One-year-early target");
+        await expect(result).toContainText("May 2030");
+        await expect(result).toContainText("May 2029");
+      }
     }
   }
 });
@@ -559,7 +565,7 @@ for (const course of ["ECO 213", "ECO 214"]) {
     // Owner request 2026-11-25: the prerequisite panel shows for Taking now, same as for Completed.
     await expect(page.locator(`#course-${course.toLowerCase().replaceAll(" ", "-")} .inline-prerequisite`)).toHaveCount(1);
     await generatePlans(page);
-    await expect(page.locator('[data-plan-conditions]').first()).toContainText(`${course} needs ${course === "ECO 213" ? "ECO 113" : "ECO 114"} and either MAT 113 or MAT 121 first. Mark ${course === "ECO 213" ? "ECO 113" : "ECO 114"} Completed and the math course Completed or Taking now, or your advisor will check.`);
+    await expect(page.locator('[data-plan-conditions]').first()).toContainText(`${course} needs ${course === "ECO 213" ? "ECO 113" : "ECO 114"} and either MAT 113 or MAT 121 first. If you have done them, mark ${course === "ECO 213" ? "ECO 113" : "ECO 114"} Completed and the math course Completed or Taking now. If not, ask your advisor.`);
   });
 }
 
@@ -615,11 +621,10 @@ test("ordinary results show backend readiness and explain the plan once in its c
   });
   await openFixtureResult(page, fixture);
 
-  await expect(page.locator(".result-status-value")).toHaveText("Ready to plan");
+  await expect(page.locator(".result-status-value")).toHaveText("Plan meets the major rules");
   await expect(page.locator("details.result-diagnostics")).toHaveCount(0);
-  const description = page.getByText("Spreads the required classes you still need across the years before you graduate.", {exact:true});
-  await expect(description).toHaveCount(1);
-  await expect(description).toBeVisible();
+  // The fixture plan holds courses in two terms or fewer, so the "spreads the classes across the years" sentence is not shown (owner-approved 2026-11-29).
+  await expect(page.getByText("Spreads the required classes you still need across the years before you graduate.", {exact:true})).toHaveCount(0);
 });
 
 test("structured INPUT_BLOCKED asks for the missing detail and preserves a return path", async ({ page }) => {
@@ -672,8 +677,11 @@ test("a freshman receives the Balanced and Explore the Major normal comparisons"
 
   const card = await visitPlan(page, "explore-first");
   await expect(card.getByRole("heading", { name: "Explore the Major", exact: true })).toBeVisible();
-  await expect(card.locator(".plan-course-availability")).not.toHaveCount(0);
-  await expect(card.locator(".plan-course-availability").first()).toHaveText("Seat availability not confirmed");
+  // "Seat availability not confirmed" is said once, in the "Before you register" note, not on every row (owner-approved 2026-11-29).
+  await expect(card.locator(".plan-course-availability")).toHaveCount(0);
+  // The one place the seat warning now lives must really say it.
+  await expect(card).toContainText("We don’t know if there are open seats in");
+  await expect(card).toContainText("Check the registration system before you register.");
 
   const aboutPlan = card.locator(".comparison-plan-details > details.comparison-disclosure").last();
   await aboutPlan.locator(":scope > summary").click();

@@ -26,7 +26,7 @@ function difference(expected, actual) {
 
 function readinessLabel(status) {
   return ({
-    STUDENT_READY: "Ready to plan",
+    STUDENT_READY: "Plan meets the major rules",
     READY_WITH_CONDITIONS: "Needs confirmation",
     ADVISOR_ACTION_REQUIRED: "Needs advisor attention"
   })[status] || "Needs advisor attention";

@@ -3,7 +3,7 @@
   "catalogApplicability": [
     "2025-2026"
   ],
-  "contentHash": "sha256:f09c62f56876b482bb1ef9089b2e67919002f106dfeca438fa58b43c094fc8fc",
+  "contentHash": "sha256:dab75f033989f0d729a21062513349f198f7818ac659597d50735db6414f2d8d",
   "indexes": {
     "byCourse": {
       "BUSN 323": [
@@ -7059,6 +7059,7 @@
     "history.hanoverOnlyCompletedAdvisor": "Confirm the student completed {course} at Hanover College.",
     "history.hanoverOnlyTakingNow": "You marked {course} as taking now. Your advisor will confirm it.",
     "history.hanoverOnlyTakingNowAdvisor": "Confirm the student is taking {course} at Hanover College this term.",
+    "history.intermediateOrder": "ECO 213 and ECO 214 switch between Fall and Winter from year to year.",
     "history.mathCourse": "the math course",
     "history.move": "Completed history is preserved; missing prerequisite evidence remains under review.",
     "history.plannedNotMarked": "Your plan has {prerequisite} in {term}. If you already took it, mark it Completed.",
@@ -7067,11 +7068,11 @@
     "history.report": "Completed or transfer history is retained with an advisor-review finding when evidence is incomplete.",
     "history.scheduledPrerequisite": "{prerequisite} comes before {course}, which you marked completed. Check with your advisor.",
     "history.student": "Your completed course is retained, but an advisor should review missing prerequisite details.",
-    "history.takingNowNeedsCompletedMany": "{course} needs {missing} first. Mark them Completed, or your advisor will check.",
-    "history.takingNowNeedsCompletedOne": "{course} needs {missing} first. Mark it Completed, or your advisor will check.",
-    "history.takingNowNeedsMany": "{course} needs {missing} first. Mark them Completed or Taking now, or your advisor will check.",
-    "history.takingNowNeedsMixed": "{course} needs {missing} first. Mark {completedOnly} Completed and {flexible} Completed or Taking now, or your advisor will check.",
-    "history.takingNowNeedsOne": "{course} needs {missing} first. Mark it Completed or Taking now, or your advisor will check.",
+    "history.takingNowNeedsCompletedMany": "{course} needs {missing} first. If you passed them, mark them Completed. If not, ask your advisor.",
+    "history.takingNowNeedsCompletedOne": "{course} needs {missing} first. If you passed it, mark it Completed. If not, ask your advisor.",
+    "history.takingNowNeedsMany": "{course} needs {missing} first. If you passed them or are taking them, mark them that way. If not, ask your advisor.",
+    "history.takingNowNeedsMixed": "{course} needs {missing} first. If you have done them, mark {completedOnly} Completed and {flexible} Completed or Taking now. If not, ask your advisor.",
+    "history.takingNowNeedsOne": "{course} needs {missing} first. If you passed it or are taking it, mark it that way. If not, ask your advisor.",
     "history.takingNowNotOffered": "{course} is not on the {term} schedule. If you are taking it at another school, your advisor will check whether it counts.",
     "history.takingNowNotOfferedAdvisor": "Confirm where the student is taking {course} in {term}. It is not on the Hanover {term} schedule.",
     "infeasibility.capstone.seniorStanding": "ECO 461 requires senior standing and is offered only in Winter. Your graduation year alone does not establish senior standing. Ask your advisor and the Registrar to confirm it, or choose a later graduation year.",
@@ -7130,7 +7131,7 @@
     "permission.move": "This destination needs the approval shown.",
     "permission.report": "This placement depends on matching approval.",
     "permission.student": "This course arrangement needs approval.",
-    "planStatus.advisor": "Ask your advisor to review the notes below before relying on this plan.",
+    "plan.futureYears": "Terms without a published schedule are planned from past years, with no more than one Economics elective per term. Pick courses when the schedule is published.",
     "planStatus.checkNotes": "Before you register, check the notes below.",
     "planStatus.confirm": "Before you register, confirm {items} in the notes below.",
     "planStatus.confirmApproval": "the approval",
@@ -7138,8 +7139,6 @@
     "planStatus.confirmStanding": "your senior standing",
     "planStatus.paperwork": "The notes also list paperwork to file.",
     "planStatus.petition": "Your catalog needs a petition for this plan. See the notes below for paperwork to file.",
-    "planStatus.ready": "The plan meets the major rules. {schedule}",
-    "planStatus.several": "Each plan’s status below says what it needs.",
     "prerequisite.advisor": "Review the listed prerequisite evidence and timing.",
     "prerequisite.move": "This destination must preserve prerequisite timing.",
     "prerequisite.report": "Prerequisites must be completed before the course unless a documented concurrency approval applies.",
@@ -7161,15 +7160,15 @@
     "termLoad.TERM_CAPACITY_EXCEEDED": "This move would exceed the approved course limit for the term. Extra tuition does not raise that limit.",
     "termLoad.TERM_OVERLOAD_APPROVAL_DENIED": "This term would have {courseCount} courses, above the normal limit of {normalCourseUnits}. Advisor approval was not granted.",
     "termLoad.TERM_OVERLOAD_APPROVED": "{term} has {courseCount} courses. The normal limit is {normalCourseUnits}. Your advisor approved an overload of up to {conditionalMaximumCourseUnits} units.",
-    "termLoad.TERM_OVERLOAD_APPROVED_WITH_RESERVED": "{term} has {plannedCourseCount} courses plus room for {reservedCourseUnits} more. The normal limit is {normalCourseUnits}. Your advisor approved an overload of up to {conditionalMaximumCourseUnits} units.",
+    "termLoad.TERM_OVERLOAD_APPROVED_WITH_RESERVED": "You planned {plannedCourseCount} courses in {term} and left space for {reservedCourseUnits} more. The normal limit is {normalCourseUnits}. Your advisor approved up to {conditionalMaximumCourseUnits}.",
     "termLoad.TERM_OVERLOAD_EVIDENCE_REQUIRED": "This term would have {courseCount} courses. The normal limit is {normalCourseUnits}. You need advisor approval and must not be on academic probation.",
     "termLoad.TERM_OVERLOAD_NOT_ALLOWED_ON_ACADEMIC_PROBATION": "This term would have {courseCount} courses, above the normal limit of {normalCourseUnits}. Overloads are not allowed during academic probation.",
     "termLoad.economicsLoadAboveNormal": "{term} has {economicsCount} Economics courses. The department recommends no more than 2. This term also needs advisor approval for an overload.",
     "termLoad.economicsLoadWithOverload": "{term} has {economicsCount} Economics courses. The department recommends no more than 2. This term uses an approved overload.",
     "termLoad.pending": "A plan may need more than the normal course limit in {terms}. You need advisor approval and must not be on academic probation.",
-    "tuition.threshold.exceeded": "This plan totals {modeledUnits} courses in {period}. More than {threshold} may add tuition. Ask the Business Office.",
-    "tuition.threshold.possible": "This plan could total {modeledUnits} courses in {period}. More than {threshold} may add tuition. Ask the Business Office.",
-    "tuition.threshold.withReserved": "Your planned courses and saved room total {modeledUnits} courses in {period}. More than {threshold} may add tuition. Ask the Business Office."
+    "tuition.threshold.exceeded": "This plan totals {modeledUnits} courses in {period}. More than {threshold} courses in that period may add tuition. Ask the Business Office.",
+    "tuition.threshold.possible": "This plan could total {modeledUnits} courses in {period}. More than {threshold} courses in that period may add tuition. Ask the Business Office.",
+    "tuition.threshold.withReserved": "Your planned courses and saved room total {modeledUnits} courses in {period}. More than {threshold} courses in that period may add tuition. Ask the Business Office."
   },
   "planningAdvice": {
     "coverage": [

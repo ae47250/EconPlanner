@@ -1,13 +1,13 @@
 {
   "studentId": "12",
   "planDate": "2026-11-22",
-  "overallStatus": "Ready to plan",
+  "overallStatus": "Plan meets the major rules",
   "resultCategory": "PLANS_READY",
   "plans": [
     {
       "id": "balanced",
       "name": "Balanced",
-      "status": "Ready to plan",
+      "status": "Plan meets the major rules",
       "feasibilityStatus": "CONDITIONALLY_FEASIBLE",
       "readinessStatus": "STUDENT_READY",
       "terms": [

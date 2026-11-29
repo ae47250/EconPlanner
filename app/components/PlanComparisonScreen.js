@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { buildPlanningSlots } from "../../lib/planning/horizon.js";
 import { joinStudyAbroadTerms, studyAbroadAdvisorContext, studyAbroadTermIds } from "../../lib/planning/study-abroad.js";
 import { noPlanPresentation, noPlanStatusLabel } from "../../lib/planning/no-plan-presentation.js";
-import { courseOfferingLines, oneYearEarlyPlanOffered, planStatusExplanation, planTermsWithCurrentCourses } from "../../lib/planning/plan-display.js";
+import { READY_LABEL, courseOfferingLines, oneYearEarlyPlanOffered, planStatusExplanation, planTermsWithCurrentCourses } from "../../lib/planning/plan-display.js";
 import { summerLastResortNote } from "../../lib/planning/summer-note.js";
 import { courseApprovalTag, courseNeedsApproval, displayMessage, preliminaryScheduleExplanation, studentFriendlyCourseMarker, studentFriendlyUnavailableReason, studentStandingSummary, studentTermLabel } from "../../lib/planning/student-language.js";
 import { comparisonStyles } from "../styles/comparisonStyles";
@@ -40,7 +40,7 @@ function comparisonScheduleRows(plan, studentCourses) {
     .map(term => ({
       key: `${term.academicYear || ""}-${term.isPlaceholder ? "TBC" : term.displayTerm || term.term}`,
       academicYear: formatAcademicYear(term.academicYear),
-      term: term.isPlaceholder ? "Term to be confirmed" : studentTermLabel(term.displayTerm || term.term),
+      term: term.isPlaceholder ? "Term to be confirmed" : studentTermLabel(term.displayTerm || term.term).replace(/\s+\d{4}$/, ""),
       sourceTerm: term,
       courses: (term.courses || []).map(compactPlanCourse)
     }));
@@ -154,11 +154,15 @@ function PlanComparisonScreen({
       ?.courses?.[0]?.course;
     return mayCourse ? `${mayCourse} in May` : "Graduation priority";
   };
-  const planDescription = plan => ({
-    balanced: "Spreads the required classes you still need across the years before you graduate.",
-    "explore-first": "Plans fewer major classes this year than Balanced. Classes that need another class first are scheduled later.",
-    "one-year-early": "Plans to finish your remaining major requirements a year earlier."
-  })[plan.id] || plan.description;
+  const planDescription = plan => {
+    // A senior with two terms left gets no "spreads the classes across the years" sentence: there are no years to spread over.
+    if (plan.id === "balanced" && (plan.terms || []).filter(term => (term.courses || []).length).length <= 2) return "";
+    return ({
+      balanced: "Spreads the required classes you still need across the years before you graduate.",
+      "explore-first": "Plans fewer major classes this year than Balanced. Classes that need another class first are scheduled later.",
+      "one-year-early": "Plans to finish your remaining major requirements a year earlier."
+    })[plan.id] || plan.description;
+  };
 
   return (
     <CourseMenuContext.Provider value={{ openId: openCourseMenuId, setOpenId: setOpenCourseMenuId, confirmingId: confirmingCourseMenuId, setConfirmingId: setConfirmingCourseMenuId, policyMessages }}>
@@ -215,9 +219,7 @@ function PlanComparisonScreen({
           <p><strong>Taking now</strong><span>{inProgressCodes.join(" · ") || "None"}</span></p>
           <p><strong>Status</strong><span className="result-status-value">{displayedOverallStatus}</span>
             {/* One plan: its status sentence appears here once, not again on the plan card (shared rule, screen and PDF). */}
-            {plans.length === 1 && <span className="result-status-reason">{planStatusExplanation(plans[0], statusMessages)}</span>}
-            {/* Several plans: each card carries its own status sentence, so the summary only points to them. */}
-            {plans.length > 1 && <span className="result-status-reason">{displayMessage(statusMessages, "planStatus.several")}</span>}
+            {plans.length === 1 && planStatusExplanation(plans[0], statusMessages) && <span className="result-status-reason">{planStatusExplanation(plans[0], statusMessages)}</span>}
             {displayedOverallStatus === "Needs advisor attention" && statusReason && <span className="result-status-reason">Why: {statusReason}</span>}
           </p>
         </section>
@@ -273,9 +275,9 @@ function PlanComparisonScreen({
                       {planBadge(plan) && <span className="plan-strategy-badge">{planBadge(plan)}</span>}
                       {showEarlyGraduationDetails && <span className="early-plan-status">Possible</span>}
                     </div>
-                    {!showEarlyGraduationDetails && <p>{planDescription(plan)}</p>}
+                    {!showEarlyGraduationDetails && planDescription(plan) && <p>{planDescription(plan)}</p>}
                     <p className="plan-feasibility-value">Status: {planReadinessLabel(plan)}</p>
-                    {plans.length > 1 && <p className="plan-feasibility-meaning">{planStatusExplanation(plan, statusMessages)}</p>}
+                    {plans.length > 1 && planStatusExplanation(plan, statusMessages) && <p className="plan-feasibility-meaning">{planStatusExplanation(plan, statusMessages)}</p>}
                     {showEarlyGraduationDetails && (
                       <dl className="accelerated-target-list early-plan-graduation-dates" aria-label="Graduation dates">
                         <div><dt>Standard plan</dt><dd>{studentTermLabel(acceleratedResult.standardTarget)}</dd></div>
@@ -338,7 +340,7 @@ function PlanComparisonScreen({
                     </table>
                   ) : null}
                   {(() => {
-                    const offerings = courseOfferingLines(rows.flatMap(row => row.sourceTerm.courses), course => compactPlanCourse({ ...course, section: "" }));
+                    const offerings = courseOfferingLines(rows.flatMap(row => row.sourceTerm.courses).filter(course => course.course !== "ECO 461"), course => compactPlanCourse({ ...course, section: "" }));
                     return offerings.length > 0 && <ul className="comparison-course-offerings" aria-label="Course offerings">
                       {offerings.map(([label, offering]) => <li key={label}><strong>{label}:</strong> {offering}</li>)}
                     </ul>;
@@ -422,10 +424,10 @@ function PlanComparisonScreen({
               })[acceleratedResult.status] || "More information needed"}</span>
             </h2>
             {acceleratedResult.status === "NOT_POSSIBLE" && <p>You cannot finish by {studentTermLabel(acceleratedResult.acceleratedTarget)}. The plan below is for {studentTermLabel(acceleratedResult.standardTarget)}.</p>}
-            <dl className="accelerated-target-list">
+            {acceleratedResult.status !== "NOT_POSSIBLE" && <dl className="accelerated-target-list">
               <div><dt>Standard target</dt><dd>{studentTermLabel(acceleratedResult.standardTarget)}</dd></div>
               <div><dt>One-year-early target</dt><dd>{studentTermLabel(acceleratedResult.acceleratedTarget || "To be confirmed")}</dd></div>
-            </dl>
+            </dl>}
             {acceleratedResult.status !== "POSSIBLE" && acceleratedResult.message && <p>{acceleratedResult.message}</p>}
           </section>
         )}
@@ -447,7 +449,7 @@ function overallPlanReadiness(plans = []) {
   const labels = plans.map(planReadinessLabel);
   if (labels.includes("Needs advisor attention")) return "Needs advisor attention";
   if (labels.includes("Needs confirmation")) return "Needs confirmation";
-  return plans.length ? "Ready to plan" : "Not available";
+  return plans.length ? READY_LABEL : "Not available";
 }
 
 export { structuredItemText, comparisonScheduleRows, PlanComparisonScreen, overallPlanReadiness };
