@@ -196,7 +196,7 @@ test('the verified ECO 321 section appears in a junior plan instead of BUSN 323'
   await expect(card.locator('.compact-schedule').getByRole('button', { name: /^Change ECO 321/ })).toHaveCount(1);
 });
 
-// Owner decision 2026-11-26: a plan that needs a catalog petition is "Needs confirmation", not "Ready to plan".
+// Owner decision 2026-11-26: a plan that needs a catalog petition is "Needs confirmation", not "Plan meets the major rules".
 test('a petition plan is Needs confirmation with the paperwork sentence on screen and PDF',async ({page}) => {
   await resetPlanner(page);
   await chooseStanding(page,'senior');

@@ -26,23 +26,15 @@ While you drag, green terms are open, amber terms need approval or a check first
 SCREEN > Plan: Balanced
 STATUS: Needs confirmation
 Balanced
-Spreads the required classes you still need across the years before you graduate.
 Status: Needs confirmation
 SCREEN > Plan: Balanced > Grid
 Year | Term | Courses
 TERM: 2026/2027 Winter
 GRID ROW: ECO 221-J ▾ | Environmental Economics
-NOTE: Seat availability not confirmed
 GRID ROW: ECO 461-J | Senior Seminar: Econometrics
-NOTE: Seat availability not confirmed
 NOTE: Offered only in Winter. This is the last Winter before you graduate.
 TERM: 2026/2027 May
 GRID ROW: ECO 222-S ▾ | Economics of the European Union
-NOTE: Seat availability not confirmed
-SCREEN > Plan: Balanced > More
-ECO 221: Previously offered in Fall and Winter.
-ECO 461: Offered only in Winter.
-ECO 222: Previously offered in May.
 SCREEN > Plan: Balanced > More
 Add Econ course
 SCREEN > Plan: Balanced > More
@@ -73,35 +65,18 @@ CHECKLIST ROW: Economics elective 4 ECO 222 — May 2027 ○ Planned
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257, MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
 ✓ Completed
 ○ Planned
-Future schedules can change. Check the published schedule before you register. ECO 160 does not count toward the major because only one 100-level Economics elective can count. MAT 217 isn’t needed for the major, because ECO 257 already fills your Statistics requirement.
+ECO 160 does not count toward the major because only one 100-level Economics elective can count. MAT 217 isn’t needed for the major, because ECO 257 already fills your Statistics requirement.
 SCREEN > Plan: Balanced > Notes: More about this plan
 More about this plan
 Other graduation requirements
-HS ECO 113, ECO 114, and ECO 161 can each count toward Historical and Social Perspectives (HS), but only one of them can count. Your other HS course must be from a different discipline.
+HS ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
 ECO 461 also counts toward your Writing 2 (W2) requirement.
 Published schedules as of the plan date (November 22, 2026)
 Winter 2027:
-ECO 113 · Principles of Microeconomics
-— Section J: Tue/Thu, 10:00–11:45 a.m.; Section K: Mon/Wed/Fri, 8:00–9:10 a.m.
-ECO 114 · Principles of Macroeconomics
-— Tue/Thu, 8:00–9:45 a.m.
-ECO 161 · Foundations of Economics
-— Tue/Thu, 12:20–2:05 p.m.
-ECO 214 · Intermediate Macroeconomics
-— Tue/Thu, 10:00–11:45 a.m.
 ECO 221 · Environmental Economics
 — Mon/Wed/Fri, 9:20–10:30 a.m.
-ECO 321 · Money and Financial Markets
-— Tue/Thu, 12:20–2:05 p.m.
 ECO 461 · Senior Seminar: Econometrics
 — Mon/Wed/Fri, 10:40–11:50 a.m.
-May 2027:
-ECO 222 · Economics of the European Union
-— Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
-ECO 224 · Introduction to Sustainability
-— Mon/Tue/Wed/Thu/Fri, 8:00–10:15 a.m.
-ECO 234 · Rational Choices
-— Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
 SCREEN > Other details
 SCREEN > Other details
 EconPlanner is a planning guide, not an official degree audit.
@@ -127,9 +102,9 @@ GRID ROW: ECO 221-J
 GRID ROW: ECO 461-J
 TERM: 2026/2027 May
 GRID ROW: ECO 222-S
-ECO 221 — Environmental Economics Previously offered in Fall and Winter.
-ECO 461 — Senior Seminar: Econometrics Offered only in Winter.
-ECO 222 — Economics of the European Union Previously offered in May.
+ECO 221 — Environmental Economics
+ECO 461 — Senior Seminar: Econometrics
+ECO 222 — Economics of the European Union
 PDF > Plan: Balanced > What to check for this plan
 What to check for this plan
 Before you register
@@ -179,31 +154,16 @@ CHECKLIST CELL: ECO 222 — May 2027
 CHECKLIST CELL: Planned
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257 or MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
 Completed Planned
-Future schedules can change. Check the published schedule before you register. ECO 160 does not count toward the major because only one 100-level Economics elective can count. MAT 217 isn’t needed for the major, because ECO 257 already fills your Statistics requirement.
+ECO 160 does not count toward the major because only one 100-level Economics elective can count. MAT 217 isn’t needed for the major, because ECO 257 already fills your Statistics requirement.
 PDF > Plan: Balanced > Plan Notes
 Plan Notes
 Panel Student 27 | Balanced | Prepared November 22, 2026
 PDF > Plan: Balanced > Notes: Hanover Core
 Hanover Core
-HS ECO 113, ECO 114, and ECO 161 can each count toward Historical and Social Perspectives (HS), but only one of them can count. Your other HS course must be from a different discipline.
+HS ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
 ECO 461 also counts toward your Writing 2 (W2) requirement.
-PDF > Plan: Balanced > Notes: Past Economics course offerings
-Past Economics course offerings
-Past Fall schedules included: ECO 357.
-Past Winter schedules included: ECO 221, ECO 337, ECO 357.
-Past May schedules included: ECO 222, ECO 224, ECO 234, ECO 331.
-A past schedule does not guarantee a course will be offered again.
 PDF > Plan: Balanced > Notes: Published schedules as of the plan date (November 22, 2026)
 Published schedules as of the plan date (November 22, 2026)
 Winter 2027:
-ECO 113 · Principles of Microeconomics — Section J: Tue/Thu, 10:00–11:45 a.m.; Section K: Mon/Wed/Fri, 8:00–9:10 a.m.
-ECO 114 · Principles of Macroeconomics — Tue/Thu, 8:00–9:45 a.m.
-ECO 161 · Foundations of Economics — Tue/Thu, 12:20–2:05 p.m.
-ECO 214 · Intermediate Macroeconomics — Tue/Thu, 10:00–11:45 a.m.
 ECO 221 · Environmental Economics — Mon/Wed/Fri, 9:20–10:30 a.m.
-ECO 321 · Money and Financial Markets — Tue/Thu, 12:20–2:05 p.m.
 ECO 461 · Senior Seminar: Econometrics — Mon/Wed/Fri, 10:40–11:50 a.m.
-May 2027:
-ECO 222 · Economics of the European Union — Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
-ECO 224 · Introduction to Sustainability — Mon/Tue/Wed/Thu/Fri, 8:00–10:15 a.m.
-ECO 234 · Rational Choices — Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.

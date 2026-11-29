@@ -762,7 +762,9 @@ test("edited plan validation preserves the selected plan's yearly design", async
   assert.equal(validationResponse.status, 200);
   assert.equal(validation.plan.validation.valid, true);
   assert.equal(validation.plan.validation.distribution.valid, false);
-  assert.match(validation.plan.validation.warnings.join(" | "), /This plan puts a different number of courses in each year than the usual Balanced plan/);
+  // Owner approval 2026-11-29: the rule result stays, but it is not a sentence for the student.
+  assert.ok(validation.plan.validation.distribution.errors.some(message => /different number of courses in each year/.test(message)));
+  assert.doesNotMatch(validation.plan.validation.warnings.join(" | "), /different number of courses in each year/);
 });
 
 test("edited plan validation rejects canonical schedule tampering and post-graduation terms", async () => {

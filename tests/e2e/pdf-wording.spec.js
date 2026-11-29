@@ -53,7 +53,7 @@ test("freshman ECO 213 Taking now with an unmarked prerequisite stays in the pla
   const response = await generatePlans(page);
   const mapped = (await response.json()).programs.find(item => item.program?.id === "economics-base");
   const plan = mapped.economicsPlans.find(item => item.id === "balanced");
-  const reason = "ECO 213 needs MAT 113 or MAT 121 first. Mark it Completed or Taking now, or your advisor will check.";
+  const reason = "ECO 213 needs MAT 113 or MAT 121 first. If you passed it or are taking it, mark it that way. If not, ask your advisor.";
   await expect(page.locator(".result-status-value")).toHaveText("Needs advisor attention");
   await expect(page.locator(".result-status-reason").last()).toContainText(reason);
   const card = await visitPlan(page, "balanced");

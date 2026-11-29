@@ -109,9 +109,9 @@ async function exportLocalPdf(page, browser, testInfo, name, expectedTarget, {fa
     // The PDF prints "May", never "Spring/May" (owner decision 2026-11-26); the JSON keeps the stored term.
     expect(text).toContain(expectedTarget.replace('Spring/May', 'May'));
     expect(text).toMatch(/Your Economics major checklist/i);
-    // Owner request 2026-11-26: the schedule warning appears once, either in the status line or in the checklist.
+    // Owner approval 2026-11-29: neither old schedule sentence is printed; the Future years note says it once.
     const warnings = [/Check seats and future schedules before you register\./, /Future schedules can change\./].filter(pattern => pattern.test(text));
-    expect(warnings).toHaveLength(1);
+    expect(warnings).toHaveLength(0);
     expect(text).toContain(report.planningHorizon.replaceAll('Spring/May', 'May'));
     expect(text).toContain('ECO 461');
     for (const course of report.terms.flatMap(term=>term.courses)) if (course.offeringInformation) expect(text).toContain(course.offeringInformation.label);
@@ -480,11 +480,11 @@ test('screen and PDF readiness statuses match and the course menu fits the viewp
   expect(plan.readinessStatus).toBe('STUDENT_READY');
   expect(plan.feasibilityStatus).toBe('CONDITIONALLY_FEASIBLE');
   await visitPlan(page, plan.id);
-  await expect(page.locator('.result-status-value')).toHaveText('Ready to plan');
+  await expect(page.locator('.result-status-value')).toHaveText('Plan meets the major rules');
   await expect(page.locator('.comparison-course-status')).toContainText('Status');
-  await expect(page.locator(`article[data-plan-id="${plan.id}"] .plan-feasibility-value`)).toHaveText('Status: Ready to plan');
-  // Several plans: the plan's own card carries the status sentence (2026-11-27).
-  await expect(page.locator(`article[data-plan-id="${plan.id}"] .plan-feasibility-meaning`)).toContainText('The plan meets the major rules.');
+  await expect(page.locator(`article[data-plan-id="${plan.id}"] .plan-feasibility-value`)).toHaveText('Status: Plan meets the major rules');
+  // A ready plan has no second status sentence (owner-approved 2026-11-29).
+  await expect(page.locator(`article[data-plan-id="${plan.id}"] .plan-feasibility-meaning`)).toHaveCount(0);
   const report = await page.request.post('/api/reports/economics', {data:{
     student:response.request().postDataJSON().student, selectedPlan:plan,
     plans:result.economicsPlans, format:'html'

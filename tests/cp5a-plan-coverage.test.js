@@ -130,7 +130,7 @@ test("CCR/ACE information is relevant-only, catalog-scoped, and informational", 
   const hs = information.items.find(item => item.code === "HS");
   assert.deepEqual(hs.courses, { completed: ["ECO 113"], inProgress: ["ECO 114"], planned: ["ECO 161"] });
   assert.doesNotMatch(hs.message, /ECO 260/);
-  assert.match(hs.message, /ECO 113, ECO 114, and ECO 161 can each count toward Historical and Social Perspectives \(HS\), but only one of them can count\./);
+  assert.match(hs.message, /ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives \(HS\) requirement, but only one counts\./);
   assert.equal(hs.feasibilityImpact, "NONE");
   assert.equal(hs.readinessImpact, "NONE");
   assert.equal(information.items.find(item => item.code === "W2").detail, "ECO 461 also counts toward your Writing 2 (W2) requirement.");
@@ -154,8 +154,8 @@ test("2026-2027 Hanover Core separates completed, taking-now, and planned course
   assert.deepEqual(information.items.map(item => item.code), ["HS", "W2"]);
   const hs = information.items.find(item => item.code === "HS");
   assert.deepEqual(hs.courses, { completed: ["ECO 113"], inProgress: ["ECO 114"], planned: [] });
-  assert.match(hs.detail, /ECO 113 and ECO 114 can each count toward Historical and Social Perspectives \(HS\), but only one of them can count\./);
-  assert.match(hs.detail, /Your other HS course must be from a different discipline/);
+  assert.match(hs.detail, /ECO 113 and ECO 114 each meet the Historical and Social Perspectives \(HS\) requirement, but only one counts\./);
+  assert.match(hs.detail, /Take your second HS course outside Economics/);
   const w2 = information.items.find(item => item.code === "W2");
   assert.deepEqual(w2.courses, { completed: [], inProgress: [], planned: ["ECO 461"] });
   assert.equal(w2.detail, "ECO 461 also counts toward your Writing 2 (W2) requirement.");
@@ -177,7 +177,7 @@ test("two planned Economics courses share only one HS Knowledge designation", ()
   });
   const hs = information.items.find(item => item.code === "HS");
   assert.deepEqual(hs.courses, { completed: [], inProgress: [], planned: ["ECO 113", "ECO 114"] });
-  assert.equal(hs.detail, "ECO 113 and ECO 114 can each count toward Historical and Social Perspectives (HS), but only one of them can count. Your other HS course must be from a different discipline.");
+  assert.equal(hs.detail, "ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.");
   assert.equal(hs.feasibilityImpact, "NONE");
 });
 

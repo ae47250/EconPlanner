@@ -91,7 +91,7 @@ test("unit boundaries and approval evidence agree with the independent evaluator
   assert.equal(notices[0].modeledUnits, 6);
   assert.equal(notices[0].thresholdExclusive, 5.5);
   assert.equal(notices[0].blocking, false);
-  assert.equal(notices[0].message, "This plan totals 6 courses in Winter and May. More than 5.5 may add tuition. Ask the Business Office.");
+  assert.equal(notices[0].message, "This plan totals 6 courses in Winter and May. More than 5.5 courses in that period may add tuition. Ask the Business Office.");
 });
 
 test("incomplete schedule or search cannot support the specific proof", () => {
@@ -186,7 +186,7 @@ test("approved Winter overload, move blockers and server validation use the same
   assert.ok(plan, JSON.stringify(economics.economicsPlanResult));
   assert.equal(plan.validation.valid,true);
   assert.ok(plan.validation.warnings.includes("Winter 2027 has 3 Economics courses. The department recommends no more than 2. This term uses an approved overload."));
-  assert.ok(plan.validation.conditions.some(item=>item.reasonCode==="TERM_OVERLOAD_APPROVED" && item.message.includes("Winter 2027 has 3 courses plus room for 2 more. The normal limit is 4.")));
+  assert.ok(plan.validation.conditions.some(item=>item.reasonCode==="TERM_OVERLOAD_APPROVED" && item.message.includes("You planned 3 courses in Winter 2027 and left space for 2 more. The normal limit is 4.")));
   assert.equal(plan.validation.tuitionAdvisories[0].modeledUnits,6);
   const winter = plan.terms.find(term=>term.slotId==="winter-2027");
   const course = winter.courses.find(course=>course.course==="ECO 161");

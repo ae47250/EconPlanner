@@ -15,7 +15,7 @@ test("one-year-early course count proves the requested target cannot fit", () =>
 
 test("unused BUSN 323 transfer does not lower plan readiness", () => {
   const screen = snapshot("26").split("PDF >")[0];
-  assert.match(screen, /SCREEN > Plan: Balanced\nSTATUS: Ready to plan/);
+  assert.match(screen, /SCREEN > Plan: Balanced\nSTATUS: Plan meets the major rules/);
   assert.doesNotMatch(screen, /Confirm with your advisor that your transfer credit for BUSN 323 counts/);
 });
 

@@ -123,6 +123,26 @@
       ]
     },
     {
+      "messageKey": "history.intermediateOrder",
+      "studentIds": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "09",
+        "10",
+        "11",
+        "13",
+        "14",
+        "15",
+        "21",
+        "46",
+        "47",
+        "48",
+        "49"
+      ]
+    },
+    {
       "messageKey": "history.plannedNotMarked",
       "studentIds": [
         "16",
@@ -322,17 +342,29 @@
       ]
     },
     {
-      "messageKey": "planStatus.advisor",
+      "messageKey": "plan.futureYears",
       "studentIds": [
+        "01",
+        "02",
+        "03",
         "05",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
         "16",
         "17",
         "18",
         "19",
-        "32",
-        "42",
+        "21",
         "46",
-        "47"
+        "47",
+        "48",
+        "49"
       ]
     },
     {
@@ -374,21 +406,6 @@
         "36",
         "39",
         "44"
-      ]
-    },
-    {
-      "messageKey": "planStatus.several",
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "08",
-        "19",
-        "46",
-        "47",
-        "48",
-        "49"
       ]
     },
     {
@@ -570,107 +587,6 @@
     }
   ],
   "untracedSentences": [
-    {
-      "section": "PDF",
-      "sentence": "A past schedule does not guarantee a course will be offered again.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "A published schedule may differ.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "09",
-        "10",
-        "11",
-        "13",
-        "14",
-        "15",
-        "21",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "Actual offerings may differ.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
     {
       "section": "PDF",
       "sentence": "AP credit Planned",
@@ -1035,62 +951,6 @@
     },
     {
       "section": "PDF",
-      "sentence": "Check seats and future schedules before you register.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "09",
-        "12",
-        "14",
-        "15",
-        "22",
-        "25",
-        "26",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "Check the published schedule before you register.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "10",
-        "11",
-        "13",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "23",
-        "24",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
-        "46",
-        "47"
-      ]
-    },
-    {
-      "section": "PDF",
       "sentence": "Check the registration system before you register.",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -1192,7 +1052,6 @@
         "05",
         "07",
         "08",
-        "09",
         "10",
         "11",
         "13",
@@ -3107,12 +2966,29 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
+        "01",
+        "02",
+        "03",
+        "13",
+        "16",
         "18"
       ]
     },
     {
       "section": "PDF",
       "sentence": "ECO 113 — Principles of Microeconomics Previously offered in Fall and Winter.",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "01",
+        "02"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "ECO 113 · Principles of Microeconomics — Section J: Tue/Thu, 10:00–11:45 a.m.; Section K: Mon/Wed/Fri, 8:00–9:10 a.m.",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -3127,7 +3003,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "ECO 113 · Principles of Microeconomics — Section J: Tue/Thu, 10:00–11:45 a.m.; Section K: Mon/Wed/Fri, 8:00–9:10 a.m.",
+      "sentence": "ECO 114 — Principles of Macroeconomics",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -3137,36 +3013,8 @@
         "02",
         "03",
         "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
         "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "46",
-        "47",
-        "48",
-        "49"
+        "19"
       ]
     },
     {
@@ -3177,13 +3025,7 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "11",
-        "17",
-        "19"
+        "11"
       ]
     },
     {
@@ -3198,36 +3040,8 @@
         "02",
         "03",
         "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
         "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "46",
-        "47",
-        "48",
-        "49"
+        "19"
       ]
     },
     {
@@ -3244,7 +3058,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "ECO 161 — Foundations of Economics Previously offered in Fall, Winter, May.",
+      "sentence": "ECO 161 — Foundations of Economics",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -3263,40 +3077,9 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
         "11",
-        "12",
-        "13",
-        "14",
-        "15",
         "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "46",
-        "47",
-        "48",
-        "49"
+        "39"
       ]
     },
     {
@@ -3344,7 +3127,17 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
-        "17"
+        "09",
+        "10",
+        "13",
+        "14",
+        "15",
+        "17",
+        "28",
+        "30",
+        "32",
+        "47",
+        "49"
       ]
     },
     {
@@ -3359,21 +3152,12 @@
         "02",
         "03",
         "05",
-        "09",
-        "10",
         "11",
-        "13",
-        "14",
-        "15",
         "16",
         "18",
         "19",
         "21",
-        "28",
-        "30",
-        "32",
         "46",
-        "47",
         "48",
         "49"
       ]
@@ -3386,45 +3170,21 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
         "09",
         "10",
-        "11",
-        "12",
         "13",
         "14",
         "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
         "28",
         "30",
         "32",
-        "36",
-        "39",
-        "42",
-        "46",
         "47",
-        "48",
         "49"
       ]
     },
     {
       "section": "PDF",
-      "sentence": "ECO 221 — Environmental Economics Previously offered in Fall and Winter.",
+      "sentence": "ECO 221 — Environmental Economics",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -3455,45 +3215,25 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
         "07",
         "08",
-        "09",
-        "10",
         "11",
         "12",
-        "13",
         "14",
-        "15",
-        "16",
         "17",
         "18",
-        "19",
-        "21",
-        "22",
-        "23",
         "24",
         "25",
         "26",
         "27",
         "28",
         "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "46",
-        "47",
-        "48",
-        "49"
+        "32"
       ]
     },
     {
       "section": "PDF",
-      "sentence": "ECO 222 — Economics of the European Union Previously offered in May.",
+      "sentence": "ECO 222 — Economics of the European Union",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -3533,52 +3273,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "ECO 222 · Economics of the European Union — Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "ECO 224 — Introduction to Sustainability Previously offered in May.",
+      "sentence": "ECO 224 — Introduction to Sustainability",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -3589,97 +3284,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "ECO 224 · Introduction to Sustainability — Mon/Tue/Wed/Thu/Fri, 8:00–10:15 a.m.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "ECO 234 · Rational Choices — Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "ECO 321 — Money and Financial Markets Previously offered in Fall and Winter.",
+      "sentence": "ECO 321 — Money and Financial Markets",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -3707,24 +3312,30 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
         "09",
         "10",
-        "11",
         "12",
-        "13",
-        "14",
         "15",
-        "16",
-        "17",
         "18",
-        "19",
-        "21",
+        "22",
+        "23",
+        "32",
+        "46",
+        "47",
+        "48",
+        "49"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "ECO 461 — Senior Seminar: Econometrics",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "07",
+        "08",
         "22",
         "23",
         "24",
@@ -3737,10 +3348,7 @@
         "36",
         "39",
         "42",
-        "46",
-        "47",
-        "48",
-        "49"
+        "44"
       ]
     },
     {
@@ -3755,7 +3363,6 @@
         "02",
         "03",
         "05",
-        "07",
         "08",
         "09",
         "10",
@@ -3769,19 +3376,6 @@
         "18",
         "19",
         "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
         "46",
         "47",
         "48",
@@ -3796,24 +3390,8 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
         "07",
         "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
         "22",
         "23",
         "24",
@@ -3825,11 +3403,7 @@
         "32",
         "36",
         "39",
-        "42",
-        "46",
-        "47",
-        "48",
-        "49"
+        "42"
       ]
     },
     {
@@ -3986,37 +3560,6 @@
     },
     {
       "section": "PDF",
-      "sentence": "For terms without a published schedule, this plan assumes no more than one Economics elective per term.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "PDF",
       "sentence": "For your advisor",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -4038,72 +3581,6 @@
         "28",
         "30",
         "32",
-        "46",
-        "47"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "Future offering unconfirmed.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "Future schedules can change.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "10",
-        "11",
-        "13",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "23",
-        "24",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
         "46",
         "47"
       ]
@@ -4850,7 +4327,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "HS ECO 113 and ECO 114 can each count toward Historical and Social Perspectives (HS), but only one of them can count.",
+      "sentence": "HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -4890,7 +4367,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "HS ECO 113, ECO 114, and ECO 161 can each count toward Historical and Social Perspectives (HS), but only one of them can count.",
+      "sentence": "HS ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -4901,31 +4378,6 @@
         "27",
         "39",
         "48"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "In past schedules, ECO 213 and ECO 214 were offered in different Fall or Winter terms.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "09",
-        "10",
-        "11",
-        "13",
-        "14",
-        "15",
-        "21",
-        "46",
-        "47",
-        "48",
-        "49"
       ]
     },
     {
@@ -4960,6 +4412,22 @@
       },
       "studentIds": [
         "01",
+        "02",
+        "03",
+        "10",
+        "11",
+        "32",
+        "48"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "MAT 113 · Essential Pre-Calculus — Tue/Thu, 2:15–4:00 p.m.",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
         "02",
         "03",
         "10",
@@ -5009,22 +4477,14 @@
     },
     {
       "section": "PDF",
-      "sentence": "Math choices: MAT 113 or MAT 121.",
+      "sentence": "MAT 217 · Applied Statistics — Section J: Mon/Wed/Fri, 9:20–10:30 a.m.; Section K: Mon/Wed/Fri, 10:40–11:50 a.m.; Section L: Tue/Thu, 10:00–11:45 a.m.; Section M: Tue/Thu, 12:20–2:05 p.m.",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
-        "01",
-        "02",
-        "03",
         "05",
-        "07",
-        "08",
-        "09",
         "10",
-        "11",
-        "12",
         "13",
         "14",
         "15",
@@ -5032,29 +4492,14 @@
         "17",
         "18",
         "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
         "46",
         "47",
-        "48",
-        "49"
+        "48"
       ]
     },
     {
       "section": "PDF",
-      "sentence": "May 2027:",
+      "sentence": "Math choices: MAT 113 or MAT 121.",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6160,212 +5605,17 @@
         "02",
         "03",
         "05",
-        "07",
-        "08",
         "09",
         "10",
         "11",
-        "12",
         "13",
         "14",
         "15",
-        "16",
-        "17",
-        "18",
-        "19",
         "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
         "46",
         "47",
         "48",
         "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "Past Fall schedules included: ECO 333, ECO 357.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "39",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "Past Fall schedules included: ECO 357.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "07",
-        "08",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "42",
-        "44"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "Past May schedules included: ECO 160, ECO 161, ECO 222, ECO 224, ECO 234, ECO 331.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "46",
-        "47",
-        "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "Past May schedules included: ECO 160, ECO 161, ECO 222, ECO 224, ECO 331.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "07",
-        "08",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "Past May schedules included: ECO 222, ECO 224, ECO 234, ECO 331.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "27",
-        "48"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "Past Winter schedules included: ECO 221, ECO 337, ECO 357.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "44",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "Past Winter schedules included: ECO 337, ECO 357.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "22",
-        "23",
-        "36",
-        "39",
-        "42"
       ]
     },
     {
@@ -6450,17 +5700,6 @@
     },
     {
       "section": "PDF",
-      "sentence": "Published schedules as of the plan date (January 12, 2027)",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "44"
-      ]
-    },
-    {
-      "section": "PDF",
       "sentence": "Published schedules as of the plan date (November 22, 2026)",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -6484,7 +5723,6 @@
         "17",
         "18",
         "19",
-        "21",
         "22",
         "23",
         "24",
@@ -6594,7 +5832,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "Status: Ready to plan",
+      "sentence": "Status: Plan meets the major rules",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6886,6 +6124,51 @@
     {
       "section": "PDF",
       "sentence": "TABLE HEADER: Year",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "30",
+        "32",
+        "36",
+        "39",
+        "42",
+        "44",
+        "46",
+        "47",
+        "48",
+        "49"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "Take your second HS course outside Economics.",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -7322,27 +6605,6 @@
     },
     {
       "section": "PDF",
-      "sentence": "The plan meets the major rules.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "09",
-        "12",
-        "14",
-        "15",
-        "22",
-        "25",
-        "26",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "PDF",
       "sentence": "The student's answers show ECO 113 is marked “Taking now.”",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -7350,31 +6612,6 @@
       },
       "studentIds": [
         "18"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "Their order changed from year to year.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "09",
-        "10",
-        "11",
-        "13",
-        "14",
-        "15",
-        "21",
-        "46",
-        "47",
-        "48",
-        "49"
       ]
     },
     {
@@ -7571,19 +6808,6 @@
       },
       "studentIds": [
         "03"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "This plan puts a different number of courses in each year than the usual Balanced plan.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "09",
-        "11",
-        "13"
       ]
     },
     {
@@ -8060,7 +7284,6 @@
         "17",
         "18",
         "19",
-        "21",
         "22",
         "23",
         "24",
@@ -8171,145 +7394,10 @@
     },
     {
       "section": "PDF",
-      "sentence": "Your other HS course must be from a different discipline.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "PDF",
       "sentence": "Your plan by term",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "— Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "— Mon/Tue/Wed/Thu/Fri, 8:00–10:15 a.m.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
       },
       "studentIds": [
         "01",
@@ -8357,24 +7445,8 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
         "07",
         "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
         "22",
         "23",
         "24",
@@ -8386,11 +7458,7 @@
         "32",
         "36",
         "39",
-        "42",
-        "46",
-        "47",
-        "48",
-        "49"
+        "42"
       ]
     },
     {
@@ -8401,16 +7469,32 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
         "07",
         "08",
-        "09",
-        "10",
         "11",
         "12",
+        "14",
+        "17",
+        "18",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "30",
+        "32"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "— Section J: Mon/Wed/Fri, 9:20–10:30 a.m.; Section K: Mon/Wed/Fri, 10:40–11:50 a.m.; Section L: Tue/Thu, 10:00–11:45 a.m.; Section M: Tue/Thu, 12:20–2:05 p.m.",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "05",
+        "10",
         "13",
         "14",
         "15",
@@ -8418,23 +7502,9 @@
         "17",
         "18",
         "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
         "46",
         "47",
-        "48",
-        "49"
+        "48"
       ]
     },
     {
@@ -8448,37 +7518,8 @@
         "01",
         "02",
         "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
         "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "46",
-        "47",
-        "48",
-        "49"
+        "16"
       ]
     },
     {
@@ -8489,39 +7530,15 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
         "09",
         "10",
-        "11",
-        "12",
         "13",
         "14",
         "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
         "28",
         "30",
         "32",
-        "36",
-        "39",
-        "42",
-        "46",
         "47",
-        "48",
         "49"
       ]
     },
@@ -8533,40 +7550,37 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
         "09",
         "10",
         "11",
         "12",
-        "13",
-        "14",
         "15",
         "16",
-        "17",
         "18",
-        "19",
-        "21",
         "22",
         "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
         "32",
-        "36",
         "39",
-        "42",
         "46",
         "47",
         "48",
         "49"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "— Tue/Thu, 2:15–4:00 p.m.",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "02",
+        "03",
+        "10",
+        "11",
+        "32",
+        "48"
       ]
     },
     {
@@ -8581,36 +7595,8 @@
         "02",
         "03",
         "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
         "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "46",
-        "47",
-        "48",
-        "49"
+        "19"
       ]
     },
     {
@@ -8843,37 +7829,6 @@
         "48",
         "49",
         "50"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "Actual offerings may differ.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "46",
-        "47",
-        "48",
-        "49"
       ]
     },
     {
@@ -9498,62 +8453,6 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "Check seats and future schedules before you register.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "09",
-        "12",
-        "14",
-        "15",
-        "22",
-        "25",
-        "26",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "Check the published schedule before you register.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "10",
-        "11",
-        "13",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "23",
-        "24",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
-        "46",
-        "47"
-      ]
-    },
-    {
-      "section": "SCREEN",
       "sentence": "Check the registration system before you register.",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -9621,7 +8520,6 @@
         "05",
         "07",
         "08",
-        "09",
         "10",
         "11",
         "13",
@@ -11583,37 +10481,8 @@
         "01",
         "02",
         "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
         "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "46",
-        "47",
-        "48",
-        "49"
+        "16"
       ]
     },
     {
@@ -11658,10 +10527,7 @@
       },
       "studentIds": [
         "01",
-        "02",
-        "03",
-        "13",
-        "16"
+        "02"
       ]
     },
     {
@@ -11699,36 +10565,8 @@
         "02",
         "03",
         "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
         "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "46",
-        "47",
-        "48",
-        "49"
+        "19"
       ]
     },
     {
@@ -11739,13 +10577,7 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "11",
-        "17",
-        "19"
+        "11"
       ]
     },
     {
@@ -11763,50 +10595,6 @@
     {
       "section": "SCREEN",
       "sentence": "ECO 161 · Foundations of Economics",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "ECO 161: Previously offered in Fall, Winter, May.",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -11873,39 +10661,15 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
         "09",
         "10",
-        "11",
-        "12",
         "13",
         "14",
         "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
         "28",
         "30",
         "32",
-        "36",
-        "39",
-        "42",
-        "46",
         "47",
-        "48",
         "49"
       ]
     },
@@ -11921,21 +10685,12 @@
         "02",
         "03",
         "05",
-        "09",
-        "10",
         "11",
-        "13",
-        "14",
-        "15",
         "16",
         "18",
         "19",
         "21",
-        "28",
-        "30",
-        "32",
         "46",
-        "47",
         "48",
         "49"
       ]
@@ -11948,50 +10703,6 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "ECO 221: Previously offered in Fall and Winter.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
         "07",
         "08",
         "11",
@@ -12005,243 +10716,12 @@
         "27",
         "28",
         "30",
-        "32",
-        "44"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "ECO 222 · Economics of the European Union",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "ECO 222: Previously offered in May.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
-        "47",
-        "48"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "ECO 224 · Introduction to Sustainability",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "ECO 224: Previously offered in May.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "11"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "ECO 234 · Rational Choices",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
-        "46",
-        "47",
-        "48",
-        "49"
+        "32"
       ]
     },
     {
       "section": "SCREEN",
       "sentence": "ECO 321 · Money and Financial Markets",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "ECO 321: Previously offered in Fall and Winter.",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -12269,24 +10749,8 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
         "07",
         "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
         "22",
         "23",
         "24",
@@ -12298,11 +10762,7 @@
         "32",
         "36",
         "39",
-        "42",
-        "46",
-        "47",
-        "48",
-        "49"
+        "42"
       ]
     },
     {
@@ -12360,82 +10820,6 @@
       "studentIds": [
         "04",
         "06"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "ECO 461: Offered only in Winter.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "Economics elective (200 level or higher): Future offering unconfirmed.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "46",
-        "47",
-        "48",
-        "49"
       ]
     },
     {
@@ -12635,37 +11019,6 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "For terms without a published schedule, this plan assumes no more than one Economics elective per term.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "SCREEN",
       "sentence": "Freshman",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -12697,41 +11050,6 @@
       },
       "studentIds": [
         "02"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "Future schedules can change.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "10",
-        "11",
-        "13",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "23",
-        "24",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
-        "46",
-        "47"
       ]
     },
     {
@@ -13487,7 +11805,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "HS ECO 113 and ECO 114 can each count toward Historical and Social Perspectives (HS), but only one of them can count.",
+      "sentence": "HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -13527,7 +11845,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "HS ECO 113, ECO 114, and ECO 161 can each count toward Historical and Social Perspectives (HS), but only one of them can count.",
+      "sentence": "HS ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -13655,6 +11973,22 @@
     },
     {
       "section": "SCREEN",
+      "sentence": "MAT 113 · Essential Pre-Calculus",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "02",
+        "03",
+        "10",
+        "11",
+        "32",
+        "48"
+      ]
+    },
+    {
+      "section": "SCREEN",
       "sentence": "MAT 217",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -13662,6 +11996,28 @@
       },
       "studentIds": [
         "36"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "MAT 217 · Applied Statistics",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "05",
+        "10",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "46",
+        "47",
+        "48"
       ]
     },
     {
@@ -13731,10 +12087,6 @@
         "06",
         "07",
         "08",
-        "09",
-        "10",
-        "11",
-        "12",
         "22",
         "23",
         "24",
@@ -13758,51 +12110,6 @@
         "43",
         "44",
         "45"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "May 2027:",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
-        "46",
-        "47",
-        "48",
-        "49"
       ]
     },
     {
@@ -14169,51 +12476,6 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "NOTE: Seat availability not confirmed",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "SCREEN",
       "sentence": "One Year Early",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -14246,20 +12508,6 @@
         "09",
         "10",
         "11"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "One-year-early target",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "09",
-        "10",
-        "11",
-        "12"
       ]
     },
     {
@@ -14320,6 +12568,27 @@
     },
     {
       "section": "SCREEN",
+      "sentence": "Plan meets the major rules",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "01",
+        "02",
+        "09",
+        "12",
+        "14",
+        "15",
+        "22",
+        "25",
+        "26",
+        "48",
+        "49"
+      ]
+    },
+    {
+      "section": "SCREEN",
       "sentence": "Plans fewer major classes this year than Balanced.",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -14362,17 +12631,6 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "Published schedules as of the plan date (January 12, 2027)",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "44"
-      ]
-    },
-    {
-      "section": "SCREEN",
       "sentence": "Published schedules as of the plan date (November 22, 2026)",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -14396,7 +12654,6 @@
         "17",
         "18",
         "19",
-        "21",
         "22",
         "23",
         "24",
@@ -14410,27 +12667,6 @@
         "39",
         "46",
         "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "Ready to plan",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "09",
-        "12",
-        "14",
-        "15",
-        "22",
-        "25",
-        "26",
         "48",
         "49"
       ]
@@ -14763,7 +12999,6 @@
         "02",
         "03",
         "05",
-        "07",
         "08",
         "09",
         "10",
@@ -14777,19 +13012,7 @@
         "18",
         "19",
         "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
         "42",
-        "44",
         "46",
         "47",
         "48",
@@ -14806,20 +13029,6 @@
       "studentIds": [
         "02",
         "08"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "Standard target",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "09",
-        "10",
-        "11",
-        "12"
       ]
     },
     {
@@ -15031,7 +13240,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "Status: Ready to plan",
+      "sentence": "Status: Plan meets the major rules",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -15052,7 +13261,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "STATUS: Ready to plan",
+      "sentence": "STATUS: Plan meets the major rules",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -15114,6 +13323,51 @@
       },
       "studentIds": [
         "20"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "Take your second HS course outside Economics.",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "30",
+        "32",
+        "36",
+        "39",
+        "42",
+        "44",
+        "46",
+        "47",
+        "48",
+        "49"
       ]
     },
     {
@@ -15231,21 +13485,11 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
-        "42"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "TERM: 2026/2027 Fall 2026",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
         "17",
         "18",
         "19",
-        "36"
+        "36",
+        "42"
       ]
     },
     {
@@ -15566,27 +13810,6 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "The plan meets the major rules.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "09",
-        "12",
-        "14",
-        "15",
-        "22",
-        "25",
-        "26",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "SCREEN",
       "sentence": "There is no earlier term left.",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -15786,19 +14009,6 @@
       },
       "studentIds": [
         "03"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "This plan puts a different number of courses in each year than the usual Balanced plan.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "09",
-        "11",
-        "13"
       ]
     },
     {
@@ -16425,7 +14635,6 @@
         "17",
         "18",
         "19",
-        "21",
         "22",
         "23",
         "24",
@@ -16640,51 +14849,6 @@
         "48",
         "49",
         "50"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "Your other HS course must be from a different discipline.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
-        "46",
-        "47",
-        "48",
-        "49"
       ]
     },
     {

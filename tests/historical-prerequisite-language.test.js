@@ -43,9 +43,9 @@ test("completed course with a Taking now prerequisite asks to fix one of them, w
 
 test("Taking now course with a blank prerequisite says what it needs first", () => {
   assert.equal(say("ECO 213", [course("ECO 213", "in_progress"), course("MAT 121")]),
-    "ECO 213 needs ECO 113 first. Mark it Completed, or your advisor will check.");
+    "ECO 213 needs ECO 113 first. If you passed it, mark it Completed. If not, ask your advisor.");
   assert.equal(say("ECO 461", [course("ECO 461", "in_progress"), course("ECO 213"), course("ECO 214")]),
-    "ECO 461 needs a statistics course first. Mark it Completed, or your advisor will check.");
+    "ECO 461 needs a statistics course first. If you passed it, mark it Completed. If not, ask your advisor.");
 });
 
 test("owner decision 2026-11-25: a course and its prerequisite both Taking now get a warning", () => {
@@ -128,7 +128,7 @@ test("freshman ECO 213 taking now is retained, flagged, and shown in the plan an
   assert.ok(program.economicsPlans.length > 0);
   const plan = program.economicsPlans[0];
   // ECO 213 is Taking now, so the "Your plan has…" note does not apply; the older sentence stays.
-  const expected = "ECO 213 needs MAT 113 or MAT 121 first. Mark it Completed or Taking now, or your advisor will check.";
+  const expected = "ECO 213 needs MAT 113 or MAT 121 first. If you passed it or are taking it, mark it that way. If not, ask your advisor.";
   assert.ok(plan.planConditions.some(item => item.message === expected));
   assert.ok(plan.majorRequirementsChecklist.rows.some(row => row.course === "ECO 213" && row.markers.length));
   assert.ok(plan.terms.some(term => term.courses.some(item => item.course === "MAT 113" || item.course === "MAT 121")));
@@ -180,7 +180,7 @@ test("the ECO 461 same-term approval only applies within its limits", () => {
     "ECO 213 and ECO 214 come before ECO 461, but all are marked Taking now. Check them. If that’s right, your advisor will confirm.");
   // ECO 213 Taking now but ECO 214 not completed: outside the approval, so ECO 213 gets the warning too.
   assert.equal(say("ECO 461", [course("ECO 461", "in_progress"), course("ECO 213", "in_progress"), course("MAT 217")]),
-    "ECO 461 needs ECO 214 first. Mark it Completed. ECO 213 comes before ECO 461, but both are marked Taking now, so check both. Your advisor will confirm.");
+    "ECO 461 needs ECO 214 first. If you passed it, mark it Completed. ECO 213 comes before ECO 461, but both are marked Taking now, so check both. Your advisor will confirm.");
   // One Taking now and the other completed: within the approval, no warning.
   assert.equal(say("ECO 461", [course("ECO 461", "in_progress"), course("ECO 213", "in_progress"), course("ECO 214"), course("MAT 217")]), "");
 });
@@ -188,25 +188,25 @@ test("the ECO 461 same-term approval only applies within its limits", () => {
 test("owner decision 2026-11-26: suggest Taking now only where policy allows the same term", () => {
   // Ordinary prerequisite: Taking now would trigger the both-Taking-now warning, so suggest Completed only.
   assert.equal(say("ECO 221", [course("ECO 221", "in_progress")]),
-    "ECO 221 needs ECO 113 first. Mark it Completed, or your advisor will check.");
+    "ECO 221 needs ECO 113 first. If you passed it, mark it Completed. If not, ask your advisor.");
   // Approved pair (math with ECO 213 after ECO 113): both choices stay.
   assert.equal(say("ECO 213", [course("ECO 213", "in_progress"), course("ECO 113")]),
-    "ECO 213 needs MAT 113 or MAT 121 first. Mark it Completed or Taking now, or your advisor will check.");
+    "ECO 213 needs MAT 113 or MAT 121 first. If you passed it or are taking it, mark it that way. If not, ask your advisor.");
   // Both kinds in one course.
   assert.equal(say("ECO 213", [course("ECO 213", "in_progress")]),
-    "ECO 213 needs ECO 113 and either MAT 113 or MAT 121 first. Mark ECO 113 Completed and the math course Completed or Taking now, or your advisor will check.");
+    "ECO 213 needs ECO 113 and either MAT 113 or MAT 121 first. If you have done them, mark ECO 113 Completed and the math course Completed or Taking now. If not, ask your advisor.");
   // ECO 461: Taking now is allowed for ECO 213 only when ECO 214 is completed.
   assert.equal(say("ECO 461", [course("ECO 461", "in_progress"), course("ECO 214"), course("MAT 217")]),
-    "ECO 461 needs ECO 213 first. Mark it Completed or Taking now, or your advisor will check.");
+    "ECO 461 needs ECO 213 first. If you passed it or are taking it, mark it that way. If not, ask your advisor.");
   assert.equal(say("ECO 461", [course("ECO 461", "in_progress"), course("MAT 217")]),
-    "ECO 461 needs ECO 213 and ECO 214 first. Mark them Completed, or your advisor will check.");
+    "ECO 461 needs ECO 213 and ECO 214 first. If you passed them, mark them Completed. If not, ask your advisor.");
 });
 
 test("owner decision 2026-11-26: both kinds of gap in one course read as one sentence", () => {
   assert.equal(say("ECO 461", [course("ECO 461"), course("ECO 257", "in_progress")]),
     "ECO 461 is marked completed, but ECO 213 and ECO 214 are not marked, and ECO 257 is marked Taking now. Fix these, or your advisor will check.");
   assert.equal(say("ECO 213", [course("ECO 213", "in_progress"), course("ECO 113", "in_progress")]),
-    "ECO 213 needs MAT 113 or MAT 121 first. Mark it Completed or Taking now. ECO 113 comes before ECO 213, but both are marked Taking now, so check both. Your advisor will confirm.");
+    "ECO 213 needs MAT 113 or MAT 121 first. If you passed it or are taking it, mark it that way. ECO 113 comes before ECO 213, but both are marked Taking now, so check both. Your advisor will confirm.");
   // Singular verbs when one of each.
   assert.equal(say("ECO 214", [course("ECO 214"), course("ECO 114", "in_progress")]),
     "ECO 214 is marked completed, but MAT 113 or MAT 121 is not marked, and ECO 114 is marked Taking now. Fix these, or your advisor will check.");

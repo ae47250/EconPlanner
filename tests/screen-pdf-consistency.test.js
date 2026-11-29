@@ -68,7 +68,7 @@ test("room saved for other courses is the student's own change, on the screen an
 });
 
 // Final sweep, 2026-11-26: the screen and the PDF read the same rule for each of these.
-test("a plan that needs a catalog petition is 'Needs confirmation' on screen and in the PDF, not 'Ready to plan'", async () => {
+test("a plan that needs a catalog petition is 'Needs confirmation' on screen and in the PDF, not 'Plan meets the major rules'", async () => {
   const { planReadinessLabel } = await import("../lib/planning/plan-display.js");
   const student = { displayName: "Fictional student", academicStanding: "junior", planCreationDate: "2026-11-21", courses: [course("ECO 114"), course("MAT 121")] };
   const economics = await plansFor(student);
@@ -78,7 +78,7 @@ test("a plan that needs a catalog petition is 'Needs confirmation' on screen and
   assert.match(html, /routine petition/);
   assert.equal(planReadinessLabel(plan), "Needs confirmation");
   assert.match(visibleText(html), /Status: Needs confirmation/);
-  assert.doesNotMatch(visibleText(html), /Ready to plan/);
+  assert.doesNotMatch(visibleText(html), /Plan meets the major rules/);
 });
 
 test("the PDF class standing says 'graduating one year early' only when an early plan exists", async () => {
@@ -159,7 +159,8 @@ test("the sentence under each status says what that status needs", async () => {
   const { planStatusExplanation } = await import("../lib/planning/plan-display.js");
   const messages = JSON.parse(await readFile(new URL("../policy/messages/en-US.json", import.meta.url), "utf8")).messages;
   const plan = (readinessStatus, extra = {}) => ({ readinessStatus, feasibilityStatus: "CONDITIONALLY_FEASIBLE", planConditions: [], ...extra });
-  assert.equal(planStatusExplanation(plan("STUDENT_READY"), messages), "The plan meets the major rules. Check seats and future schedules before you register.");
+  // A ready plan has no second sentence: the status says it (owner-approved 2026-11-29).
+  assert.equal(planStatusExplanation(plan("STUDENT_READY"), messages), "");
   assert.equal(planStatusExplanation(plan("READY_WITH_CONDITIONS", { planConditions: [{ kind: "approval" }] }), messages),
     "Before you register, confirm the approval in the notes below.");
   assert.equal(planStatusExplanation(plan("READY_WITH_CONDITIONS", { planConditions: [{ kind: "approval" }, { kind: "standing" }] }), messages),
@@ -168,12 +169,11 @@ test("the sentence under each status says what that status needs", async () => {
   assert.equal(planStatusExplanation(plan("READY_WITH_CONDITIONS", { feasibilityStatus: "PRELIMINARY_ONLY" }), messages),
     "Before you register, confirm the preliminary schedule in the notes below.");
   // A ready plan never pairs "meets the major rules" with an unfinished-schedule sentence.
-  assert.equal(planStatusExplanation(plan("STUDENT_READY", { feasibilityStatus: "NOT_FEASIBLE" }), messages),
-    "The plan meets the major rules. Check seats and future schedules before you register.");
+  assert.equal(planStatusExplanation(plan("STUDENT_READY", { feasibilityStatus: "NOT_FEASIBLE" }), messages), "");
   // Ready status given only through planDisposition is still read as ready.
-  assert.match(planStatusExplanation({ planDisposition: "COMPLETE_STUDENT_READY", feasibilityStatus: "CONDITIONALLY_FEASIBLE" }, messages), /^The plan meets the major rules\./);
-  assert.equal(planStatusExplanation(plan("ADVISOR_ACTION_REQUIRED", { planConditions: [{ kind: "review", shortMessage: "X." }] }), messages),
-    "Ask your advisor to review the notes below before relying on this plan.");
+  assert.equal(planStatusExplanation({ planDisposition: "COMPLETE_STUDENT_READY", feasibilityStatus: "CONDITIONALLY_FEASIBLE" }, messages), "");
+  // "Needs advisor attention" repeats nothing the summary and notes already say (owner-approved 2026-11-29).
+  assert.equal(planStatusExplanation(plan("ADVISOR_ACTION_REQUIRED", { planConditions: [{ kind: "review", shortMessage: "X." }] }), messages), "");
 });
 
 test("the PDF shows the status sentence once, with the petition reminder inside it", async () => {
@@ -217,7 +217,8 @@ test("the screen and the PDF print each course's offering label from the same sh
     const report = await buildEconomicsReportFromStudent(student, student.planCreationDate, plan, economics.economicsPlans);
     const pdf = courseOfferingLines(report.terms.flatMap(term => term.courses), item => item.displayLabel || item.code);
     assert.ok(screen.length > 0, "the plan has offering lines");
-    assert.ok(screen.some(([label]) => label.startsWith("Economics elective")), "the elective placeholder has a line");
+    // Owner approval 2026-11-29: an elective placeholder has no offering line; the "Future years" note covers it.
+    assert.ok(!screen.some(([label]) => label.startsWith("Economics elective")), "no line for the elective placeholder");
     assert.ok(!screen.some(([label]) => label === "ECO 214"), "no line for the course being taken now");
     assert.deepEqual([...screen].sort(), [...pdf].sort());
     const printed = visibleText(renderEconomicsHtml(report, template)).replace(/\s+/g, " ");
