@@ -308,8 +308,9 @@ test("move selectors, rejection feedback, successful move, undo, and reload agre
   const reportParity = projectionMismatches(expectedReport, projectReportJsonArtifact(report));
   await selectedPlanCard(page).getByRole("button", { name: "Undo last plan edit" }).click();
   await expect(moveControl(page, "MAT 217")).toHaveAttribute("data-current-term", "move:spring-2027");
-  await expect(moveControl(page, "MAT 217").locator('button[data-change-choice="move:spring-2028"]'))
-    .toHaveCount(0);
+  expect(await moveControl(page, "MAT 217").locator('[data-change-choice^="move:"]').evaluateAll(options => options.map(option => option.dataset.changeChoice.replace("move:", ""))))
+    .toEqual(course.moveDestinationIds.filter(id => id !== course.moveDestinationOptions.find(option => option.status === "CURRENT").id));
+  await expect(moveControl(page, "MAT 217").locator('button[data-change-choice="move:winter-2029"]')).toHaveCount(0);
 
   const savedResponse = validationResponse(page);
   await applyMove(moveControl(page, "MAT 217"), "winter-2027");
@@ -536,30 +537,23 @@ test("OD8: one remaining senior course starts in the earliest eligible Winter an
 });
 
 test("Generic elective May moves, one-elective limits, persistence, and concise reports agree", async ({ page }) => {
-  const { plans, student } = await openPlan(page, "freshman", { early: true });
+  const { selected, plans, student } = await openPlan(page, "freshman", { early: true });
   const spring2029 = termRow(page, '[data-term-id="spring-2029"]');
-  const makeRoom = moveControl(spring2029, "Economics elective (200 level or higher)");
-  await expect(makeRoom.locator('button[data-change-choice="move:winter-2029"]')).toBeEnabled();
-  const freeMayResponse = validationResponse(page);
-  await applyMove(makeRoom, "winter-2029");
-  const freeMay = await freeMayResponse;
-  expect(freeMay.status()).toBe(200);
-  const planWithFreeMay = (await freeMay.json()).plan;
-  const updatedPlans = plans.map(plan => plan.id === planWithFreeMay.id ? planWithFreeMay : plan);
-  const eco222 = planWithFreeMay.terms.flatMap(term => term.courses.map(course => ({ term, course })))
-    .find(item => item.term.slotId === "spring-2028" && item.course.course === "ECO elective");
+  const sourceTerm = selected.terms.find(term => term.slotId === "fall-2028");
+  const eco222 = { term: sourceTerm, course: sourceTerm.courses.find(course => course.course === "ECO elective") };
+  expect(eco222.course).toBeTruthy();
   expect(eco222.course.moveDestinationOptions.find(option => option.id === "spring-2029").status).toBe("CONDITIONAL");
   expect(eco222.course.moveDestinationOptions.find(option => option.id === "spring-2029").message).toMatch(/exact schedule has not been published/i);
 
-  const control = moveControl(termRow(page, '[data-term-id="spring-2028"]'), "Economics elective (200 level or higher)");
+  const control = moveControl(termRow(page, '[data-term-id="fall-2028"]'), "Economics elective (200 level or higher)");
   await expect(control.locator('button[data-change-choice="move:spring-2029"]')).toBeEnabled();
   await control.getByRole("button", { name: /^Change / }).click();
   await expect(control.locator('.change-menu-option[data-change-choice="move:spring-2029"] small')).toHaveCount(0);
   await expect(control.locator('.change-confirm-warning')).toHaveText('Schedule not yet published.');
   await expect(control.locator('button[data-change-choice="move:winter-2029"]')).toHaveCount(0);
   const unsupportedWinter = await page.request.post("/api/majors/map", { data: {
-    action: "validate-plan", student, plan: planWithFreeMay, plans: updatedPlans,
-    edit: { type: "move", planId: planWithFreeMay.id, fromTermId: eco222.term.slotId,
+    action: "validate-plan", student, plan: selected, plans,
+    edit: { type: "move", planId: selected.id, fromTermId: eco222.term.slotId,
       toTermId: "winter-2029", courseId: eco222.course.requirementId }
   } });
   expect(unsupportedWinter.status()).toBe(422);
@@ -579,7 +573,7 @@ test("Generic elective May moves, one-elective limits, persistence, and concise 
   expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem("econ-planner-generated-session")).report.programs
     .find(program => program.economicsPlans).economicsPlans.find(plan => plan.id === "one-year-early").terms
     .find(term => term.slotId === "spring-2029").courses.find(course => course.course === "ECO elective").moveGuidance.studentMessage)).toBe(persistedGuidance);
-  const reportPlans = updatedPlans.map(plan => plan.id === movedPlan.id ? movedPlan : plan);
+  const reportPlans = plans.map(plan => plan.id === movedPlan.id ? movedPlan : plan);
   const reportInput = { student, preparedDate: "2026-09-23", selectedPlan: movedPlan, plans: reportPlans };
   const reportResponse = await page.request.post("/api/reports/economics", { data: { ...reportInput, format: "json" } });
   expect(reportResponse.status()).toBe(200);
@@ -851,7 +845,7 @@ for (const destination of ['fall-2027', 'winter-2028', 'spring-2028']) {
 
 test('conversion failure keeps the named elective, supports retry and fits mobile', async ({page}) => {
   await page.setViewportSize({width:390,height:844});
-  await openPlan(page,'sophomore',{date:'2026-07-30'});
+  await openPlan(page,'sophomore',{date:'2026-09-23'});
   await visitPlan(page,'explore-first');
   const requirement=selectedPlanCard(page).locator('.comparison-editable-course[data-requirement-id="eco-elective-1"]');
   await requirement.getByRole('button',{name:/^Change ECO 224(?:-[A-Z])?$/}).click();
@@ -878,7 +872,7 @@ test('conversion failure keeps the named elective, supports retry and fits mobil
 });
 
 test('switching plans cancels a delayed conversion and leaves both plans unchanged', async ({page}) => {
-  await openPlan(page,'sophomore',{date:'2026-07-30'});
+  await openPlan(page,'sophomore',{date:'2026-09-23'});
   await visitPlan(page,'explore-first');
   const original = await page.evaluate(()=>JSON.parse(sessionStorage.getItem('econ-planner-generated-session')).report);
   // Ignore transport cancellation to exercise the response-context guard.
@@ -1175,14 +1169,14 @@ test('one Add button per plan selects a term and an eligible Extra course, and r
   await expect(balanced.getByRole('button', {name:'Add Econ course: Balanced',exact:true})).toHaveCount(1);
   await balanced.getByRole('button', {name:'Add Econ course: Balanced',exact:true}).click();
   const picker = balanced.getByRole('region', {name:'Add Econ course options: Balanced',exact:true});
-  await picker.getByRole('button', {name:'Fall 2027',exact:true}).click();
+  await picker.getByRole('button', {name:'May 2028',exact:true}).click();
   await expect(picker.getByRole('button', {name:/ECO 461/})).toHaveCount(0);
   const addedResponse = validationResponse(page);
   await picker.getByRole('button', {name:/Add a 200\+ elective/}).click();
   await picker.getByRole('button', {name:'Add course',exact:true}).click();
   const added = await (await addedResponse).json();
   expect(added.plan.terms.flatMap(term=>term.courses).some(course=>course.course==='ECO elective' && course.extra)).toBe(true);
-  await expect(balanced.locator('.compact-schedule [data-term-id="fall-2027"]')).toContainText('Extra');
+  await expect(balanced.locator('.compact-schedule [data-term-id="spring-2028"]')).toContainText('Extra');
   const before = await balanced.locator('.compact-schedule tbody').innerText();
   const cards = page.locator('.comparison-plan-card');
   const other = cards.nth(1);
@@ -1321,7 +1315,7 @@ for (const width of [390, 1440]) {
     expect(bounds.width).toBeGreaterThanOrEqual(240);
     expect(bounds.x).toBeGreaterThanOrEqual(0);
     expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
-    await picker.getByRole('button', { name: 'Fall 2027', exact: true }).click();
+    await picker.getByRole('button', { name: 'May 2028', exact: true }).click();
     await expect(picker.getByRole('button', { name: /Add a 200\+ elective/ })).toBeVisible();
   });
 }
@@ -1340,7 +1334,7 @@ for (const width of [320, 1440]) {
     const plans = result.programs.find(p=>p.economicsPlans).economicsPlans;
     const plan = plans.find(p=>p.label==='Explore the Major');
     expect(plan).toBeTruthy();
-    const may = plan.terms.find(t=>t.termKey==='Spring' && t.courses.some(c=>c.course==='ECO elective' && c.moveDestinationOptions?.some(o=>['ALLOWED','CONDITIONAL'].includes(o.status))));
+    const may = plan.terms.find(t=>t.courses.some(c=>c.course==='ECO elective' && c.moveDestinationOptions?.some(o=>['ALLOWED','CONDITIONAL'].includes(o.status))));
     expect(may).toBeTruthy();
     const course = may.courses.find(c=>c.course==='ECO elective' && c.moveDestinationOptions?.some(o=>['ALLOWED','CONDITIONAL'].includes(o.status)));
     for (const candidate of plans) {

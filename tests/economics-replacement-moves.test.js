@@ -73,7 +73,7 @@ test('published schedules use actual replacements and same-course confirmed move
 test('invalid, occupied, published placeholders, level changes and required-course conversion fail without mutation', async () => {
   const original = structuredClone(named);
   for (const [code, term, id] of [
-    ['ECO elective','spring-2027',requirementId], ['ECO elective','spring-2029',requirementId],
+    ['ECO elective','spring-2027',requirementId], ['ECO elective','winter-2029',requirementId],
     ['ECO elective','fall-2099',requirementId], ['ECO 161','winter-2027',requirementId],
     ['ECO 999','winter-2027',requirementId], ['ECO elective','fall-2027','eco-113']
   ]) {

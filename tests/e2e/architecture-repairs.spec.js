@@ -241,7 +241,8 @@ test('required controls explain restrictions while mobile elective editing and k
   const edited = page.waitForResponse(r=>r.url().endsWith('/api/majors/map')&&r.request().postDataJSON()?.action==='validate-plan');
   await planCard.getByRole('button',{name:'Change Economics elective (200 level or higher)',exact:true}).first().click();
   const menu = planCard.getByRole('region',{name:'Change Economics elective (200 level or higher) options',exact:true}).first();
-  const option = menu.locator('[data-change-choice="move:fall-2029"]');
+  const option = menu.locator('[data-change-choice^="move:"]').first();
+  await expect(option).toBeVisible();
   const conditional = await option.getAttribute('data-change-status') === 'CONDITIONAL';
   await option.click();
   if (conditional) await menu.getByRole('button',{name:'Apply change',exact:true}).click();

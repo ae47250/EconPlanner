@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "policyVersion": "econ-planning-flexibility.16",
+  "policyVersion": "econ-planning-flexibility.17",
   "sources": [
     {
       "sourceId": "OWNER-CONFIRMATION-CP5-2026-08-09",
@@ -214,6 +214,24 @@
         "through": null
       },
       "supersedes": "Prior verified-count-before-yearly-target ranking, and the ECO 321 preference when it conflicts with Balanced or Explore the Major yearly-target fit"
+    },
+    {
+      "sourceId": "OWNER-MAY-LAST-2026-11-29",
+      "sourceType": "OWNER_CONFIRMATION",
+      "authority": "Project owner, explicit term-shape decision",
+      "authorityBoundary": "ECONOMICS_NONACADEMIC_PLANNING_STRATEGY_RANKING_ONLY",
+      "path": "policy/provenance/owner-may-last-2026-11-29.md",
+      "sha256": "14c61e5f35b4e7a3bfce33964690322d27b72e5c362e50e41b8359c0daf61e0a",
+      "confirmedOn": "2026-11-29",
+      "reviewer": "Project owner",
+      "anchors": [
+        "May-last"
+      ],
+      "effective": {
+        "from": "2026-11-29",
+        "through": null
+      },
+      "supersedes": "The 2026-08-10 Balanced term shapes of 1/1/1, 1/2/1 or 2/1/1, and 2/2/1 as first choices; those shapes stay as the next choice"
     }
   ]
 }

@@ -36,7 +36,8 @@ test("compiled planning-flexibility.7 is the runtime strategy source of truth", 
   const balanced = contract.strategies.find(strategy => strategy.id === "balanced");
   assert.equal(balanced.rankingPreferences.annualRemainderPlacement, "LATEST_YEARS");
   assert.equal(balanced.rankingPreferences.annualCapacityBasis, "ACTUAL_REMAINING_USABLE_CAPACITY_AFTER_FIXED_AND_RESERVED_OCCUPANCY");
-  assert.deepEqual(balanced.rankingPreferences.termShapePreferences.fourCourses, [[1, 2, 1], [2, 1, 1]]);
+  assert.deepEqual(balanced.rankingPreferences.termShapePreferences.fourCourses, [[[2, 2, 0]], [[1, 2, 1], [2, 1, 1]]]);
+  assert.equal(balanced.rankingPreferences.termShapePreferences.mayPlacement, "LAST_RESORT");
   assert.equal(balanced.rankingPreferences.termShapePreferences.springMayPreferredMaximum, 1);
   assert.equal(explore.publicLabel, "Explore the Major");
   assert.deepEqual(explore.eligibility.effectiveStandings, ["freshman", "sophomore"]);

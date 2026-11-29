@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "policyVersion": "econ-planning-flexibility.16",
+  "policyVersion": "econ-planning-flexibility.17",
   "status": "OWNER_APPROVED",
   "confirmation": {
     "date": "2026-11-23",
@@ -28,7 +28,8 @@
     "OWNER-PANEL-REVIEW-2026-11-22#OD7",
     "OWNER-PANEL-REVIEW-2026-11-22#OD8",
     "OWNER-PANEL-REVIEW-2026-11-22#OD3-clarification",
-    "OWNER-PLAN-RANKING-2026-11-23#Yearly-target-before-verified-count"
+    "OWNER-PLAN-RANKING-2026-11-23#Yearly-target-before-verified-count",
+    "OWNER-MAY-LAST-2026-11-29#May-last"
   ],
   "acceleratedSeniorStanding": {
     "ruleId": "ACCELERATED-PLAN-FINAL-YEAR-SENIOR-STANDING",
@@ -274,31 +275,77 @@
           "annualCapacityBasis": "ACTUAL_REMAINING_USABLE_CAPACITY_AFTER_FIXED_AND_RESERVED_OCCUPANCY",
           "termTarget": "CAPACITY_AWARE_LEGAL_SHAPES",
           "termShapePreferences": {
-            "twoCourses": "SPREAD_ACROSS_TWO_TERMS_WHEN_FEASIBLE",
+            "mayPlacement": "LAST_RESORT",
+            "twoCourses": [
+              [
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  1
+                ]
+              ]
+            ],
             "threeCourses": [
               [
-                1,
-                1,
-                1
+                [
+                  2,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  1,
+                  1
+                ]
               ]
             ],
             "fourCourses": [
               [
-                1,
-                2,
-                1
+                [
+                  2,
+                  2,
+                  0
+                ]
               ],
               [
-                2,
-                1,
-                1
+                [
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ]
               ]
             ],
             "fiveCourses": [
               [
-                2,
-                2,
-                1
+                [
+                  2,
+                  2,
+                  1
+                ]
               ]
             ],
             "springMayPreferredMaximum": 1

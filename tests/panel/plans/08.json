@@ -35,7 +35,15 @@
           "termId": "fall-2027",
           "term": "Fall",
           "academicYear": "2027/2028",
-          "courses": []
+          "courses": [
+            {
+              "course": "ECO elective",
+              "title": "Pick a course when the schedule comes out.",
+              "section": null,
+              "status": "Planned",
+              "requirementId": "eco-elective-4"
+            }
+          ]
         },
         {
           "termId": "winter-2028",
@@ -55,15 +63,7 @@
           "termId": "spring-2028",
           "term": "Spring/May",
           "academicYear": "2027/2028",
-          "courses": [
-            {
-              "course": "ECO elective",
-              "title": "Pick a course when the schedule comes out.",
-              "section": null,
-              "status": "Planned",
-              "requirementId": "eco-elective-4"
-            }
-          ]
+          "courses": []
         }
       ]
     },

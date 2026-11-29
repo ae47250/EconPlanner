@@ -101,7 +101,7 @@ test("pilot planning and move decisions stay the same and return encrypted hando
   assert.equal(rejected.errors.length, 2);
   assert.match(rejected.message, /^Move rejected:/);
   for (const error of rejected.errors) assert.ok(lastMoveResult.content[0].text.includes(`- ${error}`));
-  assert.equal((await move("ECO elective", "fall-2027", "spring-2030")).accepted, true);
+  assert.equal((await move("ECO elective", "spring-2028", "winter-2029")).accepted, true);
   const rejectedAgain = await move("MAT 217", "spring-2030");
   assert.equal(rejectedAgain.accepted, false);
   assert.ok(rejectedAgain.errors.length >= 1);

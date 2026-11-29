@@ -65,13 +65,10 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03): Before taking ECO 213 in Fall 2027, finish ECO 113 and MAT 113.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 13): Before taking ECO 213 in Fall 2027, finish ECO 113.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 10, 11): Before taking ECO 213 in Fall 2027, finish MAT 113.
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02): Before taking ECO 213 in Fall 2028, finish ECO 113 and MAT 113.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03): Before taking ECO 213 in Winter 2028, finish ECO 113 and MAT 113.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 19): Before taking ECO 214 in Fall 2027, finish ECO 114 and MAT 121.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03): Before taking ECO 214 in Fall 2028, finish ECO 114 and MAT 113.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 11): Before taking ECO 214 in Winter 2028, finish ECO 114 and MAT 113.
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 19): Before taking ECO 214 in Winter 2028, finish ECO 114 and MAT 121.
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02): Before taking ECO 214 in Winter 2029, finish ECO 114 and MAT 113.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 18): Before taking ECO 221 and ECO 321 in Winter 2027, finish ECO 113.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 05): Before taking ECO 222 in May 2027 and ECO 214 in Winter 2028, finish ECO 114.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 03, 17, 19): Before taking ECO 222 in May 2027, finish ECO 114.
@@ -96,8 +93,8 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 07, 08): CHECKLIST CELL: Ask your advisor and the Registrar to confirm senior standing.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 07, 08, 24, 27, 28, 30, 36, 39, 42, 44): CHECKLIST CELL: BUSN 323
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11, 13, 21): CHECKLIST CELL: BUSN 323 — Fall 2027
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 05, 19, 47, 48): CHECKLIST CELL: BUSN 323 — Fall 2028
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 46): CHECKLIST CELL: BUSN 323 — Fall 2029
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 05, 19, 46, 47, 48): CHECKLIST CELL: BUSN 323 — Fall 2028
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02): CHECKLIST CELL: BUSN 323 — Fall 2029
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 16, 17): CHECKLIST CELL: BUSN 323 — Winter 2028
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 03): CHECKLIST CELL: BUSN 323 — Winter 2029
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 47, 48, 49): CHECKLIST CELL: Completed
@@ -110,22 +107,20 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11): CHECKLIST CELL: ECO 114 — Fall 2027
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 17, 19): CHECKLIST CELL: ECO 114 — Winter 2027
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 27, 48): CHECKLIST CELL: ECO 161
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11, 16, 39): CHECKLIST CELL: ECO 161 — Winter 2027
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11, 16, 39, 42): CHECKLIST CELL: ECO 161 — Winter 2027
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): CHECKLIST CELL: ECO 213
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 05, 09, 10, 11, 13, 14, 15, 17, 46, 47, 48, 49): CHECKLIST CELL: ECO 213 — Fall 2027
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02): CHECKLIST CELL: ECO 213 — Fall 2028
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 19): CHECKLIST CELL: ECO 213 — Taking now
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 21): CHECKLIST CELL: ECO 213 — Winter 2028
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): CHECKLIST CELL: ECO 214
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 16, 18, 19, 21): CHECKLIST CELL: ECO 214 — Fall 2027
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 46): CHECKLIST CELL: ECO 214 — Fall 2028
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03): CHECKLIST CELL: ECO 214 — Fall 2028
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 17): CHECKLIST CELL: ECO 214 — Taking now
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 09, 10, 13, 14, 15, 28, 30, 32, 47, 49): CHECKLIST CELL: ECO 214 — Winter 2027
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 05, 11, 19, 46, 48, 49): CHECKLIST CELL: ECO 214 — Winter 2028
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02): CHECKLIST CELL: ECO 214 — Winter 2029
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 05, 11, 46, 48, 49): CHECKLIST CELL: ECO 214 — Winter 2028
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 22, 23, 36, 39, 42): CHECKLIST CELL: ECO 221
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32, 44): CHECKLIST CELL: ECO 221 — Winter 2027
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 47, 48): CHECKLIST CELL: ECO 222 — May 2027
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44, 47, 48): CHECKLIST CELL: ECO 222 — May 2027
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11): CHECKLIST CELL: ECO 224 — May 2027
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 07, 08, 22, 23, 24, 25, 26, 28, 30, 32, 36, 39, 42, 44): CHECKLIST CELL: ECO 234
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 22, 27, 49): CHECKLIST CELL: ECO 257
@@ -137,14 +132,14 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 05, 19, 47, 48, 49): CHECKLIST CELL: ECO 461 — Winter 2029
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 46): CHECKLIST CELL: ECO 461 — Winter 2030
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): CHECKLIST CELL: ECO 461 / Senior Seminar
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 09, 10, 12, 13, 14, 15, 16, 17, 18, 21): CHECKLIST CELL: Economics elective (200 level or higher) — Fall 2027
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 05, 19, 46, 47, 48, 49): CHECKLIST CELL: Economics elective (200 level or higher) — Fall 2028
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 47, 48, 49): CHECKLIST CELL: Economics elective (200 level or higher) — Fall 2027
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 19, 46, 47, 48, 49): CHECKLIST CELL: Economics elective (200 level or higher) — Fall 2028
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 46): CHECKLIST CELL: Economics elective (200 level or higher) — Fall 2029
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 46, 47, 48, 49): CHECKLIST CELL: Economics elective (200 level or higher) — May 2028
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 19, 46, 47, 48, 49): CHECKLIST CELL: Economics elective (200 level or higher) — May 2029
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 46): CHECKLIST CELL: Economics elective (200 level or higher) — May 2030
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 09, 10, 13, 15, 19, 21, 47, 49): CHECKLIST CELL: Economics elective (200 level or higher) — Winter 2028
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 46, 49): CHECKLIST CELL: Economics elective (200 level or higher) — Winter 2029
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 09, 10, 11, 13, 15, 16, 17, 21): CHECKLIST CELL: Economics elective (200 level or higher) — May 2028
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 03, 49): CHECKLIST CELL: Economics elective (200 level or higher) — May 2029
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 05, 09, 10, 12, 13, 14, 15, 18, 19, 21, 47, 49): CHECKLIST CELL: Economics elective (200 level or higher) — Winter 2028
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 19, 46, 47, 48, 49): CHECKLIST CELL: Economics elective (200 level or higher) — Winter 2029
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 46): CHECKLIST CELL: Economics elective (200 level or higher) — Winter 2030
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): CHECKLIST CELL: Economics elective 1
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): CHECKLIST CELL: Economics elective 2
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): CHECKLIST CELL: Economics elective 3
@@ -153,20 +148,19 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 49): CHECKLIST CELL: MAT 113
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03): CHECKLIST CELL: MAT 113 — Fall 2027
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 10, 11, 32, 48): CHECKLIST CELL: MAT 113 — Winter 2027
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02): CHECKLIST CELL: MAT 113 — Winter 2028
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 05, 07, 08, 09, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 30, 36, 39, 42, 44, 46, 47): CHECKLIST CELL: MAT 121
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 19): CHECKLIST CELL: MAT 121 — Taking now
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 07, 08, 09, 11, 12, 25, 26, 28, 30, 32, 39, 44): CHECKLIST CELL: MAT 217
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 42): CHECKLIST CELL: MAT 217 — Fall 2026
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 03, 05, 19, 21): CHECKLIST CELL: MAT 217 — Fall 2027
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 03, 05, 19, 21, 48): CHECKLIST CELL: MAT 217 — Fall 2027
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 46): CHECKLIST CELL: MAT 217 — May 2027
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 47, 48): CHECKLIST CELL: MAT 217 — May 2028
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 36): CHECKLIST CELL: MAT 217 — Taking now
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 05, 10, 13, 14, 15, 16, 17, 18, 19, 46, 47, 48): CHECKLIST CELL: MAT 217 — Winter 2027
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 47): CHECKLIST CELL: MAT 217 — Winter 2028
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): CHECKLIST CELL: Mathematics
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): CHECKLIST CELL: Planned
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 42): CHECKLIST CELL: Planned Check enrollment for MAT 217.
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11, 16, 39): CHECKLIST CELL: Planned Counts as your one 100-level elective.
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11, 16, 39, 42): CHECKLIST CELL: Planned Counts as your one 100-level elective.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 23, 24): CHECKLIST CELL: PSY 217
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): CHECKLIST CELL: Statistics
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 17, 18, 19, 36): CHECKLIST CELL: Taking now
@@ -193,8 +187,8 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11): ECO 114 — Principles of Macroeconomics Previously offered in Fall and Winter.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 17, 19): ECO 114 · Principles of Macroeconomics — Tue/Thu, 8:00–9:45 a.m.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 27, 48): ECO 160 does not count toward the major because only one 100-level Economics elective can count.
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11, 16, 39): ECO 161 — Foundations of Economics
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11, 16, 39): ECO 161 · Foundations of Economics — Tue/Thu, 12:20–2:05 p.m.
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11, 16, 39, 42): ECO 161 — Foundations of Economics
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11, 16, 39, 42): ECO 161 · Foundations of Economics — Tue/Thu, 12:20–2:05 p.m.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 19): ECO 213 — Intermediate Microeconomics
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 09, 10, 11, 13, 14, 15, 17, 21, 46, 47, 48, 49): ECO 213 — Intermediate Microeconomics Previously offered in Fall and Winter.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 09, 10, 13, 14, 15, 17, 28, 30, 32, 47, 49): ECO 214 — Intermediate Macroeconomics
@@ -202,7 +196,7 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 09, 10, 13, 14, 15, 28, 30, 32, 47, 49): ECO 214 · Intermediate Macroeconomics — Tue/Thu, 10:00–11:45 a.m.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32, 44): ECO 221 — Environmental Economics
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32): ECO 221 · Environmental Economics — Mon/Wed/Fri, 9:20–10:30 a.m.
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 47, 48): ECO 222 — Economics of the European Union
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44, 47, 48): ECO 222 — Economics of the European Union
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11): ECO 224 — Introduction to Sustainability
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 09, 10, 12, 15, 18, 22, 23, 32, 46, 47, 48, 49): ECO 321 — Money and Financial Markets
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 09, 10, 12, 15, 18, 22, 23, 32, 46, 47, 48, 49): ECO 321 · Money and Financial Markets — Tue/Thu, 12:20–2:05 p.m.
@@ -221,19 +215,19 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 05, 19, 47, 48, 49): Graduation target: May 2029
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 46): Graduation target: May 2030
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02): Graduation target: May 2030 (one year early: May 2029)
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 39, 44, 46, 47, 48, 49): GRID ROW: -
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 39, 42, 44, 46, 47, 48, 49): GRID ROW: -
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 11, 13, 16, 17, 19, 21, 46, 47, 48): GRID ROW: BUSN 323
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 18): GRID ROW: ECO 113
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 16): GRID ROW: ECO 113-J
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 03, 13): GRID ROW: ECO 113-K
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11): GRID ROW: ECO 114
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 17, 19): GRID ROW: ECO 114-J
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11, 16, 39): GRID ROW: ECO 161-J
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11, 16, 39, 42): GRID ROW: ECO 161-J
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 09, 10, 11, 13, 14, 15, 17, 19, 21, 46, 47, 48, 49): GRID ROW: ECO 213
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 11, 16, 17, 18, 19, 21, 46, 48, 49): GRID ROW: ECO 214
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 09, 10, 13, 14, 15, 28, 30, 32, 47, 49): GRID ROW: ECO 214-J
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32, 44): GRID ROW: ECO 221-J
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 47, 48): GRID ROW: ECO 222-S
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44, 47, 48): GRID ROW: ECO 222-S
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11): GRID ROW: ECO 224-S
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 09, 10, 12, 15, 18, 22, 23, 32, 46, 47, 48, 49): GRID ROW: ECO 321-J
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 46, 47, 48, 49): GRID ROW: ECO 461
@@ -250,8 +244,8 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 21): GRID ROW: Study abroad
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Hanover College · Economics
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Hanover Core
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24, 25, 26, 28, 30, 32, 36, 42, 44, 46, 47, 49): HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11, 16, 27, 39, 48): HS ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24, 25, 26, 28, 30, 32, 36, 44, 46, 47, 49): HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11, 16, 27, 39, 42, 48): HS ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 11, 13, 16, 17, 19, 21, 46, 47, 48): Its future offering is not confirmed.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 10, 11, 32, 48): MAT 113 — Essential Pre-Calculus
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 10, 11, 32, 48): MAT 113 · Essential Pre-Calculus — Tue/Thu, 2:15–4:00 p.m.
@@ -401,8 +395,8 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 05, 47, 48, 49): This plan covers Winter 2027 through May 2029.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 46): This plan covers Winter 2027 through May 2030.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11, 13, 21): This plan places BUSN 323 in Fall 2027.
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 05, 19, 47, 48): This plan places BUSN 323 in Fall 2028.
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 46): This plan places BUSN 323 in Fall 2029.
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 05, 19, 46, 47, 48): This plan places BUSN 323 in Fall 2028.
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02): This plan places BUSN 323 in Fall 2029.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 16, 17): This plan places BUSN 323 in Winter 2028.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 03): This plan places BUSN 323 in Winter 2029.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44): This plan uses the current Economics major requirements.
@@ -416,6 +410,7 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02): We don’t know if there are open seats in ECO 114 and MAT 217.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 17): We don’t know if there are open seats in ECO 114, ECO 221, MAT 217, and ECO 222.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 05, 19): We don’t know if there are open seats in ECO 114, MAT 217, and ECO 222.
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 42): We don’t know if there are open seats in ECO 161 and ECO 461.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11): We don’t know if there are open seats in ECO 161, ECO 221, MAT 113, and ECO 224.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 39): We don’t know if there are open seats in ECO 161, ECO 461, and ECO 222.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 47): We don’t know if there are open seats in ECO 214 and ECO 222.
@@ -435,7 +430,7 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 22, 23): We don’t know if there are open seats in ECO 321, ECO 461, and ECO 222.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 48): We don’t know if there are open seats in ECO 321, MAT 113, and MAT 217.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 49): We don’t know if there are open seats in ECO 321.
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 36, 42): We don’t know if there are open seats in ECO 461 and ECO 222.
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 36): We don’t know if there are open seats in ECO 461 and ECO 222.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 48): We don’t know if there are open seats in MAT 113 and ECO 222.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 46): We don’t know if there are open seats in MAT 217.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): What to check for this plan
@@ -448,7 +443,7 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05, 10, 13, 14, 15, 16, 17, 18, 19, 46, 47, 48): — Section J: Mon/Wed/Fri, 9:20–10:30 a.m.; Section K: Mon/Wed/Fri, 10:40–11:50 a.m.; Section L: Tue/Thu, 10:00–11:45 a.m.; Section M: Tue/Thu, 12:20–2:05 p.m.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 13, 16): — Section J: Tue/Thu, 10:00–11:45 a.m.; Section K: Mon/Wed/Fri, 8:00–9:10 a.m.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 09, 10, 13, 14, 15, 28, 30, 32, 47, 49): — Tue/Thu, 10:00–11:45 a.m.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 09, 10, 11, 12, 15, 16, 18, 22, 23, 32, 39, 46, 47, 48, 49): — Tue/Thu, 12:20–2:05 p.m.
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 09, 10, 11, 12, 15, 16, 18, 22, 23, 32, 39, 42, 46, 47, 48, 49): — Tue/Thu, 12:20–2:05 p.m.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 10, 11, 32, 48): — Tue/Thu, 2:15–4:00 p.m.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 17, 19): — Tue/Thu, 8:00–9:45 a.m.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05, 46, 47): ?
@@ -467,13 +462,10 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03): Before taking ECO 213 in Fall 2027, finish ECO 113 and MAT 113.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 13): Before taking ECO 213 in Fall 2027, finish ECO 113.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 10, 11): Before taking ECO 213 in Fall 2027, finish MAT 113.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02): Before taking ECO 213 in Fall 2028, finish ECO 113 and MAT 113.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03): Before taking ECO 213 in Winter 2028, finish ECO 113 and MAT 113.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 19): Before taking ECO 214 in Fall 2027, finish ECO 114 and MAT 121.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03): Before taking ECO 214 in Fall 2028, finish ECO 114 and MAT 113.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 11): Before taking ECO 214 in Winter 2028, finish ECO 114 and MAT 113.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 19): Before taking ECO 214 in Winter 2028, finish ECO 114 and MAT 121.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02): Before taking ECO 214 in Winter 2029, finish ECO 114 and MAT 113.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 18): Before taking ECO 221 and ECO 321 in Winter 2027, finish ECO 113.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05): Before taking ECO 222 in May 2027 and ECO 214 in Winter 2028, finish ECO 114.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 03, 17, 19): Before taking ECO 222 in May 2027, finish ECO 114.
@@ -514,14 +506,12 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 46): CHECKLIST ROW: ECO 114 ECO 114 ?
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 09, 10, 12, 13, 14, 15, 16, 18, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 47, 48, 49): CHECKLIST ROW: ECO 114 ECO 114 ✓ Completed
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 05, 09, 10, 11, 13, 14, 15, 17, 46, 47, 48, 49): CHECKLIST ROW: ECO 213 ECO 213 — Fall 2027 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02): CHECKLIST ROW: ECO 213 ECO 213 — Fall 2028 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 21): CHECKLIST ROW: ECO 213 ECO 213 — Winter 2028 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 12, 22, 23, 24, 25, 26, 27, 28, 30, 36, 39, 42, 44): CHECKLIST ROW: ECO 213 ECO 213 ✓ Completed
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 16, 18, 19, 21): CHECKLIST ROW: ECO 214 ECO 214 — Fall 2027 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 46): CHECKLIST ROW: ECO 214 ECO 214 — Fall 2028 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03): CHECKLIST ROW: ECO 214 ECO 214 — Fall 2028 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 09, 13, 14, 15, 28, 30, 47, 49): CHECKLIST ROW: ECO 214 ECO 214 — Winter 2027 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 05, 11, 19, 46, 48, 49): CHECKLIST ROW: ECO 214 ECO 214 — Winter 2028 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02): CHECKLIST ROW: ECO 214 ECO 214 — Winter 2029 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 05, 11, 46, 48, 49): CHECKLIST ROW: ECO 214 ECO 214 — Winter 2028 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 12, 22, 23, 24, 25, 26, 27, 36, 39, 42, 44): CHECKLIST ROW: ECO 214 ECO 214 ✓ Completed
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 22, 23, 24, 25, 26, 27, 36, 39, 42, 44): CHECKLIST ROW: ECO 461 / Senior Seminar ECO 461 — Winter 2027 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08): CHECKLIST ROW: ECO 461 / Senior Seminar ECO 461 — Winter 2027 ○ Planned Ask your advisor and the Registrar to confirm senior standing.
@@ -535,19 +525,15 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 22, 23, 36, 39, 42): CHECKLIST ROW: Economics elective 1 ECO 221 ✓ Completed
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 03, 05, 09, 10, 13, 15, 19, 21, 47): CHECKLIST ROW: Economics elective 1 ECO 222 — May 2027 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 24, 25, 26, 28, 30, 32, 44): CHECKLIST ROW: Economics elective 1 ECO 234 ✓ Completed
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03): CHECKLIST ROW: Economics elective 1 Economics elective (200 level or higher) — Fall 2027 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 46): CHECKLIST ROW: Economics elective 1 Economics elective (200 level or higher) — Fall 2028 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 46, 49): CHECKLIST ROW: Economics elective 1 Economics elective (200 level or higher) — May 2028 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 47, 49): CHECKLIST ROW: Economics elective 1 Economics elective (200 level or higher) — Winter 2028 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 47, 49): CHECKLIST ROW: Economics elective 1 Economics elective (200 level or higher) — Fall 2027 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 46): CHECKLIST ROW: Economics elective 1 Economics elective (200 level or higher) — Fall 2028 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 11): CHECKLIST ROW: Economics elective 2 ECO 221 — Winter 2027 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 12, 14, 16, 17, 18, 48): CHECKLIST ROW: Economics elective 2 ECO 222 — May 2027 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 22, 23, 36, 39, 42): CHECKLIST ROW: Economics elective 2 ECO 234 ✓ Completed
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 24, 25, 26, 27, 28, 30, 32, 44): CHECKLIST ROW: Economics elective 2 ECO 333 ✓ Completed
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 09, 10, 13, 15, 21): CHECKLIST ROW: Economics elective 2 Economics elective (200 level or higher) — Fall 2027 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 49): CHECKLIST ROW: Economics elective 2 Economics elective (200 level or higher) — Fall 2028 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 05, 19, 47, 48, 49): CHECKLIST ROW: Economics elective 2 Economics elective (200 level or higher) — May 2028 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02): CHECKLIST ROW: Economics elective 2 Economics elective (200 level or higher) — May 2029 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 19, 47): CHECKLIST ROW: Economics elective 2 Economics elective (200 level or higher) — Winter 2028 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05, 09, 10, 13, 15, 19, 21, 47, 48): CHECKLIST ROW: Economics elective 2 Economics elective (200 level or higher) — Fall 2027 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 49): CHECKLIST ROW: Economics elective 2 Economics elective (200 level or higher) — Fall 2028 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 05, 19, 47, 49): CHECKLIST ROW: Economics elective 2 Economics elective (200 level or higher) — Winter 2028 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 46): CHECKLIST ROW: Economics elective 2 Economics elective (200 level or higher) — Winter 2029 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 39): CHECKLIST ROW: Economics elective 3 ECO 161 — Winter 2027 ○ Planned Counts as your one 100-level elective.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 24, 25, 26, 27, 28, 30, 32, 44): CHECKLIST ROW: Economics elective 3 ECO 221 — Winter 2027 ○ Planned
@@ -557,17 +543,21 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 12, 14, 16, 17, 18): CHECKLIST ROW: Economics elective 3 Economics elective (200 level or higher) — Fall 2027 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 05, 19, 47, 48, 49): CHECKLIST ROW: Economics elective 3 Economics elective (200 level or higher) — Fall 2028 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 46): CHECKLIST ROW: Economics elective 3 Economics elective (200 level or higher) — Fall 2029 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 19): CHECKLIST ROW: Economics elective 3 Economics elective (200 level or higher) — May 2028 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 46): CHECKLIST ROW: Economics elective 3 Economics elective (200 level or higher) — May 2029 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 09, 10, 13, 15, 21): CHECKLIST ROW: Economics elective 3 Economics elective (200 level or higher) — Winter 2028 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 49): CHECKLIST ROW: Economics elective 3 Economics elective (200 level or higher) — Winter 2029 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44): CHECKLIST ROW: Economics elective 4 ECO 222 — May 2027 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21): CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — May 2028 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 05, 19, 47, 48, 49): CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — May 2029 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 46): CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — May 2030 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 09, 10, 13, 15, 19, 21): CHECKLIST ROW: Economics elective 3 Economics elective (200 level or higher) — Winter 2028 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 49): CHECKLIST ROW: Economics elective 3 Economics elective (200 level or higher) — Winter 2029 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 42): CHECKLIST ROW: Economics elective 4 ECO 161 — Winter 2027 ○ Planned Counts as your one 100-level elective.
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44): CHECKLIST ROW: Economics elective 4 ECO 222 — May 2027 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 08): CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — Fall 2027 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 19): CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — Fall 2028 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02): CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — Fall 2029 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 09, 10, 11, 13, 15, 16, 17, 21): CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — May 2028 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 03, 49): CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — May 2029 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 12, 14, 18): CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — Winter 2028 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 05, 19, 47, 48, 49): CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — Winter 2029 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 46): CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — Winter 2030 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 11, 13, 21): CHECKLIST ROW: Finance BUSN 323 — Fall 2027 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 05, 19, 47, 48): CHECKLIST ROW: Finance BUSN 323 — Fall 2028 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 46): CHECKLIST ROW: Finance BUSN 323 — Fall 2029 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 05, 19, 46, 47, 48): CHECKLIST ROW: Finance BUSN 323 — Fall 2028 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02): CHECKLIST ROW: Finance BUSN 323 — Fall 2029 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 16, 17): CHECKLIST ROW: Finance BUSN 323 — Winter 2028 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 03): CHECKLIST ROW: Finance BUSN 323 — Winter 2029 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 24, 27, 28, 30, 36, 39, 42, 44): CHECKLIST ROW: Finance BUSN 323 ✓ Completed
@@ -575,18 +565,17 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 14, 25, 26): CHECKLIST ROW: Finance ECO 321 ✓ Completed
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03): CHECKLIST ROW: Mathematics MAT 113 — Fall 2027 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 11, 48): CHECKLIST ROW: Mathematics MAT 113 — Winter 2027 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02): CHECKLIST ROW: Mathematics MAT 113 — Winter 2028 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 49): CHECKLIST ROW: Mathematics MAT 113 ✓ Completed
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 19): CHECKLIST ROW: Mathematics MAT 121 — Taking now ◐ In progress
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05, 46, 47): CHECKLIST ROW: Mathematics MAT 121 ?
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 09, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 30, 36, 39, 42, 44): CHECKLIST ROW: Mathematics MAT 121 ✓ Completed
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 22, 27, 49): CHECKLIST ROW: Statistics ECO 257 ✓ Completed
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 42): CHECKLIST ROW: Statistics MAT 217 — Fall 2026 ○ Planned Check enrollment for MAT 217.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 03, 05, 19, 21): CHECKLIST ROW: Statistics MAT 217 — Fall 2027 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 03, 05, 19, 21, 48): CHECKLIST ROW: Statistics MAT 217 — Fall 2027 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 46): CHECKLIST ROW: Statistics MAT 217 — May 2027 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 47, 48): CHECKLIST ROW: Statistics MAT 217 — May 2028 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 36): CHECKLIST ROW: Statistics MAT 217 — Taking now ◐ In progress
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05, 10, 13, 14, 15, 16, 17, 18, 19, 46, 47, 48): CHECKLIST ROW: Statistics MAT 217 — Winter 2027 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 47): CHECKLIST ROW: Statistics MAT 217 — Winter 2028 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 09, 11, 12, 25, 26, 28, 30, 32, 39, 44): CHECKLIST ROW: Statistics MAT 217 ✓ Completed
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 23, 24): CHECKLIST ROW: Statistics PSY 217 ✓ Completed
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50): Class standing
@@ -628,7 +617,7 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 17, 19): ECO 114 · Principles of Macroeconomics
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 11): ECO 114: Previously offered in Fall and Winter.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 27, 48): ECO 160 does not count toward the major because only one 100-level Economics elective can count.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 11, 16, 39): ECO 161 · Foundations of Economics
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 11, 16, 39, 42): ECO 161 · Foundations of Economics
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 19): ECO 213 · MAT 121
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 09, 10, 11, 13, 14, 15, 17, 21, 46, 47, 48, 49): ECO 213: Previously offered in Fall and Winter.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 17): ECO 214
@@ -663,14 +652,14 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 03, 13): GRID ROW: ECO 113-K ▾ | Principles of Microeconomics
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 11): GRID ROW: ECO 114 ▾ | Principles of Macroeconomics
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 17, 19): GRID ROW: ECO 114-J ▾ | Principles of Macroeconomics
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 11, 16, 39): GRID ROW: ECO 161-J ▾ | Foundations of Economics
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 11, 16, 39, 42): GRID ROW: ECO 161-J ▾ | Foundations of Economics
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 19): GRID ROW: ECO 213 | Intermediate Microeconomics
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 09, 10, 11, 13, 14, 15, 17, 21, 46, 47, 48, 49): GRID ROW: ECO 213 ▾ | Intermediate Microeconomics
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 17): GRID ROW: ECO 214 | Intermediate Macroeconomics
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 11, 16, 18, 19, 21, 46, 48, 49): GRID ROW: ECO 214 ▾ | Intermediate Macroeconomics
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 09, 10, 13, 14, 15, 28, 30, 32, 47, 49): GRID ROW: ECO 214-J ▾ | Intermediate Macroeconomics
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32, 44): GRID ROW: ECO 221-J ▾ | Environmental Economics
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 47, 48): GRID ROW: ECO 222-S ▾ | Economics of the European Union
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44, 47, 48): GRID ROW: ECO 222-S ▾ | Economics of the European Union
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 11): GRID ROW: ECO 224-S ▾ | Introduction to Sustainability
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 09, 10, 12, 15, 18, 22, 23, 32, 46, 47, 48, 49): GRID ROW: ECO 321-J ▾ | Money and Financial Markets
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 46, 47, 48, 49): GRID ROW: ECO 461 | Senior Seminar: Econometrics
@@ -685,11 +674,11 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05, 10, 13, 15, 16, 19, 46, 47, 48): GRID ROW: MAT 217-J ▾ | Applied Statistics
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 14, 17, 18): GRID ROW: MAT 217-K ▾ | Applied Statistics
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 46): GRID ROW: MAT 217-S ▾ | Applied Statistics
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 08, 46, 47, 48, 49): GRID ROW: No Economics course this term
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 08, 12, 14, 18, 19, 42, 46, 47, 48, 49): GRID ROW: No Economics course this term
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 21): GRID ROW: Study abroad
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 08, 19, 46, 47, 48, 49): Highlight differences
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24, 25, 26, 28, 30, 32, 36, 42, 44, 46, 47, 49): HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 11, 16, 27, 39, 48): HS ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24, 25, 26, 28, 30, 32, 36, 44, 46, 47, 49): HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 11, 16, 27, 39, 42, 48): HS ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 11, 13, 16, 17, 19, 21, 46, 47, 48): Its future offering is not confirmed.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 50): Junior
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07): Junior (custom graduation year)
@@ -742,7 +731,7 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45): Senior
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05, 19, 47, 48, 49): Sophomore
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 06): Sophomore (custom graduation year)
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 42, 46, 47, 48, 49): Spreads the required classes you still need across the years before you graduate.
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 46, 47, 48, 49): Spreads the required classes you still need across the years before you graduate.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 08): Standard plan
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 35, 43): Statistics (ECO 257 or MAT 217 or PSY 217) must be done first.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Statistics choices: ECO 257, MAT 217 or PSY 217.
@@ -785,8 +774,8 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08): This plan assumes you will have senior standing in 2026–2027.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03): This plan assumes you will have senior standing in 2028–2029.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 11, 13, 21): This plan places BUSN 323 in Fall 2027.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 05, 19, 47, 48): This plan places BUSN 323 in Fall 2028.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 46): This plan places BUSN 323 in Fall 2029.
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 05, 19, 46, 47, 48): This plan places BUSN 323 in Fall 2028.
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02): This plan places BUSN 323 in Fall 2029.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 16, 17): This plan places BUSN 323 in Winter 2028.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 03): This plan places BUSN 323 in Winter 2029.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44): This plan uses the current Economics major requirements.
@@ -803,6 +792,7 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02): We don’t know if there are open seats in ECO 114 and MAT 217.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 17): We don’t know if there are open seats in ECO 114, ECO 221, MAT 217, and ECO 222.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05, 19): We don’t know if there are open seats in ECO 114, MAT 217, and ECO 222.
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 42): We don’t know if there are open seats in ECO 161 and ECO 461.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 11): We don’t know if there are open seats in ECO 161, ECO 221, MAT 113, and ECO 224.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 39): We don’t know if there are open seats in ECO 161, ECO 461, and ECO 222.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 47): We don’t know if there are open seats in ECO 214 and ECO 222.
@@ -822,7 +812,7 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 22, 23): We don’t know if there are open seats in ECO 321, ECO 461, and ECO 222.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 48): We don’t know if there are open seats in ECO 321, MAT 113, and MAT 217.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 49): We don’t know if there are open seats in ECO 321.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 36, 42): We don’t know if there are open seats in ECO 461 and ECO 222.
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 36): We don’t know if there are open seats in ECO 461 and ECO 222.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 48): We don’t know if there are open seats in MAT 113 and ECO 222.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 46): We don’t know if there are open seats in MAT 217.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 12, 20, 29, 41, 50): What still needs attention
