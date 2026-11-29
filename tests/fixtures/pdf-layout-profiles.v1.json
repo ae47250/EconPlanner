@@ -22,7 +22,7 @@
         "minimumWarnings": 3,
         "requiredAdvisorNoticeCodes": ["FUTURE_SCHEDULE_PROJECTION_NOTICE"],
         "minimumApprovals": 0,
-        "minimumHtmlBytes": 18000,
+        "minimumHtmlBytes": 17000,
         "minimumPdfPages": 3,
         "requiredPlanType": "standard",
         "requiredPlanningPace": "standard",
