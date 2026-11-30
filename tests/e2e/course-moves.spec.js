@@ -1171,6 +1171,18 @@ test('concurrent move explains permission and details in plain language', async 
   await expect(menu.locator('.course-choice-details')).toHaveCount(0);
 });
 
+// Owner decision 2026-11-30: a course that cannot be added because it meets at the same time as a course in the term says so.
+test('Add Econ course names the course that ECO 161 meets at the same time as in Winter 2027', async ({ page }) => {
+  await page.setViewportSize({ width: 1800, height: 1400 });
+  await openPlan(page, 'sophomore', { completed: ['ECO 113', 'ECO 114'], date: '2026-10-17' });
+  const balanced = page.locator('[data-plan-id="balanced"]');
+  await balanced.getByRole('button', {name:'Add Econ course: Balanced',exact:true}).click();
+  const picker = balanced.getByRole('region', {name:'Add Econ course options: Balanced',exact:true});
+  await picker.getByRole('button', {name:'Winter 2027',exact:true}).click();
+  await expect(picker).toContainText('ECO 161 meets at the same time as ECO 321 in Winter 2027.');
+  await expect(picker).not.toContainText('No ECO 161 section fits');
+});
+
 test('one Add button per plan selects a term and an eligible Extra course, and regeneration preserves peers', async ({ page }) => {
   await page.setViewportSize({ width: 1800, height: 1400 });
   await openPlan(page, 'sophomore', { completed: ['ECO 113', 'ECO 114'], date: '2026-10-17' });

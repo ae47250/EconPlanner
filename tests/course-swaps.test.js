@@ -217,3 +217,25 @@ test("term labels in the Move menu read Season Year", () => {
   assert.equal(termWithYear(""), "");
   assert.equal(termWithYear(null), "");
 });
+
+// Owner decision 2026-11-30: when a course cannot be added because its only sections meet at the same time as a course
+// already in the term, the Add Econ course picker names that course instead of saying only "No section fits".
+test("Add Econ course: ECO 161 in Winter 2027 says it meets at the same time as ECO 321", async () => {
+  const economics = await plansFor(sophomore("2025-2026"));
+  const plan = economics.economicsPlans.find(item => item.id === "balanced");
+  const winter = plan.terms.find(item => item.slotId === "winter-2027");
+  assert.ok(winter.courses.some(course => course.course === "ECO 321"), "the plan has ECO 321 in Winter 2027");
+  const option = winter.extraCourseOptions.find(item => item.course === "ECO 161");
+  assert.equal(option.status, "BLOCKED");
+  assert.deepEqual(option.conflictingCourses, ["ECO 321"]);
+  assert.equal(studentFriendlyUnavailableReason({ ...option, movingCourse: "ECO 161" }, messages),
+    "ECO 161 meets at the same time as ECO 321 in Winter 2027.");
+});
+
+test("a blocked section with no clash named keeps the plain sentence; two clashes are joined with and", () => {
+  assert.equal(studentFriendlyUnavailableReason({ message: "ECO 224 has no verified, conflict-free section in Winter 2027." }, messages),
+    "No ECO 224 section fits in Winter 2027.");
+  assert.equal(studentFriendlyUnavailableReason({ status: "BLOCKED", reasonCodes: ["NO_VERIFIED_CONFLICT_FREE_SECTION"], reasonTerm: "Winter 2027",
+    message: "ECO 224 has no verified, conflict-free section in Winter 2027.", conflictingCourses: ["ECO 321", "MAT 217"] }, messages),
+    "ECO 224 meets at the same time as ECO 321 and MAT 217 in Winter 2027.");
+});

@@ -141,6 +141,7 @@
     "move.notOfferedInMay": "{course} isn’t offered in May.",
     "move.statisticsFirst": "{course} needs a statistics course first.",
     "move.noSectionFits": "No {course} section fits in {term}.",
+    "move.sectionClash": "{course} meets at the same time as {clashing} in {term}.",
     "move.notOfferedInTerm": "{course} isn’t offered in {term}.",
     "move.mayFull": "May allows one course. Move the other one out first.",
     "move.termFull": "Term full. Move a course out first.",
