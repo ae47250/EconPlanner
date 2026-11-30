@@ -246,6 +246,8 @@ test("Move menu and drag message: a clash gets its next step; other blocked reas
     message: "ECO 161 has no verified, conflict-free section in Winter 2027.", conflictingCourses: ["ECO 321"] };
   assert.equal(studentFriendlyBlockedMessage(clash, messages),
     "ECO 161 meets at the same time as ECO 321 in Winter 2027. Move ECO 321 to another term first, or choose a different term.");
+  assert.equal(studentFriendlyBlockedMessage(clash, messages, { anotherTermExists: false }),
+    "ECO 161 meets at the same time as ECO 321 in Winter 2027. Move ECO 321 to another term first.");
   const plain = { message: "ECO 224 has no verified, conflict-free section in Winter 2027." };
   assert.equal(studentFriendlyBlockedMessage(plain, messages), studentFriendlyUnavailableReason(plain, messages));
 });

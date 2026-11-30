@@ -179,7 +179,7 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
           {item.status === "CONDITIONAL" && !isUnpublishedScheduleCondition(item) && <small>{studentFriendlyMoveCondition(item, course.course, menu.policyMessages)}</small>}
         </button>)}
         {group.items.some(isUnpublishedScheduleCondition) && <small className="change-confirm-warning">{studentFriendlyMoveCondition(group.items.find(isUnpublishedScheduleCondition), course.course, menu.policyMessages)}</small>}
-      </section>) : <p>{all.length ? studentFriendlyBlockedMessage({ ...all[0], movingCourse: movingCourseFor(all[0]) }, menu.policyMessages) : "No other move is available right now."}</p>)}
+      </section>) : <p>{all.length ? studentFriendlyBlockedMessage({ ...all[0], movingCourse: movingCourseFor(all[0]) }, menu.policyMessages, { anotherTermExists: false }) : "No other move is available right now."}</p>)}
       {selected && <>
         <strong className="change-confirm-title">{selected.edit.type === "move" ? `Move ${compactPlanCourse(course)}` : `Replace with ${selected.edit.replacementCourse === "ECO elective" ? "a 200+ elective" : selected.edit.replacementCourse}`}</strong>
         <span className="change-confirm-term">{termWithYear(selected.label)}</span>

@@ -3,7 +3,7 @@
   "catalogApplicability": [
     "2025-2026"
   ],
-  "contentHash": "sha256:8d83832d64eef6d049c21e7c13604e0fe47e1f2b4784fba22b65e6fb4546bc68",
+  "contentHash": "sha256:3728fdb5745503396ec68efd31bfba50abadb835aefe73876ac1ab064f85ff6a",
   "indexes": {
     "byCourse": {
       "BUSN 323": [
@@ -7106,6 +7106,7 @@
     "move.sameTermPrerequisiteApproval": "{prerequisite} comes before {course}. Taking both in {term} needs the {course} instructor’s approval. Choose this only if no other term works.",
     "move.sameTermPrerequisiteOtherApproval": "{prerequisite} comes before {course}. Taking both in {term} needs {authority} approval.",
     "move.sectionClash": "{course} meets at the same time as {clashing} in {term}.",
+    "move.sectionClashMoveOnly": "Move {clashing} to another term first.",
     "move.sectionClashNextStep": "Move {clashing} to another term first, or choose a different term.",
     "move.seniorWinterOnly": "{course} must be in the Winter term of your senior year.",
     "move.statisticsFirst": "{course} needs a statistics course first.",

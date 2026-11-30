@@ -143,6 +143,7 @@
     "move.statisticsFirst": "{course} needs a statistics course first.",
     "move.noSectionFits": "No {course} section fits in {term}.",
     "move.sectionClash": "{course} meets at the same time as {clashing} in {term}.",
+    "move.sectionClashMoveOnly": "Move {clashing} to another term first.",
     "move.sectionClashNextStep": "Move {clashing} to another term first, or choose a different term.",
     "move.notOfferedInTerm": "{course} isn’t offered in {term}.",
     "move.mayFull": "May allows one course. Move the other one out first.",
