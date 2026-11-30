@@ -246,7 +246,6 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Hanover Core
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24, 25, 26, 28, 30, 32, 36, 44, 46, 47, 49): HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11, 16, 27, 39, 42, 48): HS ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 11, 13, 16, 17, 19, 21, 46, 47, 48): Its future offering is not confirmed.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 10, 11, 32, 48): MAT 113 — Essential Pre-Calculus
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 10, 11, 32, 48): MAT 113 · Essential Pre-Calculus — Tue/Thu, 2:15–4:00 p.m.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 19): MAT 121 — Calculus I
@@ -394,11 +393,6 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 08, 09, 10, 11, 12, 13, 14, 15, 16, 21): This plan covers Winter 2027 through May 2028.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 05, 47, 48, 49): This plan covers Winter 2027 through May 2029.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 46): This plan covers Winter 2027 through May 2030.
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11, 13, 21): This plan places BUSN 323 in Fall 2027.
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 05, 19, 46, 47, 48): This plan places BUSN 323 in Fall 2028.
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02): This plan places BUSN 323 in Fall 2029.
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 16, 17): This plan places BUSN 323 in Winter 2028.
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 03): This plan places BUSN 323 in Winter 2029.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44): This plan uses the current Economics major requirements.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 08): Timeline: One year early
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 03): We don’t know if there are open seats in ECO 113, ECO 114, and ECO 222.
@@ -679,7 +673,6 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 08, 19, 46, 47, 48, 49): Highlight differences
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24, 25, 26, 28, 30, 32, 36, 44, 46, 47, 49): HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 11, 16, 27, 39, 42, 48): HS ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 11, 13, 16, 17, 19, 21, 46, 47, 48): Its future offering is not confirmed.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 50): Junior
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07): Junior (custom graduation year)
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 08): Junior (graduating one year early)
@@ -773,11 +766,6 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 08): This plan
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08): This plan assumes you will have senior standing in 2026–2027.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03): This plan assumes you will have senior standing in 2028–2029.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 11, 13, 21): This plan places BUSN 323 in Fall 2027.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 05, 19, 46, 47, 48): This plan places BUSN 323 in Fall 2028.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02): This plan places BUSN 323 in Fall 2029.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 16, 17): This plan places BUSN 323 in Winter 2028.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 03): This plan places BUSN 323 in Winter 2029.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44): This plan uses the current Economics major requirements.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 35, 43): To finish by May 2027, you must take it in Winter 2027.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 47): Transfer credit
