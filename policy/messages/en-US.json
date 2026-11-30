@@ -118,7 +118,7 @@
     "planStatus.checkNotes": "Before you register, check the notes below.",
     "planStatus.petition": "Your catalog needs a petition for this plan. See the notes below for paperwork to file.",
     "history.intermediateOrder": "ECO 213 and ECO 214 switch between Fall and Winter from year to year.",
-    "plan.futureYears": "Terms without a published schedule are planned from past years, with no more than one Economics elective per term. Pick courses when the schedule is published.",
+    "plan.futureYears": "Courses in terms without published schedules are tentative. Pick courses when the schedule is published.",
     "planStatus.paperwork": "The notes also list paperwork to file.",
     "history.plannedNotMarked": "Your plan has {prerequisite} in {term}. If you already took it, mark it Completed.",
     "history.plannedNotMarkedChoice": "Your plan has {prerequisite} in {term}. If you already took {choices}, mark it Completed.",

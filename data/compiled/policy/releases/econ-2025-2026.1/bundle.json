@@ -3,7 +3,7 @@
   "catalogApplicability": [
     "2025-2026"
   ],
-  "contentHash": "sha256:dab75f033989f0d729a21062513349f198f7818ac659597d50735db6414f2d8d",
+  "contentHash": "sha256:52dbafaf7f083025512943525acb13fd898dd3214908dccf7b2278e583b82664",
   "indexes": {
     "byCourse": {
       "BUSN 323": [
@@ -7131,7 +7131,7 @@
     "permission.move": "This destination needs the approval shown.",
     "permission.report": "This placement depends on matching approval.",
     "permission.student": "This course arrangement needs approval.",
-    "plan.futureYears": "Terms without a published schedule are planned from past years, with no more than one Economics elective per term. Pick courses when the schedule is published.",
+    "plan.futureYears": "Courses in terms without published schedules are tentative. Pick courses when the schedule is published.",
     "planStatus.checkNotes": "Before you register, check the notes below.",
     "planStatus.confirm": "Before you register, confirm {items} in the notes below.",
     "planStatus.confirmApproval": "the approval",

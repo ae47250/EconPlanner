@@ -4313,29 +4313,6 @@
     },
     {
       "section": "PDF",
-      "sentence": "Its future offering is not confirmed.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "11",
-        "13",
-        "16",
-        "17",
-        "19",
-        "21",
-        "46",
-        "47",
-        "48"
-      ]
-    },
-    {
-      "section": "PDF",
       "sentence": "MAT 113 — Essential Pre-Calculus",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -6674,71 +6651,6 @@
         "01",
         "02",
         "46"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "This plan places BUSN 323 in Fall 2027.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "11",
-        "13",
-        "21"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "This plan places BUSN 323 in Fall 2028.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "02",
-        "03",
-        "05",
-        "19",
-        "46",
-        "47",
-        "48"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "This plan places BUSN 323 in Fall 2029.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "This plan places BUSN 323 in Winter 2028.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "16",
-        "17"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "This plan places BUSN 323 in Winter 2029.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "03"
       ]
     },
     {
@@ -11743,29 +11655,6 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "Its future offering is not confirmed.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "11",
-        "13",
-        "16",
-        "17",
-        "19",
-        "21",
-        "46",
-        "47",
-        "48"
-      ]
-    },
-    {
-      "section": "SCREEN",
       "sentence": "Junior",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -13825,71 +13714,6 @@
       },
       "studentIds": [
         "02",
-        "03"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "This plan places BUSN 323 in Fall 2027.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "11",
-        "13",
-        "21"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "This plan places BUSN 323 in Fall 2028.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "02",
-        "03",
-        "05",
-        "19",
-        "46",
-        "47",
-        "48"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "This plan places BUSN 323 in Fall 2029.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "This plan places BUSN 323 in Winter 2028.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "16",
-        "17"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "This plan places BUSN 323 in Winter 2029.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
         "03"
       ]
     },

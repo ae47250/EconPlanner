@@ -26,13 +26,14 @@ const economics = data => data.programs.find(item => item.economicsPlans);
 const generic = id => ({ course: "ECO elective", requirementId: `eco-elective-${id}`, minimumLevel: 200,
   source: "projected-offering", publicationStatus: "PLANNING_PROJECTION", units: 1, meeting: null, availability: null });
 
-test("a projected ECO 257 placement tells the student its offering is unconfirmed", () => {
+const futureSentence = "Courses in terms without published schedules are tentative. Pick courses when the schedule is published.";
+
+test("a projected ECO 257 placement adds no note of its own; the future-years sentence covers it", () => {
   const plan = { terms: [{ term: "Fall 2028", publicationStatus: "PLANNING_PROJECTION",
     courses: [{ course: "ECO 257", requirementId: "statistics", source: "projected-offering" }] }] };
   const notes = buildEconomicsPlanNotes({ plan, student: sample, mapping: { requirements: [], assignments: [] },
     policyBundle: bundle, courseCatalog: economicsCourses });
-  assert.ok(notes.find(note => note.id === "future")?.items.some(item =>
-    item.text === "ECO 257 was last offered in Winter 2023. Its future offering is not confirmed."));
+  assert.deepEqual(notes.find(note => note.id === "future")?.items.map(item => item.text), [futureSentence]);
 });
 
 for (const termKey of ["Fall", "Winter", "May"]) for (const named of [false, true]) {
@@ -180,11 +181,8 @@ test("published schedule notes identify the plan-date snapshot used to include F
   assert.ok(upcoming.items.some(item => item.label === "Fall 2026"));
 });
 
-test("projected Finance notes identify the actual plan choice without claiming Finance is unmet", () => {
-  for (const [code, expected] of [
-    ["BUSN 323", "This plan places BUSN 323 in Fall 2029. Its future offering is not confirmed."],
-    ["ECO 321", "This plan places ECO 321 in Fall 2029. Future adjunct staffing is not confirmed."]
-  ]) {
+test("a projected Finance course adds no note of its own and the notes do not claim Finance is unmet", () => {
+  for (const code of ["BUSN 323", "ECO 321"]) {
     const notes = buildEconomicsPlanNotes({
       plan: {
         terms: [{ term: "Fall 2029", publicationStatus: "PLANNING_PROJECTION", courses: [{ course: code, requirementId: "finance" }] }],
@@ -199,8 +197,7 @@ test("projected Finance notes identify the actual plan choice without claiming F
       policyBundle: bundle
     });
     const financeLines = notes.find(note => note.id === "future").items.map(item => item.text);
-    assert.ok(financeLines.includes(expected));
-    assert.ok(!financeLines.some(text => /BUSN 323 is preferred|Finance remains unmet/.test(text)));
+    assert.deepEqual(financeLines, [futureSentence]);
   }
 });
 
