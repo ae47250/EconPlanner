@@ -77,7 +77,7 @@ function ExtraCoursePicker({ plan, onEdit, busy }) {
           {usable.map(item => <button type="button" className="change-menu-option" key={item.course} disabled={busy} onClick={event => item.status === "CONDITIONAL" ? setSelected(item) : add(item,event.currentTarget)}>
             <span>{item.course === "ECO elective" ? "Add a 200+ elective" : item.course}</span><small>{item.title}</small>
           </button>)}
-        </section> : <p>{blocked ? studentFriendlyUnavailableReason(blocked, menu.policyMessages) : "No eligible extra course is available in this term."} {blocked && studentFriendlyMoveNextStep(blocked)}</p>}
+        </section> : <p>{blocked ? studentFriendlyUnavailableReason(blocked, menu.policyMessages) : "No eligible extra course is available in this term."} {blocked && studentFriendlyMoveNextStep(blocked, menu.policyMessages)}</p>}
         {term.extraCourseHistory?.length > 0 && <details><summary>Previously scheduled — not confirmed</summary>
           <ul>{term.extraCourseHistory.map(item => <li key={item.course}>{item.course} · {item.title}</li>)}</ul>
         </details>}

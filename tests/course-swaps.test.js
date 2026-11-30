@@ -20,7 +20,7 @@ import { planningRequirementsNote } from "../lib/catalog/planning-requirements-n
 import { sectionClashCourses } from "../lib/planning/scheduleProvider.js";
 import { browserPlanView } from "../lib/planning/move-options-view.js";
 import { planStatusExplanation } from "../lib/planning/plan-display.js";
-import { studentDisplayMessages, studentFriendlyUnavailableReason, termWithYear } from "../lib/planning/student-language.js";
+import { studentDisplayMessages, studentFriendlyUnavailableReason, studentFriendlyMoveNextStep, termWithYear } from "../lib/planning/student-language.js";
 import { compactEconomicsPlanForValidation } from "../lib/planning/validation-payload.js";
 import { runtimePolicyBundle } from "../lib/policy/compat-normalized.js";
 
@@ -232,6 +232,13 @@ test("Add Econ course: ECO 161 in Winter 2027 says it meets at the same time as 
   assert.deepEqual(option.conflictingCourses, ["ECO 321"]);
   assert.equal(studentFriendlyUnavailableReason({ ...option, movingCourse: "ECO 161" }, messages),
     "ECO 161 meets at the same time as ECO 321 in Winter 2027.");
+  assert.equal(studentFriendlyMoveNextStep(option, messages), "Move ECO 321 to another term first, or choose a different term.");
+});
+
+test("clash next step: names every clashing course; no clash named means no next step", () => {
+  const clash = { reasonCodes: ["NO_VERIFIED_CONFLICT_FREE_SECTION"], conflictingCourses: ["ECO 321", "MAT 217"] };
+  assert.equal(studentFriendlyMoveNextStep(clash, messages), "Move ECO 321 and MAT 217 to another term first, or choose a different term.");
+  assert.equal(studentFriendlyMoveNextStep({ reasonCodes: ["NO_VERIFIED_CONFLICT_FREE_SECTION"] }, messages), "");
 });
 
 test("a blocked section with no clash named keeps the plain sentence; two clashes are joined with and", () => {

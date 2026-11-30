@@ -1181,6 +1181,7 @@ test('Add Econ course names the course that ECO 161 meets at the same time as in
   await picker.getByRole('button', {name:'Winter 2027',exact:true}).click();
   await expect(picker).toContainText('ECO 161 meets at the same time as ECO 321 in Winter 2027.');
   await expect(picker).not.toContainText('No ECO 161 section fits');
+  await expect(picker).toContainText('Move ECO 321 to another term first, or choose a different term.');
 });
 
 test('one Add button per plan selects a term and an eligible Extra course, and regeneration preserves peers', async ({ page }) => {
