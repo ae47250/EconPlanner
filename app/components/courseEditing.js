@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { isUnpublishedScheduleCondition, studentFriendlyUnavailableAdvice, studentFriendlyUnavailableReason, studentFriendlyMoveCondition, studentFriendlyMoveDetails, studentFriendlyMoveNextStep, studentTermLabel } from "../../lib/planning/student-language.js";
+import { isUnpublishedScheduleCondition, studentFriendlyUnavailableAdvice, studentFriendlyUnavailableReason, studentFriendlyMoveCondition, studentFriendlyMoveDetails, studentFriendlyMoveNextStep, studentTermLabel, termWithYear } from "../../lib/planning/student-language.js";
 import { planCourseIdentity, compactPlanCourse } from "../plannerShared.js";
 
 const CourseMenuContext = createContext(null);
@@ -126,7 +126,7 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
   const optionGroups = usable.reduce((groups, item) => {
     const label = item.edit.type === "move" ? "Move to"
       : item.edit.replacementCourse === "ECO elective" ? "Move as a 200+ elective"
-        : studentTermLabel(item.label).replace(/^(\d{4})\/(\d{4}) (.*)$/, (_, start, end, season) => `${season} ${season === "Fall" ? start : end}`);
+        : termWithYear(item.label);
     const group = groups.find(group => group.label === label);
     if (group) group.items.push(item);
     else groups.push({ label, items: [item] });
@@ -175,14 +175,14 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
             if (item.status === "CONDITIONAL" || item.edit.type === "replace-move") { clearTimeout(dismissTimer.current); setChoice(item.key); }
             else apply(item, event.currentTarget);
           }}>
-          <span>{item.edit.type === "replace-move" && item.edit.replacementCourse !== "ECO elective" ? item.edit.replacementCourse : studentTermLabel(item.label)}</span>
+          <span>{item.edit.type === "replace-move" && item.edit.replacementCourse !== "ECO elective" ? item.edit.replacementCourse : termWithYear(item.label)}</span>
           {item.status === "CONDITIONAL" && !isUnpublishedScheduleCondition(item) && <small>{studentFriendlyMoveCondition(item, course.course, menu.policyMessages)}</small>}
         </button>)}
         {group.items.some(isUnpublishedScheduleCondition) && <small className="change-confirm-warning">{studentFriendlyMoveCondition(group.items.find(isUnpublishedScheduleCondition), course.course, menu.policyMessages)}</small>}
       </section>) : <p>{all.length ? studentFriendlyUnavailableReason({ ...all[0], movingCourse: movingCourseFor(all[0]) }, menu.policyMessages) : "No other move is available right now."}</p>)}
       {selected && <>
         <strong className="change-confirm-title">{selected.edit.type === "move" ? `Move ${compactPlanCourse(course)}` : `Replace with ${selected.edit.replacementCourse === "ECO elective" ? "a 200+ elective" : selected.edit.replacementCourse}`}</strong>
-        <span className="change-confirm-term">{studentTermLabel(selected.label)}</span>
+        <span className="change-confirm-term">{termWithYear(selected.label)}</span>
         {selected.edit.replacementCourse === "ECO elective" && <p>Choose the exact course later.</p>}
         <p className="change-confirm-warning">{studentFriendlyMoveCondition(selected, course.course, menu.policyMessages)}</p>
         <details className="course-reason-details"><summary>Full check details</summary><p>{studentFriendlyMoveDetails(selected)}</p>
@@ -290,7 +290,7 @@ function MoveConfirmation({ drop, onApply, onCancel, busy }) {
   return <div className="drop-confirmation drop-confirmation-popover" role="region"
     aria-label="Review move conditions" ref={panel} style={position} tabIndex={-1}
     onKeyDown={event => { if (event.key === "Escape" && !busy) { event.stopPropagation(); onCancel(); } }}>
-    <strong>Move {compactPlanCourse(drop.course)} to {studentTermLabel(drop.destination.label)}?</strong>
+    <strong>Move {compactPlanCourse(drop.course)} to {termWithYear(drop.destination.label)}?</strong>
     <p>{studentFriendlyMoveCondition(drop.destination, drop.course.course, policyMessages)}</p>
     <details><summary>Check details</summary><p>{drop.destination.message}</p></details>
     <div className="drop-confirmation-actions">

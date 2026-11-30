@@ -18,7 +18,7 @@ import { buildEconomicsReportFromStudent } from "../lib/reports/build-economics.
 import { renderEconomicsHtml } from "../lib/reports/economics-html.js";
 import { planningRequirementsNote } from "../lib/catalog/planning-requirements-note.js";
 import { planStatusExplanation } from "../lib/planning/plan-display.js";
-import { studentDisplayMessages, studentFriendlyUnavailableReason } from "../lib/planning/student-language.js";
+import { studentDisplayMessages, studentFriendlyUnavailableReason, termWithYear } from "../lib/planning/student-language.js";
 import { compactEconomicsPlanForValidation } from "../lib/planning/validation-payload.js";
 import { runtimePolicyBundle } from "../lib/policy/compat-normalized.js";
 
@@ -204,4 +204,12 @@ test("Statistics on the 2023-24 catalog: PSY 217 brings the petition note, ECO 2
   const eco = await swap(student, plan, economics.economicsPlans, "statistics", options.find(option => option.course === "ECO 257"));
   assert.equal(eco.status, 200);
   assert.equal(petition(eco.data.plan), null);
+});
+
+// Owner decision 2026-11-30: the Move menu names terms like the rest of the app ("Fall 2027"), not "2027/2028 Fall".
+test("term labels in the Move menu read Season Year", () => {
+  assert.equal(termWithYear("2027/2028 Fall"), "Fall 2027");
+  assert.equal(termWithYear("2027/2028 Winter"), "Winter 2028");
+  assert.equal(termWithYear("2026/2027 Spring/May"), "May 2027");
+  assert.equal(termWithYear("Winter 2027"), "Winter 2027");
 });
