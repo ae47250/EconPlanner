@@ -3,7 +3,7 @@
   "catalogApplicability": [
     "2025-2026"
   ],
-  "contentHash": "sha256:e9d810b0c26c747fe8f83ab070c6a71ba685b14eeb423d4d31dc5e199f345d7e",
+  "contentHash": "sha256:8d83832d64eef6d049c21e7c13604e0fe47e1f2b4784fba22b65e6fb4546bc68",
   "indexes": {
     "byCourse": {
       "BUSN 323": [
@@ -7033,7 +7033,6 @@
     "checklist.askWhetherCounts": "Ask your advisor whether {course} counts toward the major.",
     "checklist.checkEnrollment": "Check enrollment for {course}.",
     "checklist.concurrentPrerequisite": "{prerequisite} comes before {course}. Taking both in the same term needs the {course} instructor’s approval.",
-    "checklist.creditConfirm": "Confirm with your advisor that it counts.",
     "checklist.creditConfirmAp": "AP credit. Confirm with your advisor that it counts.",
     "checklist.creditConfirmTransfer": "Transfer credit. Confirm with your advisor that it counts.",
     "checklist.prerequisiteNotCompleted": "{prerequisite} isn’t marked completed, and {course} needs it first. Ask your advisor to check.",
@@ -7114,6 +7113,8 @@
     "move.termFull": "Term full. Move a course out first.",
     "move.winterOnly": "{course} is offered only in Winter.",
     "noPlan.noneFits": "No plan fits all your choices. Change your answers, choose a later graduation year, or talk with your advisor.",
+    "noPlan.reservedRoomManyTerms": "You saved room for {count} other courses across {termCount} terms. That leaves too little room for the major. Save room for fewer courses and try again, because you have {remaining} major {remainingNoun} left.",
+    "noPlan.reservedRoomOneTerm": "You saved room for {count} other {courseNoun} in {term}. That leaves too little room for the major. Save room for fewer courses and try again, because you have {remaining} major {remainingNoun} left.",
     "offering.advisor": "The placement is based on preliminary offering evidence and needs schedule confirmation.",
     "offering.confirmed": "This course is listed in the active exact schedule.",
     "offering.confirmed.advisor": "The active exact schedule supports this placement.",
@@ -7133,7 +7134,7 @@
     "permission.move": "This destination needs the approval shown.",
     "permission.report": "This placement depends on matching approval.",
     "permission.student": "This course arrangement needs approval.",
-    "plan.futureYears": "Courses in terms without published schedules are tentative. Pick courses when the schedule is published.",
+    "plan.futureYears": "Courses in terms without published schedules are tentative. Check the schedule again when it is published.",
     "planStatus.checkNotes": "Before you register, check the notes below.",
     "planStatus.confirm": "Before you register, confirm {items} in the notes below.",
     "planStatus.confirmApproval": "the approval",

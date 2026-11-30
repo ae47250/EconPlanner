@@ -20,7 +20,7 @@ import { planningRequirementsNote } from "../lib/catalog/planning-requirements-n
 import { sectionClashCourses } from "../lib/planning/scheduleProvider.js";
 import { browserPlanView } from "../lib/planning/move-options-view.js";
 import { planStatusExplanation } from "../lib/planning/plan-display.js";
-import { studentDisplayMessages, studentFriendlyUnavailableReason, studentFriendlyMoveNextStep, termWithYear } from "../lib/planning/student-language.js";
+import { studentDisplayMessages, studentFriendlyUnavailableReason, studentFriendlyMoveNextStep, studentFriendlyBlockedMessage, termWithYear } from "../lib/planning/student-language.js";
 import { compactEconomicsPlanForValidation } from "../lib/planning/validation-payload.js";
 import { runtimePolicyBundle } from "../lib/policy/compat-normalized.js";
 
@@ -239,6 +239,15 @@ test("clash next step: names every clashing course; no clash named means no next
   const clash = { reasonCodes: ["NO_VERIFIED_CONFLICT_FREE_SECTION"], conflictingCourses: ["ECO 321", "MAT 217"] };
   assert.equal(studentFriendlyMoveNextStep(clash, messages), "Move ECO 321 and MAT 217 to another term first, or choose a different term.");
   assert.equal(studentFriendlyMoveNextStep({ reasonCodes: ["NO_VERIFIED_CONFLICT_FREE_SECTION"] }, messages), "");
+});
+
+test("Move menu and drag message: a clash gets its next step; other blocked reasons are unchanged", () => {
+  const clash = { status: "BLOCKED", reasonCodes: ["NO_VERIFIED_CONFLICT_FREE_SECTION"], reasonTerm: "Winter 2027", movingCourse: "ECO 161",
+    message: "ECO 161 has no verified, conflict-free section in Winter 2027.", conflictingCourses: ["ECO 321"] };
+  assert.equal(studentFriendlyBlockedMessage(clash, messages),
+    "ECO 161 meets at the same time as ECO 321 in Winter 2027. Move ECO 321 to another term first, or choose a different term.");
+  const plain = { message: "ECO 224 has no verified, conflict-free section in Winter 2027." };
+  assert.equal(studentFriendlyBlockedMessage(plain, messages), studentFriendlyUnavailableReason(plain, messages));
 });
 
 test("a blocked section with no clash named keeps the plain sentence; two clashes are joined with and", () => {

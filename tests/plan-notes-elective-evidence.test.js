@@ -26,7 +26,7 @@ const economics = data => data.programs.find(item => item.economicsPlans);
 const generic = id => ({ course: "ECO elective", requirementId: `eco-elective-${id}`, minimumLevel: 200,
   source: "projected-offering", publicationStatus: "PLANNING_PROJECTION", units: 1, meeting: null, availability: null });
 
-const futureSentence = "Courses in terms without published schedules are tentative. Pick courses when the schedule is published.";
+const futureSentence = "Courses in terms without published schedules are tentative. Check the schedule again when it is published.";
 
 test("a projected ECO 257 placement adds no note of its own; the future-years sentence covers it", () => {
   const plan = { terms: [{ term: "Fall 2028", publicationStatus: "PLANNING_PROJECTION",

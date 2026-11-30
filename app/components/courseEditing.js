@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { isUnpublishedScheduleCondition, studentFriendlyUnavailableAdvice, studentFriendlyUnavailableReason, studentFriendlyMoveCondition, studentFriendlyMoveDetails, studentFriendlyMoveNextStep, studentTermLabel, termWithYear } from "../../lib/planning/student-language.js";
+import { isUnpublishedScheduleCondition, studentFriendlyUnavailableAdvice, studentFriendlyUnavailableReason, studentFriendlyBlockedMessage, studentFriendlyMoveCondition, studentFriendlyMoveDetails, studentFriendlyMoveNextStep, studentTermLabel, termWithYear } from "../../lib/planning/student-language.js";
 import { planCourseIdentity, compactPlanCourse } from "../plannerShared.js";
 
 const CourseMenuContext = createContext(null);
@@ -179,7 +179,7 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
           {item.status === "CONDITIONAL" && !isUnpublishedScheduleCondition(item) && <small>{studentFriendlyMoveCondition(item, course.course, menu.policyMessages)}</small>}
         </button>)}
         {group.items.some(isUnpublishedScheduleCondition) && <small className="change-confirm-warning">{studentFriendlyMoveCondition(group.items.find(isUnpublishedScheduleCondition), course.course, menu.policyMessages)}</small>}
-      </section>) : <p>{all.length ? studentFriendlyUnavailableReason({ ...all[0], movingCourse: movingCourseFor(all[0]) }, menu.policyMessages) : "No other move is available right now."}</p>)}
+      </section>) : <p>{all.length ? studentFriendlyBlockedMessage({ ...all[0], movingCourse: movingCourseFor(all[0]) }, menu.policyMessages) : "No other move is available right now."}</p>)}
       {selected && <>
         <strong className="change-confirm-title">{selected.edit.type === "move" ? `Move ${compactPlanCourse(course)}` : `Replace with ${selected.edit.replacementCourse === "ECO elective" ? "a 200+ elective" : selected.edit.replacementCourse}`}</strong>
         <span className="change-confirm-term">{termWithYear(selected.label)}</span>
@@ -251,7 +251,7 @@ function CourseDragHandle({ course, termId, planId, compact = false, busy, setPe
                                   const destination = moving.course.moveDestinationOptions?.find(option => option.id === target?.dataset.termId);
                                   if (!target || target.dataset.planScope !== planId || destination?.status === "CURRENT") return;
                                   if (!["ALLOWED", "CONDITIONAL"].includes(destination?.status)) {
-                                    setDropMessage(studentFriendlyUnavailableReason({ ...destination, movingCourse: moving.course.course }, policyMessages));
+                                    setDropMessage(studentFriendlyBlockedMessage({ ...destination, movingCourse: moving.course.course }, policyMessages));
                                     return;
                                   }
                                   const drop = { ...moving, destination, anchorElement: target };

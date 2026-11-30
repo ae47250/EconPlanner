@@ -136,18 +136,20 @@ test("freshman ECO 213 taking now is retained, flagged, and shown in the plan an
   assert.ok(renderEconomicsHtml(report, template).includes(`<li data-plan-warning>${expected}</li>`));
 });
 
-test("validated AP and transfer checklist rows show the evidence reason", async () => {
+test("validated AP and transfer checklist rows show the credit label only; the plan notes carry the advisor request", async () => {
   const base = { displayName: "Fictional student", academicStanding: "sophomore", entryCatalogYear: "2025-2026", planningPace: "one_year_early", planCreationDate: "2026-09-28" };
-  for (const [history, expected] of [
-    [course("ECO 113", "completed", "ap_credit"), "Confirm with your advisor that it counts."],
-    [course("ECO 113", "transfer", "transfer_equivalency_unapproved"), "Confirm with your advisor that it counts."]
+  for (const [history, label] of [
+    [course("ECO 113", "completed", "ap_credit"), "AP credit"],
+    [course("ECO 113", "transfer", "transfer_equivalency_unapproved"), "Transfer credit"]
   ]) {
     const response = await POST(new Request("http://localhost/api/majors/map", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ student: { ...base, courses: [history] } }) }));
     assert.equal(response.status, 200);
     const plan = (await response.json()).programs.find(item => item.economicsPlans).economicsPlans[0];
-    assert.deepEqual(plan.majorRequirementsChecklist.rows.find(row => row.id === "eco-113").markers, [expected]);
+    const row = plan.majorRequirementsChecklist.rows.find(item => item.id === "eco-113");
+    assert.equal(row.statusLabel, label);
+    assert.deepEqual(row.markers, []);
     const report = await buildEconomicsReportFromStudent({ ...base, courses: [history] }, base.planCreationDate, plan);
-    assert.ok(renderEconomicsHtml(report, template).includes(expected));
+    assert.ok(!renderEconomicsHtml(report, template).includes("Confirm with your advisor that it counts."));
   }
 });
 
