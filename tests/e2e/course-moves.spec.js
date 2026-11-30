@@ -308,10 +308,15 @@ test("move selectors, rejection feedback, successful move, undo, and reload agre
   const reportParity = projectionMismatches(expectedReport, projectReportJsonArtifact(report));
   await selectedPlanCard(page).getByRole("button", { name: "Undo last plan edit" }).click();
   await expect(moveControl(page, "MAT 217")).toHaveAttribute("data-current-term", "move:spring-2027");
-  // Owner decision 2026-11-30: menu terms read "Fall 2027", never "2027/2028 Fall".
-  const menuText = await moveControl(page, "MAT 217").locator('[data-change-choice^="move:"]').allInnerTexts();
-  expect(menuText.length).toBeGreaterThan(0);
-  for (const text of menuText) { expect(text).toMatch(/^(Fall|Winter|May) \d{4}/); expect(text).not.toMatch(/\d{4}\/\d{4}/); }
+  // Owner decision 2026-11-30: menu terms read "Fall 2027", never "2027/2028 Fall". The year must match the slot id.
+  const menuItems = await moveControl(page, "MAT 217").locator('[data-change-choice^="move:"]').evaluateAll(options => options.map(option => ({ id: option.dataset.changeChoice.replace("move:", ""), text: option.innerText })));
+  expect(menuItems.length).toBeGreaterThan(0);
+  for (const { id, text } of menuItems) {
+    const [season, year] = id.split("-");
+    const expected = `${{ fall: "Fall", winter: "Winter", spring: "May", summer: "Summer" }[season]} ${year}`;
+    expect(text.trim().startsWith(expected), `${id}: "${text}"`).toBe(true);
+    expect(text).not.toMatch(/\d{4}\/\d{4}/);
+  }
   expect(await moveControl(page, "MAT 217").locator('[data-change-choice^="move:"]').evaluateAll(options => options.map(option => option.dataset.changeChoice.replace("move:", ""))))
     .toEqual(course.moveDestinationIds.filter(id => id !== course.moveDestinationOptions.find(option => option.status === "CURRENT").id));
   await expect(moveControl(page, "MAT 217").locator('button[data-change-choice="move:winter-2029"]')).toHaveCount(0);

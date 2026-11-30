@@ -211,5 +211,9 @@ test("term labels in the Move menu read Season Year", () => {
   assert.equal(termWithYear("2027/2028 Fall"), "Fall 2027");
   assert.equal(termWithYear("2027/2028 Winter"), "Winter 2028");
   assert.equal(termWithYear("2026/2027 Spring/May"), "May 2027");
+  assert.equal(termWithYear("2027/2028 Summer"), "Summer 2028");
+  assert.equal(termWithYear("2027/2028 May"), "May 2028");
   assert.equal(termWithYear("Winter 2027"), "Winter 2027");
+  assert.equal(termWithYear(""), "");
+  assert.equal(termWithYear(null), "");
 });
