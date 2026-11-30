@@ -42,6 +42,8 @@ Rule or reason code → policy message keys → panel students.
 - **move.takePrerequisiteFirst** → 16, 17, 18, 32
 - **move.winterOnly** → 04, 06, 35, 43
 - **noPlan.noneFits** → 20, 29, 41, 50
+- **noPlan.reservedRoomManyTerms** → 29, 50
+- **noPlan.reservedRoomOneTerm** → 29, 50
 - **plan.futureYears** → 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 46, 47, 48, 49
 - **planStatus.confirm** → 02, 03, 07, 08, 10, 11, 21, 28, 30
 - **planStatus.paperwork** → 07, 08, 11, 16, 17, 21, 28, 30, 42
@@ -89,7 +91,7 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 32): Check the student’s earlier course or transfer records to confirm whether either MAT 113 or MAT 121 was completed before ECO 213.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 05, 07, 08, 10, 11, 13, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47): Check with your advisor
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 07, 08, 16, 17, 18, 32): CHECKLIST CELL:
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 05, 46): CHECKLIST CELL: AP credit Confirm with your advisor that it counts.
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 05, 46): CHECKLIST CELL: AP credit
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 07, 08): CHECKLIST CELL: Ask your advisor and the Registrar to confirm senior standing.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 07, 08, 24, 27, 28, 30, 36, 39, 42, 44): CHECKLIST CELL: BUSN 323
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11, 13, 21): CHECKLIST CELL: BUSN 323 — Fall 2027
@@ -164,7 +166,7 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 23, 24): CHECKLIST CELL: PSY 217
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): CHECKLIST CELL: Statistics
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 17, 18, 19, 36): CHECKLIST CELL: Taking now
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 47): CHECKLIST CELL: Transfer credit Confirm with your advisor that it counts.
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 47): CHECKLIST CELL: Transfer credit
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 39, 42, 44, 48, 49): Completed Planned
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 17, 18, 19, 36): Completed Taking now Planned
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 47): Completed Transfer credit Planned
@@ -448,7 +450,6 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50): About you
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Add Econ course
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05, 46): AP credit
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05, 46): AP credit Confirm with your advisor that it counts.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 07, 08): Ask your advisor and the Registrar to confirm you can take ECO 461 then.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Balanced
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 20, 29, 41, 50): Balanced: No complete plan found
@@ -720,7 +721,6 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 31): Review your courses
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 33, 34, 35, 37, 38, 40, 43, 45): Review your graduation timeline and show this screen to your advisor.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 29, 50): Save less room
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 29, 50): Save room for fewer courses and try again.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45): Senior
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05, 19, 47, 48, 49): Sophomore
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 06): Sophomore (custom graduation year)
@@ -757,7 +757,6 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 46): TERM: 2029/2030 Fall
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 46): TERM: 2029/2030 May
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 46): TERM: 2029/2030 Winter
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 29, 50): That leaves too little room for the major.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 42): The listed section for MAT 217 was recorded as full.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 09, 10, 11, 12): The plan below is for May 2028.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 35, 43): There is no earlier term left.
@@ -769,7 +768,6 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44): This plan uses the current Economics major requirements.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 35, 43): To finish by May 2027, you must take it in Winter 2027.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 47): Transfer credit
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 47): Transfer credit Confirm with your advisor that it counts.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 41): We can’t show a full plan yet.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 03): We don’t know if there are open seats in ECO 113, ECO 114, and ECO 222.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02): We don’t know if there are open seats in ECO 113, ECO 114, and MAT 217.
@@ -818,8 +816,6 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Year | Term | Courses
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): You can also drag it by the ⠿ handle.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 09, 10, 11, 12): You cannot finish by May 2027.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 50): You saved room for 14 other courses across 5 terms.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 29): You saved room for 2 other courses in Winter 2027.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 35, 43): Your answers do not show statistics completed.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50): Your courses
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44): Your plan

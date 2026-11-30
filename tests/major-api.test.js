@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { POST } from "../app/api/majors/map/route.js";
+import { policyMessage } from "../lib/policy/term-load.js";
+import { pluralize } from "../lib/planning/student-language.js";
 
 test("malformed JSON is a client error, including truncated edit requests", async () => {
   for (const body of ['{', '', '{"action":"validate-plan","plan":']) {
@@ -427,8 +430,9 @@ test("a plan found without reserved room explains the reservation before asking 
   assert.equal(planResult.category, "NEEDS_ADVISOR_ATTENTION");
   assert.equal(planResult.conclusion, "UNKNOWN");
   assert.equal(planResult.reason, "RESERVED_ROOM_BLOCKS_PLAN");
-  assert.match(planResult.evidence.message, /You saved room for 4 other courses across 4 terms/);
-  assert.match(planResult.evidence.message, /Save room for fewer courses and try again\./);
+  assert.equal(planResult.evidence.message,
+    "You saved room for 4 other courses across 4 terms. That leaves too little room for the major. "
+    + "Save room for fewer courses and try again, because you have 10 major courses left.");
   assert.ok(planResult.evidence.strategyAttempts.length > 0);
   assert.ok(planResult.evidence.strategyAttempts.every(attempt => attempt.exhaustive));
   assert.ok(planResult.evidence.searchAttempts.length > 0);
@@ -828,4 +832,35 @@ test("edited plan validation rejects canonical schedule tampering and post-gradu
   const standingResult = await standingResponse.json();
   assert.equal(standingResponse.status, 422);
   assert.ok(standingResult.validation.errors.some(error => /authoritative projected standing/.test(error)));
+});
+
+test("saved-room sentence for one term names the term and how many major courses are left", async () => {
+  const response = await POST(new Request("http://localhost/api/majors/map", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      student: {
+        academicStanding: "junior",
+        planningPace: "standard",
+        planCreationDate: "2027-02-15",
+        courses: [{ code: "ECO 114", status: "completed" }, { code: "ECO 257", status: "completed" }],
+        reservedCourseUnits: { "spring-2027": 3 }
+      }
+    })
+  }));
+  const data = await response.json();
+  const economics = data.programs.find(result => result.program?.id === "economics-base");
+  assert.equal(economics.economicsPlanResult.reason, "RESERVED_ROOM_BLOCKS_PLAN");
+  assert.equal(economics.economicsPlanResult.evidence.message,
+    "You saved room for 3 other courses in May 2027. That leaves too little room for the major. "
+    + "Save room for fewer courses and try again, because you have 10 major courses left.");
+});
+
+test("saved-room sentence says '1 major course left' when one is left", () => {
+  const messages = JSON.parse(readFileSync(new URL("../policy/messages/en-US.json", import.meta.url), "utf8")).messages;
+  const text = policyMessage({ messages }, "noPlan.reservedRoomOneTerm", {
+    count: 1, courseNoun: pluralize(1, "course"), term: "Fall 2027", remaining: 1, remainingNoun: pluralize(1, "course")
+  });
+  assert.equal(text, "You saved room for 1 other course in Fall 2027. That leaves too little room for the major. "
+    + "Save room for fewer courses and try again, because you have 1 major course left.");
 });

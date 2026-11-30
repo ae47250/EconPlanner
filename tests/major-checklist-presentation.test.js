@@ -119,8 +119,8 @@ test("AP and transfer checklist credit and grouped advisor text agree in API and
       const row = plan.majorRequirementsChecklist.rows.find(item => item.course === course.code);
       assert.equal(row.statusLabel, label);
       // The row's status label names the credit; the note does not repeat it.
-      assert.ok(row.markers.includes("Confirm with your advisor that it counts."));
-      assert.ok(!row.markers.some(marker => marker.startsWith(label)));
+      // Owner decision 2026-11-30: the row shows the label only; the advisor request is in the plan notes, once.
+      assert.deepEqual(row.markers, []);
     }
     assert.equal(plan.planConditions.filter(item => item.message === message).length, 1);
     const report = await buildEconomicsReportFromStudent(student, student.planCreationDate, plan);
