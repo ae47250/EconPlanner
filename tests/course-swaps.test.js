@@ -17,6 +17,8 @@ import { loadCatalog } from "../lib/catalog/load.js";
 import { buildEconomicsReportFromStudent } from "../lib/reports/build-economics.js";
 import { renderEconomicsHtml } from "../lib/reports/economics-html.js";
 import { planningRequirementsNote } from "../lib/catalog/planning-requirements-note.js";
+import { sectionClashCourses } from "../lib/planning/scheduleProvider.js";
+import { browserPlanView } from "../lib/planning/move-options-view.js";
 import { planStatusExplanation } from "../lib/planning/plan-display.js";
 import { studentDisplayMessages, studentFriendlyUnavailableReason, termWithYear } from "../lib/planning/student-language.js";
 import { compactEconomicsPlanForValidation } from "../lib/planning/validation-payload.js";
@@ -238,4 +240,37 @@ test("a blocked section with no clash named keeps the plain sentence; two clashe
   assert.equal(studentFriendlyUnavailableReason({ status: "BLOCKED", reasonCodes: ["NO_VERIFIED_CONFLICT_FREE_SECTION"], reasonTerm: "Winter 2027",
     message: "ECO 224 has no verified, conflict-free section in Winter 2027.", conflictingCourses: ["ECO 321", "MAT 217"] }, messages),
     "ECO 224 meets at the same time as ECO 321 and MAT 217 in Winter 2027.");
+});
+
+// Which courses a blocked course "meets at the same time as" must be true for every section, so the sentence never
+// blames courses that dropping would not help. Times are written the way the schedule file writes them.
+function section(course, days, startTime, endTime, extra = {}) {
+  return { course, section: "J", verificationStatus: "verified", availability: { status: "open" }, meeting: { days, startTime, endTime }, ...extra };
+}
+const clashSlot = { academicYear: "2026-2027", scheduleTerm: "Winter" };
+// Courses already placed in a term carry their meeting in minutes after midnight.
+const inTerm = [{ course: "ECO 321", meeting: { days: ["Tue", "Thu"], startMinutes: 740, endMinutes: 845 } },
+  { course: "MAT 217", meeting: { days: ["Mon", "Wed", "Fri"], startMinutes: 560, endMinutes: 630 } }];
+
+test("clash courses: one section names every course it overlaps; sections with different clashes name none", () => {
+  const schedule = { academicYear: "2026-2027", terms: { Winter: [
+    section("ECO 900", ["Tue"], "12:30 PM", "1:30 PM"),
+    section("ECO 901", ["Tue"], "12:30 PM", "1:30 PM"), section("ECO 901", ["Mon"], "9:30 AM", "10:00 AM"),
+    section("ECO 902", ["Tue"], "12:30 PM", "1:30 PM"), section("ECO 902", ["Fri"], "3:00 PM", "4:00 PM"),
+    section("ECO 903", ["Tue"], "12:30 PM", "1:30 PM"), section("ECO 903", ["Fri"], "3:00 PM", "4:00 PM", { availability: { status: "closed" } }),
+    section("ECO 904", ["Tue"], "12:30 PM", "1:30 PM", { verificationStatus: "unverified" })] } };
+  const taken = code => sectionClashCourses(schedule, clashSlot, code, inTerm);
+  assert.deepEqual(taken("ECO 900"), ["ECO 321"]);
+  assert.deepEqual(taken("ECO 901"), [], "two sections that clash with different courses: no single course to name");
+  assert.deepEqual(taken("ECO 902"), [], "a clash-free section exists");
+  assert.deepEqual(taken("ECO 903"), [], "a closed clash-free section is not blamed on the clash");
+  assert.deepEqual(taken("ECO 904"), [], "unverified sections are ignored");
+  assert.deepEqual(taken("ECO 999"), [], "not offered");
+});
+
+test("the browser keeps the clash courses on Move menu options", () => {
+  const view = browserPlanView({ terms: [{ courses: [{ course: "ECO 321", moveDestinationOptions: [
+    { id: "winter-2028", label: "2027/2028 Winter", status: "BLOCKED", reasonCodes: ["NO_VERIFIED_CONFLICT_FREE_SECTION"], conflictingCourses: ["ECO 321"], secret: 1 }] }] }] });
+  assert.deepEqual(view.terms[0].courses[0].moveDestinationOptions[0].conflictingCourses, ["ECO 321"]);
+  assert.equal(view.terms[0].courses[0].moveDestinationOptions[0].secret, undefined);
 });
