@@ -45,7 +45,7 @@ function oracleApproval(approval) {
   };
 }
 
-function oracleCourse(course, term, plan) {
+function oracleCourse(course, term, plan, student) {
   const stale = (plan.feasibility?.enrollmentConditions || []).some(condition => (
     condition.type === "stale_availability"
     && condition.course === course.course
@@ -66,7 +66,14 @@ function oracleCourse(course, term, plan) {
       ? { approvalRequired: course.approvalRequired.map(oracleApproval) }
       : {})
   };
-  if (!value.section) delete value.section;
+  // "Already taking it" exempts a course from several checks, so trust it only when the student's own
+  // answers say the course is in progress. Units count only for courses with a published section.
+  const takingNow = (student.courses || []).some(entry => entry.code === course.course && entry.status === "in_progress");
+  if (course.fixedInProgress && !takingNow) delete value.fixedInProgress;
+  if (!value.section) {
+    delete value.section;
+    delete value.units;
+  }
   if (!value.institution) delete value.institution;
   return value;
 }
@@ -85,12 +92,16 @@ function savedRoom(student, term) {
   };
 }
 
-export function auditDisplayedPlan(student, plan, expectedContext = plan.planningContext) {
+export function auditDisplayedPlan(student, plan, expectedContext) {
+  if (!expectedContext) throw new Error("auditDisplayedPlan needs an independently worked-out context");
   return auditExternalEconomicsPlanComplete({
     student: {
       academicStanding: student.academicStanding,
-      // Taking-now courses also count toward requirements (the oracle's requirement check reads this list only).
-      completedCourses: student.courses.map(course => ({ course: course.code })),
+      // A course taken now counts toward requirements. It is listed as completed only when no plan term
+      // already holds it, so same-term prerequisite and concurrency checks still see it in its term.
+      completedCourses: student.courses
+        .filter(course => course.status !== "in_progress" || !plan.terms.some(term => term.courses.some(entry => entry.course === course.code)))
+        .map(course => ({ course: course.code })),
       inProgressCourses: student.courses.filter(course => course.status === "in_progress").map(course => ({ course: course.code })),
       termLoadOverrides: student.termLoadOverrides || {}
     },
@@ -100,18 +111,10 @@ export function auditDisplayedPlan(student, plan, expectedContext = plan.plannin
       terms: plan.terms.map(term => ({
         ...term,
         ...savedRoom(student, term),
-        courses: term.courses.map(course => oracleCourse(course, term, plan))
+        courses: term.courses.map(course => oracleCourse(course, term, plan, student))
       }))
     },
     policy: oraclePolicy,
     verifiedSchedule: oracleSchedule
   });
 }
-
-export function oracleClassification(audit) {
-  const reviews = audit.reviewItems.filter(item => item.code !== "RULE_FAMILY_NOT_CHECKED");
-  if (audit.violations.length) return "CONFIRMED_DEFECT";
-  if (reviews.length) return "POLICY_REVIEW";
-  return "CURRENT_CONTRACT";
-}
-

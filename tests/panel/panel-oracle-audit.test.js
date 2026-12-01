@@ -35,21 +35,36 @@ const EXPECTED_REVIEWS = {
 // graduation-timing checks for these plans.
 const PARTLY_UNCHECKED = ["16:balanced", "17:balanced", "32:balanced"];
 
-// The graduation horizon is worked out here from the student's own answers, never taken from the planner.
-// Judgement: the academic year starts in August; every panel plan date fits that rule.
+// The planning context (graduation horizon, standing, plan date) is worked out here from the student's own
+// answers and is the only context the Oracle sees. Nothing is taken from the planner.
+// Judgement: the academic year starts in August. Cases the panel does not cover stop with an error
+// instead of guessing (transfer students, June or July plan dates, a senior on the one-year-early pace).
 const YEARS_LEFT = { freshman: 4, sophomore: 3, junior: 2, senior: 1 };
+const DEFAULT_PLAN_DATE = "2026-11-22";
 function expectedHorizon(profile, planId) {
-  const [year, month] = (profile.planDate || "2026-11-22").split("-").map(Number);
+  const planCreationDate = profile.planDate || DEFAULT_PLAN_DATE;
+  const [year, month] = planCreationDate.split("-").map(Number);
+  if (profile.transferStudent || profile.transferYear || profile.entryYear) throw new Error(`student ${profile.id}: transfer horizon not modeled`);
+  if (month === 6 || month === 7) throw new Error(`student ${profile.id}: June or July plan date not modeled`);
+  if (profile.standing === "senior" && planId === "one-year-early") throw new Error(`student ${profile.id}: senior one-year-early not modeled`);
   const startYear = month >= 8 ? year : year - 1;
   const standard = startYear + YEARS_LEFT[profile.standing];
   const expectedGraduationYear = profile.customYear ? Number(profile.customYear)
     : planId === "one-year-early" ? standard - 1 : standard;
+  const accelerated = expectedGraduationYear < standard;
   return {
     startYear,
     expectedGraduationYear,
     remainingYears: expectedGraduationYear - startYear,
-    acceleratedPlanAssumesSeniorStanding: expectedGraduationYear < standard,
-    expectedGraduationTerm: `Spring/May ${expectedGraduationYear}`
+    expectedGraduationTerm: `Spring/May ${expectedGraduationYear}`,
+    acceleratedPlanAssumesSeniorStanding: accelerated,
+    projectedSeniorStandingAcademicYear: accelerated ? `${expectedGraduationYear - 1}/${expectedGraduationYear}` : null,
+    entryAcademicYearStart: startYear - (4 - YEARS_LEFT[profile.standing]),
+    effectiveStanding: profile.standing,
+    planCreationDate,
+    planningPace: planId === "one-year-early" ? "one_year_early" : "standard",
+    isTransferStudent: false,
+    customGraduationEnabled: Boolean(profile.customYear)
   };
 }
 
@@ -73,7 +88,7 @@ for (const profile of data.students) {
     cases.push({ key: `${profile.id}:${plan.id}`, profile, student, plan, horizon: expectedHorizon(profile, plan.id) });
   }
 }
-const audit = (item, student = item.student, plan = item.plan) => auditDisplayedPlan(student, plan, { ...item.plan.planningContext, ...item.horizon });
+const audit = (item, student = item.student, plan = item.plan) => auditDisplayedPlan(student, plan, item.horizon);
 const reviewCodes = result => result.reviewItems.filter(entry => entry.code !== "RULE_FAMILY_NOT_CHECKED").map(entry => entry.code);
 const fullyChecked = cases.filter(item => !PARTLY_UNCHECKED.includes(item.key));
 
@@ -81,7 +96,7 @@ test("the panel produces exactly the expected plans", () => {
   assert.deepEqual(cases.map(item => item.key), EXPECTED_PLANS);
 });
 
-test("the planner's graduation horizon matches the one worked out from the student's answers", () => {
+test("the planner's planning context matches the one worked out from the student's answers", () => {
   const mismatches = cases.flatMap(item => Object.entries(item.horizon)
     .filter(([field, value]) => item.plan.planningContext[field] !== value)
     .map(([field, value]) => `${item.key} ${field}: planner ${item.plan.planningContext[field]}, expected ${value}`));
@@ -119,18 +134,6 @@ const PLANTED = {
     term.courses = term.courses.filter(course => course.course !== "ECO 461");
     return { student, plan, rule: "REQ-ECO-461" };
   },
-  "a course placed before its prerequisite": (student, plan) => {
-    for (const [course, prerequisite] of [["ECO 213", "ECO 113"], ["ECO 214", "ECO 114"], ["ECO 461", "ECO 213"], ["ECO 461", "ECO 214"]]) {
-      const before = plan.terms.findIndex(item => planned(item).some(entry => entry.course === prerequisite));
-      const after = plan.terms.findIndex(item => planned(item).some(entry => entry.course === course));
-      if (before <= 0 || after <= before) continue;
-      const moved = planned(plan.terms[after]).find(entry => entry.course === course);
-      plan.terms[after].courses = plan.terms[after].courses.filter(entry => entry !== moved);
-      placeIn(plan.terms[before - 1], moved);
-      return { student, plan, rule: `PREREQ-${course.replace(" ", "-")}` };
-    }
-    return null;
-  },
   "a second course in a May term": (student, plan) => {
     // Move an elective from the term just before the May term, so no prerequisite order changes.
     const index = plan.terms.findIndex(item => isMay(item) && planned(item).length === 1);
@@ -142,7 +145,7 @@ const PLANTED = {
     placeIn(may, moved);
     return { student, plan, rule: "CAPACITY-MAY" };
   },
-  "saved room that pushes a Fall or Winter term over the limit": (student, plan) => {
+  "saved room that pushes a Fall or Winter term past the overload ceiling": (student, plan) => {
     const term = plan.terms.find(item => !isMay(item) && planned(item).length > 0);
     if (!term) return null;
     student.reservedCourseUnits = { ...student.reservedCourseUnits, [term.slotId]: 6 };
@@ -169,11 +172,53 @@ for (const [name, plant] of Object.entries(PLANTED)) {
   });
 }
 
-test("planted mistake is caught in every panel plan: graduation year off by one", () => {
-  const missed = cases.filter(item => {
-    const wrong = { ...item.horizon, expectedGraduationYear: item.horizon.expectedGraduationYear + 1, remainingYears: item.horizon.remainingYears + 1 };
-    const result = auditDisplayedPlan(item.student, item.plan, { ...item.plan.planningContext, ...wrong });
-    return !result.violations.some(entry => entry.ruleId === "ORACLE-STRUCTURE-HORIZON");
-  }).map(item => item.key);
+// One test per course and prerequisite: the course is moved into a term before its prerequisite's term
+// (ECO 461 only into an earlier Winter, so its Winter-only rule does not fire first). The violation must
+// name the intended rule and point at the moved course. For ECO 461 the Oracle names an early ECO 461 by
+// its intermediate-course exception rule (CONCURRENT-INTERMEDIATE-ECO-461) or its prerequisite rule;
+// either counts. ECO 213 before ECO 113 fits no current panel plan, so that test is skipped.
+const PREREQUISITE_PAIRS = [["ECO 213", "ECO 113"], ["ECO 214", "ECO 114"], ["ECO 461", "ECO 213"], ["ECO 461", "ECO 214"]];
+for (const [course, prerequisite] of PREREQUISITE_PAIRS) {
+  test(`planted mistake is caught in every panel plan it fits: ${course} before ${prerequisite}`, t => {
+    const rules = course === "ECO 461" ? ["PREREQ-ECO-461", "CONCURRENT-INTERMEDIATE-ECO-461"] : [`PREREQ-${course.replace(" ", "-")}`];
+    const missed = [];
+    let planted = 0;
+    for (const item of fullyChecked) {
+      const plan = structuredClone(item.plan);
+      const before = plan.terms.findIndex(term => planned(term).some(entry => entry.course === prerequisite));
+      const after = plan.terms.findIndex(term => planned(term).some(entry => entry.course === course));
+      if (before < 0 || after <= before) continue;
+      const destination = plan.terms.slice(0, before).reverse()
+        .find(term => (course !== "ECO 461" || /^winter-/.test(term.slotId)) && !isMay(term));
+      if (!destination) continue;
+      const moved = planned(plan.terms[after]).find(entry => entry.course === course);
+      plan.terms[after].courses = plan.terms[after].courses.filter(entry => entry !== moved);
+      placeIn(destination, moved);
+      planted += 1;
+      const termIndex = plan.terms.indexOf(destination);
+      const result = audit(item, structuredClone(item.student), plan);
+      const hit = result.violations.find(entry => rules.includes(entry.ruleId) && String(entry.objectPath).startsWith(`$.plan.terms[${termIndex}]`));
+      if (!hit) missed.push(`${item.key}: expected ${rules.join(" or ")} at term ${termIndex}, got ${result.violations.map(entry => `${entry.ruleId}@${entry.objectPath}`).join(", ") || "nothing"}`);
+    }
+    t.diagnostic(`planted in ${planted} plans`);
+    if (planted === 0) return t.skip(`${course} before ${prerequisite} fits no panel plan`);
+    assert.deepEqual(missed, []);
+  });
+}
+
+test("planted mistake is caught: graduation horizon one year shorter than the plan", t => {
+  const missed = [];
+  let planted = 0;
+  for (const item of fullyChecked.filter(entry => entry.horizon.remainingYears >= 2)) {
+    const year = item.horizon.expectedGraduationYear - 1;
+    const wrong = { ...item.horizon, expectedGraduationYear: year, remainingYears: item.horizon.remainingYears - 1, expectedGraduationTerm: `Spring/May ${year}` };
+    planted += 1;
+    const result = auditDisplayedPlan(item.student, item.plan, wrong);
+    if (!result.violations.some(entry => entry.ruleId === "ORACLE-STRUCTURE-HORIZON")) {
+      missed.push(`${item.key}: got ${result.violations.map(entry => `${entry.ruleId}/${entry.code}`).join(", ") || "nothing"}`);
+    }
+  }
+  t.diagnostic(`planted in ${planted} plans`);
+  assert.ok(planted >= 10, `planted in only ${planted} plans`);
   assert.deepEqual(missed, []);
 });
