@@ -1,8 +1,10 @@
 import { readFile } from "node:fs/promises";
 import { auditExternalEconomicsPlanComplete } from "../oracle/audit-external-plan.js";
 
-// Adapter that hands a plan exactly as the app shows it to the independent Oracle.
-// Copied from tests/economics-planning-profile-matrix.test.js so that test stays untouched.
+// Adapter that hands a plan the app generated to the independent Oracle.
+// Based on tests/economics-planning-profile-matrix.test.js. It renames fields to the Oracle's names,
+// fills each approval's type and source from the Oracle's own policy file, and takes saved room and
+// overload approvals from the student's own answers, never from the planner's output.
 const oraclePolicy = JSON.parse(await readFile(new URL("../oracle/economics-policy.v1.json", import.meta.url), "utf8"));
 const oracleSchedule = JSON.parse(await readFile(new URL("../oracle/verified-schedule-2026-2027.json", import.meta.url), "utf8"));
 
@@ -11,13 +13,6 @@ const APPROVAL_TYPES = Object.freeze({
   "CONCURRENT-MATH-ECO-213": "INSTRUCTOR_APPROVAL",
   "CONCURRENT-MATH-ECO-214": "INSTRUCTOR_APPROVAL"
 });
-const CLASSIFIED_CONFIRMED_DEFECT_CODES = new Set([
-  "SCHEDULE_FUTURE_SOURCE_NOT_EXPLICIT"
-]);
-const CLASSIFIED_POLICY_REVIEW_CODES = new Set([
-  "REVIEW-ADVANCED-COURSE-PREREQUISITE-CLOSURE",
-  "SCHEDULE_SECTION_FULL_REVIEW"
-]);
 
 function approvalRuleId(approval) {
   if (approval.code === "CONCURRENT_INTERMEDIATE_DEPARTMENT_APPROVAL") {
@@ -76,19 +71,35 @@ function oracleCourse(course, term, plan) {
   return value;
 }
 
-export function auditDisplayedPlan(student, plan) {
+// Saved room (reserved units, including study abroad) comes from the student's own answers.
+function savedRoom(student, term) {
+  const reserved = student.reservedCourseUnits || {};
+  const year = Number(String(term.academicYear || "").match(/\d{4}/)?.[0]);
+  return {
+    reservedOutsideCourseUnits: Number(reserved[term.slotId] ?? 0),
+    reservedOutsideCourseUnitsByProjectedTerm: Number.isFinite(year) ? {
+      Fall: Number(reserved[`fall-${year}`] || 0),
+      Winter: Number(reserved[`winter-${year + 1}`] || 0),
+      "Spring/May": Number(reserved[`spring-${year + 1}`] ?? reserved[`may-${year + 1}`] ?? 0)
+    } : {}
+  };
+}
+
+export function auditDisplayedPlan(student, plan, expectedContext = plan.planningContext) {
   return auditExternalEconomicsPlanComplete({
     student: {
       academicStanding: student.academicStanding,
       // Taking-now courses also count toward requirements (the oracle's requirement check reads this list only).
       completedCourses: student.courses.map(course => ({ course: course.code })),
-      inProgressCourses: student.courses.filter(course => course.status === "in_progress").map(course => ({ course: course.code }))
+      inProgressCourses: student.courses.filter(course => course.status === "in_progress").map(course => ({ course: course.code })),
+      termLoadOverrides: student.termLoadOverrides || {}
     },
-    expectedContext: plan.planningContext,
+    expectedContext,
     plan: {
       id: plan.id,
       terms: plan.terms.map(term => ({
         ...term,
+        ...savedRoom(student, term),
         courses: term.courses.map(course => oracleCourse(course, term, plan))
       }))
     },
