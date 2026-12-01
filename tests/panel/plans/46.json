@@ -160,21 +160,21 @@
           "termId": "winter-2027",
           "term": "Winter",
           "academicYear": "2026/2027",
-          "courses": []
+          "courses": [
+            {
+              "course": "MAT 217",
+              "title": "Applied Statistics",
+              "section": "J",
+              "status": "Planned",
+              "requirementId": "statistics"
+            }
+          ]
         },
         {
           "termId": "spring-2027",
           "term": "Spring/May",
           "academicYear": "2026/2027",
-          "courses": [
-            {
-              "course": "MAT 217",
-              "title": "Applied Statistics",
-              "section": "S",
-              "status": "Planned",
-              "requirementId": "statistics"
-            }
-          ]
+          "courses": []
         },
         {
           "termId": "fall-2027",

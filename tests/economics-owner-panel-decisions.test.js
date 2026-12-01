@@ -113,3 +113,21 @@ test("panel student 47 Explore prefers MAT 217 over projected ECO 257", () => {
   const statistics = explore.terms.flatMap(term => term.courses).find(course => course.requirementId === "statistics");
   assert.equal(statistics?.course, "MAT 217");
 });
+
+// Owner decision 2026-11-30: a live tester found Explore putting MAT 113 in Winter 2027 and the elective ECO 222 in May 2027,
+// although Winter had room. Explore avoids May in the first planned year and uses it only when Winter is full.
+test("Explore keeps May 2027 empty in the first planned year when Winter 2027 has room", () => {
+  const plans = plansFor({
+    academicStanding: "sophomore", planCreationDate: "2026-10-17",
+    courses: ["ECO 113", "ECO 114"].map(code => ({ code, status: "completed" }))
+  });
+  const explore = plans.find(item => item.id === "explore-first");
+  assert.ok(explore?.validation.valid);
+  const firstYear = explore.terms.filter(term => term.yearIndex === 0);
+  const names = term => term.courses.map(course => course.course);
+  assert.equal(firstYear.find(term => /May/.test(term.term))?.courses.length || 0, 0, "no course in May 2027");
+  assert.equal(firstYear.find(term => /Winter/.test(term.term)).courses.length, 2, `Winter 2027 holds ${names(firstYear[0])}`);
+  // Balanced is not part of this decision: it keeps ECO 321 for the Finance course.
+  const balanced = plans.find(item => item.id === "balanced");
+  assert.equal(balanced.terms.flatMap(term => term.courses).find(course => course.requirementId === "finance")?.course, "ECO 321");
+});

@@ -110,9 +110,10 @@ Status: Needs advisor attention
 SCREEN > Plan: Explore the Major > Grid
 Year | Term | Courses
 TERM: 2026/2027 Winter
+GRID ROW: ECO 161-J ▾ | Foundations of Economics
 GRID ROW: ECO 214-J ▾ | Intermediate Macroeconomics
 TERM: 2026/2027 May
-GRID ROW: ECO 222-S ▾ | Economics of the European Union
+GRID ROW: No Economics course this term
 TERM: 2027/2028 Fall
 GRID ROW: ECO 213 ▾ | Intermediate Microeconomics
 GRID ROW: Economics elective (200 level or higher) ▾
@@ -142,7 +143,7 @@ Things to keep in mind
 Classes to finish first
 Before taking ECO 461 in Winter 2029, finish ECO 213, ECO 214, and MAT 217.
 Before you register
-We don’t know if there are open seats in ECO 214 and ECO 222. Check the registration system before you register.
+We don’t know if there are open seats in ECO 161 and ECO 214. Check the registration system before you register.
 Check with your advisor
 Confirm with your advisor that your transfer credit for ECO 113 and MAT 121 counts.
 SCREEN > Plan: Explore the Major > Checklist
@@ -156,7 +157,7 @@ CHECKLIST ROW: ECO 214 ECO 214 — Winter 2027 ○ Planned
 CHECKLIST ROW: Statistics MAT 217 — Winter 2028 ○ Planned
 CHECKLIST ROW: Finance BUSN 323 — Fall 2028 ○ Planned
 CHECKLIST ROW: ECO 461 / Senior Seminar ECO 461 — Winter 2029 ○ Planned
-CHECKLIST ROW: Economics elective 1 ECO 222 — May 2027 ○ Planned
+CHECKLIST ROW: Economics elective 1 ECO 161 — Winter 2027 ○ Planned Counts as your one 100-level elective.
 CHECKLIST ROW: Economics elective 2 Economics elective (200 level or higher) — Fall 2027 ○ Planned
 CHECKLIST ROW: Economics elective 3 Economics elective (200 level or higher) — Fall 2028 ○ Planned
 CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — Winter 2029 ○ Planned
@@ -167,15 +168,14 @@ Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257, MAT 217 or PSY 21
 SCREEN > Plan: Explore the Major > Notes: More about this plan
 More about this plan
 Other graduation requirements
-HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
+HS ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
 ECO 461 also counts toward your Writing 2 (W2) requirement.
 Courses confirmed to be offered, with class times (as of November 22, 2026)
 Winter 2027:
+ECO 161 · Foundations of Economics
+— Tue/Thu, 12:20–2:05 p.m.
 ECO 214 · Intermediate Macroeconomics
 — Tue/Thu, 10:00–11:45 a.m.
-May 2027:
-ECO 222 · Economics of the European Union
-— Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
 Courses in future years
 Courses in terms without published schedules are tentative. Check the schedule again when it is published.
 SCREEN > Other details
@@ -312,9 +312,10 @@ TABLE HEADER: May
 TERM: 2026/2027 Fall
 GRID ROW: -
 TERM: 2026/2027 Winter
+GRID ROW: ECO 161-J
 GRID ROW: ECO 214-J
 TERM: 2026/2027 May
-GRID ROW: ECO 222-S
+GRID ROW: -
 TERM: 2027/2028 Fall
 GRID ROW: ECO 213
 GRID ROW: Economics elective (200 level or higher)
@@ -330,8 +331,8 @@ GRID ROW: ECO 461
 GRID ROW: Economics elective (200 level or higher)
 TERM: 2028/2029 May
 GRID ROW: -
+ECO 161 — Foundations of Economics
 ECO 214 — Intermediate Macroeconomics
-ECO 222 — Economics of the European Union
 ECO 213 — Intermediate Microeconomics Previously offered in Fall and Winter.
 Economics elective (200 level or higher) — Pick a course when the schedule comes out.
 MAT 217 — Applied Statistics
@@ -342,7 +343,7 @@ What to check for this plan
 Finish these classes first
 Before taking ECO 461 in Winter 2029, finish ECO 213, ECO 214, and MAT 217.
 Before you register
-We don’t know if there are open seats in ECO 214 and ECO 222. Check the registration system before you register.
+We don’t know if there are open seats in ECO 161 and ECO 214. Check the registration system before you register.
 Check with your advisor
 Confirm with your advisor that your transfer credit for ECO 113 and MAT 121 counts.
 PDF > Plan: Explore the Major > For your advisor
@@ -378,8 +379,8 @@ CHECKLIST CELL: ECO 461 / Senior Seminar
 CHECKLIST CELL: ECO 461 — Winter 2029
 CHECKLIST CELL: Planned
 CHECKLIST CELL: Economics elective 1
-CHECKLIST CELL: ECO 222 — May 2027
-CHECKLIST CELL: Planned
+CHECKLIST CELL: ECO 161 — Winter 2027
+CHECKLIST CELL: Planned Counts as your one 100-level elective.
 CHECKLIST CELL: Economics elective 2
 CHECKLIST CELL: Economics elective (200 level or higher) — Fall 2027
 CHECKLIST CELL: Planned
@@ -396,7 +397,7 @@ Plan Notes
 Panel Student 47 | Explore the Major | Prepared November 22, 2026
 PDF > Plan: Explore the Major > Notes: Hanover Core
 Hanover Core
-HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
+HS ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
 ECO 461 also counts toward your Writing 2 (W2) requirement.
 PDF > Plan: Explore the Major > Notes: Past Economics course offerings
 Past Economics course offerings
@@ -404,9 +405,8 @@ ECO 213 and ECO 214 switch between Fall and Winter from year to year.
 PDF > Plan: Explore the Major > Notes: Courses confirmed to be offered, with class times (as of November 22, 2026)
 Courses confirmed to be offered, with class times (as of November 22, 2026)
 Winter 2027:
+ECO 161 · Foundations of Economics — Tue/Thu, 12:20–2:05 p.m.
 ECO 214 · Intermediate Macroeconomics — Tue/Thu, 10:00–11:45 a.m.
-May 2027:
-ECO 222 · Economics of the European Union — Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
 PDF > Plan: Explore the Major > Notes: Future years
 Future years
 Courses in terms without published schedules are tentative. Check the schedule again when it is published.

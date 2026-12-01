@@ -1,8 +1,8 @@
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 39, 42, 44, 46, 47, 48, 49	-
-01, 02, 03, 46	— Mon/Tue/Wed/Thu/Fri, 8:00 a.m.–12:30 p.m.
+01, 02, 03	— Mon/Tue/Wed/Thu/Fri, 8:00 a.m.–12:30 p.m.
 11	— Mon/Tue/Wed/Thu/Fri, 8:00–10:15 a.m.
-03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44, 47, 48	— Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
-07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32	— Mon/Wed/Fri, 9:20–10:30 a.m.
+05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44	— Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
+07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32, 48	— Mon/Wed/Fri, 9:20–10:30 a.m.
 07, 08, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42	— Mon/Wed/Fri, 10:40–11:50 a.m.
 05, 10, 13, 14, 15, 16, 17, 18, 19, 46, 47, 48	— Section J: Mon/Wed/Fri, 9:20–10:30 a.m.; Section K: Mon/Wed/Fri, 10:40–11:50 a.m.; Section L: Tue/Thu, 10:00–11:45 a.m.; Section M: Tue/Thu, 12:20–2:05 p.m.
 01, 02, 03, 13, 16	— Section J: Tue/Thu, 10:00–11:45 a.m.; Section K: Mon/Wed/Fri, 8:00–9:10 a.m.
@@ -42,13 +42,14 @@
 02, 03	Before taking ECO 213 in Fall 2027, finish ECO 113 and MAT 113.
 13	Before taking ECO 213 in Fall 2027, finish ECO 113.
 10, 11	Before taking ECO 213 in Fall 2027, finish MAT 113.
-01, 02, 03	Before taking ECO 213 in Winter 2028, finish ECO 113 and MAT 113.
+01, 02	Before taking ECO 213 in Winter 2028, finish ECO 113 and MAT 113.
 19	Before taking ECO 214 in Fall 2027, finish ECO 114 and MAT 121.
-01, 02, 03	Before taking ECO 214 in Fall 2028, finish ECO 114 and MAT 113.
+01, 02	Before taking ECO 214 in Fall 2028, finish ECO 114 and MAT 113.
 02, 03, 11	Before taking ECO 214 in Winter 2028, finish ECO 114 and MAT 113.
+05	Before taking ECO 214 in Winter 2028, finish ECO 114.
 18	Before taking ECO 221 and ECO 321 in Winter 2027, finish ECO 113.
 05	Before taking ECO 222 in May 2027 and ECO 214 in Winter 2028, finish ECO 114.
-03, 17, 19	Before taking ECO 222 in May 2027, finish ECO 114.
+17, 19	Before taking ECO 222 in May 2027, finish ECO 114.
 36, 42	Before taking ECO 461 in Winter 2027, finish MAT 217.
 09	Before taking ECO 461 in Winter 2028, finish ECO 213 and ECO 214.
 10, 13, 14, 15, 17	Before taking ECO 461 in Winter 2028, finish ECO 213, ECO 214, and MAT 217.
@@ -68,7 +69,6 @@
 01, 02	BUSN 323 — Fall 2029
 01, 02, 03, 05, 11, 13, 16, 17, 19, 21, 46, 47, 48	BUSN 323 — Investments
 16, 17	BUSN 323 — Winter 2028
-03	BUSN 323 — Winter 2029
 27	BUSN 323 · ECO 113 · ECO 114 · ECO 160 · ECO 161 · ECO 213 · ECO 214 · ECO 257 · ECO 333 · MAT 121 · MAT 217
 38	BUSN 323 · ECO 113 · ECO 114 · ECO 161 · ECO 213 · ECO 214 · ECO 221 · MAT 121 · MAT 217
 35, 36, 42, 43	BUSN 323 · ECO 113 · ECO 114 · ECO 213 · ECO 214 · ECO 221 · ECO 234 · ECO 333 · MAT 121
@@ -123,9 +123,7 @@
 01, 02, 03, 05, 19, 46, 47, 48, 49	Download PDF Report: Explore the Major
 02, 08	Download PDF Report: One Year Early
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	ECO 113
-01, 02	ECO 113 — Fall 2027
 01, 02, 03, 13, 16, 18	ECO 113 — Principles of Microeconomics
-01, 02	ECO 113 — Principles of Microeconomics Previously offered in Fall and Winter.
 18	ECO 113 — Taking now
 01, 02, 03, 13, 16	ECO 113 — Winter 2027
 10, 50	ECO 113 · ECO 114
@@ -148,9 +146,7 @@
 05	ECO 113 (AP) · MAT 121 (AP)
 47	ECO 113 (transfer) · ECO 114 · MAT 121 (transfer)
 18	ECO 113 | Principles of Microeconomics
-01, 02	ECO 113 ▾ | Principles of Microeconomics
 16	ECO 113 comes before ECO 213, which you marked completed. Check with your advisor.
-01, 02	ECO 113 ECO 113 — Fall 2027 ○ Planned
 18	ECO 113 ECO 113 — Taking now ◐ In progress
 01, 02, 03, 13, 16	ECO 113 ECO 113 — Winter 2027 ○ Planned
 05, 46	ECO 113 ECO 113 ? AP credit
@@ -160,9 +156,8 @@
 16	ECO 113 isn’t marked completed, and ECO 213 needs it first. Ask your advisor to check.
 01, 02, 03, 16	ECO 113-J
 01, 02, 03, 16	ECO 113-J ▾ | Principles of Microeconomics
-03, 13	ECO 113-K
-03, 13	ECO 113-K ▾ | Principles of Microeconomics
-01, 02	ECO 113: Previously offered in Fall and Winter.
+01, 02, 03, 13	ECO 113-K
+01, 02, 03, 13	ECO 113-K ▾ | Principles of Microeconomics
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	ECO 114
 11	ECO 114 — Fall 2027
 01, 02, 03, 05, 17, 19	ECO 114 — Principles of Macroeconomics
@@ -184,25 +179,25 @@
 48	ECO 160 does not count toward the major because only one 100-level Economics elective can count.
 27	ECO 160 does not count toward the major because only one 100-level Economics elective can count. MAT 217 isn’t needed for the major, because ECO 257 already fills your Statistics requirement.
 27, 48	ECO 161
-11, 16, 39, 42	ECO 161 — Foundations of Economics
-11, 16, 39, 42	ECO 161 — Winter 2027
-11, 16, 39, 42	ECO 161 · Foundations of Economics
-11, 16, 39, 42	ECO 161 · Foundations of Economics — Tue/Thu, 12:20–2:05 p.m.
-11, 16, 39, 42	ECO 161-J
-11, 16, 39, 42	ECO 161-J ▾ | Foundations of Economics
+11, 16, 39, 42, 47	ECO 161 — Foundations of Economics
+11, 16, 39, 42, 47	ECO 161 — Winter 2027
+11, 16, 39, 42, 47	ECO 161 · Foundations of Economics
+11, 16, 39, 42, 47	ECO 161 · Foundations of Economics — Tue/Thu, 12:20–2:05 p.m.
+11, 16, 39, 42, 47	ECO 161-J
+11, 16, 39, 42, 47	ECO 161-J ▾ | Foundations of Economics
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	ECO 213
 02, 03, 05, 09, 10, 11, 13, 14, 15, 17, 46, 47, 48, 49	ECO 213 — Fall 2027
 19	ECO 213 — Intermediate Microeconomics
 01, 02, 03, 05, 09, 10, 11, 13, 14, 15, 17, 21, 46, 47, 48, 49	ECO 213 — Intermediate Microeconomics Previously offered in Fall and Winter.
 19	ECO 213 — Taking now
-01, 02, 03, 21	ECO 213 — Winter 2028
+01, 02, 21	ECO 213 — Winter 2028
 19	ECO 213 · MAT 121
 19	ECO 213 | Intermediate Microeconomics
 01, 02, 03, 05, 09, 10, 11, 13, 14, 15, 17, 21, 46, 47, 48, 49	ECO 213 ▾ | Intermediate Microeconomics
 01, 02, 03, 05, 09, 10, 11, 13, 14, 15, 21, 46, 47, 48, 49	ECO 213 and ECO 214 switch between Fall and Winter from year to year.
 02, 03, 05, 09, 10, 11, 13, 14, 15, 17, 46, 47, 48, 49	ECO 213 ECO 213 — Fall 2027 ○ Planned
 19	ECO 213 ECO 213 — Taking now ◐ In progress Approval needed
-01, 02, 03, 21	ECO 213 ECO 213 — Winter 2028 ○ Planned
+01, 02, 21	ECO 213 ECO 213 — Winter 2028 ○ Planned
 07, 08, 12, 22, 23, 24, 25, 26, 27, 28, 30, 36, 39, 42, 44	ECO 213 ECO 213 ✓ Completed
 18	ECO 213 ECO 213 ✓ Completed ECO 113 is marked Taking now, but ECO 213 needs it done first. Ask your advisor to check.
 16	ECO 213 ECO 213 ✓ Completed ECO 113 isn’t marked completed, and ECO 213 needs it first. Ask your advisor to check.
@@ -212,7 +207,7 @@
 01, 02, 03, 05, 09, 10, 11, 13, 14, 15, 17, 21, 46, 47, 48, 49	ECO 213: Previously offered in Fall and Winter.
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	ECO 214
 16, 18, 19, 21	ECO 214 — Fall 2027
-01, 02, 03	ECO 214 — Fall 2028
+01, 02	ECO 214 — Fall 2028
 09, 10, 13, 14, 15, 17, 28, 30, 32, 47, 49	ECO 214 — Intermediate Macroeconomics
 01, 02, 03, 05, 11, 16, 18, 19, 21, 46, 48, 49	ECO 214 — Intermediate Macroeconomics Previously offered in Fall and Winter.
 17	ECO 214 — Taking now
@@ -223,7 +218,7 @@
 17	ECO 214 | Intermediate Macroeconomics
 01, 02, 03, 05, 11, 16, 18, 19, 21, 46, 48, 49	ECO 214 ▾ | Intermediate Macroeconomics
 16, 18, 19, 21	ECO 214 ECO 214 — Fall 2027 ○ Planned
-01, 02, 03	ECO 214 ECO 214 — Fall 2028 ○ Planned
+01, 02	ECO 214 ECO 214 — Fall 2028 ○ Planned
 17	ECO 214 ECO 214 — Taking now ◐ In progress ECO 114 isn’t marked completed, and ECO 214 needs it first. Ask your advisor to check.
 09, 13, 14, 15, 28, 30, 47, 49	ECO 214 ECO 214 — Winter 2027 ○ Planned
 10, 32	ECO 214 ECO 214 — Winter 2027 ○ Planned Approval needed
@@ -235,18 +230,18 @@
 09, 10, 13, 14, 15, 28, 30, 32, 47, 49	ECO 214-J ▾ | Intermediate Macroeconomics
 01, 02, 03, 05, 11, 16, 18, 19, 21, 46, 48, 49	ECO 214: Previously offered in Fall and Winter.
 22, 23, 36, 39, 42	ECO 221
-07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32, 44	ECO 221 — Environmental Economics
-07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32, 44	ECO 221 — Winter 2027
-07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32	ECO 221 · Environmental Economics
-07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32	ECO 221 · Environmental Economics — Mon/Wed/Fri, 9:20–10:30 a.m.
-07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32, 44	ECO 221-J
-07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32, 44	ECO 221-J ▾ | Environmental Economics
-03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44, 47, 48	ECO 222 — Economics of the European Union
-03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44, 47, 48	ECO 222 — May 2027
-03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44, 47, 48	ECO 222 · Economics of the European Union
-03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44, 47, 48	ECO 222 · Economics of the European Union — Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
-03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44, 47, 48	ECO 222-S
-03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44, 47, 48	ECO 222-S ▾ | Economics of the European Union
+07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32, 44, 48	ECO 221 — Environmental Economics
+07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32, 44, 48	ECO 221 — Winter 2027
+07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32, 48	ECO 221 · Environmental Economics
+07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32, 48	ECO 221 · Environmental Economics — Mon/Wed/Fri, 9:20–10:30 a.m.
+07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32, 44, 48	ECO 221-J
+07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32, 44, 48	ECO 221-J ▾ | Environmental Economics
+05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44	ECO 222 — Economics of the European Union
+05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44	ECO 222 — May 2027
+05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44	ECO 222 · Economics of the European Union
+05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44	ECO 222 · Economics of the European Union — Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
+05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44	ECO 222-S
+05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44	ECO 222-S ▾ | Economics of the European Union
 11	ECO 224 — Introduction to Sustainability
 11	ECO 224 — May 2027
 11	ECO 224 · Introduction to Sustainability
@@ -302,21 +297,22 @@
 01, 02, 46	Economics elective (200 level or higher) — Winter 2030
 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 46, 47, 48, 49	Economics elective (200 level or higher) ▾
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Economics elective 1
-11, 16	Economics elective 1 ECO 161 — Winter 2027 ○ Planned Counts as your one 100-level elective.
+11, 16, 47	Economics elective 1 ECO 161 — Winter 2027 ○ Planned Counts as your one 100-level elective.
 27, 48	Economics elective 1 ECO 161 ✓ Completed Counts as your one 100-level elective.
 12, 14, 17, 18	Economics elective 1 ECO 221 — Winter 2027 ○ Planned
 22, 23, 36, 39, 42	Economics elective 1 ECO 221 ✓ Completed
-03, 05, 09, 10, 13, 15, 19, 21, 47	Economics elective 1 ECO 222 — May 2027 ○ Planned
+05, 09, 10, 13, 15, 19, 21	Economics elective 1 ECO 222 — May 2027 ○ Planned
 07, 08, 24, 25, 26, 28, 30, 32, 44	Economics elective 1 ECO 234 ✓ Completed
-01, 02, 03, 47, 49	Economics elective 1 Economics elective (200 level or higher) — Fall 2027 ○ Planned
+01, 02, 03, 05, 19, 47, 49	Economics elective 1 Economics elective (200 level or higher) — Fall 2027 ○ Planned
 01, 02, 46	Economics elective 1 Economics elective (200 level or higher) — Fall 2028 ○ Planned
+03	Economics elective 1 Economics elective (200 level or higher) — Winter 2028 ○ Planned
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Economics elective 2
-11	Economics elective 2 ECO 221 — Winter 2027 ○ Planned
-12, 14, 16, 17, 18, 48	Economics elective 2 ECO 222 — May 2027 ○ Planned
+11, 48	Economics elective 2 ECO 221 — Winter 2027 ○ Planned
+12, 14, 16, 17, 18	Economics elective 2 ECO 222 — May 2027 ○ Planned
 22, 23, 36, 39, 42	Economics elective 2 ECO 234 ✓ Completed
 07, 08, 24, 25, 26, 27, 28, 30, 32, 44	Economics elective 2 ECO 333 ✓ Completed
 05, 09, 10, 13, 15, 19, 21, 47, 48	Economics elective 2 Economics elective (200 level or higher) — Fall 2027 ○ Planned
-01, 02, 49	Economics elective 2 Economics elective (200 level or higher) — Fall 2028 ○ Planned
+01, 02, 03, 49	Economics elective 2 Economics elective (200 level or higher) — Fall 2028 ○ Planned
 02, 03, 05, 19, 47, 49	Economics elective 2 Economics elective (200 level or higher) — Winter 2028 ○ Planned
 01, 02, 46	Economics elective 2 Economics elective (200 level or higher) — Winter 2029 ○ Planned
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Economics elective 3
@@ -329,7 +325,7 @@
 02, 03, 05, 19, 47, 48, 49	Economics elective 3 Economics elective (200 level or higher) — Fall 2028 ○ Planned
 01, 02, 46	Economics elective 3 Economics elective (200 level or higher) — Fall 2029 ○ Planned
 09, 10, 13, 15, 19, 21	Economics elective 3 Economics elective (200 level or higher) — Winter 2028 ○ Planned
-01, 02, 49	Economics elective 3 Economics elective (200 level or higher) — Winter 2029 ○ Planned
+01, 02, 03, 49	Economics elective 3 Economics elective (200 level or higher) — Winter 2029 ○ Planned
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Economics elective 4
 42	Economics elective 4 ECO 161 — Winter 2027 ○ Planned Counts as your one 100-level elective.
 07, 08, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44	Economics elective 4 ECO 222 — May 2027 ○ Planned
@@ -351,7 +347,6 @@
 02, 03, 05, 19, 46, 47, 48	Finance BUSN 323 — Fall 2028 ○ Planned
 01, 02	Finance BUSN 323 — Fall 2029 ○ Planned
 16, 17	Finance BUSN 323 — Winter 2028 ○ Planned
-03	Finance BUSN 323 — Winter 2029 ○ Planned
 07, 08, 24, 27, 28, 30, 36, 39, 42, 44	Finance BUSN 323 ✓ Completed
 09, 10, 12, 15, 18, 22, 23, 32, 46, 47, 48, 49	Finance ECO 321 — Winter 2027 ○ Planned
 14, 25, 26	Finance ECO 321 ✓ Completed
@@ -374,18 +369,18 @@
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Hanover Core
 01, 02, 03, 05, 08, 19, 46, 47, 48, 49	Highlight differences
 01, 02, 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24, 25, 26, 28, 30, 32, 36, 44, 46, 47, 49	HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
-11, 16, 27, 39, 42, 48	HS ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
+11, 16, 27, 39, 42, 47, 48	HS ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 50	Junior
 07	Junior (custom graduation year)
 08	Junior (graduating one year early)
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Major requirements checklist
-01, 02, 03, 49	MAT 113
+01, 02, 49	MAT 113
 01, 02, 03, 10, 11, 32, 48	MAT 113 — Essential Pre-Calculus
-01, 02, 03	MAT 113 — Fall 2027
+01, 02	MAT 113 — Fall 2027
 02, 03, 10, 11, 32, 48	MAT 113 — Winter 2027
 02, 03, 10, 11, 32, 48	MAT 113 · Essential Pre-Calculus
 02, 03, 10, 11, 32, 48	MAT 113 · Essential Pre-Calculus — Tue/Thu, 2:15–4:00 p.m.
-01, 02, 03	MAT 113 ▾ | Essential Pre-Calculus
+01, 02	MAT 113 ▾ | Essential Pre-Calculus
 32	MAT 113 comes before ECO 213, which you marked completed. Check with your advisor.
 32	MAT 113 or MAT 121 isn’t marked completed, and ECO 213 needs it first. Ask your advisor to check.
 02, 03, 10, 11, 32, 48	MAT 113-J
@@ -395,19 +390,19 @@
 19	MAT 121 — Taking now
 19	MAT 121 | Calculus I
 19	MAT 121 comes before ECO 213. Taking both in the same term needs the ECO 213 instructor’s approval.
-03, 05, 07, 08, 09, 11, 12, 19, 21, 25, 26, 28, 30, 32, 36, 39, 44, 47, 48	MAT 217
+01, 02, 03, 07, 08, 09, 11, 12, 21, 25, 26, 28, 30, 32, 36, 39, 44, 47, 48	MAT 217
 01, 02, 03, 05, 10, 13, 14, 15, 16, 17, 18, 19, 21, 36, 42, 46, 47, 48	MAT 217 — Applied Statistics
 42	MAT 217 — Fall 2026
-03, 05, 19, 21, 48	MAT 217 — Fall 2027
-01, 02, 03, 46	MAT 217 — May 2027
+01, 02, 03, 21, 48	MAT 217 — Fall 2027
+01, 02, 03	MAT 217 — May 2027
 36	MAT 217 — Taking now
 05, 10, 13, 14, 15, 16, 17, 18, 19, 46, 47, 48	MAT 217 — Winter 2027
 47	MAT 217 — Winter 2028
 01, 02, 03, 05, 10, 13, 14, 15, 16, 17, 18, 19, 46, 47, 48	MAT 217 · Applied Statistics
-01, 02, 03, 46	MAT 217 · Applied Statistics — Mon/Tue/Wed/Thu/Fri, 8:00 a.m.–12:30 p.m.
+01, 02, 03	MAT 217 · Applied Statistics — Mon/Tue/Wed/Thu/Fri, 8:00 a.m.–12:30 p.m.
 05, 10, 13, 14, 15, 16, 17, 18, 19, 46, 47, 48	MAT 217 · Applied Statistics — Section J: Mon/Wed/Fri, 9:20–10:30 a.m.; Section K: Mon/Wed/Fri, 10:40–11:50 a.m.; Section L: Tue/Thu, 10:00–11:45 a.m.; Section M: Tue/Thu, 12:20–2:05 p.m.
 36	MAT 217 | Applied Statistics
-03, 05, 19, 21, 47, 48	MAT 217 ▾ | Applied Statistics
+01, 02, 03, 21, 47, 48	MAT 217 ▾ | Applied Statistics
 49	MAT 217 isn’t needed for the major, because ECO 257 already fills your Statistics requirement.
 42	MAT 217-A
 42	MAT 217-A ▾ | Applied Statistics
@@ -415,12 +410,12 @@
 05, 10, 13, 15, 16, 19, 46, 47, 48	MAT 217-J ▾ | Applied Statistics
 14, 17, 18	MAT 217-K
 14, 17, 18	MAT 217-K ▾ | Applied Statistics
-01, 02, 03, 46	MAT 217-S
-01, 02, 03, 46	MAT 217-S ▾ | Applied Statistics
+01, 02, 03	MAT 217-S
+01, 02, 03	MAT 217-S ▾ | Applied Statistics
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257 or MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257, MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Mathematics
-01, 02, 03	Mathematics MAT 113 — Fall 2027 ○ Planned
+01, 02	Mathematics MAT 113 — Fall 2027 ○ Planned
 02, 03, 11, 48	Mathematics MAT 113 — Winter 2027 ○ Planned
 10, 32	Mathematics MAT 113 — Winter 2027 ○ Planned Approval needed
 49	Mathematics MAT 113 ✓ Completed
@@ -431,7 +426,7 @@
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	May
 41	May 2026
 06, 07, 08, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 43, 44, 45	May 2027
-01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44, 46, 47, 48	May 2027:
+01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44	May 2027:
 04, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 50	May 2028
 08	May 2028 (one year early: May 2027)
 02, 03, 05, 19, 47, 48, 49	May 2029
@@ -552,7 +547,7 @@
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Planned
 10, 32	Planned Approval needed
 42	Planned Check enrollment for MAT 217.
-11, 16, 39, 42	Planned Counts as your one 100-level elective.
+11, 16, 39, 42, 47	Planned Counts as your one 100-level elective.
 11, 21, 28, 30, 32	Planned ECO 461 instructor approval needed
 25	Planning information
 01, 02, 03, 05, 19, 46, 47, 48, 49	Plans fewer major classes this year than Balanced. Classes that need another class first are scheduled later.
@@ -577,8 +572,8 @@
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Statistics
 22, 27, 49	Statistics ECO 257 ✓ Completed
 42	Statistics MAT 217 — Fall 2026 ○ Planned Check enrollment for MAT 217.
-03, 05, 19, 21, 48	Statistics MAT 217 — Fall 2027 ○ Planned
-01, 02, 03, 46	Statistics MAT 217 — May 2027 ○ Planned
+01, 02, 03, 21, 48	Statistics MAT 217 — Fall 2027 ○ Planned
+01, 02, 03	Statistics MAT 217 — May 2027 ○ Planned
 36	Statistics MAT 217 — Taking now ◐ In progress
 05, 10, 13, 14, 15, 16, 17, 18, 19, 46, 47, 48	Statistics MAT 217 — Winter 2027 ○ Planned
 47	Statistics MAT 217 — Winter 2028 ○ Planned
@@ -617,19 +612,19 @@
 02, 08	Timeline: One year early
 47	Transfer credit
 41	We can’t show a full plan yet.
-03	We don’t know if there are open seats in ECO 113, ECO 114, and ECO 222. Check the registration system before you register.
+01, 02	We don’t know if there are open seats in ECO 113 and ECO 114. Check the registration system before you register.
+03	We don’t know if there are open seats in ECO 113, ECO 114, and MAT 113. Check the registration system before you register.
 01, 02	We don’t know if there are open seats in ECO 113, ECO 114, and MAT 217. Check the registration system before you register.
 02, 03	We don’t know if there are open seats in ECO 113, ECO 114, MAT 113, and MAT 217. Check the registration system before you register.
 16	We don’t know if there are open seats in ECO 113, ECO 161, MAT 217, and ECO 222. Check the registration system before you register.
 13	We don’t know if there are open seats in ECO 113, ECO 214, MAT 217, and ECO 222. Check the registration system before you register.
-05, 19	We don’t know if there are open seats in ECO 114 and ECO 222. Check the registration system before you register.
-01, 02	We don’t know if there are open seats in ECO 114 and MAT 217. Check the registration system before you register.
+05, 19	We don’t know if there are open seats in ECO 114 and MAT 217. Check the registration system before you register.
 17	We don’t know if there are open seats in ECO 114, ECO 221, MAT 217, and ECO 222. Check the registration system before you register.
 05, 19	We don’t know if there are open seats in ECO 114, MAT 217, and ECO 222. Check the registration system before you register.
+47	We don’t know if there are open seats in ECO 161 and ECO 214. Check the registration system before you register.
 42	We don’t know if there are open seats in ECO 161 and ECO 461. Check the registration system before you register.
 11	We don’t know if there are open seats in ECO 161, ECO 221, MAT 113, and ECO 224. Check the registration system before you register.
 39	We don’t know if there are open seats in ECO 161, ECO 461, and ECO 222. Check the registration system before you register.
-47	We don’t know if there are open seats in ECO 214 and ECO 222. Check the registration system before you register.
 49	We don’t know if there are open seats in ECO 214 and ECO 321. Check the registration system before you register.
 32	We don’t know if there are open seats in ECO 214, ECO 221, ECO 321, ECO 461, MAT 113, and ECO 222. Check the registration system before you register.
 28, 30	We don’t know if there are open seats in ECO 214, ECO 221, ECO 461, and ECO 222. Check the registration system before you register.
@@ -638,6 +633,7 @@
 47	We don’t know if there are open seats in ECO 214, ECO 321, and MAT 217. Check the registration system before you register.
 10	We don’t know if there are open seats in ECO 214, ECO 321, MAT 113, MAT 217, and ECO 222. Check the registration system before you register.
 15	We don’t know if there are open seats in ECO 214, ECO 321, MAT 217, and ECO 222. Check the registration system before you register.
+48	We don’t know if there are open seats in ECO 221 and MAT 113. Check the registration system before you register.
 12	We don’t know if there are open seats in ECO 221, ECO 321, and ECO 222. Check the registration system before you register.
 18	We don’t know if there are open seats in ECO 221, ECO 321, MAT 217, and ECO 222. Check the registration system before you register.
 07, 08, 24, 25, 26, 27, 44	We don’t know if there are open seats in ECO 221, ECO 461, and ECO 222. Check the registration system before you register.
@@ -647,7 +643,6 @@
 48	We don’t know if there are open seats in ECO 321, MAT 113, and MAT 217. Check the registration system before you register.
 49	We don’t know if there are open seats in ECO 321. Check the registration system before you register.
 36	We don’t know if there are open seats in ECO 461 and ECO 222. Check the registration system before you register.
-48	We don’t know if there are open seats in MAT 113 and ECO 222. Check the registration system before you register.
 46	We don’t know if there are open seats in MAT 217. Check the registration system before you register.
 12, 20, 29, 41, 50	What still needs attention
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	What to check for this plan
