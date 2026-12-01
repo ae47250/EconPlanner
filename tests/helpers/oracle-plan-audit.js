@@ -70,6 +70,8 @@ function oracleCourse(course, term, plan, student) {
   // answers say the course is in progress. Units count only for courses with a published section.
   const takingNow = (student.courses || []).some(entry => entry.code === course.course && entry.status === "in_progress");
   if (course.fixedInProgress && !takingNow) delete value.fixedInProgress;
+  // A course the student is taking now carries its requirement as trackedRequirementId.
+  if (value.fixedInProgress && !value.requirementId && course.trackedRequirementId) value.requirementId = course.trackedRequirementId;
   if (!value.section) {
     delete value.section;
     delete value.units;

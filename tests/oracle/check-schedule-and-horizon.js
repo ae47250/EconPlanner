@@ -178,6 +178,10 @@ function checkOfferingSource({ policy, verifiedSchedule, term, termIndex, course
   const isGenericElectivePlaceholder = upper(course.course) === upper(electivePlaceholderLabel);
   const isSummerFallback = canonicalExternalTermKey(term.termKey) === "Summer"
     && source === "summer-last-resort";
+  // A course the student marked Taking now is the student's own record, not a schedule claim. The owner
+  // decided it never blocks a plan even when it is not on the published schedule
+  // (policy/provenance/owner-taking-now-not-offered-2026-11-25.md).
+  if (course.fixedInProgress === true) return;
   if (verifiedYear
     && source !== VERIFIED_SOURCE
     && (concreteCourse(course.course) || isGenericElectivePlaceholder)
