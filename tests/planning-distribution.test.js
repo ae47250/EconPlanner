@@ -155,3 +155,35 @@ test("capacity-aware generation is deterministic and preserves totals when possi
     }
   }
 });
+
+// Owner decision 2026-11-30: Explore, first planned year, Fall already past (only Winter and May left):
+// May is used only when Winter is full. Balanced keeps its existing shapes.
+function winterAndMayFirstYear(winterRoom) {
+  return [
+    { id: "winter-0", yearIndex: 0, termKey: "Winter", fixedTrackedCourseCount: 0, remainingPlannerCapacity: winterRoom },
+    { id: "spring-0", yearIndex: 0, termKey: "Spring", fixedTrackedCourseCount: 0, remainingPlannerCapacity: 1 },
+    ...fullYearSlots(3).filter(slot => slot.yearIndex > 0)
+  ];
+}
+function firstYearShape(strategy, winterRoom, unresolvedCount) {
+  const selected = strategies.get(strategy);
+  const result = buildCapacityAwareDistribution({
+    unresolvedCount, yearCount: 3, slots: winterAndMayFirstYear(winterRoom), strategy,
+    balancedFirstYearTarget: 3, preferences: selected.rankingPreferences
+  });
+  return { count: result.targetYearCounts[0], shape: result.preferredTermShapeTiersByYear[0].selected };
+}
+
+test("Explore with only Winter and May left puts the first-year courses in Winter when Winter has room", () => {
+  assert.deepEqual(firstYearShape("explore-first", 4, 4), { count: 1, shape: [1, 0] });
+  assert.deepEqual(firstYearShape("explore-first", 4, 8), { count: 2, shape: [2, 0] });
+});
+
+test("Explore with only Winter and May left uses May only when Winter is full", () => {
+  assert.deepEqual(firstYearShape("explore-first", 1, 8), { count: 2, shape: [1, 1] });
+});
+
+test("Balanced shapes for a Winter and May first year are unchanged", () => {
+  assert.deepEqual(firstYearShape("balanced", 4, 8), { count: 2, shape: [1, 1] });
+  assert.deepEqual(firstYearShape("balanced", 4, 4), { count: 1, shape: [0, 1] });
+});

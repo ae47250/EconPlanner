@@ -184,6 +184,13 @@
           "academicYear": "2026/2027",
           "courses": [
             {
+              "course": "ECO 113",
+              "title": "Principles of Microeconomics",
+              "section": "K",
+              "status": "Planned",
+              "requirementId": "eco-113"
+            },
+            {
               "course": "ECO 114",
               "title": "Principles of Macroeconomics",
               "section": "J",
@@ -196,15 +203,7 @@
           "termId": "spring-2027",
           "term": "Spring/May",
           "academicYear": "2026/2027",
-          "courses": [
-            {
-              "course": "MAT 217",
-              "title": "Applied Statistics",
-              "section": "S",
-              "status": "Planned",
-              "requirementId": "statistics"
-            }
-          ]
+          "courses": []
         },
         {
           "termId": "fall-2027",
@@ -212,18 +211,18 @@
           "academicYear": "2027/2028",
           "courses": [
             {
-              "course": "ECO 113",
-              "title": "Principles of Microeconomics",
-              "section": null,
-              "status": "Planned",
-              "requirementId": "eco-113"
-            },
-            {
               "course": "MAT 113",
               "title": "Essential Pre-Calculus",
               "section": null,
               "status": "Planned",
               "requirementId": "cognate"
+            },
+            {
+              "course": "MAT 217",
+              "title": "Applied Statistics",
+              "section": null,
+              "status": "Planned",
+              "requirementId": "statistics"
             }
           ]
         },

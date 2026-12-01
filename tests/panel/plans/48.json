@@ -142,6 +142,13 @@
           "academicYear": "2026/2027",
           "courses": [
             {
+              "course": "ECO 221",
+              "title": "Environmental Economics",
+              "section": "J",
+              "status": "Planned",
+              "requirementId": "eco-elective-2"
+            },
+            {
               "course": "MAT 113",
               "title": "Essential Precalculus",
               "section": "J",
@@ -154,15 +161,7 @@
           "termId": "spring-2027",
           "term": "Spring/May",
           "academicYear": "2026/2027",
-          "courses": [
-            {
-              "course": "ECO 222",
-              "title": "Economics of the European Union",
-              "section": "S",
-              "status": "Planned",
-              "requirementId": "eco-elective-2"
-            }
-          ]
+          "courses": []
         },
         {
           "termId": "fall-2027",

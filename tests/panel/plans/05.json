@@ -155,6 +155,13 @@
               "section": "J",
               "status": "Planned",
               "requirementId": "eco-114"
+            },
+            {
+              "course": "MAT 217",
+              "title": "Applied Statistics",
+              "section": "J",
+              "status": "Planned",
+              "requirementId": "statistics"
             }
           ]
         },
@@ -162,15 +169,7 @@
           "termId": "spring-2027",
           "term": "Spring/May",
           "academicYear": "2026/2027",
-          "courses": [
-            {
-              "course": "ECO 222",
-              "title": "Economics of the European Union",
-              "section": "S",
-              "status": "Planned",
-              "requirementId": "eco-elective-1"
-            }
-          ]
+          "courses": []
         },
         {
           "termId": "fall-2027",
@@ -185,11 +184,11 @@
               "requirementId": "eco-213"
             },
             {
-              "course": "MAT 217",
-              "title": "Applied Statistics",
+              "course": "ECO elective",
+              "title": "Pick a course when the schedule comes out.",
               "section": null,
               "status": "Planned",
-              "requirementId": "statistics"
+              "requirementId": "eco-elective-1"
             }
           ]
         },

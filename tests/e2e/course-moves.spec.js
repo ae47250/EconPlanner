@@ -854,17 +854,17 @@ for (const destination of ['fall-2027', 'winter-2028', 'spring-2028']) {
 
 test('conversion failure keeps the named elective, supports retry and fits mobile', async ({page}) => {
   await page.setViewportSize({width:390,height:844});
-  await openPlan(page,'sophomore',{date:'2026-09-23'});
+  await openPlan(page,'sophomore',{date:'2026-09-23',completed:['ECO 113','ECO 114']});
   await visitPlan(page,'explore-first');
   const requirement=selectedPlanCard(page).locator('.comparison-editable-course[data-requirement-id="eco-elective-1"]');
-  await requirement.getByRole('button',{name:/^Change ECO 224(?:-[A-Z])?$/}).click();
-  await requirement.locator('[data-change-choice="replace:fall-2027:ECO elective"]').click();
+  await requirement.getByRole('button',{name:/^Change ECO 161(?:-[A-Z])?$/}).click();
+  await requirement.locator('[data-change-choice="replace:winter-2028:ECO elective"]').click();
   await page.route('**/api/majors/map', route => route.request().postDataJSON()?.action==='validate-plan'
     ? route.fulfill({status:422,json:{error:'This change fails complete plan validation.'}}) : route.continue(), {times:1});
   let response=validationResponse(page);
   await requirement.getByRole('button',{name:'Apply change',exact:true}).click();
   expect((await response).status()).toBe(422);
-  await expect(requirement.locator('.plan-course-actions > button')).toHaveAttribute('aria-label', /^Change ECO 224(?:-[A-Z])?$/);
+  await expect(requirement.locator('.plan-course-actions > button')).toHaveAttribute('aria-label', /^Change ECO 161(?:-[A-Z])?$/);
   await expect(selectedPlanCard(page).getByRole('alert')).toContainText('fails complete plan validation');
   await expect(requirement.getByRole('button',{name:'Apply change',exact:true})).toBeFocused();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -881,7 +881,7 @@ test('conversion failure keeps the named elective, supports retry and fits mobil
 });
 
 test('switching plans cancels a delayed conversion and leaves both plans unchanged', async ({page}) => {
-  await openPlan(page,'sophomore',{date:'2026-09-23'});
+  await openPlan(page,'sophomore',{date:'2026-09-23',completed:['ECO 113','ECO 114']});
   await visitPlan(page,'explore-first');
   const original = await page.evaluate(()=>JSON.parse(sessionStorage.getItem('econ-planner-generated-session')).report);
   // Ignore transport cancellation to exercise the response-context guard.
@@ -910,8 +910,8 @@ test('switching plans cancels a delayed conversion and leaves both plans unchang
     await route.fulfill({response});
   });
   const card = selectedPlanCard(page).locator('.comparison-editable-course[data-requirement-id="eco-elective-1"]');
-  await card.getByRole('button',{name:/^Change ECO 224(?:-[A-Z])?$/}).click();
-  await card.locator('[data-change-choice="replace:fall-2027:ECO elective"]').click();
+  await card.getByRole('button',{name:/^Change ECO 161(?:-[A-Z])?$/}).click();
+  await card.locator('[data-change-choice="replace:winter-2028:ECO elective"]').click();
   await card.getByRole('button',{name:'Apply change',exact:true}).click();
   await arrived;
   await visitPlan(page,'balanced');
@@ -919,13 +919,13 @@ test('switching plans cancels a delayed conversion and leaves both plans unchang
   await page.unrouteAll({behavior:'wait'});
   await page.waitForFunction(()=>window.switchEditConsumed===true);
   await visitPlan(page,'explore-first');
-  await expect(card.locator('.plan-course-actions > button')).toHaveAttribute('aria-label', /^Change ECO 224(?:-[A-Z])?$/);
-  await expect(card.getByRole('button',{name:/^Change ECO 224(?:-[A-Z])?$/})).toHaveAttribute('aria-expanded','false');
+  await expect(card.locator('.plan-course-actions > button')).toHaveAttribute('aria-label', /^Change ECO 161(?:-[A-Z])?$/);
+  await expect(card.getByRole('button',{name:/^Change ECO 161(?:-[A-Z])?$/})).toHaveAttribute('aria-expanded','false');
   await expect(page.getByRole('button',{name:'Undo last plan edit',exact:true})).toHaveCount(0);
   expect(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('econ-planner-generated-session')).report)).toEqual(original);
-  await card.getByRole('button',{name:/^Change ECO 224(?:-[A-Z])?$/}).press('Enter');
-  await card.getByRole('button', { name:/^Change ECO 224(?:-[A-Z])?$/ }).press('Escape');
-  await expect(card.getByRole('button',{name:/^Change ECO 224(?:-[A-Z])?$/})).toBeFocused();
+  await card.getByRole('button',{name:/^Change ECO 161(?:-[A-Z])?$/}).press('Enter');
+  await card.getByRole('button', { name:/^Change ECO 161(?:-[A-Z])?$/ }).press('Escape');
+  await expect(card.getByRole('button',{name:/^Change ECO 161(?:-[A-Z])?$/})).toBeFocused();
   await expect(card.locator('.course-change-panel')).toBeHidden();
 });
 

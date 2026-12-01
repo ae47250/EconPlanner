@@ -114,7 +114,10 @@ test("fictional PDF sample: all plans preserve requirements, generic future elec
     assert.ok(!JSON.stringify(plan.planNotes).includes("schedules included"));
     const upcoming = plan.planNotes.find(note => note.id === "upcoming");
     assert.equal(upcoming.title, "Courses confirmed to be offered, with class times (as of September 28, 2026)");
-    assert.deepEqual(upcoming.items.map(item => item.label), ["Winter 2027", "May 2027"]);
+    // Explore avoids May in the first planned year (owner decision 2026-11-30), so its list has no May 2027 line; the other plans do.
+    const mayPlanned = plan.terms.some(term => studentTermLabel(term.term) === "May 2027" && term.courses.some(course => course.course !== "ECO elective"));
+    assert.deepEqual(upcoming.items.map(item => item.label), mayPlanned ? ["Winter 2027", "May 2027"] : ["Winter 2027"]);
+    assert.equal(mayPlanned, plan.id !== "explore-first", `${plan.id}: May 2027 course planned`);
     // Owner approval 2026-11-29: only the courses the student plans to take are listed (every Economics course stays in a term that still has an elective to pick).
     for (const item of upcoming.items) {
       const plannedCodes = (plan.terms.find(term => studentTermLabel(term.term) === item.label)?.courses || []).map(course => course.course);

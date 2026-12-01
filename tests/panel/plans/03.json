@@ -176,6 +176,13 @@
               "section": "J",
               "status": "Planned",
               "requirementId": "eco-114"
+            },
+            {
+              "course": "MAT 113",
+              "title": "Essential Precalculus",
+              "section": "J",
+              "status": "Planned",
+              "requirementId": "cognate"
             }
           ]
         },
@@ -183,15 +190,7 @@
           "termId": "spring-2027",
           "term": "Spring/May",
           "academicYear": "2026/2027",
-          "courses": [
-            {
-              "course": "ECO 222",
-              "title": "Economics of the European Union",
-              "section": "S",
-              "status": "Planned",
-              "requirementId": "eco-elective-1"
-            }
-          ]
+          "courses": []
         },
         {
           "termId": "fall-2027",
@@ -199,11 +198,11 @@
           "academicYear": "2027/2028",
           "courses": [
             {
-              "course": "MAT 113",
-              "title": "Essential Pre-Calculus",
+              "course": "ECO 213",
+              "title": "Intermediate Microeconomics",
               "section": null,
               "status": "Planned",
-              "requirementId": "cognate"
+              "requirementId": "eco-213"
             },
             {
               "course": "MAT 217",
@@ -220,18 +219,18 @@
           "academicYear": "2027/2028",
           "courses": [
             {
-              "course": "ECO 213",
-              "title": "Intermediate Microeconomics",
+              "course": "ECO 214",
+              "title": "Intermediate Macroeconomics",
               "section": null,
               "status": "Planned",
-              "requirementId": "eco-213"
+              "requirementId": "eco-214"
             },
             {
               "course": "ECO elective",
               "title": "Pick a course when the schedule comes out.",
               "section": null,
               "status": "Planned",
-              "requirementId": "eco-elective-2"
+              "requirementId": "eco-elective-1"
             }
           ]
         },
@@ -247,18 +246,18 @@
           "academicYear": "2028/2029",
           "courses": [
             {
-              "course": "ECO 214",
-              "title": "Intermediate Macroeconomics",
+              "course": "BUSN 323",
+              "title": "Investments",
               "section": null,
               "status": "Planned",
-              "requirementId": "eco-214"
+              "requirementId": "finance"
             },
             {
               "course": "ECO elective",
               "title": "Pick a course when the schedule comes out.",
               "section": null,
               "status": "Planned",
-              "requirementId": "eco-elective-3"
+              "requirementId": "eco-elective-2"
             }
           ]
         },
@@ -268,18 +267,18 @@
           "academicYear": "2028/2029",
           "courses": [
             {
-              "course": "BUSN 323",
-              "title": "Investments",
-              "section": null,
-              "status": "Planned",
-              "requirementId": "finance"
-            },
-            {
               "course": "ECO 461",
               "title": "Senior Seminar: Econometrics",
               "section": null,
               "status": "Planned",
               "requirementId": "eco-461"
+            },
+            {
+              "course": "ECO elective",
+              "title": "Pick a course when the schedule comes out.",
+              "section": null,
+              "status": "Planned",
+              "requirementId": "eco-elective-3"
             }
           ]
         },

@@ -764,8 +764,7 @@
       },
       "studentIds": [
         "01",
-        "02",
-        "03"
+        "02"
       ]
     },
     {
@@ -788,8 +787,7 @@
       },
       "studentIds": [
         "01",
-        "02",
-        "03"
+        "02"
       ]
     },
     {
@@ -803,6 +801,17 @@
         "02",
         "03",
         "11"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "Before taking ECO 214 in Winter 2028, finish ECO 114.",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "05"
       ]
     },
     {
@@ -835,7 +844,6 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
-        "03",
         "17",
         "19"
       ]
@@ -1258,17 +1266,6 @@
     },
     {
       "section": "PDF",
-      "sentence": "CHECKLIST CELL: BUSN 323 — Winter 2029",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "03"
-      ]
-    },
-    {
-      "section": "PDF",
       "sentence": "CHECKLIST CELL: Completed",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -1362,18 +1359,6 @@
         "47",
         "48",
         "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "CHECKLIST CELL: ECO 113 — Fall 2027",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02"
       ]
     },
     {
@@ -1497,7 +1482,8 @@
         "11",
         "16",
         "39",
-        "42"
+        "42",
+        "47"
       ]
     },
     {
@@ -1590,7 +1576,6 @@
       "studentIds": [
         "01",
         "02",
-        "03",
         "21"
       ]
     },
@@ -1662,8 +1647,7 @@
       },
       "studentIds": [
         "01",
-        "02",
-        "03"
+        "02"
       ]
     },
     {
@@ -1751,7 +1735,8 @@
         "28",
         "30",
         "32",
-        "44"
+        "44",
+        "48"
       ]
     },
     {
@@ -1762,7 +1747,6 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
-        "03",
         "05",
         "07",
         "08",
@@ -1788,9 +1772,7 @@
         "32",
         "36",
         "39",
-        "44",
-        "47",
-        "48"
+        "44"
       ]
     },
     {
@@ -2414,8 +2396,7 @@
       },
       "studentIds": [
         "01",
-        "02",
-        "03"
+        "02"
       ]
     },
     {
@@ -2522,9 +2503,9 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
+        "01",
+        "02",
         "03",
-        "05",
-        "19",
         "21",
         "48"
       ]
@@ -2539,8 +2520,7 @@
       "studentIds": [
         "01",
         "02",
-        "03",
-        "46"
+        "03"
       ]
     },
     {
@@ -2699,7 +2679,8 @@
         "11",
         "16",
         "39",
-        "42"
+        "42",
+        "47"
       ]
     },
     {
@@ -2999,18 +2980,6 @@
     },
     {
       "section": "PDF",
-      "sentence": "ECO 113 — Principles of Microeconomics Previously offered in Fall and Winter.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02"
-      ]
-    },
-    {
-      "section": "PDF",
       "sentence": "ECO 113 · Principles of Microeconomics — Section J: Tue/Thu, 10:00–11:45 a.m.; Section K: Mon/Wed/Fri, 8:00–9:10 a.m.",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -3090,7 +3059,8 @@
         "11",
         "16",
         "39",
-        "42"
+        "42",
+        "47"
       ]
     },
     {
@@ -3104,7 +3074,8 @@
         "11",
         "16",
         "39",
-        "42"
+        "42",
+        "47"
       ]
     },
     {
@@ -3229,7 +3200,8 @@
         "28",
         "30",
         "32",
-        "44"
+        "44",
+        "48"
       ]
     },
     {
@@ -3253,7 +3225,8 @@
         "27",
         "28",
         "30",
-        "32"
+        "32",
+        "48"
       ]
     },
     {
@@ -3264,7 +3237,6 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
-        "03",
         "05",
         "07",
         "08",
@@ -3290,9 +3262,7 @@
         "32",
         "36",
         "39",
-        "44",
-        "47",
-        "48"
+        "44"
       ]
     },
     {
@@ -3303,7 +3273,6 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
-        "03",
         "05",
         "07",
         "08",
@@ -3329,9 +3298,7 @@
         "32",
         "36",
         "39",
-        "44",
-        "47",
-        "48"
+        "44"
       ]
     },
     {
@@ -3861,8 +3828,6 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
-        "01",
-        "02",
         "18"
       ]
     },
@@ -3888,6 +3853,8 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
+        "01",
+        "02",
         "03",
         "13"
       ]
@@ -3930,7 +3897,8 @@
         "11",
         "16",
         "39",
-        "42"
+        "42",
+        "47"
       ]
     },
     {
@@ -4025,7 +3993,8 @@
         "28",
         "30",
         "32",
-        "44"
+        "44",
+        "48"
       ]
     },
     {
@@ -4036,7 +4005,6 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
-        "03",
         "05",
         "07",
         "08",
@@ -4062,9 +4030,7 @@
         "32",
         "36",
         "39",
-        "44",
-        "47",
-        "48"
+        "44"
       ]
     },
     {
@@ -4196,8 +4162,7 @@
       },
       "studentIds": [
         "01",
-        "02",
-        "03"
+        "02"
       ]
     },
     {
@@ -4235,9 +4200,9 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
+        "01",
+        "02",
         "03",
-        "05",
-        "19",
         "21",
         "36",
         "47",
@@ -4297,8 +4262,7 @@
       "studentIds": [
         "01",
         "02",
-        "03",
-        "46"
+        "03"
       ]
     },
     {
@@ -4454,6 +4418,7 @@
         "27",
         "39",
         "42",
+        "47",
         "48"
       ]
     },
@@ -4539,8 +4504,7 @@
       "studentIds": [
         "01",
         "02",
-        "03",
-        "46"
+        "03"
       ]
     },
     {
@@ -4647,10 +4611,7 @@
         "32",
         "36",
         "39",
-        "44",
-        "46",
-        "47",
-        "48"
+        "44"
       ]
     },
     {
@@ -6837,7 +6798,19 @@
     },
     {
       "section": "PDF",
-      "sentence": "We don’t know if there are open seats in ECO 113, ECO 114, and ECO 222.",
+      "sentence": "We don’t know if there are open seats in ECO 113 and ECO 114.",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "01",
+        "02"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "We don’t know if there are open seats in ECO 113, ECO 114, and MAT 113.",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6894,7 +6867,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "We don’t know if there are open seats in ECO 114 and ECO 222.",
+      "sentence": "We don’t know if there are open seats in ECO 114 and MAT 217.",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6902,18 +6875,6 @@
       "studentIds": [
         "05",
         "19"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "We don’t know if there are open seats in ECO 114 and MAT 217.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02"
       ]
     },
     {
@@ -6937,6 +6898,17 @@
       "studentIds": [
         "05",
         "19"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "We don’t know if there are open seats in ECO 161 and ECO 214.",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "47"
       ]
     },
     {
@@ -6970,17 +6942,6 @@
       },
       "studentIds": [
         "39"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "We don’t know if there are open seats in ECO 214 and ECO 222.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "47"
       ]
     },
     {
@@ -7070,6 +7031,17 @@
       },
       "studentIds": [
         "15"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "We don’t know if there are open seats in ECO 221 and MAT 113.",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "48"
       ]
     },
     {
@@ -7177,17 +7149,6 @@
       },
       "studentIds": [
         "36"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "We don’t know if there are open seats in MAT 113 and ECO 222.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "48"
       ]
     },
     {
@@ -7432,7 +7393,6 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
-        "03",
         "05",
         "07",
         "08",
@@ -7458,9 +7418,7 @@
         "32",
         "36",
         "39",
-        "44",
-        "47",
-        "48"
+        "44"
       ]
     },
     {
@@ -7473,8 +7431,7 @@
       "studentIds": [
         "01",
         "02",
-        "03",
-        "46"
+        "03"
       ]
     },
     {
@@ -7533,7 +7490,8 @@
         "27",
         "28",
         "30",
-        "32"
+        "32",
+        "48"
       ]
     },
     {
@@ -8068,8 +8026,7 @@
       },
       "studentIds": [
         "01",
-        "02",
-        "03"
+        "02"
       ]
     },
     {
@@ -8092,8 +8049,7 @@
       },
       "studentIds": [
         "01",
-        "02",
-        "03"
+        "02"
       ]
     },
     {
@@ -8107,6 +8063,17 @@
         "02",
         "03",
         "11"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "Before taking ECO 214 in Winter 2028, finish ECO 114.",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "05"
       ]
     },
     {
@@ -8139,7 +8106,6 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
-        "03",
         "17",
         "19"
       ]
@@ -8564,18 +8530,6 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: ECO 113 ECO 113 — Fall 2027 ○ Planned",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02"
-      ]
-    },
-    {
-      "section": "SCREEN",
       "sentence": "CHECKLIST ROW: ECO 113 ECO 113 — Taking now ◐ In progress",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -8758,7 +8712,6 @@
       "studentIds": [
         "01",
         "02",
-        "03",
         "21"
       ]
     },
@@ -8810,8 +8763,7 @@
       },
       "studentIds": [
         "01",
-        "02",
-        "03"
+        "02"
       ]
     },
     {
@@ -8973,7 +8925,8 @@
       },
       "studentIds": [
         "11",
-        "16"
+        "16",
+        "47"
       ]
     },
     {
@@ -9025,15 +8978,13 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
-        "03",
         "05",
         "09",
         "10",
         "13",
         "15",
         "19",
-        "21",
-        "47"
+        "21"
       ]
     },
     {
@@ -9066,6 +9017,8 @@
         "01",
         "02",
         "03",
+        "05",
+        "19",
         "47",
         "49"
       ]
@@ -9085,13 +9038,25 @@
     },
     {
       "section": "SCREEN",
+      "sentence": "CHECKLIST ROW: Economics elective 1 Economics elective (200 level or higher) — Winter 2028 ○ Planned",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "03"
+      ]
+    },
+    {
+      "section": "SCREEN",
       "sentence": "CHECKLIST ROW: Economics elective 2 ECO 221 — Winter 2027 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
-        "11"
+        "11",
+        "48"
       ]
     },
     {
@@ -9106,8 +9071,7 @@
         "14",
         "16",
         "17",
-        "18",
-        "48"
+        "18"
       ]
     },
     {
@@ -9174,6 +9138,7 @@
       "studentIds": [
         "01",
         "02",
+        "03",
         "49"
       ]
     },
@@ -9344,6 +9309,7 @@
       "studentIds": [
         "01",
         "02",
+        "03",
         "49"
       ]
     },
@@ -9545,17 +9511,6 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Finance BUSN 323 — Winter 2029 ○ Planned",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "03"
-      ]
-    },
-    {
-      "section": "SCREEN",
       "sentence": "CHECKLIST ROW: Finance BUSN 323 ✓ Completed",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -9618,8 +9573,7 @@
       },
       "studentIds": [
         "01",
-        "02",
-        "03"
+        "02"
       ]
     },
     {
@@ -9736,9 +9690,9 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
+        "01",
+        "02",
         "03",
-        "05",
-        "19",
         "21",
         "48"
       ]
@@ -9753,8 +9707,7 @@
       "studentIds": [
         "01",
         "02",
-        "03",
-        "46"
+        "03"
       ]
     },
     {
@@ -10491,18 +10444,6 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "ECO 113: Previously offered in Fall and Winter.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02"
-      ]
-    },
-    {
-      "section": "SCREEN",
       "sentence": "ECO 114 · ECO 213 · MAT 121",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -10574,7 +10515,8 @@
         "11",
         "16",
         "39",
-        "42"
+        "42",
+        "47"
       ]
     },
     {
@@ -10688,7 +10630,8 @@
         "27",
         "28",
         "30",
-        "32"
+        "32",
+        "48"
       ]
     },
     {
@@ -10699,7 +10642,6 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
-        "03",
         "05",
         "07",
         "08",
@@ -10725,9 +10667,7 @@
         "32",
         "36",
         "39",
-        "44",
-        "47",
-        "48"
+        "44"
       ]
     },
     {
@@ -11304,18 +11244,6 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "GRID ROW: ECO 113 ▾ | Principles of Microeconomics",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02"
-      ]
-    },
-    {
-      "section": "SCREEN",
       "sentence": "GRID ROW: ECO 113-J ▾ | Principles of Microeconomics",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -11336,6 +11264,8 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
+        "01",
+        "02",
         "03",
         "13"
       ]
@@ -11378,7 +11308,8 @@
         "11",
         "16",
         "39",
-        "42"
+        "42",
+        "47"
       ]
     },
     {
@@ -11493,7 +11424,8 @@
         "28",
         "30",
         "32",
-        "44"
+        "44",
+        "48"
       ]
     },
     {
@@ -11504,7 +11436,6 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
-        "03",
         "05",
         "07",
         "08",
@@ -11530,9 +11461,7 @@
         "32",
         "36",
         "39",
-        "44",
-        "47",
-        "48"
+        "44"
       ]
     },
     {
@@ -11664,8 +11593,7 @@
       },
       "studentIds": [
         "01",
-        "02",
-        "03"
+        "02"
       ]
     },
     {
@@ -11714,9 +11642,9 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
+        "01",
+        "02",
         "03",
-        "05",
-        "19",
         "21",
         "47",
         "48"
@@ -11775,8 +11703,7 @@
       "studentIds": [
         "01",
         "02",
-        "03",
-        "46"
+        "03"
       ]
     },
     {
@@ -11886,6 +11813,7 @@
         "27",
         "39",
         "42",
+        "47",
         "48"
       ]
     },
@@ -12160,10 +12088,7 @@
         "32",
         "36",
         "39",
-        "44",
-        "46",
-        "47",
-        "48"
+        "44"
       ]
     },
     {
@@ -13978,7 +13903,19 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "We don’t know if there are open seats in ECO 113, ECO 114, and ECO 222.",
+      "sentence": "We don’t know if there are open seats in ECO 113 and ECO 114.",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "01",
+        "02"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "We don’t know if there are open seats in ECO 113, ECO 114, and MAT 113.",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -14035,7 +13972,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "We don’t know if there are open seats in ECO 114 and ECO 222.",
+      "sentence": "We don’t know if there are open seats in ECO 114 and MAT 217.",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -14043,18 +13980,6 @@
       "studentIds": [
         "05",
         "19"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "We don’t know if there are open seats in ECO 114 and MAT 217.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02"
       ]
     },
     {
@@ -14078,6 +14003,17 @@
       "studentIds": [
         "05",
         "19"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "We don’t know if there are open seats in ECO 161 and ECO 214.",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "47"
       ]
     },
     {
@@ -14111,17 +14047,6 @@
       },
       "studentIds": [
         "39"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "We don’t know if there are open seats in ECO 214 and ECO 222.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "47"
       ]
     },
     {
@@ -14211,6 +14136,17 @@
       },
       "studentIds": [
         "15"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "We don’t know if there are open seats in ECO 221 and MAT 113.",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "48"
       ]
     },
     {
@@ -14318,17 +14254,6 @@
       },
       "studentIds": [
         "36"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "We don’t know if there are open seats in MAT 113 and ECO 222.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "48"
       ]
     },
     {

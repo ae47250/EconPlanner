@@ -117,12 +117,13 @@ Status: Plan meets the major rules
 SCREEN > Plan: Explore the Major > Grid
 Year | Term | Courses
 TERM: 2026/2027 Winter
+GRID ROW: ECO 113-K ▾ | Principles of Microeconomics
 GRID ROW: ECO 114-J ▾ | Principles of Macroeconomics
 TERM: 2026/2027 May
-GRID ROW: MAT 217-S ▾ | Applied Statistics
+GRID ROW: No Economics course this term
 TERM: 2027/2028 Fall
-GRID ROW: ECO 113 ▾ | Principles of Microeconomics
 GRID ROW: MAT 113 ▾ | Essential Pre-Calculus
+GRID ROW: MAT 217 ▾ | Applied Statistics
 TERM: 2027/2028 Winter
 GRID ROW: ECO 213 ▾ | Intermediate Microeconomics
 TERM: 2027/2028 May
@@ -144,7 +145,6 @@ GRID ROW: Economics elective (200 level or higher) ▾
 TERM: 2029/2030 May
 GRID ROW: No Economics course this term
 SCREEN > Plan: Explore the Major > More
-ECO 113: Previously offered in Fall and Winter.
 ECO 213: Previously offered in Fall and Winter.
 ECO 214: Previously offered in Fall and Winter.
 SCREEN > Plan: Explore the Major > More
@@ -160,16 +160,16 @@ Before taking ECO 214 in Fall 2028, finish ECO 114 and MAT 113.
 Before taking ECO 213 in Winter 2028, finish ECO 113 and MAT 113.
 Before taking ECO 461 in Winter 2030, finish ECO 213, ECO 214, and MAT 217.
 Before you register
-We don’t know if there are open seats in ECO 114 and MAT 217. Check the registration system before you register.
+We don’t know if there are open seats in ECO 113 and ECO 114. Check the registration system before you register.
 SCREEN > Plan: Explore the Major > Checklist
 Major requirements checklist
 Requirement | Course / term | Status
-CHECKLIST ROW: ECO 113 ECO 113 — Fall 2027 ○ Planned
+CHECKLIST ROW: ECO 113 ECO 113 — Winter 2027 ○ Planned
 CHECKLIST ROW: ECO 114 ECO 114 — Winter 2027 ○ Planned
 CHECKLIST ROW: Mathematics MAT 113 — Fall 2027 ○ Planned
 CHECKLIST ROW: ECO 213 ECO 213 — Winter 2028 ○ Planned
 CHECKLIST ROW: ECO 214 ECO 214 — Fall 2028 ○ Planned
-CHECKLIST ROW: Statistics MAT 217 — May 2027 ○ Planned
+CHECKLIST ROW: Statistics MAT 217 — Fall 2027 ○ Planned
 CHECKLIST ROW: Finance BUSN 323 — Fall 2029 ○ Planned
 CHECKLIST ROW: ECO 461 / Senior Seminar ECO 461 — Winter 2030 ○ Planned
 CHECKLIST ROW: Economics elective 1 Economics elective (200 level or higher) — Fall 2028 ○ Planned
@@ -185,11 +185,10 @@ HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) req
 ECO 461 also counts toward your Writing 2 (W2) requirement.
 Courses confirmed to be offered, with class times (as of November 22, 2026)
 Winter 2027:
+ECO 113 · Principles of Microeconomics
+— Section J: Tue/Thu, 10:00–11:45 a.m.; Section K: Mon/Wed/Fri, 8:00–9:10 a.m.
 ECO 114 · Principles of Macroeconomics
 — Tue/Thu, 8:00–9:45 a.m.
-May 2027:
-MAT 217 · Applied Statistics
-— Mon/Tue/Wed/Thu/Fri, 8:00 a.m.–12:30 p.m.
 Courses in future years
 Courses in terms without published schedules are tentative. Check the schedule again when it is published.
 SCREEN > Plan: Explore the Major > More
@@ -425,12 +424,13 @@ TABLE HEADER: May
 TERM: 2026/2027 Fall
 GRID ROW: -
 TERM: 2026/2027 Winter
+GRID ROW: ECO 113-K
 GRID ROW: ECO 114-J
 TERM: 2026/2027 May
-GRID ROW: MAT 217-S
+GRID ROW: -
 TERM: 2027/2028 Fall
-GRID ROW: ECO 113
 GRID ROW: MAT 113
+GRID ROW: MAT 217
 TERM: 2027/2028 Winter
 GRID ROW: ECO 213
 TERM: 2027/2028 May
@@ -450,10 +450,10 @@ GRID ROW: ECO 461
 GRID ROW: Economics elective (200 level or higher)
 TERM: 2029/2030 May
 GRID ROW: -
+ECO 113 — Principles of Microeconomics
 ECO 114 — Principles of Macroeconomics
-MAT 217 — Applied Statistics
-ECO 113 — Principles of Microeconomics Previously offered in Fall and Winter.
 MAT 113 — Essential Pre-Calculus
+MAT 217 — Applied Statistics
 ECO 213 — Intermediate Microeconomics Previously offered in Fall and Winter.
 ECO 214 — Intermediate Macroeconomics Previously offered in Fall and Winter.
 Economics elective (200 level or higher) — Pick a course when the schedule comes out.
@@ -466,14 +466,14 @@ Before taking ECO 214 in Fall 2028, finish ECO 114 and MAT 113.
 Before taking ECO 213 in Winter 2028, finish ECO 113 and MAT 113.
 Before taking ECO 461 in Winter 2030, finish ECO 213, ECO 214, and MAT 217.
 Before you register
-We don’t know if there are open seats in ECO 114 and MAT 217. Check the registration system before you register.
+We don’t know if there are open seats in ECO 113 and ECO 114. Check the registration system before you register.
 PDF > Plan: Explore the Major > Checklist
 Your Economics major checklist
 TABLE HEADER: Requirement
 TABLE HEADER: Course / term
 TABLE HEADER: Status
 CHECKLIST CELL: ECO 113
-CHECKLIST CELL: ECO 113 — Fall 2027
+CHECKLIST CELL: ECO 113 — Winter 2027
 CHECKLIST CELL: Planned
 CHECKLIST CELL: ECO 114
 CHECKLIST CELL: ECO 114 — Winter 2027
@@ -488,7 +488,7 @@ CHECKLIST CELL: ECO 214
 CHECKLIST CELL: ECO 214 — Fall 2028
 CHECKLIST CELL: Planned
 CHECKLIST CELL: Statistics
-CHECKLIST CELL: MAT 217 — May 2027
+CHECKLIST CELL: MAT 217 — Fall 2027
 CHECKLIST CELL: Planned
 CHECKLIST CELL: Finance
 CHECKLIST CELL: BUSN 323 — Fall 2029
@@ -523,9 +523,8 @@ ECO 213 and ECO 214 switch between Fall and Winter from year to year.
 PDF > Plan: Explore the Major > Notes: Courses confirmed to be offered, with class times (as of November 22, 2026)
 Courses confirmed to be offered, with class times (as of November 22, 2026)
 Winter 2027:
+ECO 113 · Principles of Microeconomics — Section J: Tue/Thu, 10:00–11:45 a.m.; Section K: Mon/Wed/Fri, 8:00–9:10 a.m.
 ECO 114 · Principles of Macroeconomics — Tue/Thu, 8:00–9:45 a.m.
-May 2027:
-MAT 217 · Applied Statistics — Mon/Tue/Wed/Thu/Fri, 8:00 a.m.–12:30 p.m.
 PDF > Plan: Explore the Major > Notes: Future years
 Future years
 Courses in terms without published schedules are tentative. Check the schedule again when it is published.

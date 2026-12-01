@@ -142,6 +142,13 @@
           "academicYear": "2026/2027",
           "courses": [
             {
+              "course": "ECO 161",
+              "title": "Foundations of Economics",
+              "section": "J",
+              "status": "Planned",
+              "requirementId": "eco-elective-1"
+            },
+            {
               "course": "ECO 214",
               "title": "Intermediate Macroeconomics",
               "section": "J",
@@ -154,15 +161,7 @@
           "termId": "spring-2027",
           "term": "Spring/May",
           "academicYear": "2026/2027",
-          "courses": [
-            {
-              "course": "ECO 222",
-              "title": "Economics of the European Union",
-              "section": "S",
-              "status": "Planned",
-              "requirementId": "eco-elective-1"
-            }
-          ]
+          "courses": []
         },
         {
           "termId": "fall-2027",
