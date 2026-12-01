@@ -53,7 +53,7 @@ Before you register
 We don’t know if there are open seats in ECO 161 and ECO 461. Check the registration system before you register.
 Check with your advisor
 The listed section for MAT 217 was recorded as full. Check the registration system for current availability.
-This plan uses the current Economics major requirements. Your plan counts BUSN 323. Your 2023–24 catalog does not accept it. Ask your advisor to help you file a routine petition with the Student Academic Assistance Committee. Your 2023–24 catalog also required a comprehensive evaluation in Economics. The current major does not. Ask your advisor whether you still need to take it.
+Your 2023–24 catalog lists only ECO 321 for the Finance requirement, so BUSN 323 needs an exception. Ask your advisor to help you file a petition with the Student Academic Assistance Committee. This is a routine request. Your 2023–24 catalog also required a comprehensive evaluation in Economics. The current major does not. Ask your advisor whether you still need to take it.
 SCREEN > Plan: Balanced > Checklist
 Major requirements checklist
 Requirement | Course / term | Status
@@ -77,7 +77,7 @@ More about this plan
 Other graduation requirements
 HS ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
 ECO 461 also counts toward your Writing 2 (W2) requirement.
-Published schedules as of the plan date (August 25, 2026)
+Courses confirmed to be offered, with class times (as of August 25, 2026)
 Winter 2027:
 ECO 161 · Foundations of Economics
 — Tue/Thu, 12:20–2:05 p.m.
@@ -120,7 +120,7 @@ Before you register
 We don’t know if there are open seats in ECO 161 and ECO 461. Check the registration system before you register.
 Check with your advisor
 The listed section for MAT 217 was recorded as full. Check the registration system for current availability.
-This plan uses the current Economics major requirements. Your plan counts BUSN 323. Your 2023–24 catalog does not accept it. Ask your advisor to help you file a routine petition with the Student Academic Assistance Committee. Your 2023–24 catalog also required a comprehensive evaluation in Economics. The current major does not. Ask your advisor whether you still need to take it.
+Your 2023–24 catalog lists only ECO 321 for the Finance requirement, so BUSN 323 needs an exception. Ask your advisor to help you file a petition with the Student Academic Assistance Committee. This is a routine request. Your 2023–24 catalog also required a comprehensive evaluation in Economics. The current major does not. Ask your advisor whether you still need to take it.
 PDF > Plan: Balanced > Checklist
 Your Economics major checklist
 TABLE HEADER: Requirement
@@ -171,8 +171,8 @@ PDF > Plan: Balanced > Notes: Hanover Core
 Hanover Core
 HS ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
 ECO 461 also counts toward your Writing 2 (W2) requirement.
-PDF > Plan: Balanced > Notes: Published schedules as of the plan date (August 25, 2026)
-Published schedules as of the plan date (August 25, 2026)
+PDF > Plan: Balanced > Notes: Courses confirmed to be offered, with class times (as of August 25, 2026)
+Courses confirmed to be offered, with class times (as of August 25, 2026)
 Winter 2027:
 ECO 161 · Foundations of Economics — Tue/Thu, 12:20–2:05 p.m.
 ECO 461 · Senior Seminar: Econometrics — Mon/Wed/Fri, 10:40–11:50 a.m.

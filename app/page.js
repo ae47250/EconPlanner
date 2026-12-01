@@ -1849,7 +1849,7 @@ export default function Page() {
                   )}
                 </div>
                 {catalogPlanningNote && <div className="catalog-planning-note">
-                  <strong>{catalogPlanningNote.heading}</strong>
+                  {catalogPlanningNote.heading && <strong>{catalogPlanningNote.heading}</strong>}
                   {catalogPlanningNote.details.map(detail => <p key={detail}>{detail}</p>)}
                 </div>}
                 <details className="more-details">

@@ -75,7 +75,7 @@ test("a plan that needs a catalog petition is 'Needs confirmation' on screen and
   const plan = economics.economicsPlans[0];
   assert.equal(plan.readinessStatus, "STUDENT_READY");
   const html = renderEconomicsHtml(await buildEconomicsReportFromStudent(student, student.planCreationDate, plan, economics.economicsPlans), template);
-  assert.match(html, /routine petition/);
+  assert.match(html, /file a petition with the Student Academic Assistance Committee/);
   assert.equal(planReadinessLabel(plan), "Needs confirmation");
   assert.match(visibleText(html), /Status: Needs confirmation/);
   assert.doesNotMatch(visibleText(html), /Plan meets the major rules/);

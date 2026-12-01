@@ -33,7 +33,49 @@
       ]
     },
     {
-      "messageKey": "catalog.petitionPlanCounts",
+      "messageKey": "catalog.exceptionNeeded",
+      "studentIds": [
+        "07",
+        "08",
+        "11",
+        "13",
+        "16",
+        "17",
+        "21",
+        "23",
+        "24",
+        "27",
+        "28",
+        "30",
+        "36",
+        "39",
+        "42",
+        "44"
+      ]
+    },
+    {
+      "messageKey": "catalog.petitionAsk",
+      "studentIds": [
+        "07",
+        "08",
+        "11",
+        "13",
+        "16",
+        "17",
+        "21",
+        "23",
+        "24",
+        "27",
+        "28",
+        "30",
+        "36",
+        "39",
+        "42",
+        "44"
+      ]
+    },
+    {
+      "messageKey": "catalog.petitionAskIfUsed",
       "studentIds": [
         "07",
         "08",
@@ -375,6 +417,46 @@
         "18",
         "19",
         "21",
+        "46",
+        "47",
+        "48",
+        "49"
+      ]
+    },
+    {
+      "messageKey": "plan.upcomingTitle",
+      "studentIds": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "30",
+        "32",
+        "36",
+        "39",
+        "42",
+        "44",
         "46",
         "47",
         "48",
@@ -3215,7 +3297,57 @@
     },
     {
       "section": "PDF",
+      "sentence": "ECO 222 · Economics of the European Union — Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "03",
+        "05",
+        "07",
+        "08",
+        "09",
+        "10",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "30",
+        "32",
+        "36",
+        "39",
+        "44",
+        "47",
+        "48"
+      ]
+    },
+    {
+      "section": "PDF",
       "sentence": "ECO 224 — Introduction to Sustainability",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "11"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "ECO 224 · Introduction to Sustainability — Mon/Tue/Wed/Thu/Fri, 8:00–10:15 a.m.",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -4399,6 +4531,20 @@
     },
     {
       "section": "PDF",
+      "sentence": "MAT 217 · Applied Statistics — Mon/Tue/Wed/Thu/Fri, 8:00 a.m.–12:30 p.m.",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "01",
+        "02",
+        "03",
+        "46"
+      ]
+    },
+    {
+      "section": "PDF",
       "sentence": "MAT 217 · Applied Statistics — Section J: Mon/Wed/Fri, 9:20–10:30 a.m.; Section K: Mon/Wed/Fri, 10:40–11:50 a.m.; Section L: Tue/Thu, 10:00–11:45 a.m.; Section M: Tue/Thu, 12:20–2:05 p.m.",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -4462,6 +4608,49 @@
         "47",
         "48",
         "49"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "May 2027:",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "30",
+        "32",
+        "36",
+        "39",
+        "44",
+        "46",
+        "47",
+        "48"
       ]
     },
     {
@@ -5611,59 +5800,6 @@
     },
     {
       "section": "PDF",
-      "sentence": "Published schedules as of the plan date (August 25, 2026)",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "42"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "Published schedules as of the plan date (November 22, 2026)",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "PDF",
       "sentence": "Statistics choices: ECO 257 or MAT 217 or PSY 217.",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -6675,32 +6811,16 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
-        "07",
-        "08",
         "09",
         "10",
-        "11",
         "12",
-        "13",
         "14",
         "15",
-        "16",
-        "17",
         "18",
-        "21",
         "22",
-        "23",
-        "24",
         "25",
         "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44"
+        "32"
       ]
     },
     {
@@ -7302,6 +7422,70 @@
         "47",
         "48",
         "49"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "— Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "03",
+        "05",
+        "07",
+        "08",
+        "09",
+        "10",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "30",
+        "32",
+        "36",
+        "39",
+        "44",
+        "47",
+        "48"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "— Mon/Tue/Wed/Thu/Fri, 8:00 a.m.–12:30 p.m.",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "01",
+        "02",
+        "03",
+        "46"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "— Mon/Tue/Wed/Thu/Fri, 8:00–10:15 a.m.",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "11"
       ]
     },
     {
@@ -10509,6 +10693,56 @@
     },
     {
       "section": "SCREEN",
+      "sentence": "ECO 222 · Economics of the European Union",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "03",
+        "05",
+        "07",
+        "08",
+        "09",
+        "10",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "30",
+        "32",
+        "36",
+        "39",
+        "44",
+        "47",
+        "48"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "ECO 224 · Introduction to Sustainability",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "11"
+      ]
+    },
+    {
+      "section": "SCREEN",
       "sentence": "ECO 321 · Money and Financial Markets",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -11780,6 +12014,9 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
+        "01",
+        "02",
+        "03",
         "05",
         "10",
         "13",
@@ -11884,6 +12121,49 @@
         "43",
         "44",
         "45"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "May 2027:",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "30",
+        "32",
+        "36",
+        "39",
+        "44",
+        "46",
+        "47",
+        "48"
       ]
     },
     {
@@ -12390,59 +12670,6 @@
       "studentIds": [
         "02",
         "08"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "Published schedules as of the plan date (August 25, 2026)",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "42"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "Published schedules as of the plan date (November 22, 2026)",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "46",
-        "47",
-        "48",
-        "49"
       ]
     },
     {
@@ -13703,32 +13930,16 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
-        "07",
-        "08",
         "09",
         "10",
-        "11",
         "12",
-        "13",
         "14",
         "15",
-        "16",
-        "17",
         "18",
-        "21",
         "22",
-        "23",
-        "24",
         "25",
         "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44"
+        "32"
       ]
     },
     {
