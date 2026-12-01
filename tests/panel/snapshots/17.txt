@@ -66,7 +66,7 @@ We don’t know if there are open seats in ECO 114, ECO 221, MAT 217, and ECO 22
 Check with your advisor
 ECO 214 needs ECO 114 first. If you passed it, mark it Completed. If not, ask your advisor.
 ECO 214 is not on the Fall 2026 schedule. If you are taking it at another school, your advisor will check whether it counts.
-This plan uses the current Economics major requirements. Your plan counts BUSN 323. Your 2024–25 catalog does not accept it. Ask your advisor to help you file a routine petition with the Student Academic Assistance Committee.
+Your 2024–25 catalog lists only ECO 321 for the Finance requirement, so BUSN 323 needs an exception. Ask your advisor to help you file a petition with the Student Academic Assistance Committee. This is a routine request.
 SCREEN > Plan: Balanced > Checklist
 Major requirements checklist
 Requirement | Course / term | Status
@@ -91,7 +91,7 @@ More about this plan
 Other graduation requirements
 HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
 ECO 461 also counts toward your Writing 2 (W2) requirement.
-Published schedules as of the plan date (November 22, 2026)
+Courses confirmed to be offered, with class times (as of November 22, 2026)
 Winter 2027:
 ECO 114 · Principles of Macroeconomics
 — Tue/Thu, 8:00–9:45 a.m.
@@ -99,6 +99,9 @@ ECO 221 · Environmental Economics
 — Mon/Wed/Fri, 9:20–10:30 a.m.
 MAT 217 · Applied Statistics
 — Section J: Mon/Wed/Fri, 9:20–10:30 a.m.; Section K: Mon/Wed/Fri, 10:40–11:50 a.m.; Section L: Tue/Thu, 10:00–11:45 a.m.; Section M: Tue/Thu, 12:20–2:05 p.m.
+May 2027:
+ECO 222 · Economics of the European Union
+— Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
 Courses in future years
 Courses in terms without published schedules are tentative. Check the schedule again when it is published.
 SCREEN > Other details
@@ -155,7 +158,7 @@ We don’t know if there are open seats in ECO 114, ECO 221, MAT 217, and ECO 22
 Check with your advisor
 ECO 214 needs ECO 114 first. If you passed it, mark it Completed. If not, ask your advisor.
 ECO 214 is not on the Fall 2026 schedule. If you are taking it at another school, your advisor will check whether it counts.
-This plan uses the current Economics major requirements. Your plan counts BUSN 323. Your 2024–25 catalog does not accept it. Ask your advisor to help you file a routine petition with the Student Academic Assistance Committee.
+Your 2024–25 catalog lists only ECO 321 for the Finance requirement, so BUSN 323 needs an exception. Ask your advisor to help you file a petition with the Student Academic Assistance Committee. This is a routine request.
 PDF > Plan: Balanced > For your advisor
 For your advisor
 Check the student’s earlier course or transfer records to confirm whether ECO 114 was completed before ECO 214.
@@ -212,12 +215,14 @@ PDF > Plan: Balanced > Notes: Hanover Core
 Hanover Core
 HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
 ECO 461 also counts toward your Writing 2 (W2) requirement.
-PDF > Plan: Balanced > Notes: Published schedules as of the plan date (November 22, 2026)
-Published schedules as of the plan date (November 22, 2026)
+PDF > Plan: Balanced > Notes: Courses confirmed to be offered, with class times (as of November 22, 2026)
+Courses confirmed to be offered, with class times (as of November 22, 2026)
 Winter 2027:
 ECO 114 · Principles of Macroeconomics — Tue/Thu, 8:00–9:45 a.m.
 ECO 221 · Environmental Economics — Mon/Wed/Fri, 9:20–10:30 a.m.
 MAT 217 · Applied Statistics — Section J: Mon/Wed/Fri, 9:20–10:30 a.m.; Section K: Mon/Wed/Fri, 10:40–11:50 a.m.; Section L: Tue/Thu, 10:00–11:45 a.m.; Section M: Tue/Thu, 12:20–2:05 p.m.
+May 2027:
+ECO 222 · Economics of the European Union — Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
 PDF > Plan: Balanced > Notes: Future years
 Future years
 Courses in terms without published schedules are tentative. Check the schedule again when it is published.

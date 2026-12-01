@@ -75,23 +75,25 @@ function olderCatalogNote(plan = {}) {
     ? context.majorDeclarationCatalogYear : context.entryCatalogYear;
   const earlier = CATALOGS.get(year);
   if (!earlier || year >= catalog2025.catalogYear) return null;
-  const added = ["moneyFinanceOptions", "statisticsOptions"].flatMap(key => (
+  const added = [["moneyFinanceOptions", "Finance"], ["statisticsOptions", "Statistics"]].flatMap(([key, name]) => (
     catalog2025.requirements[key].filter(course => !earlier.requirements[key].includes(course))
-  )).sort();
+      .map(course => ({ course, name, listed: earlier.requirements[key].join(" or ") }))
+  )).sort((a, b) => a.course.localeCompare(b.course));
   const counted = new Set((plan.validation?.requirementAllocation?.assignments || []).map(item => item.code));
-  const used = added.filter(code => counted.has(code));
+  const used = added.filter(item => counted.has(item.course));
   const shortYear = year.replace(/-20/, "–");
   const details = [];
   if (used.length) {
-    const courses = used.join(" and ");
-    details.push(`Your plan counts ${courses}. Your ${shortYear} catalog does not accept ${used.length === 1 ? "it" : "them"}. Ask your advisor to help you file a routine petition with the Student Academic Assistance Committee.`);
+    details.push([...used.map(item => `Your ${shortYear} catalog lists only ${item.listed} for the ${item.name} requirement, so ${item.course} needs an exception.`),
+      "Ask your advisor to help you file a petition with the Student Academic Assistance Committee. This is a routine request."].join(" "));
   }
   const priorMilestone = earlier.nonCourseMilestones.find(item => item.id === "ECONOMICS-COMPREHENSIVE-EVALUATION")?.status;
   const currentMilestone = catalog2025.nonCourseMilestones.find(item => item.id === "ECONOMICS-COMPREHENSIVE-EVALUATION")?.status;
   if (priorMilestone === "REQUIRED" && currentMilestone === "NOT_LISTED") {
     details.push(`Your ${shortYear} catalog also required a comprehensive evaluation in Economics. The current major does not. Ask your advisor whether you still need to take it.`);
   }
-  return `This plan uses the current Economics major requirements. ${details.join(" ")}`.trim();
+  // The sentence "This plan uses the current Economics major requirements." is left out when a course needs an exception.
+  return (used.length ? details.join(" ") : `This plan uses the current Economics major requirements. ${details.join(" ")}`).trim();
 }
 
 function olderCatalogApplies(plan = {}) {

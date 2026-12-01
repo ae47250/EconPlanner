@@ -107,7 +107,7 @@ function PlanConditions({ plan, catalog, showPlanName = false, hideHeading = fal
     {seatConditions.length > 0 && <div><h3>Before you register</h3><ul>{seatConditions.map(item => <li key={item.id}>{item.message}</li>)}</ul></div>}
     {(otherConditions.length > 0 || visibleNotices.length > 0 || catalogNoteNeedsAdvisor) && <div><h3>Check with your advisor</h3><ul>
       {otherConditions.map(item => <li key={item.id}>{item.message}</li>)}
-      {catalogNoteNeedsAdvisor && <li><strong>{catalogNote.heading}</strong> {catalogNote.details.join(" ")}</li>}
+      {catalogNoteNeedsAdvisor && <li>{catalogNote.heading && <strong>{catalogNote.heading} </strong>}{catalogNote.details.join(" ")}</li>}
       {visibleNotices.map((item, index) => <li key={item.noticeId || `${item.code}-${index}`}>{item.code === "FLEXIBLE_MAJOR_REQUIREMENTS_SAC_PETITION_NOTICE"
         ? <><strong>Ask your advisor whether a catalog petition is needed.</strong><details><summary>Catalog details</summary><p>{item.message}</p></details></>
         : item.message}</li>)}

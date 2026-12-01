@@ -5,7 +5,9 @@ Rule or reason code → policy message keys → panel students.
 - **advisor.concurrentApproval** → 19
 - **allocation.financePetition** → 25
 - **catalog.comprehensiveEvaluation** → 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44
-- **catalog.petitionPlanCounts** → 07, 08, 11, 13, 16, 17, 21, 23, 24, 27, 28, 30, 36, 39, 42, 44
+- **catalog.exceptionNeeded** → 07, 08, 11, 13, 16, 17, 21, 23, 24, 27, 28, 30, 36, 39, 42, 44
+- **catalog.petitionAsk** → 07, 08, 11, 13, 16, 17, 21, 23, 24, 27, 28, 30, 36, 39, 42, 44
+- **catalog.petitionAskIfUsed** → 07, 08, 11, 13, 16, 17, 21, 23, 24, 27, 28, 30, 36, 39, 42, 44
 - **checklist.concurrentPrerequisite** → 16, 19, 32
 - **checklist.prerequisiteNotCompleted** → 16, 17, 18, 32
 - **checklist.prerequisiteTakingNow** → 16, 17, 18, 32
@@ -45,6 +47,7 @@ Rule or reason code → policy message keys → panel students.
 - **noPlan.reservedRoomManyTerms** → 29, 50
 - **noPlan.reservedRoomOneTerm** → 29, 50
 - **plan.futureYears** → 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 46, 47, 48, 49
+- **plan.upcomingTitle** → 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49
 - **planStatus.confirm** → 02, 03, 07, 08, 10, 11, 21, 28, 30
 - **planStatus.paperwork** → 07, 08, 11, 16, 17, 21, 28, 30, 42
 - **planStatus.petition** → 08, 13, 23, 24, 27, 36, 39, 44
@@ -199,7 +202,9 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32, 44): ECO 221 — Environmental Economics
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32): ECO 221 · Environmental Economics — Mon/Wed/Fri, 9:20–10:30 a.m.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44, 47, 48): ECO 222 — Economics of the European Union
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44, 47, 48): ECO 222 · Economics of the European Union — Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11): ECO 224 — Introduction to Sustainability
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11): ECO 224 · Introduction to Sustainability — Mon/Tue/Wed/Thu/Fri, 8:00–10:15 a.m.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 09, 10, 12, 15, 18, 22, 23, 32, 46, 47, 48, 49): ECO 321 — Money and Financial Markets
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 09, 10, 12, 15, 18, 22, 23, 32, 46, 47, 48, 49): ECO 321 · Money and Financial Markets — Tue/Thu, 12:20–2:05 p.m.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 07, 08, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44): ECO 461 — Senior Seminar: Econometrics
@@ -252,8 +257,10 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 10, 11, 32, 48): MAT 113 · Essential Pre-Calculus — Tue/Thu, 2:15–4:00 p.m.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 19): MAT 121 — Calculus I
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 10, 13, 14, 15, 16, 17, 18, 19, 21, 36, 42, 46, 47, 48): MAT 217 — Applied Statistics
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 46): MAT 217 · Applied Statistics — Mon/Tue/Wed/Thu/Fri, 8:00 a.m.–12:30 p.m.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 05, 10, 13, 14, 15, 16, 17, 18, 19, 46, 47, 48): MAT 217 · Applied Statistics — Section J: Mon/Wed/Fri, 9:20–10:30 a.m.; Section K: Mon/Wed/Fri, 10:40–11:50 a.m.; Section L: Tue/Thu, 10:00–11:45 a.m.; Section M: Tue/Thu, 12:20–2:05 p.m.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Math choices: MAT 113 or MAT 121.
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44, 46, 47, 48): May 2027:
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 07, 08): NOTE: Ask your advisor and the Registrar to confirm senior standing
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 42): NOTE: Check enrollment for MAT 217.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 17, 18, 19, 36): NOTE: Taking now
@@ -353,8 +360,6 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Plan Notes
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03): Planned
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 25): Planning information
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 42): Published schedules as of the plan date (August 25, 2026)
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 46, 47, 48, 49): Published schedules as of the plan date (November 22, 2026)
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Statistics choices: ECO 257 or MAT 217 or PSY 217.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 05, 16, 17, 18, 19, 32, 42, 46, 47): Status: Needs advisor attention
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 07, 08, 10, 11, 13, 21, 23, 24, 27, 28, 30, 36, 39, 44): Status: Needs confirmation
@@ -395,7 +400,7 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 08, 09, 10, 11, 12, 13, 14, 15, 16, 21): This plan covers Winter 2027 through May 2028.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 05, 47, 48, 49): This plan covers Winter 2027 through May 2029.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 46): This plan covers Winter 2027 through May 2030.
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44): This plan uses the current Economics major requirements.
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 09, 10, 12, 14, 15, 18, 22, 25, 26, 32): This plan uses the current Economics major requirements.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 08): Timeline: One year early
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 03): We don’t know if there are open seats in ECO 113, ECO 114, and ECO 222.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02): We don’t know if there are open seats in ECO 113, ECO 114, and MAT 217.
@@ -434,6 +439,9 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Your Economics major checklist
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Your Economics major plan
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Your plan by term
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44, 47, 48): — Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 46): — Mon/Tue/Wed/Thu/Fri, 8:00 a.m.–12:30 p.m.
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 11): — Mon/Tue/Wed/Thu/Fri, 8:00–10:15 a.m.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42): — Mon/Wed/Fri, 10:40–11:50 a.m.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32): — Mon/Wed/Fri, 9:20–10:30 a.m.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05, 10, 13, 14, 15, 16, 17, 18, 19, 46, 47, 48): — Section J: Mon/Wed/Fri, 9:20–10:30 a.m.; Section K: Mon/Wed/Fri, 10:40–11:50 a.m.; Section L: Tue/Thu, 10:00–11:45 a.m.; Section M: Tue/Thu, 12:20–2:05 p.m.
@@ -619,6 +627,8 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 09, 10, 13, 14, 15, 28, 30, 32, 47, 49): ECO 214 · Intermediate Macroeconomics
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 11, 16, 18, 19, 21, 46, 48, 49): ECO 214: Previously offered in Fall and Winter.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 11, 12, 14, 17, 18, 24, 25, 26, 27, 28, 30, 32): ECO 221 · Environmental Economics
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44, 47, 48): ECO 222 · Economics of the European Union
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 11): ECO 224 · Introduction to Sustainability
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 09, 10, 12, 15, 18, 22, 23, 32, 46, 47, 48, 49): ECO 321 · Money and Financial Markets
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42): ECO 461 · Senior Seminar: Econometrics
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): ECO 461 also counts toward your Writing 2 (W2) requirement.
@@ -680,10 +690,11 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Major requirements checklist
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 10, 11, 32, 48): MAT 113 · Essential Pre-Calculus
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 36): MAT 217
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05, 10, 13, 14, 15, 16, 17, 18, 19, 46, 47, 48): MAT 217 · Applied Statistics
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 10, 13, 14, 15, 16, 17, 18, 19, 46, 47, 48): MAT 217 · Applied Statistics
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Math choices: MAT 113 or MAT 121.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 41): May 2026
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 06, 07, 08, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 43, 44, 45): May 2027
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44, 46, 47, 48): May 2027:
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 04, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 50): May 2028
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 08): May 2028 (one year early: May 2027)
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 05, 19, 47, 48, 49): May 2029
@@ -709,8 +720,6 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 09, 12, 14, 15, 22, 25, 26, 48, 49): Plan meets the major rules
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 19, 46, 47, 48, 49): Plans fewer major classes this year than Balanced.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 08): Possible
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 42): Published schedules as of the plan date (August 25, 2026)
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 46, 47, 48, 49): Published schedules as of the plan date (November 22, 2026)
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50): Regenerate all plans
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Regenerate this plan
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Requirement | Course / term | Status
@@ -765,7 +774,7 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 08): This plan
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08): This plan assumes you will have senior standing in 2026–2027.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03): This plan assumes you will have senior standing in 2028–2029.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44): This plan uses the current Economics major requirements.
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 09, 10, 12, 14, 15, 18, 22, 25, 26, 32): This plan uses the current Economics major requirements.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 35, 43): To finish by May 2027, you must take it in Winter 2027.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 47): Transfer credit
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 41): We can’t show a full plan yet.

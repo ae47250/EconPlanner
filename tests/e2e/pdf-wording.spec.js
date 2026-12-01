@@ -13,7 +13,9 @@ test("intake shows the older-catalog explanation only for junior and senior year
     const note = page.locator(".catalog-planning-note");
     if (!expected.length) await expect(note).toHaveCount(0);
     else {
-      await expect(note).toContainText("This plan uses the current Economics major requirements.");
+      // Before a plan exists the note says which courses would need an exception; it does not open with "This plan uses...".
+      await expect(note).not.toContainText("This plan uses the current Economics major requirements.");
+      await expect(note).toContainText("This is a routine request.");
       for (const term of expected) await expect(note).toContainText(term);
     }
   }
@@ -124,12 +126,11 @@ test("junior plan notes name the catalog difference instead of the generic petit
   const card = await visitPlan(page, "balanced");
   await card.locator("summary").filter({ hasText: "Things to keep in mind" }).click();
   const notes = card.locator("[data-plan-conditions]");
-  await expect(notes).toContainText("This plan uses the current Economics major requirements.");
-  // With petition text the sentence stays in the advisor list and is not also a plain line.
-  await expect(notes.locator("li").filter({ hasText: "This plan uses the current Economics major requirements." })).toHaveCount(1);
+  // When a course needs an exception the note starts with the reason, not with "This plan uses the current requirements".
+  await expect(notes).not.toContainText("This plan uses the current Economics major requirements.");
   await expect(notes.locator("[data-plan-requirements-note]")).toHaveCount(0);
-  await expect(notes).toContainText("Your plan counts BUSN 323. Your 2024–25 catalog does not accept it.");
-  await expect(notes).toContainText("Ask your advisor to help you file a routine petition with the Student Academic Assistance Committee.");
+  await expect(notes.locator("li").filter({ hasText: "Your 2024–25 catalog lists only ECO 321 for the Finance requirement, so BUSN 323 needs an exception." })).toHaveCount(1);
+  await expect(notes).toContainText("Ask your advisor to help you file a petition with the Student Academic Assistance Committee. This is a routine request.");
   await expect(notes).not.toContainText("Forms are at");
   await expect(notes).not.toContainText("Please help the student submit the routine SAC petition");
 });

@@ -84,7 +84,7 @@ test("Finance on the 2024-25 catalog: BUSN 323 brings the petition note and ECO 
   const toBusn = find(plan, "finance").course.replacementDestinationOptions.find(option => option.course === "BUSN 323" && usable(option));
   const swapped = await swap(student, plan, economics.economicsPlans, "finance", toBusn);
   assert.equal(swapped.status, 200);
-  assert.match(petition(swapped.data.plan) || "", /BUSN 323.*2024–25.*petition/);
+  assert.match(petition(swapped.data.plan) || "", /2024–25.*ECO 321.*BUSN 323.*petition/);
   // Screen and PDF: the same status sentence (which carries the petition reminder) and the same note.
   const report = await buildEconomicsReportFromStudent(student, student.planCreationDate, swapped.data.plan, economics.economicsPlans);
   const printed = visibleText(renderEconomicsHtml(report, template));
@@ -202,7 +202,7 @@ test("Statistics on the 2023-24 catalog: PSY 217 brings the petition note, ECO 2
   const options = find(plan, "statistics").course.replacementDestinationOptions.filter(usable);
   const psy = await swap(student, plan, economics.economicsPlans, "statistics", options.find(option => option.course === "PSY 217"));
   assert.equal(psy.status, 200);
-  assert.match(petition(psy.data.plan) || "", /PSY 217.*2023–24.*petition/);
+  assert.match(petition(psy.data.plan) || "", /2023–24.*ECO 257 or MAT 217.*PSY 217.*petition/);
   const eco = await swap(student, plan, economics.economicsPlans, "statistics", options.find(option => option.course === "ECO 257"));
   assert.equal(eco.status, 200);
   assert.equal(petition(eco.data.plan), null);

@@ -6,6 +6,7 @@ import { buildEconomicsReportFromStudent } from "../lib/reports/build-economics.
 import { renderEconomicsHtml } from "../lib/reports/economics-html.js";
 import { runtimePolicyBundle } from "../lib/policy/compat-normalized.js";
 import { buildEconomicsPlanNotes } from "../lib/planning/plan-notes.js";
+import { studentTermLabel } from "../lib/planning/student-language.js";
 import { buildTbcTemporalWitness } from "../lib/decision-engine/tbc-temporal.js";
 import { evaluateOffering, evaluateTermElectives, evaluateTermLoad } from "../lib/decision-engine/placement.js";
 import { loadCanonicalPolicy, oracleEvaluateElectiveTerm, oracleEvaluateOffering } from "./oracle/load-canonical-policy.js";
@@ -34,6 +35,20 @@ test("a projected ECO 257 placement adds no note of its own; the future-years se
   const notes = buildEconomicsPlanNotes({ plan, student: sample, mapping: { requirements: [], assignments: [] },
     policyBundle: bundle, courseCatalog: economicsCourses });
   assert.deepEqual(notes.find(note => note.id === "future")?.items.map(item => item.text), [futureSentence]);
+});
+
+test("Published schedules lists a May course even though the plan calls that term Spring/May", () => {
+  const plan = { terms: [
+    { term: "Winter 2027", courses: [{ course: "ECO 221", requirementId: "eco-elective-1" }] },
+    { term: "Spring/May 2027", courses: [{ course: "ECO 222", requirementId: "eco-elective-2" }] }] };
+  const notes = buildEconomicsPlanNotes({ plan, student: { ...sample, planCreationDate: "2026-10-17" },
+    mapping: { requirements: [], assignments: [] }, policyBundle: bundle, courseCatalog: economicsCourses });
+  const upcoming = notes.find(note => note.id === "upcoming").items;
+  const may = upcoming.find(item => item.label === "May 2027");
+  assert.ok(may, "May 2027 is listed");
+  assert.deepEqual(may.lines.map(line => line.split(" ·")[0]), ["ECO 222"]);
+  // Only planned courses are listed: ECO 321 has a Winter 2027 section but is not in this plan.
+  assert.deepEqual(upcoming.find(item => item.label === "Winter 2027").lines.map(line => line.split(" ·")[0]), ["ECO 221"]);
 });
 
 for (const termKey of ["Fall", "Winter", "May"]) for (const named of [false, true]) {
@@ -98,11 +113,11 @@ test("fictional PDF sample: all plans preserve requirements, generic future elec
     assert.equal(history.items[0].text, "ECO 213 and ECO 214 switch between Fall and Winter from year to year.");
     assert.ok(!JSON.stringify(plan.planNotes).includes("schedules included"));
     const upcoming = plan.planNotes.find(note => note.id === "upcoming");
-    assert.equal(upcoming.title, "Published schedules as of the plan date (September 28, 2026)");
-    assert.deepEqual(upcoming.items.map(item => item.label), ["Winter 2027"]);
+    assert.equal(upcoming.title, "Courses confirmed to be offered, with class times (as of September 28, 2026)");
+    assert.deepEqual(upcoming.items.map(item => item.label), ["Winter 2027", "May 2027"]);
     // Owner approval 2026-11-29: only the courses the student plans to take are listed (every Economics course stays in a term that still has an elective to pick).
     for (const item of upcoming.items) {
-      const plannedCodes = (plan.terms.find(term => term.term === item.label)?.courses || []).map(course => course.course);
+      const plannedCodes = (plan.terms.find(term => studentTermLabel(term.term) === item.label)?.courses || []).map(course => course.course);
       const electiveToPick = plannedCodes.includes("ECO elective");
       for (const line of item.lines) assert.ok(electiveToPick || plannedCodes.includes(line.split(" ").slice(0, 2).join(" ")), `${item.label}: ${line.slice(0, 40)} is not in the plan`);
     }
@@ -177,7 +192,7 @@ test("published schedule notes identify the plan-date snapshot used to include F
   const notes = buildEconomicsPlanNotes({ plan: { terms: [{ term: "Fall 2026", courses: [{ course: "ECO elective" }] }] }, student: { planCreationDate: "2026-07-30" },
     courseCatalog: economicsCourses, mapping: { requirements: [] }, policyBundle: bundle });
   const upcoming = notes.find(note => note.id === "upcoming");
-  assert.equal(upcoming.title, "Published schedules as of the plan date (July 30, 2026)");
+  assert.equal(upcoming.title, "Courses confirmed to be offered, with class times (as of July 30, 2026)");
   assert.ok(upcoming.items.some(item => item.label === "Fall 2026"));
 });
 

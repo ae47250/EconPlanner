@@ -6,7 +6,7 @@ import { resetPlanner, reloadPlanner, chooseStanding, continueToCourses, generat
 
 const normalize = value => value.replace(/\s+/g, ' ').trim();
 const studentNoteTitles = { 'ccr-ace':'Other graduation requirements', history:'When these classes ran before',
-  upcoming:'Published schedules as of the plan date (September 28, 2026)', future:'Courses in future years' };
+  upcoming:'Courses confirmed to be offered, with class times (as of September 28, 2026)', future:'Courses in future years' };
 const expectedNoteText = note => normalize([studentNoteTitles[note.id] || note.title, note.description,
   ...note.items.map(item => [item.code === 'W2' ? '' : item.code, item.label ? item.label + ':' : '', ...(item.lines || [item.text])].filter(Boolean).join(' ')), note.caveat].filter(Boolean).join(' '));
 
@@ -86,7 +86,7 @@ for (const [device, viewport] of [['desktop', {width:1440,height:900}], ['mobile
       expect(await card.locator('[data-plan-note]').evaluateAll(nodes => nodes.map(node => node.dataset.planNote)))
         .toEqual(visibleNotes.map(note => note.id));
       await expect(card.locator('[data-plan-note] summary')).toHaveCount(0);
-      await expect(card.locator('[data-plan-note="upcoming"] h3')).toHaveText('Published schedules as of the plan date (September 28, 2026)');
+      await expect(card.locator('[data-plan-note="upcoming"] h3')).toHaveText('Courses confirmed to be offered, with class times (as of September 28, 2026)');
       const sectionLabels = await card.locator('[data-plan-note="upcoming"] strong').allTextContents();
       expect(sectionLabels).toContain('J:');
       expect(sectionLabels).toContain('K:');
