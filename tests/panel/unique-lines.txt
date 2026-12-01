@@ -12,7 +12,7 @@
 09, 10, 11, 12, 15, 16, 18, 22, 23, 32, 39, 42, 46, 47, 48, 49	— Tue/Thu, 12:20–2:05 p.m.
 05, 46	? AP credit
 47	? Transfer credit
-01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50	·
+01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52	·
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	○ Planned
 17, 18, 19, 36	◐ In progress
 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 47, 48, 49	✓ Completed
@@ -29,7 +29,7 @@
 01, 02, 46	2029/2030 Fall
 01, 02, 46	2029/2030 May
 01, 02, 46	2029/2030 Winter
-01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50	About you
+01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52	About you
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Add Econ course
 05, 46	AP credit
 05, 46	AP credit Planned
@@ -69,6 +69,7 @@
 01, 02	BUSN 323 — Fall 2029
 01, 02, 03, 05, 11, 13, 16, 17, 19, 21, 46, 47, 48	BUSN 323 — Investments
 16, 17	BUSN 323 — Winter 2028
+51	BUSN 323 · ECO 113 · ECO 114
 27	BUSN 323 · ECO 113 · ECO 114 · ECO 160 · ECO 161 · ECO 213 · ECO 214 · ECO 257 · ECO 333 · MAT 121 · MAT 217
 38	BUSN 323 · ECO 113 · ECO 114 · ECO 161 · ECO 213 · ECO 214 · ECO 221 · MAT 121 · MAT 217
 35, 36, 42, 43	BUSN 323 · ECO 113 · ECO 114 · ECO 213 · ECO 214 · ECO 221 · ECO 234 · ECO 333 · MAT 121
@@ -88,12 +89,12 @@
 17	Check the student’s earlier course or transfer records to confirm whether ECO 114 was completed before ECO 214.
 32	Check the student’s earlier course or transfer records to confirm whether either MAT 113 or MAT 121 was completed before ECO 213.
 02, 03, 05, 07, 08, 10, 11, 13, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47	Check with your advisor
-01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50	Class standing
+01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52	Class standing
 01, 02, 03, 05, 09, 10, 11, 13, 14, 15, 16, 17, 18, 19, 21, 36, 42, 46, 47, 48, 49	Classes to finish first
-01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50	Clear all
+01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52	Clear all
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Click a course to see where it can move. You can also drag it by the ⠿ handle.
 01, 02, 03, 05, 08, 19, 46, 47, 48, 49	Compare your course plans
-01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50	Completed
+01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52	Completed
 27, 48	Completed Counts as your one 100-level elective.
 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 39, 42, 44, 48, 49	Completed Planned
 17, 18, 19, 36	Completed Taking now Planned
@@ -131,6 +132,7 @@
 37	ECO 113 · ECO 114 · ECO 161 · ECO 213 · ECO 214 · ECO 221 · MAT 121 · MAT 217
 22	ECO 113 · ECO 114 · ECO 213 · ECO 214 · ECO 221 · ECO 234 · ECO 257 · ECO 333 · MAT 121
 23	ECO 113 · ECO 114 · ECO 213 · ECO 214 · ECO 221 · ECO 234 · ECO 333 · MAT 121 · PSY 217
+52	ECO 113 · ECO 114 · ECO 213 · ECO 214 · ECO 257 · MAT 121
 34	ECO 113 · ECO 114 · ECO 213 · ECO 214 · ECO 333 · MAT 121 · MAT 217
 12, 33	ECO 113 · ECO 114 · ECO 213 · ECO 214 · MAT 121 · MAT 217
 31, 32	ECO 113 · ECO 114 · ECO 213 · ECO 234 · ECO 333 · MAT 217
@@ -337,8 +339,8 @@
 12, 14, 18	Economics elective 4 Economics elective (200 level or higher) — Winter 2028 ○ Planned
 02, 03, 05, 19, 47, 48, 49	Economics elective 4 Economics elective (200 level or higher) — Winter 2029 ○ Planned
 01, 02, 46	Economics elective 4 Economics elective (200 level or higher) — Winter 2030 ○ Planned
-01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50	EconPlanner
-01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50	EconPlanner is a planning guide, not an official degree audit.
+01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52	EconPlanner
+01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52	EconPlanner is a planning guide, not an official degree audit.
 01, 02, 03, 05, 19, 46, 47, 48, 49	Explore the Major
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Fall
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Finance
@@ -353,13 +355,13 @@
 01, 02, 03, 05, 09, 10, 11, 13, 14, 15, 16, 17, 18, 19, 21, 36, 42, 46, 47, 48, 49	Finish these classes first
 02, 03, 05, 07, 08, 10, 11, 16, 17, 18, 19, 21, 28, 30, 32, 46, 47	For your advisor
 01, 46	Freshman
-03, 04	Freshman (custom graduation year)
+03, 04, 51	Freshman (custom graduation year)
 02	Freshman (graduating one year early)
 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 46, 47, 48, 49	Future years
 09, 10, 11, 12	Graduate next year: Not possible
-01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50	Graduation target
+01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52	Graduation target
 41	Graduation target: May 2026
-06, 07, 08, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 43, 44, 45	Graduation target: May 2027
+06, 07, 08, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 43, 44, 45, 51, 52	Graduation target: May 2027
 04, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 50	Graduation target: May 2028
 08	Graduation target: May 2028 (one year early: May 2027)
 02, 03, 05, 19, 47, 48, 49	Graduation target: May 2029
@@ -425,7 +427,7 @@
 07, 08, 09, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 30, 36, 39, 42, 44	Mathematics MAT 121 ✓ Completed
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	May
 41	May 2026
-06, 07, 08, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 43, 44, 45	May 2027
+06, 07, 08, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 43, 44, 45, 51, 52	May 2027
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 44	May 2027:
 04, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 50	May 2028
 08	May 2028 (one year early: May 2027)
@@ -441,8 +443,8 @@
 20, 29, 41, 50	No plan fits all your choices. Change your answers, choose a later graduation year, or talk with your advisor.
 29, 50	No plan fits with the room saved for other courses.
 20	No plan fits with these study-abroad terms.
-01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50	None
-04, 06, 33, 34, 35, 37, 38, 40, 43, 45	Not possible
+01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52	None
+04, 06, 33, 34, 35, 37, 38, 40, 43, 45, 51, 52	Not possible
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Offered only in Winter. This is the last Winter before you graduate.
 02, 08	One Year Early
 12	One Year Early: No complete plan found
@@ -553,18 +555,18 @@
 01, 02, 03, 05, 19, 46, 47, 48, 49	Plans fewer major classes this year than Balanced. Classes that need another class first are scheduled later.
 02, 08	Possible
 23, 24	PSY 217
-01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50	Regenerate all plans
+01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52	Regenerate all plans
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Regenerate this plan
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Requirement
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Requirement | Course / term | Status
-04, 06, 33, 34, 35, 37, 38, 40, 43, 45	Review graduation timeline
+04, 06, 33, 34, 35, 37, 38, 40, 43, 45, 51, 52	Review graduation timeline
 41	Review my answers
 41	Review the details below with your advisor.
 20	Review your choices
 31	Review your courses
-33, 34, 35, 37, 38, 40, 43, 45	Review your graduation timeline and show this screen to your advisor.
+33, 34, 35, 37, 38, 40, 43, 45, 51, 52	Review your graduation timeline and show this screen to your advisor.
 29, 50	Save less room
-22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45	Senior
+22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 52	Senior
 05, 19, 47, 48, 49	Sophomore
 06	Sophomore (custom graduation year)
 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 46, 47, 48, 49	Spreads the required classes you still need across the years before you graduate.
@@ -579,7 +581,7 @@
 47	Statistics MAT 217 — Winter 2028 ○ Planned
 07, 08, 09, 11, 12, 25, 26, 28, 30, 32, 39, 44	Statistics MAT 217 ✓ Completed
 23, 24	Statistics PSY 217 ✓ Completed
-01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50	Status
+01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52	Status
 05, 16, 17, 18, 19, 32, 42, 46, 47	Status: Needs advisor attention
 02, 03, 07, 08, 10, 11, 13, 21, 23, 24, 27, 28, 30, 36, 39, 44	Status: Needs confirmation
 01, 02, 09, 12, 14, 15, 22, 25, 26, 48, 49	Status: Plan meets the major rules
@@ -591,7 +593,7 @@
 28, 30, 32	Taking ECO 214 and ECO 461 together in Winter 2027 needs approval from the ECO 461 instructor.
 11	Taking ECO 214 and ECO 461 together in Winter 2028 needs approval from the ECO 461 instructor.
 10, 32	Taking MAT 113 and ECO 214 together in Winter 2027 needs approval from the ECO 214 instructor.
-01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50	Taking now
+01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52	Taking now
 19	Taking now Approval needed
 42	The listed section for MAT 217 was recorded as full. Check the registration system for current availability.
 16, 17, 42	The notes also list paperwork to file.
@@ -671,7 +673,9 @@
 09, 10, 11, 12	You cannot finish by May 2027. The plan below is for May 2028.
 45	You have 3 required courses left and 1 term left by May 2027. Even with a full course load each term, they cannot all fit. Choose a later graduation year or talk with your advisor.
 33	You have 6 required courses left and 2 terms left by May 2027. Even with a full course load each term, they cannot all fit. Choose a later graduation year or talk with your advisor.
+52	You have 6 required courses left and no terms left before May 2027. Choose a later graduation year or talk with your advisor.
 09	You have 8 required courses left and 2 terms left by May 2027. Even with a full course load each term, they cannot all fit. Choose a later graduation year or talk with your advisor.
+51	You have 9 required courses left and 2 terms left by May 2027. Even with a full course load each term, they cannot all fit. Choose a later graduation year or talk with your advisor.
 10, 11	You have 10 required courses left and 2 terms left by May 2027. Even with a full course load each term, they cannot all fit. Choose a later graduation year or talk with your advisor.
 25	You may petition to count BUSN 323 as an Economics elective. This plan does not count it yet. Talk with your advisor about the petition.
 41	You need 2 more Economics electives than the usual schedule offers to finish by May 2026. An extra Economics elective in Fall or Winter may be possible but isn’t confirmed, so ask your advisor.
@@ -685,7 +689,7 @@
 24	Your 2023–24 catalog lists only ECO 321 for the Finance requirement, so BUSN 323 needs an exception. Your 2023–24 catalog lists only ECO 257 or MAT 217 for the Statistics requirement, so PSY 217 needs an exception. Ask your advisor to help you file a petition with the Student Academic Assistance Committee. This is a routine request. Your 2023–24 catalog also required a comprehensive evaluation in Economics. The current major does not. Ask your advisor whether you still need to take it.
 07, 08, 11, 13, 16, 17, 21	Your 2024–25 catalog lists only ECO 321 for the Finance requirement, so BUSN 323 needs an exception. Ask your advisor to help you file a petition with the Student Academic Assistance Committee. This is a routine request.
 08, 13, 23, 24, 27, 36, 39, 44	Your catalog needs a petition for this plan. See the notes below for paperwork to file.
-01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50	Your courses
+01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52	Your courses
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Your Economics major checklist
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Your Economics major plan
 07, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44	Your plan
@@ -693,7 +697,7 @@
 16	Your plan has ECO 113 in Winter 2027. If you already took it, mark it Completed.
 32	Your plan has MAT 113 in Winter 2027. If you already took MAT 113 or MAT 121, mark it Completed.
 30	Your planned courses and saved room total 6 courses in Winter 2027 and May 2027. More than 5.5 courses in that period may add tuition. Ask the Business Office.
-04, 06, 20, 29, 31, 33, 34, 35, 37, 38, 40, 41, 43, 45, 50	Your planning result
-01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50	Your plans
-33, 34, 35, 37, 38, 40, 43, 45	Your remaining classes do not fit before this graduation target.
+04, 06, 20, 29, 31, 33, 34, 35, 37, 38, 40, 41, 43, 45, 50, 51, 52	Your planning result
+01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52	Your plans
+33, 34, 35, 37, 38, 40, 43, 45, 51, 52	Your remaining classes do not fit before this graduation target.
 12	Your remaining courses do not fit by May 2027.

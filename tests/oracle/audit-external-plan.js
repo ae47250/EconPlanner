@@ -140,7 +140,9 @@ function validateCourseEntries(term, termIndex, termIdentity, violations, seenCo
       objectPath: `${path}.course`,
       message: "Each course entry must contain a non-empty course value."
     });
-    if (!requirementValid) addViolation(violations, {
+    // A course the student marked Taking now may fill no requirement; it is the student's own record
+    // (owner decision 2026-12-01, policy/provenance/owner-no-plan-wording-2026-12-01.md).
+    if (!requirementValid && course.fixedInProgress !== true) addViolation(violations, {
       code: "COURSE_REQUIREMENT_ID_REQUIRED",
       ruleId: RULE_IDS.course,
       objectPath: `${path}.requirementId`,

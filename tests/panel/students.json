@@ -54,6 +54,8 @@
     {"id":"47","standing":"sophomore","courses":["ECO 113","MAT 121","ECO 114"],"transfer":["ECO 113","MAT 121"]},
     {"id":"48","standing":"sophomore","courses":["ECO 113","ECO 114","ECO 160","ECO 161"]},
     {"id":"49","standing":"sophomore","courses":["ECO 113","ECO 114","MAT 113","MAT 121","MAT 217","ECO 257"]},
-    {"id":"50","standing":"junior","courses":["ECO 113","ECO 114"],"reserveAll":"max"}
+    {"id":"50","standing":"junior","courses":["ECO 113","ECO 114"],"reserveAll":"max"},
+    {"id":"51","standing":"freshman","planDate":"2026-10-17","customYear":2027,"courses":["BUSN 323","ECO 113","ECO 114"]},
+    {"id":"52","standing":"senior","planDate":"2027-04-28","courses":["ECO 113","ECO 114","MAT 121","ECO 213","ECO 214","ECO 257"]}
   ]
 }
