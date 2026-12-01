@@ -1,18 +1,22 @@
 import { test, expect } from "@playwright/test";
 import { PLANNER_URL, courseStatusGroup } from "./cp7-helpers.js";
 
-// WCAG 2.2 level AA checks that the automatic scan (axe) cannot make:
-// 2.1.1 Keyboard: a student can build and change a plan with the keyboard alone, never the mouse.
-// 1.4.10 Reflow and 1.4.4 Resize text: at 320 CSS pixels wide (a phone, or 400% zoom) and at
-// 200% zoom the page needs no sideways scrolling and the main buttons stay on screen.
+// Smoke checks for two WCAG 2.2 level AA rules the automatic scan (axe) cannot make:
+// 2.1.1 Keyboard: with real key presses only, a student can reach and use the main controls
+//   (pick standing, mark courses, generate plans, open a course's Change menu, reach the PDF button).
+// 1.4.10 Reflow: at 320 CSS px wide and at 200% page zoom, no page scrolls sideways and the main
+//   buttons are on screen and not covered.
+// Not covered: focus visibility, Shift+Tab, Safari/Firefox, screen readers, text-only resize,
+// scrollers inside a box (e.g. the progress bar). Chrome only.
 
-const MAX_TABS = 400;
+const MAX_TABS = 80;
 
 // Presses Tab until the target has focus. Fails if Tab never reaches it (a keyboard trap or a
 // control a keyboard user cannot reach).
 async function tabTo(page, target, label) {
+  await expect(target, `${label} is not on the page`).toBeVisible();
   for (let presses = 0; presses < MAX_TABS; presses += 1) {
-    if (await target.evaluate(element => element === document.activeElement).catch(() => false)) return;
+    if (await target.evaluate(element => element === document.activeElement)) return;
     await page.keyboard.press("Tab");
   }
   throw new Error(`Tab never reached ${label} after ${MAX_TABS} presses`);
@@ -38,9 +42,15 @@ async function expectOnScreenHorizontally(page, locator, where) {
   expect(box, `${where}: not visible`).not.toBeNull();
   expect(box.x, `${where}: cut off on the left`).toBeGreaterThanOrEqual(-1);
   expect(box.x + box.width, `${where}: cut off on the right`).toBeLessThanOrEqual(width + 1);
+  const covered = await locator.evaluate(element => {
+    const rect = element.getBoundingClientRect();
+    const top = document.elementFromPoint(rect.x + rect.width / 2, Math.min(Math.max(rect.y + rect.height / 2, 0), window.innerHeight - 1));
+    return !(top === element || element.contains(top));
+  });
+  expect(covered, `${where}: something covers the button`).toBe(false);
 }
 
-test("a student can build and change a plan using only the keyboard", async ({ page }) => {
+test("a student can generate a plan and open a course change menu using only the keyboard", async ({ page }) => {
   test.setTimeout(180000);
   await freshStart(page);
 
@@ -86,7 +96,7 @@ test("a student can build and change a plan using only the keyboard", async ({ p
 });
 
 for (const view of [
-  { name: "320 pixels wide (phone, or 400% zoom)", width: 320, height: 640, scale: 1 },
+  { name: "320 pixels wide (phone, or 400% zoom)", width: 320, height: 256, scale: 1 },
   { name: "200% zoom on a laptop screen", width: 640, height: 400, scale: 2 }
 ]) {
   test(`no sideways scrolling and main buttons on screen at ${view.name}`, async ({ browser }) => {
@@ -111,6 +121,10 @@ for (const view of [
     await expectNoSidewaysScroll(page, "Your plans");
     await expectOnScreenHorizontally(page, page.locator('.comparison-editable-course button[aria-label^="Change "]:not([disabled])').first(), "a Change button");
     await expectOnScreenHorizontally(page, page.getByRole("button", { name: /^Download PDF Report/ }).first(), "a PDF button");
+    await page.locator('.comparison-editable-course button[aria-label^="Change "]:not([disabled])').first().click();
+    const firstChoice = page.locator("[data-change-choice]").first();
+    await expectOnScreenHorizontally(page, firstChoice, "the first choice in the change menu");
+    await expectNoSidewaysScroll(page, "Change menu open");
     await context.close();
   });
 }
