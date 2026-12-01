@@ -6,6 +6,7 @@ import { prepareProfile } from "../../scripts/panel/profile.mjs";
 import { runtimePolicyBundle } from "../../lib/policy/compat-normalized.js";
 import { noPlanPresentation, noPlanStatusLabel } from "../../lib/planning/no-plan-presentation.js";
 import { auditDisplayedPlan } from "../helpers/oracle-plan-audit.js";
+import { NO_PLAN_LABELS, POLICY_REVIEW_CODES, YEARS_LEFT, checkRecordedOutcomes, customYearOutOfRange, expectedHorizon, repeatedPhrases, startYearOf } from "../helpers/generated-students.js";
 
 // Every combination of the four answers that interact most (standing, plan date, graduation pace,
 // courses done): 4 x 4 x 4 x 6 = 384 generated students, each checked automatically. All-pairs testing
@@ -14,65 +15,9 @@ import { auditDisplayedPlan } from "../helpers/oracle-plan-audit.js";
 const data = JSON.parse(await readFile(new URL("./students.json", import.meta.url), "utf8"));
 const bundle = runtimePolicyBundle();
 
-// Open policy questions the Oracle raises (not defects); same list as the panel oracle test.
-const POLICY_REVIEW_CODES = new Set(["REVIEW-ADVANCED-COURSE-PREREQUISITE-CLOSURE", "SCHEDULE_SECTION_FULL_REVIEW"]);
-const NO_PLAN_LABELS = new Set(["Needs one more detail", "Not possible", "Change your answers", "More information needed", "Needs advisor attention"]);
 
-const YEARS_LEFT = { freshman: 4, sophomore: 3, junior: 2, senior: 1 };
-const startYearOf = date => { const [year, month] = date.split("-").map(Number); return month >= 8 ? year : year - 1; };
 
-function profileFor(index, row) {
-  const start = startYearOf(row.planDate);
-  const standard = start + YEARS_LEFT[row.standing];
-  return {
-    id: `pw${index}`,
-    standing: row.standing,
-    planDate: row.planDate,
-    courses: [...new Set([...row.courses, ...row.now])],
-    now: row.now,
-    ...(row.pace === "one_year_early" ? { pace: "one_year_early" } : {}),
-    ...(row.pace === "custom_late" ? { customYear: standard + 1 } : {}),
-    ...(row.pace === "custom_early" ? { customYear: standard - 1 } : {}),
-    ...(row.credit === "ap" && row.courses.includes("ECO 113") ? { ap: ["ECO 113"] } : {}),
-    ...(row.credit === "transfer" && row.courses.includes("ECO 114") ? { transfer: ["ECO 114"] } : {}),
-    ...(row.abroad !== "none" ? { abroad: row.abroad.replace("+May", ""), abroadMay: row.abroad.endsWith("+May") } : {}),
-    ...(row.reserve ? { reserveWinter: row.reserve } : {}),
-    ...(row.overload ? { overload: "2027-WINTER" } : {})
-  };
-}
 
-// Worked out from the student's answers only, never from the planner (same rules as the panel oracle test).
-function expectedHorizon(profile, planId) {
-  const startYear = startYearOf(profile.planDate);
-  const standard = startYear + YEARS_LEFT[profile.standing];
-  const expectedGraduationYear = profile.customYear ? Number(profile.customYear) : planId === "one-year-early" ? standard - 1 : standard;
-  const accelerated = expectedGraduationYear < standard;
-  return {
-    startYear,
-    expectedGraduationYear,
-    remainingYears: expectedGraduationYear - startYear,
-    expectedGraduationTerm: `Spring/May ${expectedGraduationYear}`,
-    acceleratedPlanAssumesSeniorStanding: accelerated,
-    projectedSeniorStandingAcademicYear: accelerated ? `${expectedGraduationYear - 1}/${expectedGraduationYear}` : null,
-    entryAcademicYearStart: startYear - (4 - YEARS_LEFT[profile.standing]),
-    effectiveStanding: profile.standing,
-    planCreationDate: profile.planDate,
-    planningPace: planId === "one-year-early" ? "one_year_early" : "standard",
-    isTransferStudent: false,
-    customGraduationEnabled: Boolean(profile.customYear)
-  };
-}
-
-// Any five-word phrase said twice on one screen breaks "say each thing once".
-function repeatedPhrases(text) {
-  const words = text.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(Boolean);
-  const seen = new Map();
-  for (let i = 0; i + 5 <= words.length; i += 1) {
-    const phrase = words.slice(i, i + 5).join(" ");
-    seen.set(phrase, (seen.get(phrase) || 0) + 1);
-  }
-  return [...seen].filter(([, count]) => count > 1).map(([phrase]) => phrase);
-}
 
 const STANDINGS = ["freshman", "sophomore", "junior", "senior"];
 const DATES = ["2026-08-25", "2026-11-22", "2027-01-12", "2027-04-28"];
@@ -110,9 +55,7 @@ test("all 384 core combinations were run", () => assert.equal(results.length, 38
 test("an out-of-range graduation year is refused, and every other student gets an answer", () => {
   const problems = [];
   for (const item of results) {
-    const start = startYearOf(item.profile.planDate);
-    const outOfRange = item.profile.customYear && (item.profile.customYear <= start || item.profile.customYear > start + 5);
-    if (outOfRange) {
+    if (customYearOutOfRange(item.profile)) {
       if (item.status !== 422 || item.body.code !== "INVALID_CUSTOM_GRADUATION_INPUT") problems.push(`${item.tag}: expected the graduation-year refusal, got ${item.status}`);
     } else if (item.status !== 200) problems.push(`${item.tag}: status ${item.status} ${item.body.error || ""}`);
   }
@@ -155,4 +98,8 @@ test("every no-plan screen has a valid status, says each thing once, and never s
   }
   t.diagnostic(`${screens} no-plan screens`);
   assert.deepEqual(problems, []);
+});
+
+test("every generated student's outcome matches the recorded outcome", async () => {
+  await checkRecordedOutcomes(new URL("./generated-outcomes-core.json", import.meta.url), results);
 });

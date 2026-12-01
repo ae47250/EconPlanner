@@ -6,6 +6,7 @@ import { prepareProfile } from "../../scripts/panel/profile.mjs";
 import { runtimePolicyBundle } from "../../lib/policy/compat-normalized.js";
 import { noPlanPresentation, noPlanStatusLabel } from "../../lib/planning/no-plan-presentation.js";
 import { auditDisplayedPlan } from "../helpers/oracle-plan-audit.js";
+import { NO_PLAN_LABELS, POLICY_REVIEW_CODES, YEARS_LEFT, checkRecordedOutcomes, customYearOutOfRange, expectedHorizon, repeatedPhrases, startYearOf } from "../helpers/generated-students.js";
 import { allPairs } from "../helpers/pairwise.js";
 
 // Generated students: every pair of answer values below is tried together at least once (all-pairs
@@ -33,14 +34,9 @@ const FACTORS = {
   overload: [false, true]
 };
 
-// Open policy questions the Oracle raises (not defects); same list as the panel oracle test.
-const POLICY_REVIEW_CODES = new Set(["REVIEW-ADVANCED-COURSE-PREREQUISITE-CLOSURE", "SCHEDULE_SECTION_FULL_REVIEW"]);
 // No known Oracle-versus-planner disagreements. Any new one fails the test.
 const KNOWN_DISAGREEMENTS = new Map();
-const NO_PLAN_LABELS = new Set(["Needs one more detail", "Not possible", "Change your answers", "More information needed", "Needs advisor attention"]);
 
-const YEARS_LEFT = { freshman: 4, sophomore: 3, junior: 2, senior: 1 };
-const startYearOf = date => { const [year, month] = date.split("-").map(Number); return month >= 8 ? year : year - 1; };
 
 function profileFor(index, row) {
   const start = startYearOf(row.planDate);
@@ -62,38 +58,7 @@ function profileFor(index, row) {
   };
 }
 
-// Worked out from the student's answers only, never from the planner (same rules as the panel oracle test).
-function expectedHorizon(profile, planId) {
-  const startYear = startYearOf(profile.planDate);
-  const standard = startYear + YEARS_LEFT[profile.standing];
-  const expectedGraduationYear = profile.customYear ? Number(profile.customYear) : planId === "one-year-early" ? standard - 1 : standard;
-  const accelerated = expectedGraduationYear < standard;
-  return {
-    startYear,
-    expectedGraduationYear,
-    remainingYears: expectedGraduationYear - startYear,
-    expectedGraduationTerm: `Spring/May ${expectedGraduationYear}`,
-    acceleratedPlanAssumesSeniorStanding: accelerated,
-    projectedSeniorStandingAcademicYear: accelerated ? `${expectedGraduationYear - 1}/${expectedGraduationYear}` : null,
-    entryAcademicYearStart: startYear - (4 - YEARS_LEFT[profile.standing]),
-    effectiveStanding: profile.standing,
-    planCreationDate: profile.planDate,
-    planningPace: planId === "one-year-early" ? "one_year_early" : "standard",
-    isTransferStudent: false,
-    customGraduationEnabled: Boolean(profile.customYear)
-  };
-}
 
-// Any five-word phrase said twice on one screen breaks "say each thing once".
-function repeatedPhrases(text) {
-  const words = text.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(Boolean);
-  const seen = new Map();
-  for (let i = 0; i + 5 <= words.length; i += 1) {
-    const phrase = words.slice(i, i + 5).join(" ");
-    seen.set(phrase, (seen.get(phrase) || 0) + 1);
-  }
-  return [...seen].filter(([, count]) => count > 1).map(([phrase]) => phrase);
-}
 
 const rows = allPairs(FACTORS);
 const results = [];
@@ -107,7 +72,7 @@ for (const [index, row] of rows.entries()) {
   }));
   const body = await response.json();
   const program = (body.programs || [])[0] || {};
-  results.push({ index, row, profile, student, status: response.status, body, plans: program.economicsPlans || [], planResult: program.economicsPlanResult });
+  results.push({ index, tag: JSON.stringify(row), row, profile, student, status: response.status, body, plans: program.economicsPlans || [], planResult: program.economicsPlanResult });
 }
 
 test("every pair of answer values is covered by at least one generated student", t => {
@@ -123,9 +88,7 @@ test("every pair of answer values is covered by at least one generated student",
 test("an out-of-range graduation year is refused, and every other student gets an answer", () => {
   const problems = [];
   for (const item of results) {
-    const start = startYearOf(item.profile.planDate);
-    const outOfRange = item.profile.customYear && (item.profile.customYear <= start || item.profile.customYear > start + 5);
-    if (outOfRange) {
+    if (customYearOutOfRange(item.profile)) {
       if (item.status !== 422 || item.body.code !== "INVALID_CUSTOM_GRADUATION_INPUT") problems.push(`${item.index}: expected the graduation-year refusal, got ${item.status} ${item.body.code || ""}`);
     } else if (item.status !== 200) problems.push(`${item.index}: status ${item.status} ${item.body.error || ""}`);
   }
@@ -171,4 +134,32 @@ test("every no-plan screen has a valid status and says each thing once", () => {
     if (repeats.length) problems.push(`${item.index}: repeated "${repeats[0]}" in: ${text}`);
   }
   assert.deepEqual(problems, []);
+});
+
+test("every generated student's outcome matches the recorded outcome", async () => {
+  await checkRecordedOutcomes(new URL("./generated-outcomes-pairwise.json", import.meta.url), results);
+});
+
+// Planted mistakes: a Taking now course moved to a later term, or copied into one, keeps the planner's
+// "already taking it" flag. The exemption covers only the current term, so the Oracle must report it.
+test("planted mistake is caught: a Taking now course moved or copied out of the current term", t => {
+  const missed = [];
+  let planted = 0;
+  for (const item of results) for (const plan of item.plans) {
+    const fixed = plan.terms[0]?.courses.find(course => course.fixedInProgress);
+    const later = plan.terms.findIndex((term, index) => index > 0 && !/^(spring|may)-/.test(term.slotId || ""));
+    if (!fixed || later < 0) continue;
+    const horizon = expectedHorizon(item.profile, plan.id);
+    for (const mode of ["moved", "copied"]) {
+      const broken = structuredClone(plan);
+      if (mode === "moved") broken.terms[0].courses = broken.terms[0].courses.filter(course => course.course !== fixed.course);
+      broken.terms[later].courses.push({ ...structuredClone(fixed), term: broken.terms[later].term, academicYear: broken.terms[later].academicYear, termKey: broken.terms[later].termKey });
+      planted += 1;
+      const audit = auditDisplayedPlan(item.student, broken, horizon);
+      if (!audit.violations.length) missed.push(`${item.index}:${plan.id} ${fixed.course} ${mode}`);
+    }
+  }
+  t.diagnostic(`planted in ${planted} plans`);
+  assert.ok(planted >= 4, `planted in only ${planted} plans`);
+  assert.deepEqual(missed, []);
 });

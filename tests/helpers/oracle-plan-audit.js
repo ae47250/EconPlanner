@@ -68,8 +68,11 @@ function oracleCourse(course, term, plan, student) {
   };
   // "Already taking it" exempts a course from several checks, so trust it only when the student's own
   // answers say the course is in progress. Units count only for courses with a published section.
+  // A course taken now belongs to the current term only, which is the plan's first term, and appears once.
   const takingNow = (student.courses || []).some(entry => entry.code === course.course && entry.status === "in_progress");
-  if (course.fixedInProgress && !takingNow) delete value.fixedInProgress;
+  const inCurrentTerm = plan.terms[0] === term;
+  const placements = plan.terms.reduce((count, item) => count + item.courses.filter(entry => entry.course === course.course).length, 0);
+  if (course.fixedInProgress && !(takingNow && inCurrentTerm && placements === 1)) delete value.fixedInProgress;
   // A course the student is taking now carries its requirement as trackedRequirementId.
   if (value.fixedInProgress && !value.requirementId && course.trackedRequirementId) value.requirementId = course.trackedRequirementId;
   if (!value.section) {
