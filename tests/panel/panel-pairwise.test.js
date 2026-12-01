@@ -35,12 +35,8 @@ const FACTORS = {
 
 // Open policy questions the Oracle raises (not defects); same list as the panel oracle test.
 const POLICY_REVIEW_CODES = new Set(["REVIEW-ADVANCED-COURSE-PREREQUISITE-CLOSURE", "SCHEDULE_SECTION_FULL_REVIEW"]);
-// Known Oracle-versus-planner disagreement waiting for the owner (reported Dec 1, 2026): a course marked
-// Taking now that fills no requirement (here MAT 217 when ECO 257 is already done) has no requirement,
-// but the Oracle expects every course in a plan to fill one.
-const KNOWN_DISAGREEMENTS = new Map([
-  ["20:balanced", ["COURSE_REQUIREMENT_ID_REQUIRED"]]
-]);
+// No known Oracle-versus-planner disagreements. Any new one fails the test.
+const KNOWN_DISAGREEMENTS = new Map();
 const NO_PLAN_LABELS = new Set(["Needs one more detail", "Not possible", "Change your answers", "More information needed", "Needs advisor attention"]);
 
 const YEARS_LEFT = { freshman: 4, sophomore: 3, junior: 2, senior: 1 };

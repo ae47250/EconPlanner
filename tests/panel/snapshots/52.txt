@@ -1,0 +1,31 @@
+SCREEN
+SCREEN > Summary box
+EconPlanner
+About you
+Your courses
+Your plans
+Senior
+·
+Graduation target: May 2027
+Regenerate all plans
+Clear all
+Class standing
+Senior
+Graduation target
+May 2027
+Completed
+ECO 113 · ECO 114 · ECO 213 · ECO 214 · ECO 257 · MAT 121
+Taking now
+None
+Status
+Not possible
+Your planning result
+SCREEN > Other details
+SCREEN > Your remaining classes do not fit before this graduation target.
+Your remaining classes do not fit before this graduation target.
+Review your graduation timeline and show this screen to your advisor.
+You have 6 required courses left and no terms left before May 2027. Choose a later graduation year or talk with your advisor.
+Review graduation timeline
+SCREEN > Other details
+EconPlanner is a planning guide, not an official degree audit.
+PDF

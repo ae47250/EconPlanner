@@ -76,6 +76,7 @@
     "infeasibility.unmarkedPrerequisite": "With your current answers, no plan fits. Once it is marked, a plan fits.",
     "infeasibility.unmarkedPrerequisiteMany": "With your current answers, no plan fits. Once they are marked, a plan fits.",
     "infeasibility.unmarkedPrerequisiteQuestion": "Did you already take {courses}?",
+    "infeasibility.courseCapacityNoTerms": "You have {requiredCourses} required courses left and no terms left before {term}. Choose a later graduation year or talk with your advisor.",
     "infeasibility.courseCapacity": "You have {requiredCourses} required courses left and {remainingTerms} {termNoun} left by {term}. Even with a full course load each term, they cannot all fit. Choose a later graduation year or talk with your advisor.",
     "history.hanoverOnlyCompleted": "You marked {course} as completed. Your advisor will confirm it.",
     "history.hanoverOnlyCompletedAdvisor": "Confirm the student completed {course} at Hanover College.",

@@ -178,7 +178,7 @@ jobs:
 
       - name: Exercise student panel self-tests
         if: matrix.shard == 1
-        run: node --test tests/panel/panel-self-test.test.js tests/panel/panel-review-regressions.test.js tests/panel/panel-study-abroad.test.js tests/panel/panel-oracle-audit.test.js tests/panel/panel-pairwise.test.js
+        run: node --test tests/panel/panel-self-test.test.js tests/panel/panel-review-regressions.test.js tests/panel/panel-study-abroad.test.js tests/panel/panel-oracle-audit.test.js tests/panel/panel-pairwise.test.js tests/panel/panel-core-sweep.test.js
 
       - name: Build application for student panel
         if: matrix.shard == 1
