@@ -196,6 +196,7 @@ jobs:
         run: >-
           pnpm exec playwright test
           tests/e2e/econ-planner-accessibility.spec.js
+          tests/e2e/keyboard-and-reflow.spec.js
           tests/e2e/econ-planner.spec.js
           tests/e2e/architecture-repairs.spec.js
           tests/e2e/course-moves.spec.js
