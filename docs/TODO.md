@@ -1,11 +1,13 @@
 # EconPlanner to-do list
 
 The owner's list of work not done yet. Add an item when it comes up; remove it when it is done and merged.
-Last updated: Dec 1, 2026.
+Last updated: Dec 2, 2026.
 
 ## Planned, not started
 
 - **Student session kit.** A script, five fictional student cards and a note sheet for 20-minute "think aloud" sessions with five Economics students. Purpose: find out whether students understand the sentences on the screen, which no automated test can check. The cards should reach the tricky screens: "Not possible", the petition note, "Taking now", and changing a plan. Afterward, each wording problem found becomes a fix. Decided Dec 1, 2026: not now, later.
+
+- **Finance sentence on no-plan screens: owner decision needed.** The sentence "Finance and the other required courses do not fit by {term}. Bring this page to your advisor." (`infeasibility.financeUnmet`) shows whenever Finance is not done and no other reason was found (`lib/planning/noPlanResult.js`). The app never checks that Finance is really the problem. On the "could not finish checking" screen it sits next to "This does not mean a plan is impossible," which contradicts it. Options: (a) show it only when Finance is proven to be the blocker, or (b) drop it from that screen. Found by the blind review of PR #121.
 
 ## Outside the code
 
