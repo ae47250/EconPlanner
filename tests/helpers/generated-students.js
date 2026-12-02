@@ -59,3 +59,19 @@ export async function checkRecordedOutcomes(fileUrl, items) {
     .map(key => `${key}: recorded ${recorded[key] ?? "nothing"}, now ${actual[key] ?? "nothing"}`);
   assert.deepEqual(changed, []);
 }
+
+// The cause sentences a no-plan screen prints under its heading, in the same way as
+// app/components/PlanComparisonScreen.js (the evidence message, then each blocking reason).
+// Owner decision 2026-12-01: a no-plan screen shows one cause.
+export function noPlanCauseLines(result, view) {
+  const evidence = result?.evidence || {};
+  // On some screens the main message is itself a cause (saved room, overload, ECO 461, unmarked
+  // prerequisite); count it when it is the evidence message or one of the listed causes.
+  const mainIsCause = Boolean(view.message) && (evidence.message === view.message
+    || (evidence.blockingReasons || []).some(reason => reason.message === view.message));
+  return [
+    mainIsCause ? view.message : null,
+    evidence.message && evidence.message !== view.message ? evidence.message : null,
+    ...(evidence.blockingReasons || []).filter(reason => reason.message && reason.message !== view.message).map(reason => reason.message)
+  ].filter(Boolean);
+}

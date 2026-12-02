@@ -333,6 +333,12 @@
       ]
     },
     {
+      "messageKey": "infeasibility.financeUnmet",
+      "studentIds": [
+        "34"
+      ]
+    },
+    {
       "messageKey": "infeasibility.requiredOffering",
       "studentIds": [
         "40"
@@ -8281,17 +8287,6 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "Bring this page to your advisor.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "34"
-      ]
-    },
-    {
-      "section": "SCREEN",
       "sentence": "BUSN 323 · ECO 113 · ECO 114",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -10975,17 +10970,6 @@
         "47",
         "48",
         "49"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "Finance and the other required courses do not fit by your graduation target.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "34"
       ]
     },
     {
