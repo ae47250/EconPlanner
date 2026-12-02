@@ -6,7 +6,7 @@ import { prepareProfile } from "../../scripts/panel/profile.mjs";
 import { runtimePolicyBundle } from "../../lib/policy/compat-normalized.js";
 import { noPlanPresentation, noPlanStatusLabel } from "../../lib/planning/no-plan-presentation.js";
 import { auditDisplayedPlan } from "../helpers/oracle-plan-audit.js";
-import { NO_PLAN_LABELS, POLICY_REVIEW_CODES, YEARS_LEFT, checkRecordedOutcomes, customYearOutOfRange, expectedHorizon, repeatedPhrases, startYearOf } from "../helpers/generated-students.js";
+import { NO_PLAN_LABELS, POLICY_REVIEW_CODES, YEARS_LEFT, checkRecordedOutcomes, noPlanCauseLines, customYearOutOfRange, expectedHorizon, repeatedPhrases, startYearOf } from "../helpers/generated-students.js";
 
 // Every combination of the four answers that interact most (standing, plan date, graduation pace,
 // courses done): 4 x 4 x 4 x 6 = 384 generated students, each checked automatically. All-pairs testing
@@ -93,6 +93,8 @@ test("every no-plan screen has a valid status, says each thing once, and never s
     const view = noPlanPresentation(result.category, result.reason, result.evidence, {});
     const text = [view.title, view.message, ...(result.evidence?.blockingReasons || []).map(reason => reason.message).filter(message => message && message !== view.message)].filter(Boolean).join(" ");
     const repeats = repeatedPhrases(text);
+    const causes = noPlanCauseLines(result, view);
+    if (causes.length > 1) problems.push(`${item.tag}: ${causes.length} causes: ${causes.join(" | ")}`);
     if (repeats.length) problems.push(`${item.tag}: repeated "${repeats[0]}"`);
     if (/\b0 terms?\b/.test(text)) problems.push(`${item.tag}: says 0 terms: ${text}`);
   }

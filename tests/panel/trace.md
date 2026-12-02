@@ -36,6 +36,7 @@ Rule or reason code → policy message keys → panel students.
 - **infeasibility.electives.conflict** → 37, 38
 - **infeasibility.electives.spring** → 37, 38
 - **infeasibility.finance.forced** → 37
+- **infeasibility.financeUnmet** → 34
 - **infeasibility.requiredOffering** → 40
 - **infeasibility.unmarkedPrerequisite** → 31
 - **infeasibility.unmarkedPrerequisiteMany** → 31
@@ -481,7 +482,6 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 05, 19, 47, 48): Before taking ECO 461 in Winter 2029, finish ECO 213, ECO 214, and MAT 217.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 46): Before taking ECO 461 in Winter 2030, finish ECO 213, ECO 214, and MAT 217.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Before you register
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 34): Bring this page to your advisor.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 51): BUSN 323 · ECO 113 · ECO 114
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 27): BUSN 323 · ECO 113 · ECO 114 · ECO 160 · ECO 161 · ECO 213 · ECO 214 · ECO 257 · ECO 333 · MAT 121 · MAT 217
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 38): BUSN 323 · ECO 113 · ECO 114 · ECO 161 · ECO 213 · ECO 214 · ECO 221 · MAT 121 · MAT 217
@@ -636,7 +636,6 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52): EconPlanner
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52): EconPlanner is a planning guide, not an official degree audit.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 19, 46, 47, 48, 49): Explore the Major
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 34): Finance and the other required courses do not fit by your graduation target.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Finance choices: ECO 321 or BUSN 323.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 46): Freshman
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 03, 04, 51): Freshman (custom graduation year)

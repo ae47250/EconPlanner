@@ -3,7 +3,7 @@
   "catalogApplicability": [
     "2025-2026"
   ],
-  "contentHash": "sha256:8107c9dd3801c38aa60d38edf0ebe32ed849ff9b77a2fc98879f429ad2ea1834",
+  "contentHash": "sha256:6425a923791fe5fc9a18f3725d53a60e2263f4bf9f7387b6346e3afbec882c3b",
   "indexes": {
     "byCourse": {
       "BUSN 323": [
@@ -7083,6 +7083,7 @@
     "infeasibility.electives.conflict": "{leftCourse} and {rightCourse} also meet at the same time.",
     "infeasibility.electives.spring": "You still need {remainingElectives} Economics electives. No other eligible elective is offered in {winterTerm}. You can take only one of {springOptions} in {springTerm}.",
     "infeasibility.finance.forced": "{financeCourse} counts only for Finance, never as an Economics elective.",
+    "infeasibility.financeUnmet": "Finance and the other required courses do not fit by {term}. Bring this page to your advisor.",
     "infeasibility.requiredOffering": "You still need {course}, but no available term by {target} offers it. Talk with your advisor about a later graduation year.",
     "infeasibility.unmarkedPrerequisite": "With your current answers, no plan fits. Once it is marked, a plan fits.",
     "infeasibility.unmarkedPrerequisiteMany": "With your current answers, no plan fits. Once they are marked, a plan fits.",
