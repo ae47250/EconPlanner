@@ -36,7 +36,7 @@ Rule or reason code → policy message keys → panel students.
 - **infeasibility.electives.conflict** → 37, 38
 - **infeasibility.electives.spring** → 37, 38
 - **infeasibility.finance.forced** → 37
-- **infeasibility.financeUnmet** → 34
+- **infeasibility.financeNoOffering** → 40
 - **infeasibility.requiredOffering** → 40
 - **infeasibility.unmarkedPrerequisite** → 31
 - **infeasibility.unmarkedPrerequisiteMany** → 31
@@ -45,7 +45,7 @@ Rule or reason code → policy message keys → panel students.
 - **move.sameTermPrerequisiteOtherApproval** → 16, 19, 32
 - **move.takePrerequisiteFirst** → 16, 17, 18, 32
 - **move.winterOnly** → 04, 06, 35, 43
-- **noPlan.noneFits** → 20, 29, 41, 50
+- **noPlan.noneFits** → 20, 29, 34, 41, 50
 - **noPlan.reservedRoomManyTerms** → 29, 50
 - **noPlan.reservedRoomOneTerm** → 29, 50
 - **plan.futureYears** → 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 46, 47, 48, 49
@@ -460,7 +460,7 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05, 46): AP credit
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 07, 08): Ask your advisor and the Registrar to confirm you can take ECO 461 then.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Balanced
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 20, 29, 41, 50): Balanced: No complete plan found
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 20, 29, 34, 41, 50): Balanced: No complete plan found
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 48): Before taking ECO 213 in Fall 2027 and ECO 214 in Winter 2028, finish MAT 113.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03): Before taking ECO 213 in Fall 2027, finish ECO 113 and MAT 113.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 13): Before taking ECO 213 in Fall 2027, finish ECO 113.
@@ -726,6 +726,7 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 20): Review your choices
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 31): Review your courses
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 37, 38): Review your graduation timeline and show this screen to your advisor.
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 34): Review your graduation timeline.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 29, 50): Save less room
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 52): Senior
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05, 19, 47, 48, 49): Sophomore
@@ -807,9 +808,9 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 49): We don’t know if there are open seats in ECO 321.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 36): We don’t know if there are open seats in ECO 461 and ECO 222.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 46): We don’t know if there are open seats in MAT 217.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 12, 20, 29, 41, 50): What still needs attention
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 12, 20, 29, 34, 41, 50): What still needs attention
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): While you drag, green terms are open, amber terms need approval or a check first, and gray terms show why the course can't go there.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 20, 29, 41, 50): Why am I seeing this result?
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 20, 29, 34, 41, 50): Why am I seeing this result?
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 42): Why: The listed section for MAT 217 was recorded as full.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05): Why: Your advisor needs to confirm that your AP credit for ECO 113 and MAT 121 counts toward the major.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 46): Why: Your advisor needs to confirm that your AP credit for ECO 113, ECO 114, and MAT 121 counts toward the major.

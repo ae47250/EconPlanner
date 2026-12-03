@@ -333,9 +333,9 @@
       ]
     },
     {
-      "messageKey": "infeasibility.financeUnmet",
+      "messageKey": "infeasibility.financeNoOffering",
       "studentIds": [
-        "34"
+        "40"
       ]
     },
     {
@@ -401,6 +401,7 @@
       "studentIds": [
         "20",
         "29",
+        "34",
         "41",
         "50"
       ]
@@ -7995,6 +7996,7 @@
       "studentIds": [
         "20",
         "29",
+        "34",
         "41",
         "50"
       ]
@@ -12867,6 +12869,17 @@
     },
     {
       "section": "SCREEN",
+      "sentence": "Review your graduation timeline.",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "34"
+      ]
+    },
+    {
+      "section": "SCREEN",
       "sentence": "Save less room",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -14319,6 +14332,7 @@
         "12",
         "20",
         "29",
+        "34",
         "41",
         "50"
       ]
@@ -14378,6 +14392,7 @@
       "studentIds": [
         "20",
         "29",
+        "34",
         "41",
         "50"
       ]
