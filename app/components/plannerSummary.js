@@ -176,7 +176,7 @@ function PlannerSummary({
           <div>
             <dt>Room for other courses</dt>
             <dd>{Object.entries(formData.reservedCourseUnits)
-              .filter(([slotId, value]) => Number(value) > 0 && !studyAbroadTermIds(formData, buildPlanningSlots(planningContext)).includes(slotId))
+              .filter(([slotId, value]) => Number(value) > 0 && planningSlotsLabel(slotId, planningContext) && !studyAbroadTermIds(formData, buildPlanningSlots(planningContext)).includes(slotId))
               .map(([slotId, value]) => `${planningSlotsLabel(slotId, planningContext)}: ${value}`)
               .join(" · ") || "Study-abroad term only"}</dd>
           </div>

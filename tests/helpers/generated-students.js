@@ -75,3 +75,14 @@ export function noPlanCauseLines(result, view) {
     ...(evidence.blockingReasons || []).filter(reason => reason.message && reason.message !== view.message).map(reason => reason.message)
   ].filter(Boolean);
 }
+
+// Every sentence a no-plan screen prints, in order (heading, main message, then the causes).
+export function noPlanScreenText(result, view) {
+  const causes = noPlanCauseLines(result, view).filter(line => line !== view.message);
+  return [view.title, view.message, ...causes].filter(Boolean).join(" ");
+}
+
+// Owner decision 2026-12-01: the same advice is not repeated. "Advisor" may appear once per screen.
+export function advisorMentions(text) {
+  return (String(text).match(/\badvisor\b/gi) || []).length;
+}

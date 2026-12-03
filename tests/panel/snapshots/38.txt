@@ -23,7 +23,6 @@ Your planning result
 SCREEN > Other details
 SCREEN > Your remaining classes do not fit before this graduation target.
 Your remaining classes do not fit before this graduation target.
-Review your graduation timeline and show this screen to your advisor.
 You still need 2 Economics electives. No other eligible elective is offered in Winter 2027. You can take only one of ECO 222, ECO 224, ECO 234 in May 2027. ECO 222 and ECO 234 also meet at the same time.
 Review graduation timeline
 SCREEN > Other details
