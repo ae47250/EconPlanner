@@ -333,12 +333,6 @@
       ]
     },
     {
-      "messageKey": "infeasibility.financeNoOffering",
-      "studentIds": [
-        "40"
-      ]
-    },
-    {
       "messageKey": "infeasibility.requiredOffering",
       "studentIds": [
         "40"
@@ -12863,19 +12857,9 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
+        "34",
         "37",
         "38"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "Review your graduation timeline.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "34"
       ]
     },
     {
