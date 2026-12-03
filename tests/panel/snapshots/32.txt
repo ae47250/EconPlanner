@@ -31,14 +31,13 @@ SCREEN > Plan: Balanced > Grid
 Year | Term | Courses
 TERM: 2026/2027 Winter
 GRID ROW: ECO 214-J ▾ | Intermediate Macroeconomics
-NOTE: Approval needed
+NOTE: ECO 214 instructor approval needed
 GRID ROW: ECO 221-J ▾ | Environmental Economics
 GRID ROW: ECO 321-J ▾ | Money and Financial Markets
 GRID ROW: ECO 461-J | Senior Seminar: Econometrics
 NOTE: ECO 461 instructor approval needed
 NOTE: Offered only in Winter. This is the last Winter before you graduate.
 GRID ROW: MAT 113-J ▾ | Essential Pre-Calculus
-NOTE: Approval needed
 NOTE: MAT 113 comes before ECO 213, which you marked completed. Check with your advisor.
 TERM: 2026/2027 May
 GRID ROW: ECO 222-S ▾ | Economics of the European Union
@@ -65,9 +64,9 @@ Major requirements checklist
 Requirement | Course / term | Status
 CHECKLIST ROW: ECO 113 ECO 113 ✓ Completed
 CHECKLIST ROW: ECO 114 ECO 114 ✓ Completed
-CHECKLIST ROW: Mathematics MAT 113 — Winter 2027 ○ Planned Approval needed
+CHECKLIST ROW: Mathematics MAT 113 — Winter 2027 ○ Planned
 CHECKLIST ROW: ECO 213 ECO 213 ✓ Completed MAT 113 or MAT 121 isn’t marked completed, and ECO 213 needs it first. Ask your advisor to check.
-CHECKLIST ROW: ECO 214 ECO 214 — Winter 2027 ○ Planned Approval needed
+CHECKLIST ROW: ECO 214 ECO 214 — Winter 2027 ○ Planned ECO 214 instructor approval needed
 CHECKLIST ROW: Statistics MAT 217 ✓ Completed
 CHECKLIST ROW: Finance ECO 321 — Winter 2027 ○ Planned
 CHECKLIST ROW: ECO 461 / Senior Seminar ECO 461 — Winter 2027 ○ Planned ECO 461 instructor approval needed
@@ -119,13 +118,12 @@ TERM: 2026/2027 Fall
 GRID ROW: -
 TERM: 2026/2027 Winter
 GRID ROW: ECO 214-J
-NOTE: Approval needed
+NOTE: ECO 214 instructor approval needed
 GRID ROW: ECO 221-J
 GRID ROW: ECO 321-J
 GRID ROW: ECO 461-J
 NOTE: ECO 461 instructor approval needed
 GRID ROW: MAT 113-J
-NOTE: Approval needed
 NOTE: MAT 113 comes before ECO 213, which you marked completed. Check with your advisor.
 TERM: 2026/2027 May
 GRID ROW: ECO 222-S
@@ -165,7 +163,7 @@ CHECKLIST CELL: ECO 114
 CHECKLIST CELL: Completed
 CHECKLIST CELL: Mathematics
 CHECKLIST CELL: MAT 113 — Winter 2027
-CHECKLIST CELL: Planned Approval needed
+CHECKLIST CELL: Planned
 CHECKLIST CELL: ECO 213
 CHECKLIST CELL: ECO 213
 CHECKLIST CELL: Completed
@@ -173,7 +171,7 @@ CHECKLIST CELL:
 CHECKLIST CELL: MAT 113 or MAT 121 isn’t marked completed, and ECO 213 needs it first. Ask your advisor to check.
 CHECKLIST CELL: ECO 214
 CHECKLIST CELL: ECO 214 — Winter 2027
-CHECKLIST CELL: Planned Approval needed
+CHECKLIST CELL: Planned ECO 214 instructor approval needed
 CHECKLIST CELL: Statistics
 CHECKLIST CELL: MAT 217
 CHECKLIST CELL: Completed

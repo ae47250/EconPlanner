@@ -353,4 +353,9 @@ test("the approval tag names the ECO 461 instructor only when that is the one ap
   assert.equal(courseApprovalTag({ course: "ECO 461", approvalRequired: [] }, messages), "Approval needed");
   assert.equal(courseApprovalTag({ course: "ECO 214", approvalRequired: [instructor] }, messages), "Approval needed");
   assert.equal(courseApprovalTag({ course: "ECO 213" }, messages), "Approval needed");
+  // Owner decision 2026-12-03: the math pairing names the ECO 213 or ECO 214 instructor in the same way.
+  const math = { authority: "ECO 214 instructor", type: "instructor", prerequisite: "MAT 113" };
+  assert.equal(courseApprovalTag({ course: "ECO 214", approvalRequired: [math] }, messages), "ECO 214 instructor approval needed");
+  assert.equal(courseApprovalTag({ code: "ECO 213", planningMarkers: ["Approval required"] }, messages), "ECO 213 instructor approval needed");
+  assert.equal(courseApprovalTag({ course: "MAT 113", planningMarkers: ["Approval required"] }, messages), "Approval needed");
 });

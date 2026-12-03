@@ -52,7 +52,7 @@ test("an approved same-term math pairing gives one approval sentence and asks th
   const sentence = "MAT 121 comes before ECO 213. Taking both in the same term needs the ECO 213 instructor’s approval.";
   assert.deepEqual(review.map(item => item.message), [sentence]);
   assert.equal(review[0].advisorPrompt, "Confirm the ECO 213 instructor approves taking ECO 213 and MAT 121 in the same term.");
-  assert.ok(plan.majorRequirementsChecklist.rows.find(row => row.course === "ECO 213").markers.includes("Approval needed"));
+  assert.ok(plan.majorRequirementsChecklist.rows.find(row => row.course === "ECO 213").markers.includes("ECO 213 instructor approval needed"));
 });
 
 test("room saved for other courses is the student's own change, on the screen and in the PDF", async () => {
@@ -103,17 +103,42 @@ test("the PDF class standing says 'graduating one year early' only when an early
   assert.match(unsureHtml, /Class standing: Junior(?! \(graduating)/);
 });
 
-test("ECO 213 taken now with MAT 121 is tagged 'Approval needed' in the PDF grid and the checklist alike", async () => {
+test("ECO 213 taken now with MAT 121 is tagged 'ECO 213 instructor approval needed' in the PDF grid and the checklist alike", async () => {
   const student = { displayName: "Fictional student", academicStanding: "sophomore", planCreationDate: "2026-11-21",
     courses: [course("ECO 113"), course("ECO 114"), course("MAT 121", "in_progress"), course("ECO 213", "in_progress")] };
   const economics = await plansFor(student);
   const plan = economics.economicsPlans[0];
   const html = renderEconomicsHtml(await buildEconomicsReportFromStudent(student, student.planCreationDate, plan, economics.economicsPlans), template);
   const entry = html.match(/<div class="course-entry"><span class="course" data-course-code="ECO 213"[\s\S]*?<\/div>/)?.[0] || "";
-  assert.ok(entry.includes(">Approval needed<"), "PDF grid tags ECO 213");
-  assert.ok(plan.majorRequirementsChecklist.rows.find(row => row.course === "ECO 213").markers.includes("Approval needed"), "checklist tags ECO 213");
+  assert.ok(entry.includes(">ECO 213 instructor approval needed<"), "PDF grid tags ECO 213");
+  assert.ok(plan.majorRequirementsChecklist.rows.find(row => row.course === "ECO 213").markers.includes("ECO 213 instructor approval needed"), "checklist tags ECO 213");
   const mat = html.match(/<div class="course-entry"><span class="course" data-course-code="MAT 121"[\s\S]*?<\/div>/)?.[0] || "";
-  assert.ok(!mat.includes(">Approval needed<"), "the approval is the ECO 213 instructor's, so MAT 121 is not tagged");
+  assert.ok(!/approval needed/i.test(mat), "the approval is the ECO 213 instructor's, so MAT 121 is not tagged");
+});
+
+// Owner decision 2026-12-03: in a planned same-term math pairing only ECO 213 or ECO 214 carries the tag,
+// and it names its instructor. Panel student 10 (junior, one year early, ECO 113 and ECO 114 done) gets MAT 113
+// and ECO 214 in Winter 2027.
+test("a planned MAT 113 with ECO 214 tags only ECO 214, naming its instructor, on the grid, checklist and PDF", async () => {
+  const student = { displayName: "Fictional student", academicStanding: "junior", planCreationDate: "2026-11-22",
+    planningPace: "one_year_early", courses: [course("ECO 113"), course("ECO 114")] };
+  const economics = await plansFor(student);
+  const plan = economics.economicsPlans.find(item => item.terms.some(term =>
+    term.courses.some(entry => entry.course === "MAT 113") && term.courses.some(entry => entry.course === "ECO 214")));
+  assert.ok(plan, "a plan pairs MAT 113 with ECO 214");
+  const term = plan.terms.find(item => item.courses.some(entry => entry.course === "MAT 113"));
+  const mat = term.courses.find(entry => entry.course === "MAT 113");
+  const eco = term.courses.find(entry => entry.course === "ECO 214");
+  assert.deepEqual(mat.planningMarkers.filter(marker => /approval/i.test(marker)), [], "MAT 113 has no approval tag");
+  assert.ok(eco.planningMarkers.includes("Approval required"), "ECO 214 has the tag");
+  const checklist = plan.majorRequirementsChecklist.rows;
+  assert.ok(checklist.find(row => row.course === "ECO 214").markers.includes("ECO 214 instructor approval needed"));
+  assert.ok(!checklist.find(row => row.course === "MAT 113").markers.some(marker => /approval/i.test(marker)));
+  const html = renderEconomicsHtml(await buildEconomicsReportFromStudent(student, student.planCreationDate, plan, economics.economicsPlans), template);
+  const pdfMat = html.match(/<div class="course-entry"><span class="course" data-course-code="MAT 113"[\s\S]*?<\/div>/)?.[0] || "";
+  const pdfEco = html.match(/<div class="course-entry"><span class="course" data-course-code="ECO 214"[\s\S]*?<\/div>/)?.[0] || "";
+  assert.ok(pdfEco.includes(">ECO 214 instructor approval needed<"), "PDF tags ECO 214 by instructor");
+  assert.ok(!/approval needed/i.test(pdfMat), "PDF does not tag MAT 113");
 });
 
 test("the PDF grid tags a course 'Approval needed' exactly when the shared rule says so", async () => {
@@ -141,16 +166,16 @@ test("ECO 321's finance sentence says it never counts as an elective", async () 
   assert.equal(displayMessage(messages, "infeasibility.finance.forced", { financeCourse: "ECO 321" }), "ECO 321 counts only for Finance, never as an Economics elective.");
 });
 
-test("the taken-now pairing keeps its 'Approval needed' tag in the checklist even when another prerequisite is missing", async () => {
+test("the taken-now pairing keeps its approval tag in the checklist even when another prerequisite is missing", async () => {
   const student = { displayName: "Fictional student", academicStanding: "sophomore", planCreationDate: "2026-11-21",
     courses: [course("ECO 113"), course("MAT 113", "in_progress"), course("ECO 214", "in_progress")] };
   const economics = await plansFor(student);
   const plan = economics.economicsPlans[0];
   const html = renderEconomicsHtml(await buildEconomicsReportFromStudent(student, student.planCreationDate, plan, economics.economicsPlans), template);
   const entry = html.match(/<div class="course-entry"><span class="course" data-course-code="ECO 214"[\s\S]*?<\/div>/)?.[0] || "";
-  assert.ok(entry.includes(">Approval needed<"), "PDF grid tags ECO 214");
+  assert.ok(entry.includes(">ECO 214 instructor approval needed<"), "PDF grid tags ECO 214");
   const row = plan.majorRequirementsChecklist.rows.find(item => item.course === "ECO 214");
-  assert.ok(row.markers.includes("Approval needed"), "checklist tags ECO 214 too");
+  assert.ok(row.markers.includes("ECO 214 instructor approval needed"), "checklist tags ECO 214 too");
   assert.ok(row.markers.some(marker => /ECO 114/.test(marker)), "and still names the missing ECO 114");
 });
 

@@ -321,7 +321,7 @@ function PlanComparisonScreen({
                                     {course.source === "summer-last-resort" && <span className="summer-term-note">{summerLastResortNote()}</span>}
                                     {course.preliminaryScheduleEvidence && <span>{preliminaryScheduleExplanation(course.preliminaryScheduleEvidence.issuedOn, policyMessages)}</span>}
                                     {courseNeedsApproval(course) && <div className="plan-course-approval" key="approval">
-                                      <strong>{courseApprovalTag(course, policyMessages)}</strong>
+                                      <strong>{courseApprovalTag(course, statusMessages)}</strong>
                                     </div>}
                                     {(course.planningMarkers || []).filter(marker => marker !== "Approval required")
                                       .map(marker => <span className="plan-course-approval" key={marker}>{studentFriendlyCourseMarker(marker)}</span>)}

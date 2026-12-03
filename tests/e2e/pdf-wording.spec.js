@@ -176,10 +176,10 @@ for (const [label, setup] of [
   for (const plan of plans) {
     const card = await visitPlan(page, plan.id);
     const table = await card.locator(".compact-schedule .comparison-editable-course").evaluateAll(nodes => nodes
-      .filter(node => [...node.querySelectorAll(".plan-course-approval")].some(item => /^(?:ECO 461 instructor approval|Approval) needed$/.test(item.textContent.trim())))
+      .filter(node => [...node.querySelectorAll(".plan-course-approval")].some(item => /^(?:ECO \d{3} instructor approval|Approval) needed$/.test(item.textContent.trim())))
       .map(node => (node.querySelector("button[aria-label^='Change ']")?.getAttribute("aria-label").replace(/^Change /, "") || node.querySelector(".comparison-fixed-course > strong")?.textContent || "").trim().replace(/-[A-Z]$/, "")));
     const checklist = await card.locator("[data-requirement-checklist-id]").evaluateAll(rows => rows
-      .filter(row => [...row.querySelectorAll(".checklist-marker")].some(item => /^(?:ECO 461 instructor approval|Approval) needed$/.test(item.textContent.trim())))
+      .filter(row => [...row.querySelectorAll(".checklist-marker")].some(item => /^(?:ECO \d{3} instructor approval|Approval) needed$/.test(item.textContent.trim())))
       .map(row => row.querySelector("td strong")?.textContent.trim()));
     expect([...new Set(table)].sort(), plan.id).toEqual([...new Set(checklist)].sort());
     compared += checklist.length;
