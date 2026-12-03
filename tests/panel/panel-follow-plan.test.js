@@ -11,7 +11,10 @@ import { SWEEP_COURSE_SETS, oracleProblems, planFor, startYearOf } from "../help
 // Oracle must find no rule violation in it.
 // On a mid-Fall date the student is taking that Fall's planned courses, so they are marked Taking now.
 // A plan shows "ECO elective" for an elective in a year with no published schedule; the student takes a
-// real elective there, the first from the list below not already in the plan or the history.
+// real elective there, the first from the list below not already in the plan or the history (any ECO course
+// counts as an elective; its prerequisites are not checked here).
+// Covered: standard pace, Aug 25 and Nov 22 starts, one year followed. Not covered: other paces, Winter or May
+// starts, following through to graduation.
 const data = JSON.parse(await readFile(new URL("./students.json", import.meta.url), "utf8"));
 const bundle = runtimePolicyBundle();
 const NEXT_STANDING = { freshman: "sophomore", sophomore: "junior", junior: "senior" };
@@ -43,8 +46,7 @@ for (const [firstDate, nextDate] of DATES) for (const standing of Object.keys(NE
       }
     }
     const profile = {
-      id: "follow-b", standing: NEXT_STANDING[standing], planDate: nextDate, courses: [...new Set([...taken, ...now])], now,
-      ...(plan.id === "one-year-early" ? { pace: "one_year_early" } : {})
+      id: "follow-b", standing: NEXT_STANDING[standing], planDate: nextDate, courses: [...new Set([...taken, ...now])], now
     };
     followed.push(await planFor(profile, data, bundle, `${first.tag} followed ${plan.id} -> ${profile.standing} ${nextDate}`));
   }
