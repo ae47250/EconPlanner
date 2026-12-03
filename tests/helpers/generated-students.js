@@ -1,7 +1,13 @@
+import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
+import { POST } from "../../app/api/majors/map/route.js";
+import { prepareProfile } from "../../scripts/panel/profile.mjs";
+import { noPlanPresentation, noPlanStatusLabel } from "../../lib/planning/no-plan-presentation.js";
+import { auditDisplayedPlan } from "./oracle-plan-audit.js";
 
-// Shared by the generated-student tests (tests/panel/panel-pairwise.test.js, panel-core-sweep.test.js).
+// Shared by the generated-student tests (tests/panel/panel-pairwise.test.js, panel-core-sweep.test.js,
+// panel-next-year-sweep.test.js, panel-follow-plan.test.js).
 export const YEARS_LEFT = { freshman: 4, sophomore: 3, junior: 2, senior: 1 };
 export const startYearOf = date => { const [year, month] = date.split("-").map(Number); return month >= 8 ? year : year - 1; };
 export const POLICY_REVIEW_CODES = new Set(["REVIEW-ADVANCED-COURSE-PREREQUISITE-CLOSURE", "SCHEDULE_SECTION_FULL_REVIEW"]);
@@ -85,4 +91,109 @@ export function noPlanScreenText(result, view) {
 // Owner decision 2026-12-01: the same advice is not repeated. "Advisor" may appear once per screen.
 export function advisorMentions(text) {
   return (String(text).match(/\badvisor\b/gi) || []).length;
+}
+
+// Sends one generated student through the planner endpoint the screen uses and keeps everything a check needs.
+export async function planFor(profile, data, bundle, tag) {
+  const student = prepareProfile(profile, data, bundle);
+  const response = await POST(new Request("http://localhost/api/majors/map", {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ student })
+  }));
+  const body = await response.json();
+  const program = (body.programs || [])[0] || {};
+  return { tag, profile, student, status: response.status, body, plans: program.economicsPlans || [], planResult: program.economicsPlanResult };
+}
+
+// Every combination of standing, plan date, graduation pace and courses done, each checked automatically.
+export const SWEEP_STANDINGS = ["freshman", "sophomore", "junior", "senior"];
+export const SWEEP_PACES = ["standard", "one_year_early", "custom_late", "custom_early"];
+export const SWEEP_COURSE_SETS = [
+  [],
+  ["ECO 113", "ECO 114"],
+  ["ECO 113", "ECO 114", "MAT 113", "ECO 213"],
+  ["ECO 113", "ECO 114", "MAT 121", "ECO 213", "ECO 214", "ECO 257"],
+  ["ECO 113", "ECO 114", "MAT 121", "ECO 213", "ECO 214", "ECO 257", "ECO 321", "ECO 161", "ECO 221", "ECO 333"],
+  ["BUSN 323", "ECO 113", "ECO 114"]
+];
+
+export async function runSweep(dates, data, bundle) {
+  const results = [];
+  for (const standing of SWEEP_STANDINGS) for (const planDate of dates) for (const pace of SWEEP_PACES) for (const courses of SWEEP_COURSE_SETS) {
+    const standard = startYearOf(planDate) + YEARS_LEFT[standing];
+    const profile = {
+      id: `sweep${results.length}`, standing, planDate, courses,
+      ...(pace === "one_year_early" ? { pace } : {}),
+      ...(pace === "custom_late" ? { customYear: standard + 1 } : {}),
+      ...(pace === "custom_early" ? { customYear: standard - 1 } : {})
+    };
+    results.push(await planFor(profile, data, bundle, `${standing} ${planDate} ${pace} [${courses.join(", ") || "none"}]`));
+  }
+  return results;
+}
+
+// Checks every plan with the Oracle (and its planning context against the student's own answers).
+export function oracleProblems(items) {
+  const problems = [];
+  let graded = 0;
+  for (const item of items) for (const plan of item.plans) {
+    const horizon = expectedHorizon(item.profile, plan.id);
+    for (const [field, value] of Object.entries(horizon)) {
+      if (plan.planningContext[field] !== value) problems.push(`${item.tag} ${plan.id} ${field}: planner ${plan.planningContext[field]}, expected ${value}`);
+    }
+    const audit = auditDisplayedPlan(item.student, plan, horizon);
+    graded += 1;
+    for (const violation of audit.violations) problems.push(`${item.tag} ${plan.id}: ${violation.code} at ${violation.objectPath}`);
+    for (const review of audit.reviewItems.filter(entry => entry.code !== "RULE_FAMILY_NOT_CHECKED" && !POLICY_REVIEW_CODES.has(entry.code))) problems.push(`${item.tag} ${plan.id}: unexpected review ${review.code}`);
+  }
+  return { problems, graded };
+}
+
+// The owner's no-plan decisions, checked on every no-plan screen.
+export function noPlanScreenProblems(items) {
+  const problems = [];
+  let screens = 0;
+  for (const item of items.filter(entry => entry.status === 200 && !entry.plans.length)) {
+    screens += 1;
+    const result = item.planResult;
+    const label = noPlanStatusLabel(result);
+    if (!NO_PLAN_LABELS.has(label)) problems.push(`${item.tag}: status ${label}`);
+    const view = noPlanPresentation(result.category, result.reason, result.evidence, {});
+    const text = noPlanScreenText(result, view);
+    const causes = noPlanCauseLines(result, view);
+    const advisor = advisorMentions(text);
+    const repeats = repeatedPhrases(text);
+    if (advisor > 1) problems.push(`${item.tag}: says advisor ${advisor} times: ${text}`);
+    if (causes.length > 1) problems.push(`${item.tag}: ${causes.length} causes: ${causes.join(" | ")}`);
+    if (repeats.length) problems.push(`${item.tag}: repeated "${repeats[0]}"`);
+    if (/\b0 terms?\b/.test(text)) problems.push(`${item.tag}: says 0 terms: ${text}`);
+  }
+  return { problems, screens };
+}
+
+// The five checks every sweep runs.
+export function sweepTests(results, { expected, minGraded, outcomesFile }) {
+  test(`all ${expected} combinations were run`, () => assert.equal(results.length, expected));
+  test("an out-of-range graduation year is refused, and every other student gets an answer", () => {
+    const problems = [];
+    for (const item of results) {
+      if (customYearOutOfRange(item.profile)) {
+        if (item.status !== 422 || item.body.code !== "INVALID_CUSTOM_GRADUATION_INPUT") problems.push(`${item.tag}: expected the graduation-year refusal, got ${item.status}`);
+      } else if (item.status !== 200) problems.push(`${item.tag}: status ${item.status} ${item.body.error || ""}`);
+    }
+    assert.deepEqual(problems, []);
+  });
+  test("the Oracle finds no rule violation in any plan, and the planning context matches the student's answers", t => {
+    const { problems, graded } = oracleProblems(results.filter(entry => entry.plans.length));
+    t.diagnostic(`graded ${graded} plans`);
+    assert.ok(graded >= minGraded, `only ${graded} plans graded`);
+    assert.deepEqual(problems, []);
+  });
+  test("every no-plan screen has a valid status, one cause, says each thing once, and never says 0 terms", t => {
+    const { problems, screens } = noPlanScreenProblems(results);
+    t.diagnostic(`${screens} no-plan screens`);
+    assert.deepEqual(problems, []);
+  });
+  test("every generated student's outcome matches the recorded outcome", async () => {
+    await checkRecordedOutcomes(outcomesFile, results);
+  });
 }

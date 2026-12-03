@@ -1,7 +1,7 @@
 # EconPlanner to-do list
 
 The owner's list of work not done yet. Add an item when it comes up; remove it when it is done and merged.
-Last updated: Dec 2, 2026.
+Last updated: Dec 3, 2026.
 
 ## Planned, not started
 
@@ -11,7 +11,11 @@ Last updated: Dec 2, 2026.
 
 - **Test plan, steps 2 to 5** (full plan: `reviews/EconPlanner-test-plan-2026-12-01.md` in the Econplanner Project; step 1 done in PR #121):
   - **Step 2: one check per owner decision.** Each decision in `policy/provenance/owner-*.md` that can be checked from the screen or the plan becomes one rule, run on every panel and generated student. A failure is a defect or a question for the owner, never a loosened test.
-  - **Step 3: next school year, plus a run every two weeks.** Rerun the generated students with dates in 2027-28 and 2028-29 (including July 31 and Aug 1, 2027) and list every "no plan" result for the owner to approve. Add two common-sense checks: finishing one more course, or choosing a later graduation year, never takes away every plan. Add a scheduled GitHub run every two weeks, on the 1st and 15th of each month (free: the repo is public and uses standard runners) that builds plans with that day's real date and sends one test request to the live site; GitHub emails the owner only on a failure. Build before summer 2027.
+  - **Step 3: next school year, plus a run every two weeks.** Partly done Dec 3, 2026: the generated students also run on four dates in 2027-28 and two in 2028-29 (576 students, `tests/panel/panel-next-year-sweep.test.js`), and 56 students follow a plan for a year and plan again (`panel-follow-plan.test.js`). Still to do:
+    - **Owner review:** 16 students who get a plan this year get none at the same point next year, and 8 lose a plan option. The list and causes are in `docs/next-year-outcome-changes.md`. Approve each as intended or mark it a defect; then add a check that fails when a student's answer gets worse a year later unless the owner approved it.
+    - **Owner decision:** how June and July plan dates should work. The app treats June to August as summer and plans from the coming Fall; the tests start the school year on Aug 1. The AI tester asked the same question (Jul 31 and Aug 1, 2027 both gave a May 2028 target).
+    - Two common-sense checks: finishing one more course, or choosing a later graduation year, never takes away every plan.
+    - A scheduled GitHub run every two weeks, on the 1st and 15th of each month (free: the repo is public and uses standard runners), that builds plans with that day's real date and sends one test request to the live site; GitHub emails the owner only on a failure. Build before summer 2027.
   - **Step 4: chains of plan edits.** Random sequences of 5 to 20 moves, swaps, adds and undos (fast-check model-based testing). After every step the Oracle checks the plan, Undo restores the exact earlier plan, and screen and PDF agree.
   - **Step 5 (optional): bug-planting run.** StrykerJS plants small deliberate errors in the no-plan and plan-note code to see which ones no test catches. Run once in Claude's workspace, not in GitHub.
 
