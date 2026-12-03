@@ -417,11 +417,11 @@ test("a sophomore can reserve junior Winter alone or Winter and May, with contex
   await page.getByRole("button", { name: "I plan to study abroad during my junior year" }).click();
   await page.getByLabel("Study-abroad term").selectOption("winter-2028");
   await expect(page.getByLabel("Course units reserved in Winter 2028")).toBeDisabled();
-  await expect(page.getByLabel("Course units reserved in Spring/May 2028")).toBeEnabled();
+  await expect(page.getByLabel("Course units reserved in May 2028")).toBeEnabled();
   const may = page.getByLabel("Also reserve the following May for a possible study-abroad overlap");
   await may.check();
-  await expect(page.getByLabel("Course units reserved in Spring/May 2028")).toBeDisabled();
-  await expect(page.getByLabel("Course units reserved in Spring/May 2028")).toHaveValue("1");
+  await expect(page.getByLabel("Course units reserved in May 2028")).toBeDisabled();
+  await expect(page.getByLabel("Course units reserved in May 2028")).toHaveValue("1");
   await page.getByLabel("Destination or possibility (optional)").fill("Australia is one possible destination.");
   await page.getByLabel("Note for your advisor (optional)").fill("Some courses taken abroad, especially Economics electives, may count toward Hanover’s Economics major. Check with your advisor once your course list is available.");
   await continueToCourses(page);

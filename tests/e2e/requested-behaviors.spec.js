@@ -104,9 +104,9 @@ for (const scenario of [
   await page.getByLabel('Advisor overload approval in Winter 2027',{exact:true}).selectOption(scenario.approval);
   await page.getByLabel('Academic probation status in Winter 2027',{exact:true}).selectOption(scenario.probation);
   if (scenario.spring) {
-    await page.getByLabel('Course units reserved in Spring/May 2027',{exact:true}).selectOption(scenario.spring);
-    await page.getByLabel('Advisor overload approval in Spring/May 2027',{exact:true}).selectOption('APPROVED');
-    await page.getByLabel('Academic probation status in Spring/May 2027',{exact:true}).selectOption('NOT_ON_ACADEMIC_PROBATION');
+    await page.getByLabel('Course units reserved in May 2027',{exact:true}).selectOption(scenario.spring);
+    await page.getByLabel('Advisor overload approval in May 2027',{exact:true}).selectOption('APPROVED');
+    await page.getByLabel('Academic probation status in May 2027',{exact:true}).selectOption('NOT_ON_ACADEMIC_PROBATION');
   }
   await continueToCourses(page);
   await selectHistory(page,history);

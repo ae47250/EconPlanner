@@ -12833,17 +12833,6 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "Review the details below with your advisor.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "41"
-      ]
-    },
-    {
-      "section": "SCREEN",
       "sentence": "Review your choices",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -12872,16 +12861,8 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
-        "33",
-        "34",
-        "35",
         "37",
-        "38",
-        "40",
-        "43",
-        "45",
-        "51",
-        "52"
+        "38"
       ]
     },
     {

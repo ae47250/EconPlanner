@@ -1,5 +1,6 @@
 "use client";
 
+import { studentTermLabel } from "../lib/planning/student-language.js";
 import { buildPlanningSlots } from "../lib/planning/horizon.js";
 import { economicsResultFromReport } from "../lib/planning/uiState.js";
 import { planReadinessLabel } from "../lib/planning/plan-display.js";
@@ -35,7 +36,8 @@ function formatAcademicYear(value) {
 }
 
 function planningSlotsLabel(slotId, planningContext) {
-  return buildPlanningSlots(planningContext).find(slot => slot.id === slotId)?.label || slotId;
+  const label = buildPlanningSlots(planningContext).find(slot => slot.id === slotId)?.label;
+  return label ? studentTermLabel(label) : null;
 }
 
 function compactPlanCourse(course) {

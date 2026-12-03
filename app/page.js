@@ -16,7 +16,7 @@ import permissionPolicy from "../policy/rules/permissions-exceptions.json";
 import policyMessages from "../policy/messages/en-US.json";
 import { historicalPrerequisiteCourseMessage } from "../lib/planning/historical-prerequisites.js";
 import { planningRequirementsNote } from "../lib/catalog/planning-requirements-note.js";
-import { studentTermLabel } from "../lib/planning/student-language.js";
+import { pluralize, studentTermLabel } from "../lib/planning/student-language.js";
 import { plannerStyles } from "./styles/plannerStyles";
 import { COURSE_CATALOG, COURSE_PREREQUISITES, isTaken, courseTitle, economicsResult, planCourseIdentity, planningSlotsLabel } from "./plannerShared.js";
 import { PlanComparisonScreen } from "./components/PlanComparisonScreen.js";
@@ -1257,7 +1257,7 @@ export default function Page() {
       >
         <summary>
           <span className="course-accordion-title">{label}</span>
-          <span className="course-accordion-count">{groups.length} courses</span>
+          <span className="course-accordion-count">{groups.length} {pluralize(groups.length, "course")}</span>
         </summary>
         {renderCourseColumns(groups)}
       </details>
@@ -1883,7 +1883,7 @@ export default function Page() {
                             <label htmlFor="study-abroad-term">
                               <span>Study-abroad term</span>
                               <select id="study-abroad-term" value={formData.studyAbroadTerm} onChange={event => changeStudyAbroadTerm(event.target.value)}>
-                                {juniorStudyAbroadSlots.map(slot => <option value={slot.id} key={slot.id}>{slot.label}</option>)}
+                                {juniorStudyAbroadSlots.map(slot => <option value={slot.id} key={slot.id}>{studentTermLabel(slot.label)}</option>)}
                               </select>
                             </label>
                           )}
@@ -1912,14 +1912,14 @@ export default function Page() {
                       <div className="non-major-fields">
                         {planningSlots.filter(slot => !slot.isSummer).map(slot => (
                           <div key={slot.id}>
-                            <strong>{slot.label}</strong>
+                            <strong>{studentTermLabel(slot.label)}</strong>
                             {[
                               ["advisorApproval", "Advisor overload approval", [["NOT_SUPPLIED", "Not supplied"], ["APPROVED", "Already approved"], ["NOT_APPROVED", "Not approved"]]],
                               ["academicProbationStatus", "Academic probation status", [["NOT_SUPPLIED", "Not supplied"], ["NOT_ON_ACADEMIC_PROBATION", "Not on academic probation"], ["ON_ACADEMIC_PROBATION", "On academic probation"]]]
                             ].map(([field, label, options]) => (
                               <label key={field}>
                                 <span>{label}</span>
-                                <select aria-label={`${label} in ${slot.label}`} value={formData.termLoadOverrides?.[slot.id]?.[field] || "NOT_SUPPLIED"} onChange={event => {
+                                <select aria-label={`${label} in ${studentTermLabel(slot.label)}`} value={formData.termLoadOverrides?.[slot.id]?.[field] || "NOT_SUPPLIED"} onChange={event => {
                                   const value = event.target.value;
                                   setFormData(current => ({...current, termLoadOverrides: {...current.termLoadOverrides, [slot.id]: {...current.termLoadOverrides?.[slot.id], [field]: value}}}));
                                   clearInputFeedback();
@@ -1936,13 +1936,13 @@ export default function Page() {
                       <div className="non-major-fields">
                         {planningSlots.filter(slot => !slot.isSummer).map(slot => (
                           <label key={slot.id}>
-                            <span>{slot.label}</span>
+                            <span>{studentTermLabel(slot.label)}</span>
                             <select
                               value={studyAbroadTermIds(formData, planningSlots).includes(slot.id)
                                 ? termReservationLimit(slot)
                                 : Number(formData.reservedCourseUnits?.[slot.id] || 0)}
                               disabled={studyAbroadTermIds(formData, planningSlots).includes(slot.id)}
-                              aria-label={`Course units reserved in ${slot.label}`}
+                              aria-label={`Course units reserved in ${studentTermLabel(slot.label)}`}
                               onChange={event => {
                                 setFormData(current => ({
                                   ...current,
