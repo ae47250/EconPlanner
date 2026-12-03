@@ -610,7 +610,7 @@ for (const [math, economics] of [
     }];
     await openFixtureResult(page, plannerResultFixture({ plans: [accelerated] }));
     const card = await visitPlan(page, "one-year-early");
-    await expect(card.locator(".plan-course-approval")).toContainText("Approval needed");
+    await expect(card.locator(".plan-course-approval")).toContainText(`${economics} instructor approval needed`);
     await expect(card.locator("[data-plan-conditions]")).toContainText(approvalWarning);
   });
 }
@@ -791,8 +791,9 @@ for (const authority of ["ECO 213 instructor", "ECO 461 instructor"]) {
     const term = instructor ? "Fall 2027" : "Winter 2027";
     const approver = /instructor/i.test(authority) ? `the ${course} instructor` : `the ${authority}`;
     const message = `Taking ${prerequisite} and ${course} together in ${term} needs approval from ${approver}.`;
-    // Only ECO 461 carries the tag in an ECO 461 pairing, and it names the approver.
-    const tag = instructor ? "Approval needed" : "ECO 461 instructor approval needed";
+    // Only the later course carries the tag in a same-term pairing, and it names the approver
+    // (owner decisions 2026-11-28 for ECO 461, 2026-12-03 for the math pairing).
+    const tag = `${course} instructor approval needed`;
     await resetPlanner(page);
     await chooseStanding(page, instructor ? "freshman" : "senior");
     await page.locator("details.more-details > summary").first().click();

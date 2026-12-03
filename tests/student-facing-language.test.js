@@ -9,7 +9,7 @@ import { loadEconomicsPolicyCompatibility, runtimePolicyBundle } from "../lib/po
 import { loadPolicyBundle } from "../lib/policy/load-bundle.js";
 import { renderEconomicsHtml } from "../lib/reports/economics-html.js";
 import { resolveCatalogApplicability } from "../lib/catalog/applicability.js";
-import { courseApprovalTag, isUnpublishedScheduleCondition, preliminaryScheduleExplanation, studentDisplayMessages, studentFriendlyMoveCondition } from "../lib/planning/student-language.js";
+import { courseApprovalTag, takingNowMathApproval, isUnpublishedScheduleCondition, preliminaryScheduleExplanation, studentDisplayMessages, studentFriendlyMoveCondition } from "../lib/planning/student-language.js";
 
 const policyBundle = runtimePolicyBundle();
 const displayMessages = studentDisplayMessages(policyBundle);
@@ -343,7 +343,7 @@ test("move wording names the course and never says this class", () => {
   assert.equal(studentFriendlyUnavailableReason(items[4], displayMessages), "ECO 333 isn’t offered or allowed in May 2028.");
 });
 
-test("the approval tag names the ECO 461 instructor only when that is the one approval ECO 461 needs", () => {
+test("the approval tag names a course's own instructor only when that is the one approval it needs", () => {
   const messages = studentDisplayMessages(runtimePolicyBundle());
   const instructor = { authority: "ECO 461 instructor", type: "instructor", prerequisite: "ECO 214" };
   assert.equal(courseApprovalTag({ course: "ECO 461", approvalRequired: [instructor] }, messages), "ECO 461 instructor approval needed");
@@ -353,4 +353,9 @@ test("the approval tag names the ECO 461 instructor only when that is the one ap
   assert.equal(courseApprovalTag({ course: "ECO 461", approvalRequired: [] }, messages), "Approval needed");
   assert.equal(courseApprovalTag({ course: "ECO 214", approvalRequired: [instructor] }, messages), "Approval needed");
   assert.equal(courseApprovalTag({ course: "ECO 213" }, messages), "Approval needed");
+  // Owner decision 2026-12-03: the math pairing names the ECO 213 or ECO 214 instructor in the same way.
+  const math = { authority: "ECO 214 instructor", type: "instructor", prerequisite: "MAT 113" };
+  assert.equal(courseApprovalTag({ course: "ECO 214", approvalRequired: [math] }, messages), "ECO 214 instructor approval needed");
+  assert.equal(courseApprovalTag({ code: "ECO 213", approvalRequired: takingNowMathApproval("ECO 213") }, messages), "ECO 213 instructor approval needed");
+  assert.equal(courseApprovalTag({ course: "MAT 113", planningMarkers: ["Approval required"] }, messages), "Approval needed");
 });

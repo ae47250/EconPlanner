@@ -566,7 +566,7 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 09, 10, 12, 15, 18, 22, 23, 32, 46, 47, 48, 49): CHECKLIST ROW: Finance ECO 321 — Winter 2027 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 14, 25, 26): CHECKLIST ROW: Finance ECO 321 ✓ Completed
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02): CHECKLIST ROW: Mathematics MAT 113 — Fall 2027 ○ Planned
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 11, 48): CHECKLIST ROW: Mathematics MAT 113 — Winter 2027 ○ Planned
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 10, 11, 32, 48): CHECKLIST ROW: Mathematics MAT 113 — Winter 2027 ○ Planned
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 49): CHECKLIST ROW: Mathematics MAT 113 ✓ Completed
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 19): CHECKLIST ROW: Mathematics MAT 121 — Taking now ◐ In progress
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05, 46, 47): CHECKLIST ROW: Mathematics MAT 121 ?
