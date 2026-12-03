@@ -172,7 +172,7 @@ function PlannerSummary({
             <dd>No Economics courses in {joinStudyAbroadTerms(studyAbroadTermIds(formData, buildPlanningSlots(planningContext)).map(id => planningSlotsLabel(id, planningContext)))}</dd>
           </div>
         )}
-        {Object.entries(formData.reservedCourseUnits || {}).some(([, value]) => Number(value) > 0) && (
+        {Object.entries(formData.reservedCourseUnits || {}).some(([slotId, value]) => Number(value) > 0 && planningSlotsLabel(slotId, planningContext)) && (
           <div>
             <dt>Room for other courses</dt>
             <dd>{Object.entries(formData.reservedCourseUnits)

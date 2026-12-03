@@ -12855,6 +12855,18 @@
     },
     {
       "section": "SCREEN",
+      "sentence": "Review your graduation timeline and show this screen to your advisor.",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "37",
+        "38"
+      ]
+    },
+    {
+      "section": "SCREEN",
       "sentence": "Save less room",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",

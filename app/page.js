@@ -16,7 +16,7 @@ import permissionPolicy from "../policy/rules/permissions-exceptions.json";
 import policyMessages from "../policy/messages/en-US.json";
 import { historicalPrerequisiteCourseMessage } from "../lib/planning/historical-prerequisites.js";
 import { planningRequirementsNote } from "../lib/catalog/planning-requirements-note.js";
-import { studentTermLabel } from "../lib/planning/student-language.js";
+import { pluralize, studentTermLabel } from "../lib/planning/student-language.js";
 import { plannerStyles } from "./styles/plannerStyles";
 import { COURSE_CATALOG, COURSE_PREREQUISITES, isTaken, courseTitle, economicsResult, planCourseIdentity, planningSlotsLabel } from "./plannerShared.js";
 import { PlanComparisonScreen } from "./components/PlanComparisonScreen.js";
@@ -1257,7 +1257,7 @@ export default function Page() {
       >
         <summary>
           <span className="course-accordion-title">{label}</span>
-          <span className="course-accordion-count">{groups.length} {groups.length === 1 ? "course" : "courses"}</span>
+          <span className="course-accordion-count">{groups.length} {pluralize(groups.length, "course")}</span>
         </summary>
         {renderCourseColumns(groups)}
       </details>

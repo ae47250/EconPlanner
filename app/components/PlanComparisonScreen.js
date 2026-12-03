@@ -130,7 +130,7 @@ function PlanComparisonScreen({
   }));
   const standing = studentStandingSummary({ ...studyAbroad,
     acceleratedPlanExists: oneYearEarlyPlanOffered(plans) });
-  const studyAbroadLabel = joinStudyAbroadTerms(studyAbroadIds.map(id => planningSlotsLabel(id, comparisonContext)).filter(Boolean));
+  const studyAbroadLabel = joinStudyAbroadTerms(studyAbroadIds.map(id => planningSlotsLabel(id, comparisonContext)));
   const graduationTarget = studentTermLabel(planningContext?.expectedGraduationTerm || "To be confirmed");
   const earlyGraduationTarget = plans.find(plan => plan.id === "one-year-early")?.planningContext?.expectedGraduationTerm;
   const graduationTargetDisplay = earlyGraduationTarget && studentTermLabel(earlyGraduationTarget) !== graduationTarget
