@@ -112,6 +112,7 @@ jobs:
             tests/mcp-handoff.test.js \
             tests/n1-independent-infeasibility.test.js \
             tests/no-plan-result.test.js \
+            tests/finance-no-plan-sentence.test.js \
             tests/pdf-creation-client.test.js \
             tests/plan-strategies-availability.test.js \
             tests/planner-ui-state.test.js \

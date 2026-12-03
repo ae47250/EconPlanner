@@ -333,12 +333,6 @@
       ]
     },
     {
-      "messageKey": "infeasibility.financeUnmet",
-      "studentIds": [
-        "34"
-      ]
-    },
-    {
       "messageKey": "infeasibility.requiredOffering",
       "studentIds": [
         "40"
@@ -401,6 +395,7 @@
       "studentIds": [
         "20",
         "29",
+        "34",
         "41",
         "50"
       ]
@@ -7995,6 +7990,7 @@
       "studentIds": [
         "20",
         "29",
+        "34",
         "41",
         "50"
       ]
@@ -12861,6 +12857,7 @@
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
+        "34",
         "37",
         "38"
       ]
@@ -14319,6 +14316,7 @@
         "12",
         "20",
         "29",
+        "34",
         "41",
         "50"
       ]
@@ -14378,6 +14376,7 @@
       "studentIds": [
         "20",
         "29",
+        "34",
         "41",
         "50"
       ]
