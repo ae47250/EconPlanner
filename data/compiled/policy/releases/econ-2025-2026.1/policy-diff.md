@@ -1,6 +1,6 @@
 # Policy diff: econ-2025-2026.1
 
-Bundle digest: `sha256:2f42113223f151916035eb44dc90a0c1e7095220d1be23fa36333e06efcab9be`
+Bundle digest: `sha256:7edbb5a2a572039e1271dfd8efd3d98383b60d35b639c216736096c88eaabdba`
 
 Runtime activation: the active pinned bundle governs production decisions. Compatibility files are generated projections of the same canonical sources.
 

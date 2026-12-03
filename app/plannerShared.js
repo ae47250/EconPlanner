@@ -41,7 +41,7 @@ function planningSlotsLabel(slotId, planningContext) {
 }
 
 function compactPlanCourse(course) {
-  if (course.course === "ECO elective" && course.minimumLevel >= 200) return "Economics elective (200 level or higher)";
+  if (course.course === "ECO elective" && course.minimumLevel >= 200) return "ECO elective (200+)";
   return course.section ? `${course.course}-${course.section}` : course.course;
 }
 

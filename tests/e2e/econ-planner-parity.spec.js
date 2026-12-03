@@ -79,7 +79,7 @@ test("API and selected-plan UI retain material academic content", async ({ page 
     schemaVersion: 2,
     kind: "econplanner-api-ui-parity",
     planId: selectedPlan.id,
-    courses: difference(selectedPlan.terms.flatMap(term => term.courses.map(course => course.course === "ECO elective" ? "Economics elective (200 level or higher)" : course.course)), displayed.courses),
+    courses: difference(selectedPlan.terms.flatMap(term => term.courses.map(course => course.course === "ECO elective" ? "ECO elective (200+)" : course.course)), displayed.courses),
     terms: difference(selectedPlan.terms.map(term => `${term.academicYear || ""}|${term.termKey || ""}`), displayed.terms),
     status: { missing: displayed.pageText.includes(studentReadiness) ? [] : [backendReadiness], extra: [] },
     conditions: difference(expectedConditions, displayed.conditions.filter(value => expectedConditions.includes(value))),

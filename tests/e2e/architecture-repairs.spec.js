@@ -36,7 +36,7 @@ async function move(page, course, destination, status = 200) {
     expect(result.status(),JSON.stringify(data)).toBe(status);
     return data;
   }
-  const label = course === 'ECO elective' ? 'Economics elective (200 level or higher)' : course;
+  const label = course === 'ECO elective' ? 'ECO elective (200+)' : course;
   const planCard = selectedPlanCard(page);
   const button = planCard.getByRole('button',{name:new RegExp(`^Change ${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:-[A-Z])?$`)}).first();
   const actualLabel = await button.getAttribute('aria-label');
@@ -80,7 +80,7 @@ async function exportLocalPdf(page, browser, testInfo, name, expectedTarget, {fa
     for (const term of actual.selectedPlan.terms) {
       const displayed = await planCard.locator(`.compact-schedule [data-term-id="${term.slotId}"] .comparison-editable-course`).evaluateAll(rows => rows.map(row => {
         const control = row.querySelector('.plan-course-actions > button');
-        return control ? control.getAttribute('aria-label').replace(/^Change /, '').replace('Economics elective (200 level or higher)', 'ECO elective') : row.querySelector('.comparison-fixed-course > strong')?.textContent.trim();
+        return control ? control.getAttribute('aria-label').replace(/^Change /, '').replace('ECO elective (200+)', 'ECO elective') : row.querySelector('.comparison-fixed-course > strong')?.textContent.trim();
       }));
       expect(displayed.map(value => value?.replace(/-[A-Z]$/, "")).sort()).toEqual(term.courses.map(course=>course.course).sort());
     }
@@ -125,7 +125,7 @@ async function exportLocalPdf(page, browser, testInfo, name, expectedTarget, {fa
       expect(text).not.toContain(standingNote);
     }
     for (const term of report.terms) for (const course of term.courses) expect(text).toContain(
-      course.code === 'ECO elective' ? 'Economics elective (200 level or higher)' : course.code);
+      course.code === 'ECO elective' ? 'ECO elective (200+)' : course.code);
     await writeFile(testInfo.outputPath(`${name}.json`), JSON.stringify(report,null,2));
     await writeFile(testInfo.outputPath(`${name}.html`), html);
     await writeFile(testInfo.outputPath(`${name}.txt`), text);
@@ -204,7 +204,7 @@ test('freshman early selection, persistence, evidence-aware moves, rollback and 
   const earlyCard = selectedPlanCard(page);
   await earlyCard.locator('.comparison-editable-course:has(button[aria-label^="Change MAT 217"]) .course-drag-handle').dragTo(earlyCard.locator('.compact-schedule [data-term-id="winter-2029"]'));
   expect(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('econ-planner-generated-session')).report)).toEqual(beforeRejection);
-  const electiveControl = earlyCard.locator('.plan-course-actions[aria-label="Changes for Economics elective (200 level or higher)"]').first();
+  const electiveControl = earlyCard.locator('.plan-course-actions[aria-label="Changes for ECO elective (200+)"]').first();
   await expect(electiveControl).toHaveAttribute('data-current-term','move:fall-2027');
   await expect(page.locator('.pdf-download-status')).toHaveCount(0);
   await exportLocalPdf(page,browser,testInfo,'early-edited','Spring/May 2029',{planId:'one-year-early'});
@@ -239,8 +239,8 @@ test('required controls explain restrictions while mobile elective editing and k
   const planCard = selectedPlanCard(page);
   await expect(planCard.getByRole('button',{name:'Change ECO 113-J',exact:true})).toBeVisible();
   const edited = page.waitForResponse(r=>r.url().endsWith('/api/majors/map')&&r.request().postDataJSON()?.action==='validate-plan');
-  await planCard.getByRole('button',{name:'Change Economics elective (200 level or higher)',exact:true}).first().click();
-  const menu = planCard.getByRole('region',{name:'Change Economics elective (200 level or higher) options',exact:true}).first();
+  await planCard.getByRole('button',{name:'Change ECO elective (200+)',exact:true}).first().click();
+  const menu = planCard.getByRole('region',{name:'Change ECO elective (200+) options',exact:true}).first();
   const option = menu.locator('[data-change-choice^="move:"]').first();
   await expect(option).toBeVisible();
   const conditional = await option.getAttribute('data-change-status') === 'CONDITIONAL';

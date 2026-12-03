@@ -45,7 +45,7 @@ for (const destination of ['fall-2027', 'winter-2028', 'spring-2028']) {
     assert.equal(placed.course.source, 'projected-offering');
     assert.equal(placed.course.availability, null);
     assert.equal(placed.course.offeringInformation, null, 'The elective carries no offering label; the Future years note covers it');
-    assert.match(placed.course.title, /choose the course later/);
+    assert.match(placed.course.title, /Choose it when the schedule is published/);
     assert.deepEqual(assignments(result.data.plan).filter(row => row[0] !== requirementId), assignments(named).filter(row => row[0] !== requirementId));
     assert.equal(new Set(assignments(result.data.plan).map(row => row[0])).size, assignments(named).length);
     assert.equal(result.data.planSetValidation.valid, true);
@@ -103,17 +103,14 @@ test('selected converted plan and named offering information agree with report J
   }
 });
 
-test('offering labels report historical facts without activating a May prediction', () => {
+// Owner decision 2026-12-03: only ECO 461 gets an offering line; the "Future years" note covers every other course.
+test('only ECO 461 gets an offering line, and it states the Winter-only rule', () => {
   const bundle = runtimePolicyBundle();
-  const info = courseOfferingInformation({course:'ECO 222'}, bundle);
+  const info = courseOfferingInformation({course:'ECO 461'}, bundle);
   assert.ok(info?.observations.length);
-  assert.match(info.label, /^Previously offered in /);
-  assert.doesNotMatch(info.label, /usually|only/i);
-  assert.equal(courseOfferingInformation({course:'ECO 999'}, bundle), null);
-  assert.equal(courseOfferingInformation({course:'ECO 222'}, {planningAdvice:{observations:[]}}), null);
-  assert.equal(courseOfferingInformation({course:'ECO elective'}, bundle), null);
-  assert.equal(courseOfferingInformation({course:'ECO 222', source:'verified-offering'}, bundle), null, 'a course already on the published schedule needs no history line');
-  assert.equal(courseOfferingInformation({course:'ECO 461', fixedInProgress: true}, bundle), null);
-  assert.equal(courseOfferingInformation({course:'ECO 214', fixedInProgress: true}, bundle), null);
-  assert.match(courseOfferingInformation({course:'ECO 461'}, bundle).label, /only in Winter/);
+  assert.equal(info.label, 'Offered only in Winter.');
+  for (const course of ['ECO 213', 'ECO 214', 'ECO 222', 'ECO 321', 'ECO 999', 'ECO elective']) assert.equal(courseOfferingInformation({course}, bundle), null, course);
+  assert.equal(courseOfferingInformation({course:'ECO 461'}, {planningAdvice:{observations:[]}}), null);
+  assert.equal(courseOfferingInformation({course:'ECO 461', source:'verified-offering'}, bundle), null, 'a course already on the published schedule needs no history line');
+  assert.equal(courseOfferingInformation({course:'ECO 461', fixedInProgress:true}, bundle), null);
 });

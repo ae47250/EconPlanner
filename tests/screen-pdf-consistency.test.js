@@ -238,7 +238,7 @@ test("the screen and the PDF print each course's offering label from the same sh
     // The screen's call (app/components/PlanComparisonScreen.js); its label is compactPlanCourse without the section.
     // app/plannerShared.js cannot load under node --test, so the label is restated here.
     const screen = courseOfferingLines(plan.terms.flatMap(term => term.courses), item => item.course === "ECO elective" && item.minimumLevel >= 200
-      ? "Economics elective (200 level or higher)" : item.course);
+      ? "ECO elective (200+)" : item.course);
     const report = await buildEconomicsReportFromStudent(student, student.planCreationDate, plan, economics.economicsPlans);
     const pdf = courseOfferingLines(report.terms.flatMap(term => term.courses), item => item.displayLabel || item.code);
     assert.ok(screen.length > 0, "the plan has offering lines");

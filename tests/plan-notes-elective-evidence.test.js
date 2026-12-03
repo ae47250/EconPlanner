@@ -129,7 +129,7 @@ test("fictional PDF sample: all plans preserve requirements, generic future elec
     assert.deepEqual(report.planNotes, plan.planNotes);
     const html = renderEconomicsHtml(report, template);
     assert.ok(!html.includes("Course-level planning options") && !html.includes("Conditional move choices"));
-    assert.ok(html.includes("Economics elective (200 level or higher)"));
+    assert.ok(html.includes("ECO elective (200+)"));
     assert.ok(!html.includes("depends on successful completion"));
     assert.ok(html.includes("<strong>Section J:</strong>"));
     assert.ok(html.includes("<strong>Section K:</strong>"));

@@ -3,7 +3,7 @@
   "catalogApplicability": [
     "2025-2026"
   ],
-  "contentHash": "sha256:2f42113223f151916035eb44dc90a0c1e7095220d1be23fa36333e06efcab9be",
+  "contentHash": "sha256:7edbb5a2a572039e1271dfd8efd3d98383b60d35b639c216736096c88eaabdba",
   "indexes": {
     "byCourse": {
       "BUSN 323": [
@@ -7042,6 +7042,7 @@
     "checklist.reviewRecord": "Ask your advisor to review the record for {course}.",
     "checklist.statisticsAlreadyFilled": "{course} isn’t needed for the major, because {statisticsCourse} already fills your Statistics requirement.",
     "course.approvalTagByAuthority": "{authority} approval needed",
+    "elective.placeholderTitle": "any Economics course at the 200 level or higher. Choose it when the schedule is published.",
     "electivePlanning.limit": "At most one Economics elective may be planned in an unpublished Fall, Winter or May term. Extra electives require matching verified sections and all academic checks.",
     "electivePlanning.named": "This named future course needs a matching verified offering. Use an eligible elective slot or confirm the finance requirement with your advisor.",
     "electives.extraNeededMany": "You need {count} more Economics electives than the usual schedule offers to finish by {term}. An extra Economics elective in Fall or Winter may be possible but isn’t confirmed, so ask your advisor.",

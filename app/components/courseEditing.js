@@ -68,7 +68,7 @@ function ExtraCoursePicker({ plan, onEdit, busy }) {
       </> : <>
       <button type="button" className="change-menu-option" onClick={() => { setTermId(""); setSelected(null); }}>← {studentTermLabel(term.term)}</button>
       {selected ? <>
-        <strong>{selected.course === "ECO elective" ? "200+ Economics elective" : selected.course}</strong>
+        <strong>{selected.course === "ECO elective" ? "ECO elective (200+)" : selected.course}</strong>
         <p className="change-confirm-warning">{studentFriendlyMoveCondition(selected, selected.course, menu.policyMessages)}</p>
         <div className="change-confirm-actions"><button type="button" disabled={busy} onClick={event => add(selected,event.currentTarget)}>Add course</button><button type="button" onClick={close}>Cancel</button></div>
       </> : <>
@@ -114,7 +114,7 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
   const replacements = (course.replacementDestinationOptions || []).map(item => ({ ...item,
     key: `replace:${item.id}`, edit: { type: "replace-move", toTermId: item.toTermId, replacementCourse: item.course },
     action: item.course === "ECO elective"
-      ? `Move as a 200+ elective — choose the course later: ${item.label}`
+      ? `Move as ECO elective (200+) — ${item.label}`
       : `Replace with ${item.course} — ${item.label}` }));
   const all = [...moves, ...replacements];
   // A blocked swap is about the course being swapped in, not the one leaving.

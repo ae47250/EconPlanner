@@ -76,6 +76,7 @@
     "infeasibility.unmarkedPrerequisite": "With your current answers, no plan fits. Once it is marked, a plan fits.",
     "infeasibility.unmarkedPrerequisiteMany": "With your current answers, no plan fits. Once they are marked, a plan fits.",
     "infeasibility.unmarkedPrerequisiteQuestion": "Did you already take {courses}?",
+    "elective.placeholderTitle": "any Economics course at the 200 level or higher. Choose it when the schedule is published.",
     "infeasibility.financeNoOffering": "You still need a Finance course ({courses}), but no available term by {target} offers one. Ask your advisor about a later graduation year.",
     "infeasibility.courseCapacityNoTerms": "You have {requiredCourses} {courseNoun} left and no terms left before {term}. Choose a later graduation year or talk with your advisor.",
     "infeasibility.courseCapacity": "You have {requiredCourses} {courseNoun} left and {remainingTerms} {termNoun} left by {term}. Even with a full course load each term, they cannot all fit. Choose a later graduation year or talk with your advisor.",

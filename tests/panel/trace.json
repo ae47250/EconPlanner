@@ -141,6 +141,32 @@
       ]
     },
     {
+      "messageKey": "elective.placeholderTitle",
+      "studentIds": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "21",
+        "46",
+        "47",
+        "48",
+        "49"
+      ]
+    },
+    {
       "messageKey": "electives.extraNeededMany",
       "studentIds": [
         "41"
@@ -2025,7 +2051,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "CHECKLIST CELL: Economics elective (200 level or higher) — Fall 2027",
+      "sentence": "CHECKLIST CELL: ECO elective (200+) — Fall 2027",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -2054,7 +2080,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "CHECKLIST CELL: Economics elective (200 level or higher) — Fall 2028",
+      "sentence": "CHECKLIST CELL: ECO elective (200+) — Fall 2028",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -2073,7 +2099,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "CHECKLIST CELL: Economics elective (200 level or higher) — Fall 2029",
+      "sentence": "CHECKLIST CELL: ECO elective (200+) — Fall 2029",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -2086,7 +2112,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "CHECKLIST CELL: Economics elective (200 level or higher) — May 2028",
+      "sentence": "CHECKLIST CELL: ECO elective (200+) — May 2028",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -2104,7 +2130,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "CHECKLIST CELL: Economics elective (200 level or higher) — May 2029",
+      "sentence": "CHECKLIST CELL: ECO elective (200+) — May 2029",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -2116,7 +2142,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "CHECKLIST CELL: Economics elective (200 level or higher) — Winter 2028",
+      "sentence": "CHECKLIST CELL: ECO elective (200+) — Winter 2028",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -2140,7 +2166,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "CHECKLIST CELL: Economics elective (200 level or higher) — Winter 2029",
+      "sentence": "CHECKLIST CELL: ECO elective (200+) — Winter 2029",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -2159,7 +2185,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "CHECKLIST CELL: Economics elective (200 level or higher) — Winter 2030",
+      "sentence": "CHECKLIST CELL: ECO elective (200+) — Winter 2030",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -3024,19 +3050,9 @@
         "02",
         "03",
         "05",
+        "11",
         "17",
         "19"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "ECO 114 — Principles of Macroeconomics Previously offered in Fall and Winter.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "11"
       ]
     },
     {
@@ -3105,17 +3121,6 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
-        "19"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "ECO 213 — Intermediate Microeconomics Previously offered in Fall and Winter.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
         "01",
         "02",
         "03",
@@ -3127,6 +3132,7 @@
         "14",
         "15",
         "17",
+        "19",
         "21",
         "46",
         "47",
@@ -3142,37 +3148,26 @@
         "function": "renderEconomicsHtml"
       },
       "studentIds": [
-        "09",
-        "10",
-        "13",
-        "14",
-        "15",
-        "17",
-        "28",
-        "30",
-        "32",
-        "47",
-        "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "ECO 214 — Intermediate Macroeconomics Previously offered in Fall and Winter.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
         "01",
         "02",
         "03",
         "05",
+        "09",
+        "10",
         "11",
+        "13",
+        "14",
+        "15",
         "16",
+        "17",
         "18",
         "19",
         "21",
+        "28",
+        "30",
+        "32",
         "46",
+        "47",
         "48",
         "49"
       ]
@@ -3513,7 +3508,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "Economics elective (200 level or higher) — Pick a course when the schedule comes out.",
+      "sentence": "ECO elective (200+) — any Economics course at the 200 level or higher.",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -4143,7 +4138,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "GRID ROW: Economics elective (200 level or higher)",
+      "sentence": "GRID ROW: ECO elective (200+)",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -9032,7 +9027,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 1 Economics elective (200 level or higher) — Fall 2027 ○ Planned",
+      "sentence": "CHECKLIST ROW: Economics elective 1 ECO elective (200+) — Fall 2027 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -9049,7 +9044,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 1 Economics elective (200 level or higher) — Fall 2028 ○ Planned",
+      "sentence": "CHECKLIST ROW: Economics elective 1 ECO elective (200+) — Fall 2028 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -9062,7 +9057,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 1 Economics elective (200 level or higher) — Winter 2028 ○ Planned",
+      "sentence": "CHECKLIST ROW: Economics elective 1 ECO elective (200+) — Winter 2028 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -9135,7 +9130,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 2 Economics elective (200 level or higher) — Fall 2027 ○ Planned",
+      "sentence": "CHECKLIST ROW: Economics elective 2 ECO elective (200+) — Fall 2027 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -9154,7 +9149,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 2 Economics elective (200 level or higher) — Fall 2028 ○ Planned",
+      "sentence": "CHECKLIST ROW: Economics elective 2 ECO elective (200+) — Fall 2028 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -9168,7 +9163,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 2 Economics elective (200 level or higher) — Winter 2028 ○ Planned",
+      "sentence": "CHECKLIST ROW: Economics elective 2 ECO elective (200+) — Winter 2028 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -9184,7 +9179,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 2 Economics elective (200 level or higher) — Winter 2029 ○ Planned",
+      "sentence": "CHECKLIST ROW: Economics elective 2 ECO elective (200+) — Winter 2029 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -9264,7 +9259,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 3 Economics elective (200 level or higher) — Fall 2027 ○ Planned",
+      "sentence": "CHECKLIST ROW: Economics elective 3 ECO elective (200+) — Fall 2027 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -9279,7 +9274,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 3 Economics elective (200 level or higher) — Fall 2028 ○ Planned",
+      "sentence": "CHECKLIST ROW: Economics elective 3 ECO elective (200+) — Fall 2028 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -9296,7 +9291,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 3 Economics elective (200 level or higher) — Fall 2029 ○ Planned",
+      "sentence": "CHECKLIST ROW: Economics elective 3 ECO elective (200+) — Fall 2029 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -9309,7 +9304,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 3 Economics elective (200 level or higher) — Winter 2028 ○ Planned",
+      "sentence": "CHECKLIST ROW: Economics elective 3 ECO elective (200+) — Winter 2028 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -9325,7 +9320,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 3 Economics elective (200 level or higher) — Winter 2029 ○ Planned",
+      "sentence": "CHECKLIST ROW: Economics elective 3 ECO elective (200+) — Winter 2029 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -9374,7 +9369,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — Fall 2027 ○ Planned",
+      "sentence": "CHECKLIST ROW: Economics elective 4 ECO elective (200+) — Fall 2027 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -9385,7 +9380,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — Fall 2028 ○ Planned",
+      "sentence": "CHECKLIST ROW: Economics elective 4 ECO elective (200+) — Fall 2028 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -9396,7 +9391,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — Fall 2029 ○ Planned",
+      "sentence": "CHECKLIST ROW: Economics elective 4 ECO elective (200+) — Fall 2029 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -9408,7 +9403,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — May 2028 ○ Planned",
+      "sentence": "CHECKLIST ROW: Economics elective 4 ECO elective (200+) — May 2028 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -9426,7 +9421,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — May 2029 ○ Planned",
+      "sentence": "CHECKLIST ROW: Economics elective 4 ECO elective (200+) — May 2029 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -9438,7 +9433,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — Winter 2028 ○ Planned",
+      "sentence": "CHECKLIST ROW: Economics elective 4 ECO elective (200+) — Winter 2028 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -9451,7 +9446,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — Winter 2029 ○ Planned",
+      "sentence": "CHECKLIST ROW: Economics elective 4 ECO elective (200+) — Winter 2029 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -9468,7 +9463,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — Winter 2030 ○ Planned",
+      "sentence": "CHECKLIST ROW: Economics elective 4 ECO elective (200+) — Winter 2030 ○ Planned",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -10526,17 +10521,6 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "ECO 114: Previously offered in Fall and Winter.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "11"
-      ]
-    },
-    {
-      "section": "SCREEN",
       "sentence": "ECO 160 does not count toward the major because only one 100-level Economics elective can count.",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -10575,32 +10559,6 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "ECO 213: Previously offered in Fall and Winter.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "09",
-        "10",
-        "11",
-        "13",
-        "14",
-        "15",
-        "17",
-        "21",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "SCREEN",
       "sentence": "ECO 214",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -10627,28 +10585,6 @@
         "30",
         "32",
         "47",
-        "49"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "ECO 214: Previously offered in Fall and Winter.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "11",
-        "16",
-        "18",
-        "19",
-        "21",
-        "46",
-        "48",
         "49"
       ]
     },
@@ -11596,7 +11532,7 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "GRID ROW: Economics elective (200 level or higher) ▾",
+      "sentence": "GRID ROW: ECO elective (200+) ▾",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"

@@ -49,11 +49,7 @@ GRID ROW: ECO 461 | Senior Seminar: Econometrics
 NOTE: ECO 461 instructor approval needed
 NOTE: Offered only in Winter. This is the last Winter before you graduate.
 TERM: 2027/2028 May
-GRID ROW: Economics elective (200 level or higher) ▾
-SCREEN > Plan: Balanced > More
-ECO 114: Previously offered in Fall and Winter.
-ECO 213: Previously offered in Fall and Winter.
-ECO 214: Previously offered in Fall and Winter.
+GRID ROW: ECO elective (200+) ▾
 SCREEN > Plan: Balanced > More
 Add Econ course
 SCREEN > Plan: Balanced > More
@@ -85,7 +81,7 @@ CHECKLIST ROW: ECO 461 / Senior Seminar ECO 461 — Winter 2028 ○ Planned ECO 
 CHECKLIST ROW: Economics elective 1 ECO 161 — Winter 2027 ○ Planned Counts as your one 100-level elective.
 CHECKLIST ROW: Economics elective 2 ECO 221 — Winter 2027 ○ Planned
 CHECKLIST ROW: Economics elective 3 ECO 224 — May 2027 ○ Planned
-CHECKLIST ROW: Economics elective 4 Economics elective (200 level or higher) — May 2028 ○ Planned
+CHECKLIST ROW: Economics elective 4 ECO elective (200+) — May 2028 ○ Planned
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257, MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
 ✓ Completed
 ○ Planned
@@ -145,17 +141,17 @@ GRID ROW: ECO 214
 GRID ROW: ECO 461
 NOTE: ECO 461 instructor approval needed
 TERM: 2027/2028 May
-GRID ROW: Economics elective (200 level or higher)
+GRID ROW: ECO elective (200+)
 ECO 161 — Foundations of Economics
 ECO 221 — Environmental Economics
 MAT 113 — Essential Pre-Calculus
 ECO 224 — Introduction to Sustainability
 BUSN 323 — Investments
-ECO 114 — Principles of Macroeconomics Previously offered in Fall and Winter.
-ECO 213 — Intermediate Microeconomics Previously offered in Fall and Winter.
-ECO 214 — Intermediate Macroeconomics Previously offered in Fall and Winter.
+ECO 114 — Principles of Macroeconomics
+ECO 213 — Intermediate Microeconomics
+ECO 214 — Intermediate Macroeconomics
 ECO 461 — Senior Seminar: Econometrics Offered only in Winter.
-Economics elective (200 level or higher) — Pick a course when the schedule comes out.
+ECO elective (200+) — any Economics course at the 200 level or higher. Choose it when the schedule is published.
 PDF > Plan: Balanced > What to check for this plan
 What to check for this plan
 Finish these classes first
@@ -209,7 +205,7 @@ CHECKLIST CELL: Economics elective 3
 CHECKLIST CELL: ECO 224 — May 2027
 CHECKLIST CELL: Planned
 CHECKLIST CELL: Economics elective 4
-CHECKLIST CELL: Economics elective (200 level or higher) — May 2028
+CHECKLIST CELL: ECO elective (200+) — May 2028
 CHECKLIST CELL: Planned
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257 or MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
 Completed Planned
