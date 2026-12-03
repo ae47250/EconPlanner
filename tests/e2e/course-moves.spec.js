@@ -784,7 +784,7 @@ test("recorded approval enables a conditional Winter overload and Spring moves r
   await page.getByLabel("Plan creation date", {exact:true}).fill("2026-09-27");
   await page.getByText("Adjust your schedule (optional)", {exact:true}).click();
   await page.getByLabel("Course units reserved in Winter 2027", {exact:true}).selectOption("2");
-  await page.getByLabel("Course units reserved in Spring/May 2027", {exact:true}).selectOption("1");
+  await page.getByLabel("Course units reserved in May 2027", {exact:true}).selectOption("1");
   await page.getByLabel("Advisor overload approval in Winter 2027", {exact:true}).selectOption("APPROVED");
   await page.getByLabel("Academic probation status in Winter 2027", {exact:true}).selectOption("NOT_ON_ACADEMIC_PROBATION");
   await continueToCourses(page);
