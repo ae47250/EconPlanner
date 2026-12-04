@@ -3,7 +3,7 @@
   "catalogApplicability": [
     "2025-2026"
   ],
-  "contentHash": "sha256:7edbb5a2a572039e1271dfd8efd3d98383b60d35b639c216736096c88eaabdba",
+  "contentHash": "sha256:57728c96c008d1ce1cad096df04c2655266919c29f1c0b07232e9e155663ea68",
   "indexes": {
     "byCourse": {
       "BUSN 323": [
@@ -7140,7 +7140,8 @@
     "permission.move": "This destination needs the approval shown.",
     "permission.report": "This placement depends on matching approval.",
     "permission.student": "This course arrangement needs approval.",
-    "plan.futureYears": "Courses in terms without published schedules are tentative. Check the schedule again when it is published.",
+    "plan.futureYears": "Courses in terms without published schedules are tentative.{mayOnly} Check the schedule again when it is published.",
+    "plan.mayOnlyElectives": "{courses} {verb} run only in May.",
     "plan.upcomingTitle": "Courses confirmed to be offered, with class times (as of {date})",
     "planStatus.checkNotes": "Before you register, check the notes below.",
     "planStatus.confirm": "Before you register, confirm {items} in the notes below.",

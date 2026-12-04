@@ -48,7 +48,7 @@ Rule or reason code → policy message keys → panel students.
 - **noPlan.noneFits** → 20, 29, 34, 41, 50
 - **noPlan.reservedRoomManyTerms** → 29, 50
 - **noPlan.reservedRoomOneTerm** → 29, 50
-- **plan.futureYears** → 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 46, 47, 48, 49
+- **plan.mayOnlyElectives** → 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 46, 47, 48, 49
 - **plan.upcomingTitle** → 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49
 - **planStatus.confirm** → 02, 03, 07, 08, 10, 11, 21, 28, 30
 - **planStatus.paperwork** → 07, 08, 11, 16, 17, 21, 28, 30, 42
@@ -92,6 +92,7 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 11, 13, 16, 17, 19, 21, 46, 47, 48): BUSN 323 — Investments
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Check the registration system before you register.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 42): Check the registration system for current availability.
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 46, 47, 48, 49): Check the schedule again when it is published.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 16, 18): Check the student’s earlier course or transfer records to confirm whether ECO 113 was completed before ECO 213.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 17): Check the student’s earlier course or transfer records to confirm whether ECO 114 was completed before ECO 214.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 32): Check the student’s earlier course or transfer records to confirm whether either MAT 113 or MAT 121 was completed before ECO 213.
@@ -186,6 +187,7 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 05): Confirm with your advisor that your AP credit for ECO 113 and MAT 121 counts.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 46): Confirm with your advisor that your AP credit for ECO 113, ECO 114, and MAT 121 counts.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 47): Confirm with your advisor that your transfer credit for ECO 113 and MAT 121 counts.
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 46, 47, 48, 49): Courses in terms without published schedules are tentative.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 13, 16, 18): ECO 113 — Principles of Microeconomics
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 13, 16): ECO 113 · Principles of Microeconomics — Section J: Tue/Thu, 10:00–11:45 a.m.; Section K: Mon/Wed/Fri, 8:00–9:10 a.m.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 11, 17, 19): ECO 114 — Principles of Macroeconomics
@@ -495,6 +497,7 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 20): Change your graduation term or study-abroad choice and try again.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Check the registration system before you register.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 42): Check the registration system for current availability.
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 46, 47, 48, 49): Check the schedule again when it is published.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 03, 05, 07, 08, 10, 11, 13, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47): Check with your advisor
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 35, 43): Check your statistics answer or ask your advisor about a later graduation date.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 18): CHECKLIST ROW: ECO 113 ECO 113 — Taking now ◐ In progress
@@ -589,6 +592,7 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 46): Confirm with your advisor that your AP credit for ECO 113, ECO 114, and MAT 121 counts.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 47): Confirm with your advisor that your transfer credit for ECO 113 and MAT 121 counts.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 46, 47, 48, 49): Courses in future years
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 46, 47, 48, 49): Courses in terms without published schedules are tentative.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Download PDF Report: Balanced
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 19, 46, 47, 48, 49): Download PDF Report: Explore the Major
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 08): Download PDF Report: One Year Early
