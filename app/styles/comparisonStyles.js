@@ -265,8 +265,9 @@ export const comparisonStyles = css.global`
           text-transform: uppercase;
           letter-spacing: .035em;
         }
-        .compact-schedule th:first-child { width: 6.4rem; }
-        .compact-schedule th:nth-child(2) { width: 5.2rem; }
+        /* Sized to their text ("2026/2027", "Summer" at 13px) plus padding, so the Courses column gets the rest. */
+        .compact-schedule th:first-child { width: calc(76px + .8rem + 1px); }
+        .compact-schedule th:nth-child(2) { width: calc(54px + .8rem + 1px); }
         .compact-schedule tbody tr[data-year-start="true"]:not(:first-child) > td { border-top: 2px solid #b7a8cf; }
         .compact-schedule td { font-size: 13px; }
         .compact-schedule td[rowspan] { white-space: nowrap; }
