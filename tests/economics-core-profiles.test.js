@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { mapStudentToProgram } from "../lib/assignment/solve.js";
-import { buildEconomicsTermPlans } from "../lib/planning/economics.js";
+import { buildEconomicsTermPlans } from "../lib/planning/planSet.js";
 import { auditExternalEconomicsPlanComplete } from "./oracle/audit-external-plan.js";
 import { externalTermPosition } from "./oracle/plan-signature.js";
 

@@ -5,9 +5,9 @@ import { mapStudentToProgram } from "../lib/assignment/solve.js";
 import {
   EARLY_GRADUATION_VARIANT,
   PLAN_VARIANTS,
-  buildEconomicsTermPlans,
   explorePreferredYearTargets
 } from "../lib/planning/economics.js";
+import { buildEconomicsTermPlans } from "../lib/planning/planSet.js";
 import { planDifferentiationMetrics, materialPlanDistance } from "../lib/planning/planComparison.js";
 
 const schedule = JSON.parse(await readFile(

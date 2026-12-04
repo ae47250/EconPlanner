@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { mapStudentToProgram } from "../lib/assignment/solve.js";
 import {
-  buildEconomicsTermPlans,
   buildEconomicsTermPlan
 } from "../lib/planning/economics.js";
+import { buildEconomicsTermPlans } from "../lib/planning/planSet.js";
 import { SEARCH_INCOMPLETE_MESSAGE, FEASIBILITY_STATUS } from "../lib/planning/searchDiagnostics.js";
 import { validateGeneratedPlan } from "../lib/planning/planValidation.js";
 import {
