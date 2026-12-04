@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { buildPlanningSlots } from "../../lib/planning/horizon.js";
 import { joinStudyAbroadTerms, studyAbroadAdvisorContext, studyAbroadTermIds } from "../../lib/planning/study-abroad.js";
 import { noPlanPresentation, noPlanStatusLabel } from "../../lib/planning/no-plan-presentation.js";
-import { READY_LABEL, courseOfferingLines, oneYearEarlyPlanOffered, planStatusExplanation, planTermsWithCurrentCourses } from "../../lib/planning/plan-display.js";
+import { READY_LABEL, oneYearEarlyPlanOffered, planStatusExplanation, planTermsWithCurrentCourses } from "../../lib/planning/plan-display.js";
 import { summerLastResortNote } from "../../lib/planning/summer-note.js";
 import { courseApprovalTag, courseNeedsApproval, displayMessage, preliminaryScheduleExplanation, studentFriendlyCourseMarker, studentFriendlyUnavailableReason, studentStandingSummary, studentTermLabel } from "../../lib/planning/student-language.js";
 import { comparisonStyles } from "../styles/comparisonStyles";
@@ -339,12 +339,6 @@ function PlanComparisonScreen({
                       </tbody>
                     </table>
                   ) : null}
-                  {(() => {
-                    const offerings = courseOfferingLines(rows.flatMap(row => row.sourceTerm.courses).filter(course => course.course !== "ECO 461"), course => compactPlanCourse({ ...course, section: "" }));
-                    return offerings.length > 0 && <ul className="comparison-course-offerings" aria-label="Course offerings">
-                      {offerings.map(([label, offering]) => <li key={label}><strong>{label}:</strong> {offering}</li>)}
-                    </ul>;
-                  })()}
 
                   {advisorContext.length > 0 && <section className="plan-notes" data-student-advisor-context><h3>Ask your advisor</h3><ul>{advisorContext.map((item, index) => <li key={index}>{item}</li>)}</ul></section>}
 

@@ -238,7 +238,7 @@ test("the screen and the PDF print each course's offering label from the same sh
     // The screen's call (app/components/PlanComparisonScreen.js); its label is compactPlanCourse without the section.
     // app/plannerShared.js cannot load under node --test, so the label is restated here.
     const screen = courseOfferingLines(plan.terms.flatMap(term => term.courses), item => item.course === "ECO elective" && item.minimumLevel >= 200
-      ? "Economics elective (200 level or higher)" : item.course);
+      ? "ECO elective (200+)" : item.course);
     const report = await buildEconomicsReportFromStudent(student, student.planCreationDate, plan, economics.economicsPlans);
     const pdf = courseOfferingLines(report.terms.flatMap(term => term.courses), item => item.displayLabel || item.code);
     assert.ok(screen.length > 0, "the plan has offering lines");
@@ -251,6 +251,7 @@ test("the screen and the PDF print each course's offering label from the same sh
   }
   const source = await readFile(new URL("../app/components/PlanComparisonScreen.js", import.meta.url), "utf8");
   assert.match(source, /function PlanComparisonScreen\(/, "the screen component is intact");
-  assert.equal(source.match(/courseOfferingLines\(/g)?.length, 1, "the screen builds its list once, with the shared helper");
+  // Owner decision 2026-12-03: only ECO 461 has an offering line, shown on its own grid row, so the screen keeps no list.
+  assert.equal(source.match(/courseOfferingLines\(/g), null, "the screen keeps no separate offering list");
   assert.doesNotMatch(source, /Future offering unconfirmed/, "the screen keeps no wording of its own");
 });

@@ -262,7 +262,7 @@ test("move selectors, rejection feedback, successful move, undo, and reload agre
   const unsupportedWinter = core.locator('button[data-change-choice="move:winter-2029"]');
   await expect(unsupportedWinter).toHaveCount(0);
 
-  await expect(selectedPlanCard(page).getByRole("button", {name:"Change Economics elective (200 level or higher)",exact:true}).first()).toBeVisible();
+  await expect(selectedPlanCard(page).getByRole("button", {name:"Change ECO elective (200+)",exact:true}).first()).toBeVisible();
   await expect(selectedPlanCard(page).getByRole("button", {name:"Change ECO 461",exact:true})).toHaveCount(0);
 
   const directRejection = await page.request.post("/api/majors/map", { data: {
@@ -286,7 +286,7 @@ test("move selectors, rejection feedback, successful move, undo, and reload agre
   await expect(termRow(page, '[data-term-id="spring-2027"]')).not.toContainText("MAT 217");
   await expect(card(page, "ECO 113").getByRole("alert")).toHaveCount(0);
   const visibleCodes = await visibleCourseCodes(selectedPlanCard(page));
-  expect(visibleCodes.sort()).toEqual(movedPlan.terms.flatMap(term => term.courses.map(course => course.course === "ECO elective" && course.minimumLevel >= 200 ? "Economics elective (200 level or higher)" : course.course)).sort());
+  expect(visibleCodes.sort()).toEqual(movedPlan.terms.flatMap(term => term.courses.map(course => course.course === "ECO elective" && course.minimumLevel >= 200 ? "ECO elective (200+)" : course.course)).sort());
   const reportInput = {
     student: moved.request().postDataJSON().student,
     preparedDate: "2026-09-23",
@@ -430,7 +430,7 @@ for (const scenario of [
   { code: "ECO elective", options: { early: true }, from: "fall-2027", to: "fall-2028" }
 ]) test(`ordinary freshman ${scenario.code === "ECO elective" ? "cannot move" : "can move"} ${scenario.code} from ${scenario.from} to ${scenario.to}`, async ({ page }) => {
   const { selected, plans, student } = await openPlan(page, "freshman", scenario.options);
-  const control = moveControl(page, scenario.code === "ECO elective" ? "Economics elective (200 level or higher)" : scenario.code).first();
+  const control = moveControl(page, scenario.code === "ECO elective" ? "ECO elective (200+)" : scenario.code).first();
   if (scenario.code === "ECO elective") {
     await expect(control).toHaveCount(1);
     const source = selected.terms.find(term => term.slotId === scenario.from);
@@ -554,7 +554,7 @@ test("Generic elective May moves, one-elective limits, persistence, and concise 
   expect(eco222.course.moveDestinationOptions.find(option => option.id === "spring-2029").status).toBe("CONDITIONAL");
   expect(eco222.course.moveDestinationOptions.find(option => option.id === "spring-2029").message).toMatch(/exact schedule has not been published/i);
 
-  const control = moveControl(termRow(page, '[data-term-id="fall-2028"]'), "Economics elective (200 level or higher)");
+  const control = moveControl(termRow(page, '[data-term-id="fall-2028"]'), "ECO elective (200+)");
   await expect(control.locator('button[data-change-choice="move:spring-2029"]')).toBeEnabled();
   await control.getByRole("button", { name: /^Change / }).click();
   await expect(control.locator('.change-menu-option[data-change-choice="move:spring-2029"] small')).toHaveCount(0);
@@ -578,7 +578,7 @@ test("Generic elective May moves, one-elective limits, persistence, and concise 
   const persistedGuidance = movedECO222.moveGuidance.studentMessage;
 
   await reloadPlanner(page);
-  await expect(moveControl(spring2029, "Economics elective (200 level or higher)")).toHaveAttribute("data-current-term", "move:spring-2029");
+  await expect(moveControl(spring2029, "ECO elective (200+)")).toHaveAttribute("data-current-term", "move:spring-2029");
   expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem("econ-planner-generated-session")).report.programs
     .find(program => program.economicsPlans).economicsPlans.find(plan => plan.id === "one-year-early").terms
     .find(term => term.slotId === "spring-2029").courses.find(course => course.course === "ECO elective").moveGuidance.studentMessage)).toBe(persistedGuidance);
@@ -822,7 +822,7 @@ for (const destination of ['fall-2027', 'winter-2028', 'spring-2028']) {
     await requirement().getByRole('button',{name:/^Change ECO 222(?:-[A-Z])?$/}).press('Enter');
     const choice = requirement().locator(`[data-change-choice="replace:${destination}:ECO elective"]`);
     await choice.click();
-    await expect(requirement()).toContainText('Choose the exact course later.');
+    await expect(requirement()).toContainText('Choose the course when the schedule is published.');
     await requirement().getByRole('button',{name:'Cancel',exact:true}).press('Enter');
     await expect(requirement().getByRole('button',{name:/^Change ECO 222(?:-[A-Z])?$/})).toBeFocused();
     expect(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('econ-planner-generated-session')).report)).toEqual(namedSnapshot);
@@ -836,7 +836,7 @@ for (const destination of ['fall-2027', 'winter-2028', 'spring-2028']) {
     const placed = plan.terms.find(term=>term.slotId===destination).courses.find(course=>course.requirementId==='eco-elective-1');
     expect(placed.course).toBe('ECO elective');
     expect(placed.minimumLevel).toBe(200);
-    await expect(requirement().getByRole('button',{name:'Change Economics elective (200 level or higher)',exact:true})).toBeFocused();
+    await expect(requirement().getByRole('button',{name:'Change ECO elective (200+)',exact:true})).toBeFocused();
       await expect(selectedPlanCard(page).locator('.comparison-edit-status')).not.toHaveClass(/is-error/);
     await expect(selectedPlanCard(page).getByRole('button',{name:'Undo last plan edit',exact:true})).toBeVisible();
     await reloadPlanner(page);
@@ -871,7 +871,7 @@ test('conversion failure keeps the named elective, supports retry and fits mobil
   response=validationResponse(page);
   await requirement.getByRole('button',{name:'Apply change',exact:true}).click();
   expect((await response).status()).toBe(200);
-  await expect(requirement.locator('.plan-course-actions > button')).toHaveAttribute('aria-label','Change Economics elective (200 level or higher)');
+  await expect(requirement.locator('.plan-course-actions > button')).toHaveAttribute('aria-label','Change ECO elective (200+)');
   await expect(selectedPlanCard(page).getByRole('button',{name:'Undo last plan edit',exact:true})).toBeVisible();
   const accessibility=await new AxeBuilder({page}).include('.comparison-plan-card.is-selected').withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
   expect(accessibility.violations).toEqual([]);
@@ -1194,7 +1194,7 @@ test('one Add button per plan selects a term and an eligible Extra course, and r
   await picker.getByRole('button', {name:'May 2028',exact:true}).click();
   await expect(picker.getByRole('button', {name:/ECO 461/})).toHaveCount(0);
   const addedResponse = validationResponse(page);
-  await picker.getByRole('button', {name:/Add a 200\+ elective/}).click();
+  await picker.getByRole('button', {name:/^ECO elective \(200\+\)/}).click();
   await picker.getByRole('button', {name:'Add course',exact:true}).click();
   const added = await (await addedResponse).json();
   expect(added.plan.terms.flatMap(term=>term.courses).some(course=>course.course==='ECO elective' && course.extra)).toBe(true);
@@ -1338,7 +1338,7 @@ for (const width of [390, 1440]) {
     expect(bounds.x).toBeGreaterThanOrEqual(0);
     expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
     await picker.getByRole('button', { name: 'May 2028', exact: true }).click();
-    await expect(picker.getByRole('button', { name: /Add a 200\+ elective/ })).toBeVisible();
+    await expect(picker.getByRole('button', { name: /^ECO elective \(200\+\)/ })).toBeVisible();
   });
 }
 
@@ -1384,8 +1384,8 @@ for (const width of [320, 1440]) {
     const replacement = row().locator('[data-change-choice="replace:fall-2027:ECO elective"]');
     await expect(replacement).toBeVisible();
     await replacement.press('Enter');
-    await expect(row()).toContainText('Replace with a 200+ elective');
-    await expect(row()).toContainText('Choose the exact course later.');
+    await expect(row()).toContainText('Replace with ECO elective (200+)');
+    await expect(row()).toContainText('Choose the course when the schedule is published.');
     pending = validationResponse(page);
     await row().getByRole('button',{name:'Apply change',exact:true}).press('Enter');
     const edited = await pending;

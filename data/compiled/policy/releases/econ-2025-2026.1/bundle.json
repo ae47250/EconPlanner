@@ -3,7 +3,7 @@
   "catalogApplicability": [
     "2025-2026"
   ],
-  "contentHash": "sha256:2f42113223f151916035eb44dc90a0c1e7095220d1be23fa36333e06efcab9be",
+  "contentHash": "sha256:6ae7a3ae16f5119a6468e1e06bd768d050044b3245be05d033de3474c106d9aa",
   "indexes": {
     "byCourse": {
       "BUSN 323": [
@@ -7042,6 +7042,7 @@
     "checklist.reviewRecord": "Ask your advisor to review the record for {course}.",
     "checklist.statisticsAlreadyFilled": "{course} isn’t needed for the major, because {statisticsCourse} already fills your Statistics requirement.",
     "course.approvalTagByAuthority": "{authority} approval needed",
+    "elective.placeholderTitle": "any Economics course at the 200 level or higher. Choose it when the schedule is published.",
     "electivePlanning.limit": "At most one Economics elective may be planned in an unpublished Fall, Winter or May term. Extra electives require matching verified sections and all academic checks.",
     "electivePlanning.named": "This named future course needs a matching verified offering. Use an eligible elective slot or confirm the finance requirement with your advisor.",
     "electives.extraNeededMany": "You need {count} more Economics electives than the usual schedule offers to finish by {term}. An extra Economics elective in Fall or Winter may be possible but isn’t confirmed, so ask your advisor.",
@@ -7139,7 +7140,8 @@
     "permission.move": "This destination needs the approval shown.",
     "permission.report": "This placement depends on matching approval.",
     "permission.student": "This course arrangement needs approval.",
-    "plan.futureYears": "Courses in terms without published schedules are tentative. Check the schedule again when it is published.",
+    "plan.futureYears": "Courses in terms without published schedules are tentative.{mayOnly} Check the schedule again when it is published.",
+    "plan.mayOnlyElectives": "{courses} {verb} run only in May in past years. If you want to take {which}, keep a May term open.",
     "plan.upcomingTitle": "Courses confirmed to be offered, with class times (as of {date})",
     "planStatus.checkNotes": "Before you register, check the notes below.",
     "planStatus.confirm": "Before you register, confirm {items} in the notes below.",

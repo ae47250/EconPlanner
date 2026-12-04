@@ -37,6 +37,18 @@ test("a projected ECO 257 placement adds no note of its own; the future-years se
   assert.deepEqual(notes.find(note => note.id === "future")?.items.map(item => item.text), [futureSentence]);
 });
 
+// Owner decision 2026-12-03: with an elective still to pick in a future year, the note names the electives that
+// ran only in May in past years. Special topics (ECO 160, 260, 360) are left out, and so are courses already taken.
+test("the future-years note names the May-only electives when an elective is still to pick", () => {
+  const plan = { terms: [{ term: "Fall 2028", publicationStatus: "PLANNING_PROJECTION", courses: [generic(1)] }] };
+  const noteFor = student => buildEconomicsPlanNotes({ plan, student, mapping: { requirements: [], assignments: [] },
+    policyBundle: bundle, courseCatalog: economicsCourses }).find(note => note.id === "future").items[0].text;
+  assert.equal(noteFor(sample), "Courses in terms without published schedules are tentative. ECO 222, ECO 224 and ECO 331 have run only in May in past years. If you want to take one of these courses, keep a May term open. Check the schedule again when it is published.");
+  assert.doesNotMatch(noteFor(sample), /ECO 160/);
+  const tookTwo = { ...sample, courses: [...(sample.courses || []), { code: "ECO 222", status: "completed" }, { code: "ECO 224", status: "completed" }] };
+  assert.equal(noteFor(tookTwo), "Courses in terms without published schedules are tentative. ECO 331 has run only in May in past years. If you want to take it, keep a May term open. Check the schedule again when it is published.");
+});
+
 test("Published schedules lists a May course even though the plan calls that term Spring/May", () => {
   const plan = { terms: [
     { term: "Winter 2027", courses: [{ course: "ECO 221", requirementId: "eco-elective-1" }] },
@@ -129,7 +141,7 @@ test("fictional PDF sample: all plans preserve requirements, generic future elec
     assert.deepEqual(report.planNotes, plan.planNotes);
     const html = renderEconomicsHtml(report, template);
     assert.ok(!html.includes("Course-level planning options") && !html.includes("Conditional move choices"));
-    assert.ok(html.includes("Economics elective (200 level or higher)"));
+    assert.ok(html.includes("ECO elective (200+)"));
     assert.ok(!html.includes("depends on successful completion"));
     assert.ok(html.includes("<strong>Section J:</strong>"));
     assert.ok(html.includes("<strong>Section K:</strong>"));

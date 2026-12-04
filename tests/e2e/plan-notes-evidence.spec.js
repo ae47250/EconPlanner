@@ -106,7 +106,7 @@ for (const [device, viewport] of [['desktop', {width:1440,height:900}], ['mobile
       for (const condition of plan.planConditions.filter(item => ["prerequisite", "seat"].includes(item.kind))) {
         await expect(card.locator('[data-plan-conditions]').getByText(condition.message, {exact:true})).toHaveCount(1);
       }
-      await expect(card.locator('.comparison-editable-course button[aria-label="Change Economics elective (200 level or higher)"]')).toHaveCount(
+      await expect(card.locator('.comparison-editable-course button[aria-label="Change ECO elective (200+)"]')).toHaveCount(
         plan.terms.flatMap(term => term.courses).filter(course => course.course === 'ECO elective').length
       );
       expect(await card.locator('[data-plan-notes]').evaluate(node => Boolean(node.closest('[aria-live], [role="status"]')))).toBe(false);
