@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { mapStudentToProgram } from "../lib/assignment/solve.js";
-import { buildEconomicsTermPlans } from "../lib/planning/economics.js";
+import { buildEconomicsTermPlans } from "../lib/planning/planSet.js";
 
 const requirements = JSON.parse(readFileSync(new URL("../data/normalized/economics/requirements.json", import.meta.url)));
 const schedule = JSON.parse(readFileSync(new URL("../data/normalized/economics/schedule-2026-2027.json", import.meta.url)));

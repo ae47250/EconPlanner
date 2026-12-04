@@ -4,9 +4,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import fc from "fast-check";
 import { mapStudentToProgram } from "../lib/assignment/solve.js";
-import {
-  buildEconomicsTermPlans
-} from "../lib/planning/economics.js";
+import { buildEconomicsTermPlans } from "../lib/planning/planSet.js";
 import { semanticPlanSignature } from "../lib/planning/planComparison.js";
 import { classifyFeasibility } from "../lib/planning/searchDiagnostics.js";
 import { evaluatePlanPrerequisites } from "../lib/planning/prerequisiteEvaluator.js";

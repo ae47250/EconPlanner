@@ -33,6 +33,7 @@ const oracleSchedule = JSON.parse(await readFile(
 const economicsModule = await import("../lib/planning/economics.js");
 const { validateGeneratedPlan } = await import("../lib/planning/planValidation.js");
 const { materialPlanDistance, semanticPlanSignature, validatePlanSet } = await import("../lib/planning/planComparison.js");
+const { buildEconomicsTermPlans } = await import("../lib/planning/planSet.js");
 const termSolverModule = await import("../lib/planning/termSolver.js");
 const ECONOMICS_PROGRAM = Object.freeze({ id: "economics", name: "Economics" });
 const profilesById = new Map(capabilitiesFixture.profiles.map(profile => [profile.id, profile]));
@@ -83,7 +84,7 @@ function buildStrategy(profileId, variantId, {
 function buildBundle(profileId, { schedule = productionSchedule, nodeLimit, collectDiagnostics = false } = {}) {
   const student = studentFor(profileId);
   const mapping = mappingFor(student);
-  const bundle = economicsModule.buildEconomicsTermPlans({
+  const bundle = buildEconomicsTermPlans({
     student,
     mapping,
     schedule,
@@ -110,7 +111,7 @@ function currentFreshmanStudent(overrides = {}) {
 function buildCurrentFreshmanBundle(overrides = {}) {
   const student = currentFreshmanStudent(overrides);
   const mapping = mappingFor(student);
-  const bundle = economicsModule.buildEconomicsTermPlans({
+  const bundle = buildEconomicsTermPlans({
     student,
     mapping,
     schedule: productionSchedule,
@@ -167,7 +168,7 @@ test("nightly diagnostics retain the standard and selected early strategy attemp
     ...studentFor("verified-five-remaining"),
     academicStanding: "freshman"
   };
-  const standardBundle = economicsModule.buildEconomicsTermPlans({
+  const standardBundle = buildEconomicsTermPlans({
     student,
     mapping: mappingFor(student),
     schedule: productionSchedule,
@@ -183,7 +184,7 @@ test("nightly diagnostics retain the standard and selected early strategy attemp
       academicYear: `${earlyGraduationYear - 1}/${earlyGraduationYear}`
     }
   };
-  const earlyBundle = economicsModule.buildEconomicsTermPlans({
+  const earlyBundle = buildEconomicsTermPlans({
     student: earlyStudent,
     mapping: mappingFor(earlyStudent),
     schedule: productionSchedule,
@@ -532,12 +533,12 @@ function validateCandidate(result, candidate) {
 async function detectCapabilities() {
   const detected = new Map();
   detected.set("SEMANTIC_SIGNATURE", typeof semanticPlanSignature === "function");
-  detected.set("SEARCH_INCOMPLETE", typeof economicsModule.buildEconomicsTermPlans === "function");
+  detected.set("SEARCH_INCOMPLETE", typeof buildEconomicsTermPlans === "function");
   detected.set("CANDIDATE_POOL_DIAGNOSTICS", false);
   detected.set("MULTIPLE_CANDIDATE_RESERVE", false);
 
   if (typeof economicsModule.buildEconomicsTermPlan === "function"
-    && typeof economicsModule.buildEconomicsTermPlans === "function"
+    && typeof buildEconomicsTermPlans === "function"
     && typeof termSolverModule.solveEconomicsTermPlan === "function") {
     const poolCase = buildStrategy(
       capabilitiesFixture.expectations.multipleCandidatePool.profileId,
