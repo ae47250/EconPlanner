@@ -9,9 +9,7 @@ import {
   evaluatePlanPrerequisites
 } from "../lib/planning/prerequisiteEvaluator.js";
 import { buildRequirementAllocation } from "../lib/planning/requirementAllocation.js";
-import {
-  compareEconomicsPlans
-} from "../lib/planning/economics.js";
+import { compareEconomicsPlans } from "../lib/planning/planBuildSteps.js";
 import { historicalOfferingProjectionEvidence } from "../lib/planning/termSolver.js";
 import { normalizeMathematicsEquivalencyDecision } from "../lib/policy/equivalency-scope.js";
 import { renderEconomicsHtml } from "../lib/reports/economics-html.js";
