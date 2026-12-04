@@ -159,7 +159,7 @@
       "retrievedOn": "2026-08-10",
       "approvalStatus": "OFFICIAL_HANOVER_SOURCE",
       "path": "data/normalized/academic-calendars.json",
-      "sha256": "c140b789517870a5088967de3c767187372e756caa1a8d9f7c55eb27447d49e7"
+      "sha256": "1feb82775f4d877f2ace62ff18a2b23bb0a80b6693a2d635e79cc56b21180005"
     },
     {
       "role": "economics_schedule_evidence",

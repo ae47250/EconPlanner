@@ -33,17 +33,28 @@ function validate(source, provenance) {
     ))) {
     fail("official academic-calendar provenance is incomplete");
   }
-  const sourceIds = new Set(provenance.sources.map(item => item.sourceId));
+  const sourcesById = new Map(provenance.sources.map(item => [item.sourceId, item]));
+  const realDate = value => DATE_PATTERN.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`)) && new Date(`${value}T00:00:00Z`).toISOString().startsWith(value);
+  const statusOk = item => item.status === undefined || (item.status === "TENTATIVE" && Boolean(item.basis));
+  for (const [year, item] of Object.entries(source.academicYears || {})) {
+    if (!statusOk(item) || [item.fallTermStart, item.springTermEnd].some(value => value !== undefined && !realDate(value))) fail(`invalid academic year: ${year}`);
+  }
+  for (const window of source.summerClarificationWindows || []) {
+    if (!statusOk(window) || !realDate(window.start) || !realDate(window.end) || window.start > window.end) fail(`invalid summer window: ${JSON.stringify(window)}`);
+  }
+  if (!source.initialDropAddWindows?.length) fail("no initial drop/add windows");
   const identities = new Set();
-  for (const window of source.initialDropAddWindows || []) {
+  for (const window of source.initialDropAddWindows) {
+    const recorded = sourcesById.get(String(window.sourceRef || "").split("#")[0]);
     if (!/^\d{4}-\d{4}$/.test(window.academicYear)
       || !CANONICAL_TERMS.has(window.canonicalTerm)
       || !window.displayTerm
-      || !DATE_PATTERN.test(window.start)
-      || !DATE_PATTERN.test(window.end)
+      || !realDate(window.start)
+      || !realDate(window.end)
       || window.start > window.end
-      || !sourceIds.has(String(window.sourceRef || "").split("#")[0])
-      || (window.status === "TENTATIVE" && !window.basis)) {
+      || !recorded
+      || !statusOk(window)
+      || (window.status === "TENTATIVE") !== (recorded.sourceType === "OWNER_TENTATIVE_DATES")) {
       fail(`invalid initial drop/add window: ${JSON.stringify(window)}`);
     }
     const identity = `${window.academicYear}:${window.canonicalTerm}`;
@@ -59,6 +70,7 @@ export async function compileAcademicCalendar() {
   const source = await readJson(SOURCE_PATH);
   const provenance = await readJson(PROVENANCE_PATH);
   validate(source, provenance);
+  const recordFor = window => provenance.sources.find(item => item.sourceId === window.sourceRef.split("#")[0]);
   const normalized = {
     calendarVersion: source.calendarVersion,
     source: source.source,
@@ -68,8 +80,8 @@ export async function compileAcademicCalendar() {
     summerClarificationWindows: source.summerClarificationWindows,
     initialDropAddWindows: source.initialDropAddWindows.map(window => ({
       ...window,
-      source: source.source,
-      retrievedOn: source.retrievedOn
+      source: recordFor(window).url,
+      retrievedOn: recordFor(window).retrievedOn
     }))
   };
   const normalizedBytes = canonicalJson(normalized);
