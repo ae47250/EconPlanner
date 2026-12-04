@@ -289,7 +289,8 @@ test("the compiled bundle is the declared Economics runtime authority", async ()
     "lib/catalog/load.js", "lib/assignment/solve.js", "lib/planning/economics.js",
     "app/api/majors/map/route.js", "lib/reports/build-economics.js",
     "lib/planning/economicsBasics.js", "lib/planning/planValidation.js", "lib/planning/planComparison.js",
-    "lib/planning/searchDiagnostics.js", "lib/planning/planChoices.js", "lib/planning/planSet.js"
+    "lib/planning/searchDiagnostics.js", "lib/planning/planChoices.js", "lib/planning/planSet.js",
+    "lib/planning/planBuildSteps.js"
   ];
   for (const runtimePath of runtimePaths) {
     const contents = await readFile(new URL(runtimePath, repositoryRoot), "utf8");
