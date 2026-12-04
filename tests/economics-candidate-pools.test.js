@@ -32,6 +32,7 @@ const oracleSchedule = JSON.parse(await readFile(
 
 const economicsModule = await import("../lib/planning/economics.js");
 const { validateGeneratedPlan } = await import("../lib/planning/planValidation.js");
+const { materialPlanDistance, semanticPlanSignature, validatePlanSet } = await import("../lib/planning/planComparison.js");
 const termSolverModule = await import("../lib/planning/termSolver.js");
 const ECONOMICS_PROGRAM = Object.freeze({ id: "economics", name: "Economics" });
 const profilesById = new Map(capabilitiesFixture.profiles.map(profile => [profile.id, profile]));
@@ -212,7 +213,7 @@ test("the current freshman Explore plan selects the top separated first-year tie
   assert.equal(explore.validation.distribution.exactPreferredPacingFound, true);
   assert.ok(firstYearTermLoads(explore).reduce((sum, load) => sum + load, 0)
     < firstYearTermLoads(balanced).reduce((sum, load) => sum + load, 0));
-  assert.equal(economicsModule.materialPlanDistance(balanced, explore).materiallyDifferent, true);
+  assert.equal(materialPlanDistance(balanced, explore).materiallyDifferent, true);
   assert.equal(validateCandidate(result, explore).valid, true);
   assertPassesIndependentOracle(result.student, explore);
   assert.equal(explore.candidateRank, 1);
@@ -463,7 +464,7 @@ function _strategyTopSignature(profileId, variantId, options = {}) {
   return {
     ...result,
     signature: result.reserve[0]
-      ? economicsModule.semanticPlanSignature(result.reserve[0])
+      ? semanticPlanSignature(result.reserve[0])
       : null
   };
 }
@@ -530,7 +531,7 @@ function validateCandidate(result, candidate) {
 
 async function detectCapabilities() {
   const detected = new Map();
-  detected.set("SEMANTIC_SIGNATURE", typeof economicsModule.semanticPlanSignature === "function");
+  detected.set("SEMANTIC_SIGNATURE", typeof semanticPlanSignature === "function");
   detected.set("SEARCH_INCOMPLETE", typeof economicsModule.buildEconomicsTermPlans === "function");
   detected.set("CANDIDATE_POOL_DIAGNOSTICS", false);
   detected.set("MULTIPLE_CANDIDATE_RESERVE", false);
@@ -672,7 +673,7 @@ test("ungoverned schedule mutations cannot force a reserve substitution", t => {
   const schedule = closeMayOfferings(productionSchedule);
   const baseline = buildBundle(expectation.profileId).bundle;
   const mutated = buildBundle(expectation.profileId, { schedule }).bundle;
-  assert.deepEqual(mutated.plans.map(economicsModule.semanticPlanSignature), baseline.plans.map(economicsModule.semanticPlanSignature));
+  assert.deepEqual(mutated.plans.map(semanticPlanSignature), baseline.plans.map(semanticPlanSignature));
   assert.deepEqual(mutated.candidateOutcomes, baseline.candidateOutcomes);
 });
 
@@ -684,7 +685,7 @@ test("generic elective-slot swaps are treated as the same material plan", t => {
   const original = result.reserve[0];
   const exactClone = structuredClone(original);
   exactClone.label = "Exact clone";
-  const exactSet = economicsModule.validatePlanSet([original, exactClone]);
+  const exactSet = validatePlanSet([original, exactClone]);
   assert.equal(exactSet.valid, false);
   assert.equal(exactSet.uniquePlanCount, 1);
   assert.equal(exactSet.pairwise[0].different, false);
@@ -699,13 +700,13 @@ test("generic elective-slot swaps are treated as the same material plan", t => {
     electives[1].requirementId,
     electives[0].requirementId
   ];
-  const exactComparison = economicsModule.validatePlanSet([original, semanticClone]);
+  const exactComparison = validatePlanSet([original, semanticClone]);
   assert.equal(exactComparison.valid, false);
   assert.equal(exactComparison.uniquePlanCount, 1);
   assert.equal(exactComparison.pairwise[0].different, false);
   assert.equal(
-    economicsModule.semanticPlanSignature(original),
-    economicsModule.semanticPlanSignature(semanticClone)
+    semanticPlanSignature(original),
+    semanticPlanSignature(semanticClone)
   );
   assert.ok(result.selected.candidatePool.semanticDuplicatesRemoved >= 0);
 });
@@ -753,13 +754,13 @@ test("suppression reasons and reserve ordering are stable across repeated runs",
     planningMode: "graduation_priority"
   }).reserve.map(candidate => ({
     rank: candidate.candidateRank,
-    signature: economicsModule.semanticPlanSignature(candidate)
+    signature: semanticPlanSignature(candidate)
   }));
   const secondReserve = buildStrategy("verified-five-remaining", "balanced", {
     planningMode: "graduation_priority"
   }).reserve.map(candidate => ({
     rank: candidate.candidateRank,
-    signature: economicsModule.semanticPlanSignature(candidate)
+    signature: semanticPlanSignature(candidate)
   }));
   assert.deepEqual(firstReserve, secondReserve);
 });
@@ -777,8 +778,8 @@ test("ECO 257 is filtered before elective candidates can enter pools, ranking, o
   });
   const temptedBundle = buildBundle("verified-five-remaining", { schedule: temptedSchedule });
 
-  const baselineSignatures = baseline.reserve.map(economicsModule.semanticPlanSignature);
-  const temptedSignatures = tempted.reserve.map(economicsModule.semanticPlanSignature);
+  const baselineSignatures = baseline.reserve.map(semanticPlanSignature);
+  const temptedSignatures = tempted.reserve.map(semanticPlanSignature);
   assert.deepEqual(temptedSignatures, baselineSignatures);
   assert.equal(
     tempted.selected.candidatePool.completeSchedulesExamined,

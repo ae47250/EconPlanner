@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createPlanRanking } from "../lib/planning/planRanking.js";
-import { classifyFeasibility, compareCp5ReferenceCandidates, FEASIBILITY_STATUS } from "../lib/planning/economics.js";
+import { compareCp5ReferenceCandidates } from "../lib/planning/economics.js";
+import { classifyFeasibility, FEASIBILITY_STATUS } from "../lib/planning/searchDiagnostics.js";
 import { buildCoursePlacement } from "../lib/planning/termSolver.js";
 
 function plan(coursesByYear, targetYearCounts) {

@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { buildEconomicsTermPlan, buildEconomicsTermPlans, validatePlanSet } from "../lib/planning/economics.js";
+import { buildEconomicsTermPlan, buildEconomicsTermPlans } from "../lib/planning/economics.js";
+import { validatePlanSet } from "../lib/planning/planComparison.js";
 import { validateGeneratedPlan } from "../lib/planning/planValidation.js";
 import { mapStudentToProgram } from "../lib/assignment/solve.js";
 import { buildPlanningSlots, resolvePlanningContext } from "../lib/planning/horizon.js";
