@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { runtimePolicyBundle } from "../lib/policy/compat-normalized.js";
 import { courseTermEligibility, evaluateCoursePlacement, evaluateOffering } from "../lib/decision-engine/placement.js";
-import { annotateEconomicsPlanChoices } from "../lib/planning/economics.js";
+import { annotateEconomicsPlanChoices } from "../lib/planning/planChoices.js";
 import { validateGeneratedPlan } from "../lib/planning/planValidation.js";
 import { applyEconomicsPlanEdit } from "../lib/planning/termSolver.js";
 import { selectedPlanContext } from "../lib/planning/horizon.js";

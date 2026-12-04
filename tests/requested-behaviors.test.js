@@ -9,7 +9,7 @@ import { evaluatePlan } from "../lib/decision-engine/plan.js";
 import { normalizeStudentFacts } from "../lib/decision-engine/student-facts.js";
 import { buildPrerequisiteFollowUp, unansweredPrerequisiteQuestions } from "../lib/planning/prerequisiteFormValidation.js";
 import { normalizeEconomicsSchedule, meetingsConflict } from "../lib/planning/scheduleProvider.js";
-import { annotateEconomicsPlanChoices } from "../lib/planning/economics.js";
+import { annotateEconomicsPlanChoices } from "../lib/planning/planChoices.js";
 import { validateGeneratedPlan } from "../lib/planning/planValidation.js";
 import { resolvePlanningContext } from "../lib/planning/horizon.js";
 import { loadCatalog } from "../lib/catalog/load.js";
