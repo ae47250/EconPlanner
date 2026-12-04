@@ -10,9 +10,9 @@ import {
   buildEconomicsTermPlan,
   compareCp5ReferenceCandidates,
   exactPlanSignature,
-  materializeCp5ReferenceCandidate,
-  semanticPlanSignature
+  materializeCp5ReferenceCandidate
 } from "../lib/planning/economics.js";
+import { semanticPlanSignature } from "../lib/planning/planComparison.js";
 import { buildPlanningSlots, resolvePlanningContext } from "../lib/planning/horizon.js";
 import { normalizeEconomicsSchedule } from "../lib/planning/scheduleProvider.js";
 import { solveEconomicsTermPlan, TERM_SOLVER_SOLUTION_BUDGET } from "../lib/planning/termSolver.js";

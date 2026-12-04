@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { mapStudentToProgram } from "../lib/assignment/solve.js";
 import {
-  buildEconomicsTermPlans,
-  semanticPlanSignature
+  buildEconomicsTermPlans
 } from "../lib/planning/economics.js";
+import { semanticPlanSignature } from "../lib/planning/planComparison.js";
 import { validateGeneratedPlan } from "../lib/planning/planValidation.js";
 import { solveEconomicsTermPlan } from "../lib/planning/termSolver.js";
 import { buildPlanningSlots, resolvePlanningContext } from "../lib/planning/horizon.js";

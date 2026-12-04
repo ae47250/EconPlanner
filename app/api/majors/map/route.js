@@ -4,11 +4,10 @@ import { mapStudentToProgram } from "../../../../lib/assignment/solve.js";
 import { analyzeFeasibility } from "../../../../lib/planning/feasibility.js";
 import {
   buildEconomicsTermPlans,
-  annotateEconomicsPlanChoices,
-  FEASIBILITY_STATUS,
-  SEARCH_INCOMPLETE_MESSAGE,
-  validatePlanSet
+  annotateEconomicsPlanChoices
 } from "../../../../lib/planning/economics.js";
+import { SEARCH_INCOMPLETE_MESSAGE, FEASIBILITY_STATUS } from "../../../../lib/planning/searchDiagnostics.js";
+import { validatePlanSet } from "../../../../lib/planning/planComparison.js";
 import { validateGeneratedPlan } from "../../../../lib/planning/planValidation.js";
 import { validatePlanningInputs, validateStudentCourseHistoryLimit, normalizeScheduleSetByTerm, resolvePlanningContext, selectedPlanContext } from "../../../../lib/planning/horizon.js";
 import { applyEconomicsPlanEdit } from "../../../../lib/planning/termSolver.js";

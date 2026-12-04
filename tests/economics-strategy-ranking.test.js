@@ -6,10 +6,9 @@ import {
   EARLY_GRADUATION_VARIANT,
   PLAN_VARIANTS,
   buildEconomicsTermPlans,
-  explorePreferredYearTargets,
-  materialPlanDistance,
-  planDifferentiationMetrics
+  explorePreferredYearTargets
 } from "../lib/planning/economics.js";
+import { planDifferentiationMetrics, materialPlanDistance } from "../lib/planning/planComparison.js";
 
 const schedule = JSON.parse(await readFile(
   new URL("../data/normalized/economics/schedule-2026-2027.json", import.meta.url),

@@ -5,10 +5,10 @@ import { readFile } from "node:fs/promises";
 import fc from "fast-check";
 import { mapStudentToProgram } from "../lib/assignment/solve.js";
 import {
-  buildEconomicsTermPlans,
-  classifyFeasibility,
-  semanticPlanSignature
+  buildEconomicsTermPlans
 } from "../lib/planning/economics.js";
+import { semanticPlanSignature } from "../lib/planning/planComparison.js";
+import { classifyFeasibility } from "../lib/planning/searchDiagnostics.js";
 import { evaluatePlanPrerequisites } from "../lib/planning/prerequisiteEvaluator.js";
 import { validateStudentPrerequisites } from "../lib/planning/prerequisiteValidation.js";
 import { buildRequirementAllocation } from "../lib/planning/requirementAllocation.js";
