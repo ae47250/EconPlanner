@@ -4,9 +4,9 @@ import { readFile } from "node:fs/promises";
 import { mapStudentToProgram } from "../lib/assignment/solve.js";
 import {
   buildEconomicsTermPlans,
-  semanticPlanSignature,
-  validateGeneratedPlan
+  semanticPlanSignature
 } from "../lib/planning/economics.js";
+import { validateGeneratedPlan } from "../lib/planning/planValidation.js";
 import { solveEconomicsTermPlan } from "../lib/planning/termSolver.js";
 import { buildPlanningSlots, resolvePlanningContext } from "../lib/planning/horizon.js";
 import { buildEconomicsReportFromStudent } from "../lib/reports/build-economics.js";

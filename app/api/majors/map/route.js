@@ -7,9 +7,9 @@ import {
   annotateEconomicsPlanChoices,
   FEASIBILITY_STATUS,
   SEARCH_INCOMPLETE_MESSAGE,
-  validateGeneratedPlan,
   validatePlanSet
 } from "../../../../lib/planning/economics.js";
+import { validateGeneratedPlan } from "../../../../lib/planning/planValidation.js";
 import { validatePlanningInputs, validateStudentCourseHistoryLimit, normalizeScheduleSetByTerm, resolvePlanningContext, selectedPlanContext } from "../../../../lib/planning/horizon.js";
 import { applyEconomicsPlanEdit } from "../../../../lib/planning/termSolver.js";
 import { buildAcceleratedPlanningResult } from "../../../../lib/planning/acceleratedResult.js";

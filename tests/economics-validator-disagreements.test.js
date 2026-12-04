@@ -2,9 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { mapStudentToProgram } from "../lib/assignment/solve.js";
-import {
-  validateGeneratedPlan
-} from "../lib/planning/economics.js";
+import { validateGeneratedPlan } from "../lib/planning/planValidation.js";
 import { normalizeEconomicsSchedule } from "../lib/planning/scheduleProvider.js";
 import {
   auditExternalEconomicsPlanComplete as auditExternalEconomicsPlan

@@ -31,6 +31,7 @@ const oracleSchedule = JSON.parse(await readFile(
 ));
 
 const economicsModule = await import("../lib/planning/economics.js");
+const { validateGeneratedPlan } = await import("../lib/planning/planValidation.js");
 const termSolverModule = await import("../lib/planning/termSolver.js");
 const ECONOMICS_PROGRAM = Object.freeze({ id: "economics", name: "Economics" });
 const profilesById = new Map(capabilitiesFixture.profiles.map(profile => [profile.id, profile]));
@@ -518,7 +519,7 @@ function mutateElectiveToEco257(plan) {
 }
 
 function validateCandidate(result, candidate) {
-  return economicsModule.validateGeneratedPlan(candidate, {
+  return validateGeneratedPlan(candidate, {
     student: result.student,
     mapping: result.mapping,
     schedule: productionSchedule,
