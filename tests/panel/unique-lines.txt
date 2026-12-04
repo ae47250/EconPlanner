@@ -117,9 +117,9 @@
 44	Courses confirmed to be offered, with class times (as of January 12, 2027)
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 46, 47, 48, 49	Courses confirmed to be offered, with class times (as of November 22, 2026)
 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 46, 47, 48, 49	Courses in future years
-11	Courses in terms without published schedules are tentative. ECO 222 and ECO 331 have run only in May. Check the schedule again when it is published.
-01, 02, 03, 05, 19, 46, 47, 48, 49	Courses in terms without published schedules are tentative. ECO 222, ECO 224 and ECO 331 have run only in May. Check the schedule again when it is published.
-05, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21	Courses in terms without published schedules are tentative. ECO 224 and ECO 331 have run only in May. Check the schedule again when it is published.
+11	Courses in terms without published schedules are tentative. ECO 222 and ECO 331 have run only in May in past years. Check the schedule again when it is published.
+01, 02, 03, 05, 19, 46, 47, 48, 49	Courses in terms without published schedules are tentative. ECO 222, ECO 224 and ECO 331 have run only in May in past years. Check the schedule again when it is published.
+05, 08, 09, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21	Courses in terms without published schedules are tentative. ECO 224 and ECO 331 have run only in May in past years. Check the schedule again when it is published.
 31	Did you already take MAT 113 or MAT 121?
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Download PDF Report: Balanced
 01, 02, 03, 05, 19, 46, 47, 48, 49	Download PDF Report: Explore the Major

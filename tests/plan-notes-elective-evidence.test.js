@@ -43,10 +43,10 @@ test("the future-years note names the May-only electives when an elective is sti
   const plan = { terms: [{ term: "Fall 2028", publicationStatus: "PLANNING_PROJECTION", courses: [generic(1)] }] };
   const noteFor = student => buildEconomicsPlanNotes({ plan, student, mapping: { requirements: [], assignments: [] },
     policyBundle: bundle, courseCatalog: economicsCourses }).find(note => note.id === "future").items[0].text;
-  assert.equal(noteFor(sample), "Courses in terms without published schedules are tentative. ECO 222, ECO 224 and ECO 331 have run only in May. Check the schedule again when it is published.");
+  assert.equal(noteFor(sample), "Courses in terms without published schedules are tentative. ECO 222, ECO 224 and ECO 331 have run only in May in past years. Check the schedule again when it is published.");
   assert.doesNotMatch(noteFor(sample), /ECO 160/);
   const tookTwo = { ...sample, courses: [...(sample.courses || []), { code: "ECO 222", status: "completed" }, { code: "ECO 224", status: "completed" }] };
-  assert.equal(noteFor(tookTwo), "Courses in terms without published schedules are tentative. ECO 331 has run only in May. Check the schedule again when it is published.");
+  assert.equal(noteFor(tookTwo), "Courses in terms without published schedules are tentative. ECO 331 has run only in May in past years. Check the schedule again when it is published.");
 });
 
 test("Published schedules lists a May course even though the plan calls that term Spring/May", () => {
