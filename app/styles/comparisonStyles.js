@@ -599,8 +599,11 @@ export const comparisonStyles = css.global`
           list-style: disc;
         }
         .comparison-page .upfront-conditions li { padding-left: .1rem; }
-        @media (max-width: 760px) {
+        /* Below 920px two plan cards side by side leave the Courses column too narrow for course titles. */
+        @media (max-width: 920px) {
           .comparison-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 760px) {
           .comparison-course-status { grid-template-columns: 1fr 1fr; }
           .comparison-plan-summary { min-height: 0; }
         }
