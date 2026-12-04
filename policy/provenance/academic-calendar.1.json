@@ -39,24 +39,6 @@
       "supersedes": null
     },
     {
-      "sourceId": "OWNER-TENTATIVE-CALENDAR-2026-12-04",
-      "sourceType": "OWNER_TENTATIVE_DATES",
-      "authority": "Project owner",
-      "authorityBoundary": "TENTATIVE_TERM_BOUNDARIES_UNTIL_HANOVER_PUBLISHES",
-      "url": null,
-      "retrievedOn": "2026-12-04",
-      "reviewer": "Project owner asked for tentative dates (Dec 4, 2026); dates estimated by Claude from the 2025-26 to 2027-28 pattern",
-      "statement": "Tentative dates where Hanover has not published them: all of 2028-29 (term start and end dates estimated from the 2025-28 pattern; drop/add from the owner's rule). Replace with Hanover's dates when published.",
-      "anchors": [
-        "INITIAL-DROP-ADD"
-      ],
-      "effective": {
-        "from": "2028-05-27",
-        "through": "2029-05-25"
-      },
-      "supersedes": null
-    },
-    {
       "sourceId": "OWNER-DROP-ADD-RULE-2026-12-04",
       "sourceType": "OWNER_DECISION",
       "authority": "Project owner (Hanover Economics faculty)",

@@ -35,7 +35,7 @@ function validate(source, provenance) {
   }
   const sourcesById = new Map(provenance.sources.map(item => [item.sourceId, item]));
   const realDate = value => DATE_PATTERN.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`)) && new Date(`${value}T00:00:00Z`).toISOString().startsWith(value);
-  const statusOk = item => item.status === undefined || (item.status === "TENTATIVE" && Boolean(item.basis));
+  const statusOk = item => item.status === undefined;
   for (const [year, item] of Object.entries(source.academicYears || {})) {
     if (!statusOk(item) || [item.fallTermStart, item.springTermEnd].some(value => value !== undefined && !realDate(value))) fail(`invalid academic year: ${year}`);
   }
@@ -53,8 +53,7 @@ function validate(source, provenance) {
       || !realDate(window.end)
       || window.start > window.end
       || !recorded
-      || !statusOk(window)
-      || (window.status === "TENTATIVE") !== (recorded.sourceType === "OWNER_TENTATIVE_DATES")) {
+      || !statusOk(window)) {
       fail(`invalid initial drop/add window: ${JSON.stringify(window)}`);
     }
     const identity = `${window.academicYear}:${window.canonicalTerm}`;
@@ -92,7 +91,7 @@ export async function compileAcademicCalendar() {
   if (!entry) fail("source manifest has no academic_calendar entry");
   Object.assign(entry, {
     source: source.source,
-    academicYear: "2025-2026 through 2028-2029 (2028-2029 tentative)",
+    academicYear: "2025-2026 through 2027-2028",
     retrievedOn: source.retrievedOn,
     approvalStatus: source.status,
     path: OUTPUT_PATH,
