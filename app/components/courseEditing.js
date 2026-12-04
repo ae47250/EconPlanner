@@ -75,7 +75,7 @@ function ExtraCoursePicker({ plan, onEdit, busy }) {
         {usable.length ? <section aria-label={usable[0].evidence === "published" ? "Published for this term" : "Future elective"}>
           <strong className="change-menu-heading">{usable[0].evidence === "published" ? "Published for this term" : "Schedule not yet published"}</strong>
           {usable.map(item => <button type="button" className="change-menu-option" key={item.course} disabled={busy} onClick={event => item.status === "CONDITIONAL" ? setSelected(item) : add(item,event.currentTarget)}>
-            <span>{item.course === "ECO elective" ? "Add a 200+ elective" : item.course}</span><small>{item.title}</small>
+            <span>{item.course === "ECO elective" ? "ECO elective (200+)" : item.course}</span><small>{item.title}</small>
           </button>)}
         </section> : <p>{blocked ? studentFriendlyUnavailableReason(blocked, menu.policyMessages) : "No eligible extra course is available in this term."} {blocked && studentFriendlyMoveNextStep(blocked, menu.policyMessages)}</p>}
         {term.extraCourseHistory?.length > 0 && <details><summary>Previously scheduled — not confirmed</summary>
@@ -109,13 +109,9 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
   }, [open]);
   useEffect(() => { if (!open) setChoice(""); }, [open]);
   const moves = (course.moveDestinationOptions || []).filter(item => item.status !== "CURRENT")
-    .map(item => ({ ...item, key: `move:${item.id}`, edit: { type: "move", toTermId: item.id },
-      action: `Keep ${compactPlanCourse(course)} — ${item.label}` }));
+    .map(item => ({ ...item, key: `move:${item.id}`, edit: { type: "move", toTermId: item.id } }));
   const replacements = (course.replacementDestinationOptions || []).map(item => ({ ...item,
-    key: `replace:${item.id}`, edit: { type: "replace-move", toTermId: item.toTermId, replacementCourse: item.course },
-    action: item.course === "ECO elective"
-      ? `Move as ECO elective (200+) — ${item.label}`
-      : `Replace with ${item.course} — ${item.label}` }));
+    key: `replace:${item.id}`, edit: { type: "replace-move", toTermId: item.toTermId, replacementCourse: item.course } }));
   const all = [...moves, ...replacements];
   // A blocked swap is about the course being swapped in, not the one leaving.
   const movingCourseFor = item => item.edit?.type === "replace-move" && item.course !== "ECO elective" ? item.course : course.course;
@@ -125,7 +121,7 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
     .filter(advice => advice.suggestsFix).map(advice => advice.message))].slice(0, 2);
   const optionGroups = usable.reduce((groups, item) => {
     const label = item.edit.type === "move" ? "Move to"
-      : item.edit.replacementCourse === "ECO elective" ? "Move as a 200+ elective"
+      : item.edit.replacementCourse === "ECO elective" ? "Move as ECO elective (200+)"
         : termWithYear(item.label);
     const group = groups.find(group => group.label === label);
     if (group) group.items.push(item);
@@ -181,9 +177,9 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
         {group.items.some(isUnpublishedScheduleCondition) && <small className="change-confirm-warning">{studentFriendlyMoveCondition(group.items.find(isUnpublishedScheduleCondition), course.course, menu.policyMessages)}</small>}
       </section>) : <p>{all.length ? studentFriendlyBlockedMessage({ ...all[0], movingCourse: movingCourseFor(all[0]) }, menu.policyMessages, { anotherTermExists: false }) : "No other move is available right now."}</p>)}
       {selected && <>
-        <strong className="change-confirm-title">{selected.edit.type === "move" ? `Move ${compactPlanCourse(course)}` : `Replace with ${selected.edit.replacementCourse === "ECO elective" ? "a 200+ elective" : selected.edit.replacementCourse}`}</strong>
+        <strong className="change-confirm-title">{selected.edit.type === "move" ? `Move ${compactPlanCourse(course)}` : `Replace with ${selected.edit.replacementCourse === "ECO elective" ? "ECO elective (200+)" : selected.edit.replacementCourse}`}</strong>
         <span className="change-confirm-term">{termWithYear(selected.label)}</span>
-        {selected.edit.replacementCourse === "ECO elective" && <p>Choose the exact course later.</p>}
+        {selected.edit.replacementCourse === "ECO elective" && <p>Choose the course when the schedule is published.</p>}
         <p className="change-confirm-warning">{studentFriendlyMoveCondition(selected, course.course, menu.policyMessages)}</p>
         <details className="course-reason-details"><summary>Full check details</summary><p>{studentFriendlyMoveDetails(selected)}</p>
         </details>

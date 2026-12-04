@@ -822,7 +822,7 @@ for (const destination of ['fall-2027', 'winter-2028', 'spring-2028']) {
     await requirement().getByRole('button',{name:/^Change ECO 222(?:-[A-Z])?$/}).press('Enter');
     const choice = requirement().locator(`[data-change-choice="replace:${destination}:ECO elective"]`);
     await choice.click();
-    await expect(requirement()).toContainText('Choose the exact course later.');
+    await expect(requirement()).toContainText('Choose the course when the schedule is published.');
     await requirement().getByRole('button',{name:'Cancel',exact:true}).press('Enter');
     await expect(requirement().getByRole('button',{name:/^Change ECO 222(?:-[A-Z])?$/})).toBeFocused();
     expect(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('econ-planner-generated-session')).report)).toEqual(namedSnapshot);
@@ -1194,7 +1194,7 @@ test('one Add button per plan selects a term and an eligible Extra course, and r
   await picker.getByRole('button', {name:'May 2028',exact:true}).click();
   await expect(picker.getByRole('button', {name:/ECO 461/})).toHaveCount(0);
   const addedResponse = validationResponse(page);
-  await picker.getByRole('button', {name:/Add a 200\+ elective/}).click();
+  await picker.getByRole('button', {name:/^ECO elective \(200\+\)/}).click();
   await picker.getByRole('button', {name:'Add course',exact:true}).click();
   const added = await (await addedResponse).json();
   expect(added.plan.terms.flatMap(term=>term.courses).some(course=>course.course==='ECO elective' && course.extra)).toBe(true);
@@ -1338,7 +1338,7 @@ for (const width of [390, 1440]) {
     expect(bounds.x).toBeGreaterThanOrEqual(0);
     expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
     await picker.getByRole('button', { name: 'May 2028', exact: true }).click();
-    await expect(picker.getByRole('button', { name: /Add a 200\+ elective/ })).toBeVisible();
+    await expect(picker.getByRole('button', { name: /^ECO elective \(200\+\)/ })).toBeVisible();
   });
 }
 
@@ -1384,8 +1384,8 @@ for (const width of [320, 1440]) {
     const replacement = row().locator('[data-change-choice="replace:fall-2027:ECO elective"]');
     await expect(replacement).toBeVisible();
     await replacement.press('Enter');
-    await expect(row()).toContainText('Replace with a 200+ elective');
-    await expect(row()).toContainText('Choose the exact course later.');
+    await expect(row()).toContainText('Replace with ECO elective (200+)');
+    await expect(row()).toContainText('Choose the course when the schedule is published.');
     pending = validationResponse(page);
     await row().getByRole('button',{name:'Apply change',exact:true}).press('Enter');
     const edited = await pending;
