@@ -6,9 +6,9 @@ import {
   buildEconomicsTermPlans,
   buildEconomicsTermPlan,
   FEASIBILITY_STATUS,
-  SEARCH_INCOMPLETE_MESSAGE,
-  validateGeneratedPlan
+  SEARCH_INCOMPLETE_MESSAGE
 } from "../lib/planning/economics.js";
+import { validateGeneratedPlan } from "../lib/planning/planValidation.js";
 import {
   buildPlanningSlots,
   buildEarlyGraduationContext,
