@@ -124,7 +124,7 @@
     "history.intermediateOrder": "ECO 213 and ECO 214 switch between Fall and Winter from year to year.",
     "plan.upcomingTitle": "Courses confirmed to be offered, with class times (as of {date})",
     "plan.futureYears": "Courses in terms without published schedules are tentative.{mayOnly} Check the schedule again when it is published.",
-    "plan.mayOnlyElectives": "{courses} {verb} run only in May in past years.",
+    "plan.mayOnlyElectives": "{courses} {verb} run only in May in past years. If you want to take {which}, keep a May term open.",
     "planStatus.paperwork": "The notes also list paperwork to file.",
     "history.plannedNotMarked": "Your plan has {prerequisite} in {term}. If you already took it, mark it Completed.",
     "history.plannedNotMarkedChoice": "Your plan has {prerequisite} in {term}. If you already took {choices}, mark it Completed.",
