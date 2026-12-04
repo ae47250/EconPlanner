@@ -46,13 +46,31 @@
       "url": null,
       "retrievedOn": "2026-12-04",
       "reviewer": "Project owner asked for tentative dates (Dec 4, 2026); dates estimated by Claude from the 2025-26 to 2027-28 pattern",
-      "statement": "Tentative dates where Hanover has not published them: Winter 2028 drop/add, and all of 2028-29. Replace with Hanover's dates when published.",
+      "statement": "Tentative dates where Hanover has not published them: all of 2028-29 (term start and end dates estimated from the 2025-28 pattern; drop/add from the owner's rule). Replace with Hanover's dates when published.",
+      "anchors": [
+        "INITIAL-DROP-ADD"
+      ],
+      "effective": {
+        "from": "2028-05-27",
+        "through": "2029-05-25"
+      },
+      "supersedes": null
+    },
+    {
+      "sourceId": "OWNER-DROP-ADD-RULE-2026-12-04",
+      "sourceType": "OWNER_DECISION",
+      "authority": "Project owner (Hanover Economics faculty)",
+      "authorityBoundary": "INITIAL_DROP_ADD_DATES_FROM_PUBLISHED_TERM_START_DATES",
+      "url": null,
+      "retrievedOn": "2026-12-04",
+      "reviewer": "Project owner, in chat Dec 4, 2026",
+      "statement": "Drop/add dates are the first week of every Fall and Winter term and the first two days of May term, as in 2026-27. Applied to Winter 2028, whose start date Hanover publishes without drop/add dates.",
       "anchors": [
         "INITIAL-DROP-ADD"
       ],
       "effective": {
         "from": "2028-01-10",
-        "through": "2029-05-25"
+        "through": "2028-01-14"
       },
       "supersedes": null
     }

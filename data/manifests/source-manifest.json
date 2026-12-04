@@ -155,11 +155,11 @@
     {
       "role": "academic_calendar",
       "source": "https://www.hanover.edu/academics/calendar/",
-      "academicYear": "2025-2026 through 2028-2029 (2028-2029 and Winter 2028 drop/add tentative)",
+      "academicYear": "2025-2026 through 2028-2029 (2028-2029 tentative)",
       "retrievedOn": "2026-08-10",
       "approvalStatus": "OFFICIAL_HANOVER_SOURCE",
       "path": "data/normalized/academic-calendars.json",
-      "sha256": "1feb82775f4d877f2ace62ff18a2b23bb0a80b6693a2d635e79cc56b21180005"
+      "sha256": "98aa343c8eeb06a70ae55925cee2b59c90876d1d2eefd1e7b9c1b8fb4ed456e6"
     },
     {
       "role": "economics_schedule_evidence",

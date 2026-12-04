@@ -92,7 +92,7 @@ export async function compileAcademicCalendar() {
   if (!entry) fail("source manifest has no academic_calendar entry");
   Object.assign(entry, {
     source: source.source,
-    academicYear: "2025-2026 through 2028-2029 (2028-2029 and Winter 2028 drop/add tentative)",
+    academicYear: "2025-2026 through 2028-2029 (2028-2029 tentative)",
     retrievedOn: source.retrievedOn,
     approvalStatus: source.status,
     path: OUTPUT_PATH,

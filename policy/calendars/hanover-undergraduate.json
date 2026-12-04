@@ -108,9 +108,8 @@
       "displayTerm": "Winter 2028",
       "start": "2028-01-10",
       "end": "2028-01-14",
-      "sourceRef": "OWNER-TENTATIVE-CALENDAR-2026-12-04",
-      "status": "TENTATIVE",
-      "basis": "Hanover's 2027-28 calendar gives Winter classes beginning Monday, January 10, 2028 but lists no drop/add dates for Winter 2028. Assumed Monday to Friday of the first week, as in Winter 2026 and Winter 2027."
+      "sourceRef": "OWNER-DROP-ADD-RULE-2026-12-04#INITIAL-DROP-ADD",
+      "basis": "Hanover's 2027-28 calendar gives Winter classes beginning Monday, January 10, 2028. Owner rule (Dec 4, 2026): drop/add is the first week (Monday to Friday) of Fall and Winter terms and the first two days of May term."
     },
     {
       "academicYear": "2027-2028",
@@ -128,7 +127,7 @@
       "end": "2028-09-01",
       "sourceRef": "OWNER-TENTATIVE-CALENDAR-2026-12-04",
       "status": "TENTATIVE",
-      "basis": "Not yet published. Fourth Monday of August to that Friday, as in 2025, 2026 and 2027."
+      "basis": "Not yet published. Fourth Monday of August to that Friday, as in 2025, 2026 and 2027. Drop/add follows the owner rule: first week of Fall and Winter, first two days of May term."
     },
     {
       "academicYear": "2028-2029",
@@ -138,7 +137,7 @@
       "end": "2029-01-12",
       "sourceRef": "OWNER-TENTATIVE-CALENDAR-2026-12-04",
       "status": "TENTATIVE",
-      "basis": "Not yet published. First Monday on or after January 5 to that Friday, as in Winter 2026, 2027 and 2028."
+      "basis": "Not yet published. First Monday on or after January 5 to that Friday, as in Winter 2026, 2027 and 2028. Drop/add follows the owner rule: first week of Fall and Winter, first two days of May term."
     },
     {
       "academicYear": "2028-2029",
@@ -148,7 +147,7 @@
       "end": "2029-05-01",
       "sourceRef": "OWNER-TENTATIVE-CALENDAR-2026-12-04",
       "status": "TENTATIVE",
-      "basis": "Not yet published. Monday and Tuesday of the week Spring term begins, about four weeks before the end of May, as in 2026 to 2028."
+      "basis": "Not yet published. Monday and Tuesday of the week Spring term begins, about four weeks before the end of May, as in 2026 to 2028. Drop/add follows the owner rule: first week of Fall and Winter, first two days of May term."
     }
   ]
 }
