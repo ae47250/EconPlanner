@@ -2,10 +2,8 @@ import { availableCatalogYears, loadCatalog } from "../../../../lib/catalog/load
 import { applyHanoverOnlyCourseRule } from "../../../../lib/planning/hanover-only-courses.js";
 import { mapStudentToProgram } from "../../../../lib/assignment/solve.js";
 import { analyzeFeasibility } from "../../../../lib/planning/feasibility.js";
-import {
-  buildEconomicsTermPlans,
-  annotateEconomicsPlanChoices
-} from "../../../../lib/planning/economics.js";
+import { buildEconomicsTermPlans } from "../../../../lib/planning/economics.js";
+import { annotateEconomicsPlanChoices } from "../../../../lib/planning/planChoices.js";
 import { SEARCH_INCOMPLETE_MESSAGE, FEASIBILITY_STATUS } from "../../../../lib/planning/searchDiagnostics.js";
 import { validatePlanSet } from "../../../../lib/planning/planComparison.js";
 import { validateGeneratedPlan } from "../../../../lib/planning/planValidation.js";
