@@ -33,6 +33,7 @@ function validate(source, provenance) {
     ))) {
     fail("official academic-calendar provenance is incomplete");
   }
+  const sourceIds = new Set(provenance.sources.map(item => item.sourceId));
   const identities = new Set();
   for (const window of source.initialDropAddWindows || []) {
     if (!/^\d{4}-\d{4}$/.test(window.academicYear)
@@ -41,14 +42,17 @@ function validate(source, provenance) {
       || !DATE_PATTERN.test(window.start)
       || !DATE_PATTERN.test(window.end)
       || window.start > window.end
-      || !window.sourceRef) {
+      || !sourceIds.has(String(window.sourceRef || "").split("#")[0])
+      || (window.status === "TENTATIVE" && !window.basis)) {
       fail(`invalid initial drop/add window: ${JSON.stringify(window)}`);
     }
     const identity = `${window.academicYear}:${window.canonicalTerm}`;
     if (identities.has(identity)) fail(`duplicate initial drop/add window: ${identity}`);
     identities.add(identity);
   }
-  if (identities.size !== 6) fail("exactly six verified initial drop/add windows are required");
+  for (const year of new Set([...identities].map(identity => identity.split(":")[0]))) {
+    if (!["FALL", "WINTER", "MAY"].every(term => identities.has(`${year}:${term}`))) fail(`${year} needs Fall, Winter and May drop/add windows`);
+  }
 }
 
 export async function compileAcademicCalendar() {
@@ -76,7 +80,7 @@ export async function compileAcademicCalendar() {
   if (!entry) fail("source manifest has no academic_calendar entry");
   Object.assign(entry, {
     source: source.source,
-    academicYear: "2025-2026 through 2026-2027",
+    academicYear: "2025-2026 through 2028-2029 (2028-2029 and Winter 2028 drop/add tentative)",
     retrievedOn: source.retrievedOn,
     approvalStatus: source.status,
     path: OUTPUT_PATH,

@@ -12,6 +12,16 @@
     "2026-2027": {
       "fallTermStart": "2026-08-24",
       "springTermEnd": "2027-05-28"
+    },
+    "2027-2028": {
+      "fallTermStart": "2027-08-23",
+      "springTermEnd": "2028-05-26"
+    },
+    "2028-2029": {
+      "fallTermStart": "2028-08-28",
+      "springTermEnd": "2029-05-25",
+      "status": "TENTATIVE",
+      "basis": "Not yet published by Hanover. Estimated from the 2025-26 to 2027-28 pattern: classes begin the fourth Monday of August; Spring term ends the last Friday of May before Memorial Day."
     }
   },
   "summerClarificationWindows": [
@@ -20,6 +30,19 @@
       "end": "2026-08-23",
       "upcomingFallYear": 2026,
       "basis": "Day after Spring 2026 classes ended through day before Fall 2026 classes begin"
+    },
+    {
+      "start": "2027-05-29",
+      "end": "2027-08-22",
+      "upcomingFallYear": 2027,
+      "basis": "Day after Spring 2027 classes end through day before Fall 2027 classes begin"
+    },
+    {
+      "start": "2028-05-27",
+      "end": "2028-08-27",
+      "upcomingFallYear": 2028,
+      "basis": "Day after Spring 2028 classes end through day before Fall 2028 classes begin (Fall 2028 start is tentative)",
+      "status": "TENTATIVE"
     }
   ],
   "initialDropAddWindows": [
@@ -70,6 +93,62 @@
       "start": "2027-05-03",
       "end": "2027-05-04",
       "sourceRef": "HANOVER-UNDERGRADUATE-ACADEMIC-CALENDAR-2026-08-10#INITIAL-DROP-ADD"
+    },
+    {
+      "academicYear": "2027-2028",
+      "canonicalTerm": "FALL",
+      "displayTerm": "Fall 2027",
+      "start": "2027-08-23",
+      "end": "2027-08-27",
+      "sourceRef": "HANOVER-UNDERGRADUATE-ACADEMIC-CALENDAR-2026-12-04#INITIAL-DROP-ADD"
+    },
+    {
+      "academicYear": "2027-2028",
+      "canonicalTerm": "WINTER",
+      "displayTerm": "Winter 2028",
+      "start": "2028-01-10",
+      "end": "2028-01-14",
+      "sourceRef": "OWNER-TENTATIVE-CALENDAR-2026-12-04",
+      "status": "TENTATIVE",
+      "basis": "Hanover's 2027-28 calendar gives Winter classes beginning Monday, January 10, 2028 but lists no drop/add dates for Winter 2028. Assumed Monday to Friday of the first week, as in Winter 2026 and Winter 2027."
+    },
+    {
+      "academicYear": "2027-2028",
+      "canonicalTerm": "MAY",
+      "displayTerm": "Spring/May 2028",
+      "start": "2028-05-01",
+      "end": "2028-05-02",
+      "sourceRef": "HANOVER-UNDERGRADUATE-ACADEMIC-CALENDAR-2026-12-04#INITIAL-DROP-ADD"
+    },
+    {
+      "academicYear": "2028-2029",
+      "canonicalTerm": "FALL",
+      "displayTerm": "Fall 2028",
+      "start": "2028-08-28",
+      "end": "2028-09-01",
+      "sourceRef": "OWNER-TENTATIVE-CALENDAR-2026-12-04",
+      "status": "TENTATIVE",
+      "basis": "Not yet published. Fourth Monday of August to that Friday, as in 2025, 2026 and 2027."
+    },
+    {
+      "academicYear": "2028-2029",
+      "canonicalTerm": "WINTER",
+      "displayTerm": "Winter 2029",
+      "start": "2029-01-08",
+      "end": "2029-01-12",
+      "sourceRef": "OWNER-TENTATIVE-CALENDAR-2026-12-04",
+      "status": "TENTATIVE",
+      "basis": "Not yet published. Second Monday of January to that Friday, as in Winter 2027 and Winter 2028."
+    },
+    {
+      "academicYear": "2028-2029",
+      "canonicalTerm": "MAY",
+      "displayTerm": "Spring/May 2029",
+      "start": "2029-04-30",
+      "end": "2029-05-01",
+      "sourceRef": "OWNER-TENTATIVE-CALENDAR-2026-12-04",
+      "status": "TENTATIVE",
+      "basis": "Not yet published. Monday and Tuesday of the week Spring term begins, about four weeks before the end of May, as in 2026 to 2028."
     }
   ]
 }

@@ -6,6 +6,16 @@
     "2026-2027": {
       "fallTermStart": "2026-08-24",
       "springTermEnd": "2027-05-28"
+    },
+    "2027-2028": {
+      "fallTermStart": "2027-08-23",
+      "springTermEnd": "2028-05-26"
+    },
+    "2028-2029": {
+      "basis": "Not yet published by Hanover. Estimated from the 2025-26 to 2027-28 pattern: classes begin the fourth Monday of August; Spring term ends the last Friday of May before Memorial Day.",
+      "fallTermStart": "2028-08-28",
+      "springTermEnd": "2029-05-25",
+      "status": "TENTATIVE"
     }
   },
   "approvalStatus": "OFFICIAL_HANOVER_SOURCE",
@@ -70,6 +80,74 @@
       "source": "https://www.hanover.edu/academics/calendar/",
       "sourceRef": "HANOVER-UNDERGRADUATE-ACADEMIC-CALENDAR-2026-08-10#INITIAL-DROP-ADD",
       "start": "2027-05-03"
+    },
+    {
+      "academicYear": "2027-2028",
+      "canonicalTerm": "FALL",
+      "displayTerm": "Fall 2027",
+      "end": "2027-08-27",
+      "retrievedOn": "2026-08-10",
+      "source": "https://www.hanover.edu/academics/calendar/",
+      "sourceRef": "HANOVER-UNDERGRADUATE-ACADEMIC-CALENDAR-2026-12-04#INITIAL-DROP-ADD",
+      "start": "2027-08-23"
+    },
+    {
+      "academicYear": "2027-2028",
+      "basis": "Hanover's 2027-28 calendar gives Winter classes beginning Monday, January 10, 2028 but lists no drop/add dates for Winter 2028. Assumed Monday to Friday of the first week, as in Winter 2026 and Winter 2027.",
+      "canonicalTerm": "WINTER",
+      "displayTerm": "Winter 2028",
+      "end": "2028-01-14",
+      "retrievedOn": "2026-08-10",
+      "source": "https://www.hanover.edu/academics/calendar/",
+      "sourceRef": "OWNER-TENTATIVE-CALENDAR-2026-12-04",
+      "start": "2028-01-10",
+      "status": "TENTATIVE"
+    },
+    {
+      "academicYear": "2027-2028",
+      "canonicalTerm": "MAY",
+      "displayTerm": "Spring/May 2028",
+      "end": "2028-05-02",
+      "retrievedOn": "2026-08-10",
+      "source": "https://www.hanover.edu/academics/calendar/",
+      "sourceRef": "HANOVER-UNDERGRADUATE-ACADEMIC-CALENDAR-2026-12-04#INITIAL-DROP-ADD",
+      "start": "2028-05-01"
+    },
+    {
+      "academicYear": "2028-2029",
+      "basis": "Not yet published. Fourth Monday of August to that Friday, as in 2025, 2026 and 2027.",
+      "canonicalTerm": "FALL",
+      "displayTerm": "Fall 2028",
+      "end": "2028-09-01",
+      "retrievedOn": "2026-08-10",
+      "source": "https://www.hanover.edu/academics/calendar/",
+      "sourceRef": "OWNER-TENTATIVE-CALENDAR-2026-12-04",
+      "start": "2028-08-28",
+      "status": "TENTATIVE"
+    },
+    {
+      "academicYear": "2028-2029",
+      "basis": "Not yet published. Second Monday of January to that Friday, as in Winter 2027 and Winter 2028.",
+      "canonicalTerm": "WINTER",
+      "displayTerm": "Winter 2029",
+      "end": "2029-01-12",
+      "retrievedOn": "2026-08-10",
+      "source": "https://www.hanover.edu/academics/calendar/",
+      "sourceRef": "OWNER-TENTATIVE-CALENDAR-2026-12-04",
+      "start": "2029-01-08",
+      "status": "TENTATIVE"
+    },
+    {
+      "academicYear": "2028-2029",
+      "basis": "Not yet published. Monday and Tuesday of the week Spring term begins, about four weeks before the end of May, as in 2026 to 2028.",
+      "canonicalTerm": "MAY",
+      "displayTerm": "Spring/May 2029",
+      "end": "2029-05-01",
+      "retrievedOn": "2026-08-10",
+      "source": "https://www.hanover.edu/academics/calendar/",
+      "sourceRef": "OWNER-TENTATIVE-CALENDAR-2026-12-04",
+      "start": "2029-04-30",
+      "status": "TENTATIVE"
     }
   ],
   "retrievedOn": "2026-08-10",
@@ -80,6 +158,19 @@
       "end": "2026-08-23",
       "start": "2026-05-23",
       "upcomingFallYear": 2026
+    },
+    {
+      "basis": "Day after Spring 2027 classes end through day before Fall 2027 classes begin",
+      "end": "2027-08-22",
+      "start": "2027-05-29",
+      "upcomingFallYear": 2027
+    },
+    {
+      "basis": "Day after Spring 2028 classes end through day before Fall 2028 classes begin (Fall 2028 start is tentative)",
+      "end": "2028-08-27",
+      "start": "2028-05-27",
+      "status": "TENTATIVE",
+      "upcomingFallYear": 2028
     }
   ]
 }

@@ -19,6 +19,42 @@
         "through": "2027-05-04"
       },
       "supersedes": null
+    },
+    {
+      "sourceId": "HANOVER-UNDERGRADUATE-ACADEMIC-CALENDAR-2026-12-04",
+      "sourceType": "OFFICIAL_ACADEMIC_CALENDAR",
+      "authority": "Hanover College",
+      "authorityBoundary": "UNDERGRADUATE_TERM_BOUNDARIES_AND_INITIAL_DROP_ADD_DATES_ONLY",
+      "url": "https://www.hanover.edu/academics/calendar/",
+      "retrievedOn": "2026-12-04",
+      "reviewer": "Claude, read from the page and from https://www.hanover.edu/wp-content/uploads/2026/09/2027-2028-HANOVER-COLLEGE-UNDERGRADUATE-CALENDAR.pdf",
+      "statement": "The 2027-28 undergraduate calendar gives Fall 2027 classes beginning Monday, August 23 with drop/add August 23-27; Winter 2028 classes beginning Monday, January 10 with no drop/add dates listed; Spring 2028 classes beginning Monday, May 1 with drop/add May 1-2; classes ending Friday, May 26, 2028.",
+      "anchors": [
+        "INITIAL-DROP-ADD"
+      ],
+      "effective": {
+        "from": "2027-05-29",
+        "through": "2028-05-26"
+      },
+      "supersedes": null
+    },
+    {
+      "sourceId": "OWNER-TENTATIVE-CALENDAR-2026-12-04",
+      "sourceType": "OWNER_TENTATIVE_DATES",
+      "authority": "Project owner",
+      "authorityBoundary": "TENTATIVE_TERM_BOUNDARIES_UNTIL_HANOVER_PUBLISHES",
+      "url": null,
+      "retrievedOn": "2026-12-04",
+      "reviewer": "Project owner asked for tentative dates (Dec 4, 2026); dates estimated by Claude from the 2025-26 to 2027-28 pattern",
+      "statement": "Tentative dates where Hanover has not published them: Winter 2028 drop/add, and all of 2028-29. Replace with Hanover's dates when published.",
+      "anchors": [
+        "INITIAL-DROP-ADD"
+      ],
+      "effective": {
+        "from": "2028-01-10",
+        "through": "2029-05-25"
+      },
+      "supersedes": null
     }
   ]
 }
