@@ -148,9 +148,9 @@ test('a reserved-room no-plan result links back to the room setting',async ({pag
   await expect(page.locator('.no-plan-state h2')).toHaveText('No plan fits with the room saved for other courses.');
   await expect(page.locator('.no-plan-state > p')).toContainText(/You saved room for \d+ other courses across \d+ terms/);
   await page.locator('.result-diagnostics > summary').click();
-  const gaps = page.locator('.result-diagnostics .planning-gaps li');
-  await expect(gaps).toHaveCount(1);
-  await expect(gaps.first()).toContainText('No plan fits all your choices. Change your answers, choose a later graduation year, or talk with your advisor.');
+  // The card states the cause, so the general "No plan fits all your choices" fallback is not repeated below it.
+  await expect(page.locator('.result-diagnostics .planning-gaps li')).toHaveCount(0);
+  await expect(page.locator('.result-diagnostics')).not.toContainText('No plan fits all your choices');
   await expect(page.locator('.result-diagnostics')).not.toContainText('remains unscheduled');
   await expect(page.locator('.result-diagnostics')).not.toContainText('.;');
   await page.getByRole('button',{name:'Save less room',exact:true}).click();

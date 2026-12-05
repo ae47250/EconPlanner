@@ -6,6 +6,7 @@ import { joinStudyAbroadTerms, studyAbroadTermIds } from "../../lib/planning/stu
 import { studentTermLabel } from "../../lib/planning/student-language.js";
 import { isTaken, planningSlotsLabel } from "../plannerShared.js";
 import { PlanningGaps } from "./planNotes.js";
+import policyMessages from "../../policy/messages/en-US.json";
 import { CandidateOutcomes } from "./planCourseHelpers.js";
 
 const STANDING_LABELS = Object.freeze({
@@ -37,7 +38,12 @@ function ResultDiagnostics({ outcomes, convergences, planningGaps, planResult, p
   const blockingReasons = !planCount && planResult?.category === "INFEASIBLE_PROVEN"
     ? planResult.evidence?.blockingReasons || [] : [];
   const otherOutcomes = planCount ? outcomes.filter(outcome => !outcome.displayed) : outcomes;
-  const visibleGaps = planningGaps.filter(item => item.studentVisible !== false);
+  // "No plan fits all your choices" is the fallback for a result with no specific cause (owner decision
+  // 2026-12-03). When the no-plan card already states the cause, it would contradict it.
+  const specificCause = !planCount && Boolean(planResult?.evidence?.message
+    || planResult?.evidence?.blockingReasons?.some(item => item.message));
+  const visibleGaps = planningGaps.filter(item => item.studentVisible !== false
+    && !(specificCause && item.message === policyMessages.messages["noPlan.noneFits"]));
   // The no-plan card already prints every blocking reason; repeating them here showed each sentence twice.
   if (blockingReasons.length) return null;
   const hasDiagnostics = otherOutcomes.length || convergences.length || visibleGaps.length;
