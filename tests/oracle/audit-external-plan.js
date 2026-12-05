@@ -428,9 +428,9 @@ export function auditExternalEconomicsPlanWithPrerequisites(input) {
 
 export function auditExternalEconomicsPlanComplete(input) {
   const prerequisitesAudit = auditExternalEconomicsPlanWithPrerequisites(input);
-  if (prerequisitesAudit.violations.length
-    || prerequisitesAudit.prerequisiteValidation?.status !== "VALID_PREREQUISITES") {
-    return prerequisitesAudit;
+  // Schedule, load and timing checks need a usable requirement allocation; without one they cannot run.
+  if (!prerequisitesAudit.prerequisiteValidation) {
+    return { ...prerequisitesAudit, skippedChecks: ["SCHEDULE_AND_HORIZON"] };
   }
 
   const scheduleAndHorizon = checkExternalEconomicsScheduleAndHorizon({
@@ -446,14 +446,19 @@ export function auditExternalEconomicsPlanComplete(input) {
     ...prerequisitesAudit.reviewItems.filter(item => !reviewedFamilies.has(item.family)),
     ...scheduleAndHorizon.reviewItems
   ];
+  // A prerequisite question or violation no longer hides schedule, load or timing findings: both are reported.
+  const prerequisitesValid = prerequisitesAudit.prerequisiteValidation.status === "VALID_PREREQUISITES";
+  const prerequisiteViolations = prerequisitesAudit.violations;
+  const status = prerequisiteViolations.length ? prerequisitesAudit.status
+    : !scheduleAndHorizon.valid || prerequisitesValid ? scheduleAndHorizon.status : prerequisitesAudit.status;
 
   return {
     ...prerequisitesAudit,
-    valid: scheduleAndHorizon.valid,
-    status: scheduleAndHorizon.status,
+    valid: prerequisitesValid && scheduleAndHorizon.valid,
+    status,
     feasibilityStatus: scheduleAndHorizon.feasibilityStatus,
-    violations: scheduleAndHorizon.violations,
-    warnings: scheduleAndHorizon.warnings,
+    violations: [...prerequisiteViolations, ...scheduleAndHorizon.violations],
+    warnings: [...(prerequisitesValid ? [] : prerequisitesAudit.warnings || []), ...scheduleAndHorizon.warnings],
     reviewItems,
     enrollmentConditions: scheduleAndHorizon.enrollmentConditions,
     preliminaryFindings: scheduleAndHorizon.preliminaryFindings,

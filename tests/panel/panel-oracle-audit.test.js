@@ -31,9 +31,9 @@ const EXPECTED_REVIEWS = {
   "32:balanced": ["REVIEW-ADVANCED-COURSE-PREREQUISITE-CLOSURE"],
   "42:balanced": ["SCHEDULE_SECTION_FULL_REVIEW"]
 };
-// While REVIEW-ADVANCED-COURSE-PREREQUISITE-CLOSURE is open, the Oracle skips schedule, term-load and
-// graduation-timing checks for these plans.
-const PARTLY_UNCHECKED = ["16:balanced", "17:balanced", "32:balanced"];
+// An open prerequisite question no longer stops the schedule, term-load and graduation-timing checks:
+// every plan is checked in full.
+const PARTLY_UNCHECKED = [];
 
 // The planning context (graduation horizon, standing, plan date) is worked out here from the student's own
 // answers and is the only context the Oracle sees. Nothing is taken from the planner.
@@ -90,7 +90,6 @@ for (const profile of data.students) {
 }
 const audit = (item, student = item.student, plan = item.plan) => auditDisplayedPlan(student, plan, item.horizon);
 const reviewCodes = result => result.reviewItems.filter(entry => entry.code !== "RULE_FAMILY_NOT_CHECKED").map(entry => entry.code);
-const fullyChecked = cases.filter(item => !PARTLY_UNCHECKED.includes(item.key));
 
 test("the panel produces exactly the expected plans", () => {
   assert.deepEqual(cases.map(item => item.key), EXPECTED_PLANS);
@@ -157,13 +156,17 @@ for (const [name, plant] of Object.entries(PLANTED)) {
   test(`planted mistake is caught in every panel plan it fits: ${name}`, t => {
     const missed = [];
     let planted = 0;
-    for (const item of fullyChecked) {
+    for (const item of cases) {
       const mutated = plant(structuredClone(item.student), structuredClone(item.plan));
       if (!mutated) continue;
       planted += 1;
       const result = audit(item, mutated.student, mutated.plan);
       if (!result.violations.some(entry => entry.ruleId === mutated.rule)) {
         missed.push(`${item.key}: expected ${mutated.rule}, got ${result.violations.map(entry => entry.ruleId).join(", ") || "nothing"}`);
+      }
+      // A plan with an open prerequisite question keeps that question next to the planted mistake.
+      if (/^CAPACITY-/.test(mutated.rule) && EXPECTED_REVIEWS[item.key] && !EXPECTED_REVIEWS[item.key].every(code => reviewCodes(result).includes(code))) {
+        missed.push(`${item.key}: open question lost next to ${mutated.rule}`);
       }
     }
     t.diagnostic(`planted in ${planted} plans`);
@@ -183,7 +186,7 @@ for (const [course, prerequisite] of PREREQUISITE_PAIRS) {
     const rules = course === "ECO 461" ? ["PREREQ-ECO-461", "CONCURRENT-INTERMEDIATE-ECO-461"] : [`PREREQ-${course.replace(" ", "-")}`];
     const missed = [];
     let planted = 0;
-    for (const item of fullyChecked) {
+    for (const item of cases) {
       const plan = structuredClone(item.plan);
       const before = plan.terms.findIndex(term => planned(term).some(entry => entry.course === prerequisite));
       const after = plan.terms.findIndex(term => planned(term).some(entry => entry.course === course));
@@ -209,7 +212,7 @@ for (const [course, prerequisite] of PREREQUISITE_PAIRS) {
 test("planted mistake is caught: graduation horizon one year shorter than the plan", t => {
   const missed = [];
   let planted = 0;
-  for (const item of fullyChecked.filter(entry => entry.horizon.remainingYears >= 2)) {
+  for (const item of cases.filter(entry => entry.horizon.remainingYears >= 2)) {
     const year = item.horizon.expectedGraduationYear - 1;
     const wrong = { ...item.horizon, expectedGraduationYear: year, remainingYears: item.horizon.remainingYears - 1, expectedGraduationTerm: `Spring/May ${year}` };
     planted += 1;
