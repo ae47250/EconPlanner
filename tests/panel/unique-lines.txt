@@ -435,7 +435,7 @@
 02, 03, 07, 08, 10, 11, 13, 21, 23, 24, 27, 28, 30, 36, 39, 44	Needs confirmation
 31	Needs one more detail
 01, 02, 03, 05, 08, 12, 14, 18, 19, 42, 46, 47, 48, 49	No Economics course this term
-20, 29, 34, 41, 50	No plan fits all your choices. Change your answers, choose a later graduation year, or talk with your advisor.
+34	No plan fits all your choices. Change your answers, choose a later graduation year, or talk with your advisor.
 29, 50	No plan fits with the room saved for other courses.
 20	No plan fits with these study-abroad terms.
 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52	None
@@ -445,7 +445,6 @@
 12	One Year Early: No complete plan found
 09, 10, 11	One Year Early: No complete plan found — These requirements did not fit by May 2027: ECO 213
 12	Only one plan fits your situation.
-01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Other graduation requirements
 01	Panel Student 01 | Balanced | Prepared November 22, 2026
 01	Panel Student 01 | Balanced | Prepared November 22, 2026 | Class standing: Freshman
 01	Panel Student 01 | Explore the Major | Prepared November 22, 2026
@@ -640,7 +639,7 @@
 49	We don’t know if there are open seats in ECO 321. Check the registration system before you register.
 36	We don’t know if there are open seats in ECO 461 and ECO 222. Check the registration system before you register.
 46	We don’t know if there are open seats in MAT 217. Check the registration system before you register.
-12, 20, 29, 34, 41, 50	What still needs attention
+12, 34	What still needs attention
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	What to check for this plan
 20, 29, 34, 41, 50	Why am I seeing this result?
 18	Why: ECO 213 is marked completed, but ECO 113 is marked Taking now. Fix one of them, or your advisor will check.

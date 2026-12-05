@@ -433,6 +433,7 @@ function PlanComparisonScreen({
           planningGaps={planningGaps}
           planResult={canonicalPlanResult}
           plans={plans}
+          noPlanStatesCause={noPlan.statesCause === true}
         />
         <p className="planning-guide-disclaimer">{statusMessages["report.planningGuide"]}</p>
       </div>

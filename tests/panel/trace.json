@@ -419,11 +419,13 @@
     {
       "messageKey": "noPlan.noneFits",
       "studentIds": [
-        "20",
-        "29",
-        "34",
-        "41",
-        "50"
+        "34"
+      ]
+    },
+    {
+      "messageKey": "noPlan.onlyOne",
+      "studentIds": [
+        "12"
       ]
     },
     {
@@ -11839,6 +11841,51 @@
     },
     {
       "section": "SCREEN",
+      "sentence": "Hanover Core",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "30",
+        "32",
+        "36",
+        "39",
+        "42",
+        "44",
+        "46",
+        "47",
+        "48",
+        "49"
+      ]
+    },
+    {
+      "section": "SCREEN",
       "sentence": "Highlight differences",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
@@ -12589,62 +12636,6 @@
         "09",
         "10",
         "11"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "Only one plan fits your situation.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "12"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "Other graduation requirements",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44",
-        "46",
-        "47",
-        "48",
-        "49"
       ]
     },
     {
@@ -14371,11 +14362,7 @@
       },
       "studentIds": [
         "12",
-        "20",
-        "29",
-        "34",
-        "41",
-        "50"
+        "34"
       ]
     },
     {
