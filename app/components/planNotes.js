@@ -51,8 +51,6 @@ function AdvisorAttention({ plan }) {
   const notes = (plan?.planNotes || []).filter(note => note.id !== "history");
   if (!notes.length) return null;
   const presentation = {
-    "ccr-ace": { title: "Hanover Core" },
-    history: { title: "When these classes ran before" },
     future: { title: "Courses in future years" }
   };
   return (
