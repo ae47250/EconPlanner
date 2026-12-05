@@ -1484,7 +1484,6 @@ export default function Page() {
 
       setEditingPlanCourseKey(editKey);
       setPlanEditFeedback(null);
-      setPlanEditStatus("Checking change…");
       try {
         const response = await fetch("/api/majors/map", {
           method: "POST",
@@ -1534,7 +1533,6 @@ export default function Page() {
           "The plan edit could not be validated.",
           "The plan edit could not be validated. Please try again."
         );
-        setPlanEditStatus("Change could not be saved.");
         setPlanEditFeedback({ planId: sourcePlan.id, fromTermId: edit.fromTermId, courseId: edit.courseId, message, failed: true });
         restoreFocusAfterFailure("plan-edit");
       } finally {

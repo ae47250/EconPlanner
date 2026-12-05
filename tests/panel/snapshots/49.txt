@@ -20,8 +20,7 @@ None
 Status
 Plan meets the major rules
 Compare your course plans
-Click a course to see where it can move. You can also drag it by the ⠿ handle.
-While you drag, green terms are open, amber terms need approval or a check first, and gray terms show why the course can't go there.
+Click a course to see where it can move.
 Highlight differences
 SCREEN > Plan: Balanced
 STATUS: Plan meets the major rules
@@ -162,7 +161,6 @@ ECO 321 · Money and Financial Markets
 — Tue/Thu, 12:20–2:05 p.m.
 Courses in future years
 Courses in terms without published schedules are tentative. ECO 222, ECO 224 and ECO 331 have run only in May in past years. If you want to take one of these courses, keep a May term open. Check the schedule again when it is published.
-SCREEN > Other details
 SCREEN > Other details
 EconPlanner is a planning guide, not an official degree audit.
 PDF

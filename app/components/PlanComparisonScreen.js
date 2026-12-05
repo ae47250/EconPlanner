@@ -7,11 +7,11 @@ import { joinStudyAbroadTerms, studyAbroadAdvisorContext, studyAbroadTermIds } f
 import { noPlanPresentation, noPlanStatusLabel } from "../../lib/planning/no-plan-presentation.js";
 import { READY_LABEL, oneYearEarlyPlanOffered, planStatusExplanation, planTermsWithCurrentCourses } from "../../lib/planning/plan-display.js";
 import { summerLastResortNote } from "../../lib/planning/summer-note.js";
-import { courseApprovalTag, courseNeedsApproval, displayMessage, preliminaryScheduleExplanation, studentFriendlyCourseMarker, studentFriendlyUnavailableReason, studentStandingSummary, studentTermLabel } from "../../lib/planning/student-language.js";
+import { courseApprovalTag, courseNeedsApproval, preliminaryScheduleExplanation, studentFriendlyCourseMarker, studentStandingSummary, studentTermLabel } from "../../lib/planning/student-language.js";
 import { comparisonStyles } from "../styles/comparisonStyles";
 import { COURSE_CATALOG, COURSE_PREREQUISITES, isTaken, courseTitle, economicsResult, planCourseIdentity, formatAcademicYear, planningSlotsLabel, compactPlanCourse, planReadinessLabel } from "../plannerShared.js";
 import { AdvisorAttention, PlanConditions, MajorRequirementsChecklist } from "./planNotes.js";
-import { CourseMenuContext, ExtraCoursePicker, CourseChange, CourseDragHandle, MoveConfirmation } from "./courseEditing.js";
+import { CourseMenuContext, ExtraCoursePicker, CourseChange } from "./courseEditing.js";
 import { courseHasMoveControl, CourseAvailabilityStatus } from "./planCourseHelpers.js";
 import { ResultDiagnostics } from "./plannerSummary.js";
 import defaultPolicyMessages from "../../policy/messages/en-US.json";
@@ -96,19 +96,9 @@ function PlanComparisonScreen({
   const acceleratedResult = result?.economicsAcceleratedResult || null;
   const mergePossibleEarlyResult = acceleratedResult?.status === "POSSIBLE"
     && plans.some(plan => plan.id === "one-year-early");
-  const [comparisonDrag, setComparisonDrag] = useState(null);
-  const [comparisonDrop, setComparisonDrop] = useState(null);
-  const [comparisonDropMessage, setComparisonDropMessage] = useState("");
-  useEffect(() => { if (editingPlanCourseKey) setComparisonDrop(null); }, [editingPlanCourseKey]);
-  const applyComparisonDrop = async (drop, trigger) => {
-    setComparisonDrop(null); setComparisonDropMessage("");
-    await onEditPlanCourse({ type: "move", planId: drop.planId, fromTermId: drop.fromTermId,
-      courseId: planCourseIdentity(drop.course), toTermId: drop.destination.id }, trigger);
-  };
   const [openCourseMenuId, setOpenCourseMenuId] = useState(null);
   const [confirmingCourseMenuId, setConfirmingCourseMenuId] = useState(null);
   useEffect(() => { setOpenCourseMenuId(null); setConfirmingCourseMenuId(null); }, [selectedPlanId]);
-  useEffect(() => { if (openCourseMenuId) setComparisonDropMessage(""); }, [openCourseMenuId]);
   const [highlightDifferences, setHighlightDifferences] = useState(false);
   const resultHeadingRef = useRef(null);
   const planningContext = comparisonContext;
@@ -230,7 +220,7 @@ function PlanComparisonScreen({
                 : plans.length === 1
                   ? "Your plan"
                   : "Your planning result"}</h1>
-            {plans.length > 0 && <p className="plan-edit-instructions"><strong>Click a course to see where it can move. You can also drag it by the ⠿ handle.</strong><span>While you drag, green terms are open, amber terms need approval or a check first, and gray terms show why the course can&apos;t go there.</span></p>}
+            {plans.length > 0 && <p className="plan-edit-instructions"><strong>Click a course to see where it can move.</strong></p>}
           </div>
           {plans.length > 1 && (
             <label className="difference-toggle">
@@ -251,9 +241,6 @@ function PlanComparisonScreen({
         )}
 
         {planEditStatus && <p className="plan-edit-status" role="status">{planEditStatus}</p>}
-        <p role="status">{comparisonDropMessage}</p>
-        {comparisonDrop && <MoveConfirmation drop={comparisonDrop} onApply={applyComparisonDrop}
-          onCancel={() => setComparisonDrop(null)} busy={Boolean(editingPlanCourseKey)} />}
         {plans.length > 0 ? (
           <div className="comparison-grid">
             {plans.map(plan => {
@@ -261,6 +248,11 @@ function PlanComparisonScreen({
               const selected = selectedPlanId === plan.id;
               const invalid = plan.validation?.valid === false;
               const showEarlyGraduationDetails = mergePossibleEarlyResult && plan.id === "one-year-early";
+              // The course a result message belongs to, so the message and Undo show on that course's row.
+              const feedbackCourse = planEditFeedback?.planId === plan.id && planEditFeedback.courseId
+                ? rows.find(row => (row.sourceTerm.slotId || row.sourceTerm.term) === planEditFeedback.fromTermId)?.sourceTerm.courses
+                  .find(course => planCourseIdentity(course) === planEditFeedback.courseId && !course.fixedInProgress && courseHasMoveControl(course))
+                : null;
               return (
                 <article
                   className={`comparison-plan-card${selected ? " is-selected" : ""}`}
@@ -297,8 +289,7 @@ function PlanComparisonScreen({
                       </thead>
                       <tbody>
                         {rows.map(row => (
-                          <tr key={`${plan.id}-${row.key}`} data-year-start={row.yearRowSpan ? "true" : "false"} data-term-id={row.sourceTerm.slotId || row.sourceTerm.term} data-plan-scope={plan.id}
-                            className={comparisonDrop?.planId === plan.id && comparisonDrop.destination.id === (row.sourceTerm.slotId || row.sourceTerm.term) ? "drop-pending" : comparisonDrag?.planId === plan.id ? `drop-${(comparisonDrag.course.moveDestinationOptions?.find(option => option.id === (row.sourceTerm.slotId || row.sourceTerm.term))?.status || "unavailable").toLowerCase()}` : undefined}>
+                          <tr key={`${plan.id}-${row.key}`} data-year-start={row.yearRowSpan ? "true" : "false"} data-term-id={row.sourceTerm.slotId || row.sourceTerm.term} data-plan-scope={plan.id}>
                             {row.yearRowSpan && <td className="comparison-academic-year" rowSpan={row.yearRowSpan}><NarrowLabel full={row.academicYear} short={shortAcademicYear(row.academicYear)} /></td>}
                             <td><NarrowLabel full={row.term} short={shortTermLabel(row.term)} /></td>
                             <td>
@@ -307,12 +298,10 @@ function PlanComparisonScreen({
                                 const termId = row.sourceTerm.slotId || row.sourceTerm.term;
                                 return <div className={`comparison-editable-course${highlightDifferences ? sharedCoursesByRow.get(row.key)?.has(compactPlanCourse(course)) ? " comparison-shared-course" : " comparison-different-course" : ""}`} data-requirement-id={courseId} key={courseId}>
                                   {!course.fixedInProgress && courseHasMoveControl(course) ? <div className="comparison-course-controls">
-                                    <CourseDragHandle compact course={course} termId={termId} planId={plan.id}
-                                      busy={Boolean(editingPlanCourseKey) || isGenerating || isDownloadingPdf}
-                                      setPendingDrop={setComparisonDrop} setDropMessage={setComparisonDropMessage}
-                                      setDraggedCourse={setComparisonDrag} applyDrop={applyComparisonDrop} />
                                     <CourseChange compact course={course} termId={termId} planId={plan.id} onEdit={onEditPlanCourse}
-                                      busy={Boolean(editingPlanCourseKey) || isGenerating || isDownloadingPdf} />
+                                      busy={Boolean(editingPlanCourseKey) || isGenerating || isDownloadingPdf}
+                                      feedback={feedbackCourse === course ? planEditFeedback : null}
+                                      canUndo={feedbackCourse === course && undoPlanId === plan.id} onUndo={onUndoPlanEdit} />
                                     {course.extra === true && <small>Extra</small>}
                                   </div> : <span className="comparison-fixed-course"><strong>{compactPlanCourse(course)}</strong>{course.fixedInProgress && <small>Taking now</small>}</span>}
                                   <div className="comparison-course-meta">
@@ -329,10 +318,6 @@ function PlanComparisonScreen({
                                   </div>
                                 </div>;
                               }) : <span className="comparison-empty-term">{studyAbroadIds.includes(row.sourceTerm.slotId) ? "Study abroad" : "No Economics course this term"}</span>}
-                              {comparisonDrag?.planId === plan.id && <small className="comparison-drop-hint">{(() => {
-                                const option = comparisonDrag.course.moveDestinationOptions?.find(item => item.id === (row.sourceTerm.slotId || row.sourceTerm.term));
-                                return option?.status === "CURRENT" ? "Current term" : option?.status === "ALLOWED" ? "Drop here" : option?.status === "CONDITIONAL" ? "Drop to review conditions" : studentFriendlyUnavailableReason({ ...option, movingCourse: comparisonDrag.course.course }, policyMessages);
-                              })()}</small>}
                             </td>
                           </tr>
                         ))}
@@ -342,8 +327,8 @@ function PlanComparisonScreen({
 
                   {advisorContext.length > 0 && <section className="plan-notes" data-student-advisor-context><h3>Ask your advisor</h3><ul>{advisorContext.map((item, index) => <li key={index}>{item}</li>)}</ul></section>}
 
-                  {planEditFeedback?.planId === plan.id && <p className="comparison-edit-status" role={planEditFeedback.failed ? "alert" : "status"}>{planEditFeedback.message}</p>}
-                  {undoPlanId === plan.id && <button className="comparison-undo" type="button" disabled={Boolean(editingPlanCourseKey)} onClick={onUndoPlanEdit}>Undo last plan edit</button>}
+                  {planEditFeedback?.planId === plan.id && !feedbackCourse && <p className="comparison-edit-status" role={planEditFeedback.failed ? "alert" : "status"}>{planEditFeedback.message}</p>}
+                  {undoPlanId === plan.id && !feedbackCourse && <button className="comparison-undo" type="button" disabled={Boolean(editingPlanCourseKey)} onClick={onUndoPlanEdit}>Undo last plan edit</button>}
                   <ExtraCoursePicker plan={plan} onEdit={onEditPlanCourse} busy={Boolean(editingPlanCourseKey) || isGenerating || isDownloadingPdf} />
                   <button type="button" className="comparison-undo" disabled={isGenerating || Boolean(editingPlanCourseKey) || isDownloadingPdf}
                     aria-label={`Regenerate this plan: ${plan.label}`} onClick={() => onRegeneratePlan(plan.id)}>Regenerate this plan</button>

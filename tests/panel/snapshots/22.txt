@@ -20,8 +20,7 @@ None
 Status
 Plan meets the major rules
 Your plan
-Click a course to see where it can move. You can also drag it by the ⠿ handle.
-While you drag, green terms are open, amber terms need approval or a check first, and gray terms show why the course can't go there.
+Click a course to see where it can move.
 SCREEN > Plan: Balanced
 STATUS: Plan meets the major rules
 Balanced
@@ -78,7 +77,6 @@ ECO 461 · Senior Seminar: Econometrics
 May 2027:
 ECO 222 · Economics of the European Union
 — Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
-SCREEN > Other details
 SCREEN > Other details
 EconPlanner is a planning guide, not an official degree audit.
 PDF

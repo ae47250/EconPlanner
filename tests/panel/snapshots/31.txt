@@ -20,7 +20,6 @@ None
 Status
 Needs one more detail
 Your planning result
-SCREEN > Other details
 SCREEN > Did you already take MAT 113 or MAT 121?
 Did you already take MAT 113 or MAT 121?
 ECO 213 is marked completed, but MAT 113 or MAT 121 is not marked. Mark it, or your advisor will check. With your current answers, no plan fits. Once it is marked, a plan fits.

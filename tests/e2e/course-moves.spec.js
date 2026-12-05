@@ -929,91 +929,6 @@ test('switching plans cancels a delayed conversion and leaves both plans unchang
   await expect(card.locator('.course-change-panel')).toBeHidden();
 });
 
-async function dragCourse(page, source, destination, { blocked = false } = {}) {
-  const handle = await source.locator('.course-drag-handle').boundingBox();
-  await page.mouse.move(handle.x + handle.width / 2, handle.y + handle.height / 2);
-  await page.mouse.down();
-  await page.mouse.move(handle.x + handle.width / 2 + 15, handle.y + handle.height / 2, { steps: 5 });
-  if (blocked) {
-    await expect(page.getByRole('status').filter({hasText:/Moving MAT 217(?:-[A-Z])?\. Release over a destination term\./})).toBeVisible();
-  } else {
-    await expect(destination).toHaveClass(/drop-(allowed|conditional)/);
-  }
-  const target = await destination.boundingBox();
-  await page.mouse.move(target.x + target.width / 2, target.y + target.height / 2, { steps: 10 });
-  await page.mouse.up();
-}
-
-test('dragging a course validates the move, persists it and supports Undo', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 1800 });
-  await openPlan(page, 'freshman', { early: true });
-  const source = card(page, 'MAT 217');
-  const plan = selectedPlanCard(page);
-  const destination = plan.locator('.compact-schedule [data-term-id="winter-2027"]');
-  await dragCourse(page, source, destination);
-  const confirmation = page.getByRole('region', { name: 'Review move conditions' });
-  if (await confirmation.isVisible()) await confirmation.getByRole('button', { name: 'Apply move', exact: true }).click();
-  await expect(destination.locator('.comparison-editable-course:has(button[aria-label^="Change MAT 217"])')).toContainText('MAT 217');
-  await expect(plan.locator('.comparison-edit-status')).toContainText('Moved to');
-  const accessibility = await new AxeBuilder({ page }).include('.comparison-plan-card.is-selected').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
-  expect(accessibility.violations).toEqual([]);
-  await page.screenshot({ path: '/tmp/econplanner-drag-preview.png', fullPage: true });
-  await reloadPlanner(page);
-  await expect(destination.locator('.comparison-editable-course:has(button[aria-label^="Change MAT 217"])')).toContainText('MAT 217');
-  await plan.getByRole('button', { name: 'Undo last plan edit', exact: true }).click();
-  await expect(plan.locator('.compact-schedule [data-term-id="spring-2027"] .comparison-editable-course')).toContainText('MAT 217');
-});
-
-test('dragging to an unavailable term leaves the schedule unchanged', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 1800 });
-  const { selected } = await openPlan(page, 'freshman', { early: true });
-  const sourceTerm = selected.terms.find(term => term.courses.some(course => course.course === 'MAT 217'));
-  const course = sourceTerm.courses.find(course => course.course === 'MAT 217');
-  const blocked = course.moveDestinationOptions.find(option => !['CURRENT', 'ALLOWED', 'CONDITIONAL'].includes(option.status));
-  expect(blocked).toBeTruthy();
-  let edits = 0;
-  page.on('request', request => { if (request.url().endsWith('/api/majors/map') && request.postDataJSON()?.action === 'validate-plan') edits += 1; });
-  const plan = selectedPlanCard(page);
-  const source = card(page, 'MAT 217');
-  const destination = plan.locator(`.compact-schedule [data-term-id="${blocked.id}"]`);
-  await dragCourse(page, source, destination, {blocked:true});
-  await expect(plan.locator(`.compact-schedule [data-term-id="${sourceTerm.slotId}"] .comparison-editable-course:has(button[aria-label^="Change MAT 217"])`)).toContainText('MAT 217');
-  expect(edits).toBe(0);
-  await expect(page.getByRole('region', { name: 'Review move conditions' })).toHaveCount(0);
-});
-
-
-test('a rejected drag keeps the original course and explains the failure', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 1800 });
-  await openPlan(page, 'freshman', { early: true });
-  await page.route('**/api/majors/map', route => route.request().postDataJSON()?.action === 'validate-plan'
-    ? route.fulfill({ status: 422, json: { error: 'This change fails complete plan validation.' } }) : route.continue());
-  const plan = selectedPlanCard(page);
-  await dragCourse(page, card(page, 'MAT 217'), plan.locator('.compact-schedule [data-term-id="winter-2027"]'));
-  await expect(plan.getByRole('alert')).toContainText('fails complete plan validation');
-  await expect(plan.locator('.compact-schedule [data-term-id="spring-2027"] .comparison-editable-course')).toContainText('MAT 217');
-  await expect(plan.getByRole('button', { name: 'Undo last plan edit', exact: true })).toHaveCount(0);
-});
-
-test('a conditional drag explains conditions and can be cancelled without saving', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 3000 });
-  const { selected } = await openPlan(page, 'freshman', { early: true });
-  const candidates = selected.terms.flatMap(term => term.courses.map(course => ({ term, course,
-    destination: course.moveDestinationOptions?.find(option => option.status === 'CONDITIONAL') })));
-  const candidate = candidates.find(item => item.destination);
-  expect(candidate).toBeTruthy();
-  const plan = selectedPlanCard(page);
-  const source = plan.locator(`.compact-schedule [data-term-id="${candidate.term.slotId}"] .comparison-editable-course[data-requirement-id="${candidate.course.requirementId}"]`);
-  await dragCourse(page, source, plan.locator(`.compact-schedule [data-term-id="${candidate.destination.id}"]`));
-  const confirmation = page.getByRole('region', { name: 'Review move conditions' });
-  await expect(confirmation).toBeVisible();
-  await expect(confirmation).toBeFocused();
-  await confirmation.getByRole('button', { name: 'Cancel move', exact: true }).click();
-  await expect(confirmation).toHaveCount(0);
-  await expect(source).toBeVisible();
-  await expect(plan.getByRole('button', { name: 'Undo last plan edit', exact: true })).toHaveCount(0);
-});
-
 test('comparison click menu edits in place and PDF receives that exact edited plan', async ({ page }) => {
   await page.setViewportSize({ width: 1800, height: 1400 });
   const { selected } = await openPlan(page, 'freshman', { early: true });
@@ -1045,96 +960,41 @@ test('comparison click menu edits in place and PDF receives that exact edited pl
   await page.screenshot({ path: '/tmp/econplanner-inline-preview.png', fullPage: true });
 });
 
-test('comparison dragging cannot transfer a course to another plan', async ({ page }) => {
-  await page.setViewportSize({ width: 1800, height: 1400 });
-  const { selected, plans } = await openPlan(page, 'freshman', { early: true });
-  const source = page.locator(`[data-plan-id="${selected.id}"] .comparison-editable-course`).filter({ has: page.getByRole('button', { name:/^Change MAT 217(?:-[A-Z])?$/ }) });
-  const other = plans.find(plan => plan.id !== selected.id);
-  const target = page.locator(`article[data-plan-id="${other.id}"] .compact-schedule [data-term-id="winter-2027"]`);
-  const before = await page.locator('.compact-schedule').allTextContents();
-  let edits = 0;
-  page.on('request', request => { if (request.url().endsWith('/api/majors/map') && request.postDataJSON()?.action === 'validate-plan') edits += 1; });
-  const handle = await source.locator('.course-drag-handle').boundingBox();
-  await page.mouse.move(handle.x + 5, handle.y + 5);
-  await page.mouse.down();
-  await page.mouse.move(handle.x + 20, handle.y + 5, { steps: 5 });
-  const box = await target.boundingBox();
-  await page.mouse.move(box.x + box.width / 2, box.y + 10, { steps: 10 });
-  await page.mouse.up();
-  expect(await page.locator('.compact-schedule').allTextContents()).toEqual(before);
-  expect(edits).toBe(0);
-});
-
-test('comparison drag saves inside its own plan and can be undone there', async ({ page }) => {
-  await page.setViewportSize({ width: 1800, height: 1400 });
+test('menu move shows its result and Undo on the moved course, and the menu lists closed terms with a reason', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   const { selected } = await openPlan(page, 'freshman', { early: true });
-  const plan = page.locator(`[data-plan-id="${selected.id}"]`);
-  const source = plan.locator('.comparison-editable-course:has(button[aria-label^="Change MAT 217"])');
-  const target = plan.locator('.compact-schedule [data-term-id="winter-2027"]');
-  const start = await source.locator('.course-drag-handle').boundingBox();
-  await page.mouse.move(start.x + 5, start.y + 5);
-  await page.mouse.down();
-  await page.mouse.move(start.x + 20, start.y + 5, { steps: 5 });
-  await expect(target).toHaveClass(/drop-allowed/);
-  const end = await target.boundingBox();
-  const response = validationResponse(page);
-  await page.mouse.move(end.x + end.width - 20, end.y + 10, { steps: 10 });
-  await page.mouse.up();
-  expect((await response).status()).toBe(200);
-  await expect(target).toContainText('MAT 217');
-  await plan.getByRole('button', { name: 'Undo last plan edit', exact: true }).click();
-  await expect(plan.locator('.compact-schedule [data-term-id="spring-2027"]')).toContainText('MAT 217');
+  const plan = selectedPlanCard(page);
+  await expect(plan.locator('.course-drag-handle')).toHaveCount(0);
+  const course = selected.terms.flatMap(term => term.courses).find(item => item.course === 'MAT 217');
+  const closedTerm = course.moveDestinationOptions.find(option => !['CURRENT', 'ALLOWED', 'CONDITIONAL'].includes(option.status));
+  expect(closedTerm).toBeTruthy();
+  await plan.getByRole('button', { name: /^Change MAT 217(?:-[A-Z])?$/ }).click();
+  const options = plan.getByRole('region', { name: /^Change MAT 217(?:-[A-Z])? options$/ });
+  const closed = options.getByRole('region', { name: 'Not available', exact: true });
+  await expect(closed.locator('.change-menu-closed').first().locator('small')).not.toBeEmpty();
+  await expect(closed.getByRole('button')).toHaveCount(0);
+  await options.locator('[data-change-choice="move:winter-2027"]').click();
+  const moved = plan.locator('.compact-schedule [data-term-id="winter-2027"] .comparison-editable-course:has(button[aria-label^="Change MAT 217"])');
+  await expect(moved.locator('.comparison-edit-status')).toHaveText('Moved to Winter 2027. Plan checks pass.');
+  await expect(plan.locator('.comparison-edit-status')).toHaveCount(1);
+  await expect(moved.locator('.comparison-edit-status')).toBeInViewport();
+  await moved.getByRole('button', { name: 'Undo last plan edit', exact: true }).click();
+  await expect(plan.locator('.compact-schedule [data-term-id="spring-2027"] .comparison-editable-course:has(button[aria-label^="Change MAT 217"]) .comparison-edit-status')).toHaveText('Change undone.');
 });
 
-for (const width of [390, 820, 1800]) test(`comparison dropdown stays inside the viewport at ${width}px`, async ({ page }) => {
-  await page.setViewportSize({ width, height: 900 });
+test('a rejected menu move explains the failure inside the open menu and keeps the course', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await openPlan(page, 'freshman', { early: true });
-  for (const index of [0, 2]) {
-    const plan = page.locator('.comparison-plan-card').nth(index);
-    const change = plan.getByRole('button', { name: /^Change / }).first();
-    await change.click();
-    const menu = plan.locator('.course-change-panel:not([hidden])');
-    await expect(menu).toBeVisible();
-    const box = await menu.boundingBox();
-    expect(box.x).toBeGreaterThanOrEqual(0);
-    expect(box.x + box.width).toBeLessThanOrEqual(width);
-    await menu.scrollIntoViewIfNeeded();
-    const visibleAtLeftEdge = await menu.evaluate(element => {
-      const rect = element.getBoundingClientRect();
-      return element.contains(document.elementFromPoint(rect.left + 15, rect.top + 15));
-    });
-    expect(visibleAtLeftEdge).toBe(true);
-    await change.press('Escape');
-    await expect(menu).toHaveCount(0);
-  }
-});
-
-test('conditional comparison move confirms beside the highlighted destination without scrolling', async ({ page }) => {
-  await page.setViewportSize({ width: 1800, height: 1600 });
-  const { selected } = await openPlan(page, 'freshman', { early: true });
-  const candidate = selected.terms.flatMap(term => term.courses.map(course => ({ term, course,
-    destination: course.moveDestinationOptions?.find(option => option.status === 'CONDITIONAL') }))).find(item => item.destination);
-  expect(candidate).toBeTruthy();
-  const plan = page.locator(`[data-plan-id="${selected.id}"]`);
-  const source = plan.locator(`[data-requirement-id="${candidate.course.requirementId}"] .course-drag-handle`);
-  const target = plan.locator(`.compact-schedule [data-term-id="${candidate.destination.id}"]`);
-  const start = await source.boundingBox();
-  await page.mouse.move(start.x + 5, start.y + 5);
-  await page.mouse.down();
-  await page.mouse.move(start.x + 20, start.y + 5, { steps: 5 });
-  const end = await target.boundingBox();
-  await page.mouse.move(end.x + end.width - 20, end.y + 10, { steps: 10 });
-  const scrollBefore = await page.evaluate(() => window.scrollY);
-  await page.mouse.up();
-  const confirmation = page.getByRole('region', { name: 'Review move conditions' });
-  await expect(confirmation).toBeVisible();
-  await expect(target).toHaveClass(/drop-pending/);
-  expect(await page.evaluate(() => window.scrollY)).toBe(scrollBefore);
-  const box = await confirmation.boundingBox();
-  const destination = await target.boundingBox();
-  expect(Math.abs(box.y - destination.y)).toBeLessThan(20);
-  await confirmation.getByRole('button', { name: 'Cancel move', exact: true }).click();
-  await expect(target).not.toHaveClass(/drop-pending/);
+  await page.route('**/api/majors/map', route => route.request().postDataJSON()?.action === 'validate-plan'
+    ? route.fulfill({ status: 422, json: { error: 'This change fails complete plan validation.' } }) : route.continue());
+  const plan = selectedPlanCard(page);
+  await plan.getByRole('button', { name: /^Change MAT 217(?:-[A-Z])?$/ }).click();
+  const options = plan.getByRole('region', { name: /^Change MAT 217(?:-[A-Z])? options$/ });
+  await options.locator('[data-change-choice="move:winter-2027"]').click();
+  await expect(options.getByRole('alert')).toContainText('fails complete plan validation');
+  await expect(plan.getByRole('alert')).toHaveCount(1);
+  await expect(plan.locator('.compact-schedule [data-term-id="spring-2027"] .comparison-editable-course')).toContainText('MAT 217');
+  await expect(plan.getByRole('button', { name: 'Undo last plan edit', exact: true })).toHaveCount(0);
 });
 
 test('only one course menu stays open and expanded details remain on screen', async ({ page }) => {
@@ -1301,8 +1161,7 @@ test("Winter ECO 161 options exclude finance courses while Finance is still open
   const plan = page.locator('[data-plan-id="balanced"]');
   expect(selected.majorRequirementsChecklist.rows.find(row => row.id === "finance").status).toBe("planned");
   await expect(page.getByText('Plans generated.', { exact: true })).toHaveCount(0);
-  await expect(page.locator('.plan-edit-instructions strong')).toHaveText('Click a course to see where it can move. You can also drag it by the ⠿ handle.');
-  await expect(page.locator('.plan-edit-instructions span')).toHaveText("While you drag, green terms are open, amber terms need approval or a check first, and gray terms show why the course can't go there.");
+  await expect(page.locator('.plan-edit-instructions')).toHaveText('Click a course to see where it can move.');
   await expect(plan.locator('[data-term-id="winter-2027"]')).toContainText('ECO 161');
   await plan.getByRole('button', { name: /^Change ECO 161(?:-[A-Z])?$/ }).click();
   const menu = plan.getByRole('region', { name: /^Change ECO 161(?:-[A-Z])? options$/ });

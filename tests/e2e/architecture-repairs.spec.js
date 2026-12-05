@@ -167,8 +167,7 @@ test('freshman early selection, persistence, evidence-aware moves, rollback and 
   const payload = await response.json();
   const plans = payload.programs.find(p => p.program.id === 'economics-base').economicsPlans;
   expect(plans.map(p => p.id)).toEqual(['balanced','explore-first','one-year-early']);
-  await expect(page.locator('.plan-edit-instructions strong')).toHaveText('Click a course to see where it can move. You can also drag it by the ⠿ handle.');
-  await expect(page.locator('.plan-edit-instructions span')).toHaveText("While you drag, green terms are open, amber terms need approval or a check first, and gray terms show why the course can't go there.");
+  await expect(page.locator('.plan-edit-instructions')).toHaveText('Click a course to see where it can move.');
   await expect(page.locator('.projection-readiness-note')).toHaveCount(0);
   await expect(page.locator('.comparison-grid')).toBeVisible();
   const conditionsFollowPlans = await page.locator('.comparison-grid').evaluate(grid => {
@@ -202,7 +201,6 @@ test('freshman early selection, persistence, evidence-aware moves, rollback and 
   const unsupported = await move(page,'ECO elective','fall-2028',422);
   expect(unsupported.error).toMatch(/elective|term limit/i);
   const earlyCard = selectedPlanCard(page);
-  await earlyCard.locator('.comparison-editable-course:has(button[aria-label^="Change MAT 217"]) .course-drag-handle').dragTo(earlyCard.locator('.compact-schedule [data-term-id="winter-2029"]'));
   expect(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('econ-planner-generated-session')).report)).toEqual(beforeRejection);
   const electiveControl = earlyCard.locator('.plan-course-actions[aria-label="Changes for ECO elective (200+)"]').first();
   await expect(electiveControl).toHaveAttribute('data-current-term','move:fall-2027');
