@@ -28,6 +28,7 @@
     "offering.preliminarySchedule": "Preliminary schedule ({issuedOn}). Course and term may change.",
     "offering.report": "This future course needs confirmation.",
     "offering.student": "This future course needs schedule confirmation.",
+    "report.planningGuide": "EconPlanner is a planning guide, not an official degree audit.",
     "offering.unpublishedSchedule": "Schedule not yet published.",
     "permission.advisor": "Verify that the approval matches the controlling rule, course, term, authority, and evidence.",
     "permission.move": "This destination needs the approval shown.",
