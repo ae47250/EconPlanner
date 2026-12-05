@@ -1548,15 +1548,14 @@ export default function Page() {
         })))];
         const termName = term => term?.term ? studentTermLabel(term.term) : "the selected term";
         const courseName = code => code === "ECO elective" ? "ECO elective (200+)" : code;
-        const fromTerm = sourcePlan.terms.find(term => (term.slotId || term.term) === edit.fromTermId);
-        const replaced = fromTerm?.courses.find(course => planCourseIdentity(course) === edit.courseId);
-        const fromLabel = edit.toTermId && edit.toTermId !== edit.fromTermId ? ` (${termName(fromTerm)})` : "";
+        const fromLabel = edit.toTermId && edit.toTermId !== edit.fromTermId ? ` in ${termName(sourceTerm)}` : "";
         const action = edit.type === "move" ? `Moved to ${termName(targetTerm)}` : edit.type === "add-extra" ? "Extra course added"
           : edit.type === "remove-extra" ? "Extra course removed"
-          : edit.type === "replace-move" ? `${replaced ? `${courseName(replaced.course)}${fromLabel} replaced by` : "Replaced with"} ${courseName(edit.replacementCourse)} in ${termName(targetTerm)}`
+          : edit.type === "replace-move" ? `${courseName(selectedCourse.course)}${fromLabel} replaced by ${courseName(edit.replacementCourse)} in ${termName(targetTerm)}`
           : "Course updated";
-        const ending = newApprovals.length ? newApprovals.map(text => text.replace(/\.?$/, ".")).join(" ")
-          : changedCourse?.publicationStatus === "PLANNING_PROJECTION" ? displayMessage(messages, "offering.unpublishedSchedule") : "Plan checks pass.";
+        const unpublished = changedCourse?.publicationStatus === "PLANNING_PROJECTION";
+        const ending = [...newApprovals.map(text => text.replace(/\.?$/, ".")),
+          unpublished ? displayMessage(messages, "offering.unpublishedSchedule") : newApprovals.length ? "" : "Plan checks pass."].filter(Boolean).join(" ");
         const resultMessage = `${action}. ${ending}`;
         setPlanEditStatus("");
         setPlanEditFeedback({ planId: sourcePlan.id, fromTermId: edit.toTermId || edit.fromTermId, courseId: changedCourseId, message: resultMessage, controlKey: `${sourcePlan.id}:${changedCourseId}:change` });
