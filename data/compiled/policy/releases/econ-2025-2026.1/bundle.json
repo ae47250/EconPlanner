@@ -3,7 +3,7 @@
   "catalogApplicability": [
     "2025-2026"
   ],
-  "contentHash": "sha256:6ae7a3ae16f5119a6468e1e06bd768d050044b3245be05d033de3474c106d9aa",
+  "contentHash": "sha256:d847153b414dba1549707c1dd11c8c500dc3915641fe9410fe5c5c8e271f3cc1",
   "indexes": {
     "byCourse": {
       "BUSN 323": [
@@ -7179,7 +7179,11 @@
     "termLoad.pending": "A plan may need more than the normal course limit in {terms}. You need advisor approval and must not be on academic probation.",
     "tuition.threshold.exceeded": "This plan totals {modeledUnits} courses in {period}. More than {threshold} courses in that period may add tuition. Ask the Business Office.",
     "tuition.threshold.possible": "This plan could total {modeledUnits} courses in {period}. More than {threshold} courses in that period may add tuition. Ask the Business Office.",
-    "tuition.threshold.withReserved": "Your planned courses and saved room total {modeledUnits} courses in {period}. More than {threshold} courses in that period may add tuition. Ask the Business Office."
+    "tuition.threshold.withReserved": "Your planned courses and saved room total {modeledUnits} courses in {period}. More than {threshold} courses in that period may add tuition. Ask the Business Office.",
+    "why.alreadyTook": "Check whether you already took {courses}.",
+    "why.answersConflict": "Your {course} and {prerequisites} answers conflict.",
+    "why.instructorApproval": "{course} needs the instructor’s approval.",
+    "why.sectionFull": "The listed {course} section was recorded as full."
   },
   "planningAdvice": {
     "coverage": [

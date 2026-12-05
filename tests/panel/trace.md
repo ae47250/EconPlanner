@@ -63,6 +63,7 @@ Rule or reason code → policy message keys → panel students.
 - **tuition.threshold.exceeded** → 30, 32
 - **tuition.threshold.possible** → 30, 32
 - **tuition.threshold.withReserved** → 30, 32
+- **why.instructorApproval** → 19
 
 ## Untraced sentences
 
@@ -807,12 +808,13 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 46): We don’t know if there are open seats in MAT 217.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 12, 20, 29, 34, 41, 50): What still needs attention
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 20, 29, 34, 41, 50): Why am I seeing this result?
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 42): Why: The listed section for MAT 217 was recorded as full.
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 16): Why: Check whether you already took ECO 113.
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 32): Why: Check whether you already took MAT 113 or MAT 121.
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 42): Why: The listed MAT 217 section was recorded as full.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05): Why: Your advisor needs to confirm that your AP credit for ECO 113 and MAT 121 counts toward the major.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 46): Why: Your advisor needs to confirm that your AP credit for ECO 113, ECO 114, and MAT 121 counts toward the major.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 47): Why: Your advisor needs to confirm that your transfer credit for ECO 113 and MAT 121 counts toward the major.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 16): Why: Your plan has ECO 113 in Winter 2027.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 32): Why: Your plan has MAT 113 in Winter 2027.
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 18): Why: Your ECO 213 and ECO 113 answers conflict.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 21): Winter 2027
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 20): Winter 2027 and May 2027
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 46, 47, 48, 49): Winter 2027:

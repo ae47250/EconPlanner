@@ -643,15 +643,15 @@
 12, 20, 29, 34, 41, 50	What still needs attention
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	What to check for this plan
 20, 29, 34, 41, 50	Why am I seeing this result?
-18	Why: ECO 213 is marked completed, but ECO 113 is marked Taking now. Fix one of them, or your advisor will check.
-17	Why: ECO 214 needs ECO 114 first. If you passed it, mark it Completed. If not, ask your advisor.
-19	Why: MAT 121 comes before ECO 213. Taking both in the same term needs the ECO 213 instructor’s approval.
-42	Why: The listed section for MAT 217 was recorded as full. Check the registration system for current availability.
+16	Why: Check whether you already took ECO 113.
+32	Why: Check whether you already took MAT 113 or MAT 121.
+19	Why: ECO 213 needs the instructor’s approval.
+17	Why: ECO 214 needs ECO 114 first.
+42	Why: The listed MAT 217 section was recorded as full.
 05	Why: Your advisor needs to confirm that your AP credit for ECO 113 and MAT 121 counts toward the major.
 46	Why: Your advisor needs to confirm that your AP credit for ECO 113, ECO 114, and MAT 121 counts toward the major.
 47	Why: Your advisor needs to confirm that your transfer credit for ECO 113 and MAT 121 counts toward the major.
-16	Why: Your plan has ECO 113 in Winter 2027. If you already took it, mark it Completed.
-32	Why: Your plan has MAT 113 in Winter 2027. If you already took MAT 113 or MAT 121, mark it Completed.
+18	Why: Your ECO 213 and ECO 113 answers conflict.
 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Winter
 21	Winter 2027
 20	Winter 2027 and May 2027
