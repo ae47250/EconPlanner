@@ -1541,7 +1541,9 @@ export default function Page() {
         const newApprovals = [...new Set(data.plan.terms.flatMap(term => term.courses.filter(course => courseNeedsApproval(course)
           && ((course.approvalRequired || []).length === 0 ? !sourcePlan.terms.some(old => old.courses.some(item => item.course === course.course && courseNeedsApproval(item))) : course.approvalRequired.some(item => !before.has(`${course.course}|${item.prerequisite || ""}|${item.authority || ""}|${term.slotId || term.term}`))))
           .map(course => courseApprovalTag(course, messages))))];
-        const resultMessage = `${edit.type === "move" ? `Moved to ${targetTerm?.term ? studentTermLabel(targetTerm.term) : "selected term"}` : edit.type === "add-extra" ? "Extra course added" : edit.type === "remove-extra" ? "Extra course removed" : "Course updated"}.${newApprovals.length ? ` ${newApprovals.join(". ")}.`
+        const resultMessage = `${edit.type === "move" ? `Moved to ${targetTerm?.term ? studentTermLabel(targetTerm.term) : "selected term"}` : edit.type === "add-extra" ? "Extra course added" : edit.type === "remove-extra" ? "Extra course removed"
+          : edit.type === "replace-move" ? `Replaced with ${edit.replacementCourse === "ECO elective" ? "ECO elective (200+)" : edit.replacementCourse} in ${targetTerm?.term ? studentTermLabel(targetTerm.term) : "the selected term"}`
+          : "Course updated"}.${newApprovals.length ? ` ${newApprovals.join(". ")}.`
           : changedCourse?.publicationStatus === "PLANNING_PROJECTION" ? "" : " Plan checks pass."}`;
         setPlanEditStatus("");
         setPlanEditFeedback({ planId: sourcePlan.id, fromTermId: edit.toTermId || edit.fromTermId, courseId: changedCourseId, message: resultMessage, controlKey: `${sourcePlan.id}:${changedCourseId}:change` });
