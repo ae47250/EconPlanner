@@ -82,7 +82,7 @@ test("a student can generate a plan and open a course change menu using only the
   const change = page.locator('.comparison-editable-course button[aria-label^="Change "]:not([disabled])').first();
   await tabTo(page, change, "a course's Change button");
   await page.keyboard.press("Enter");
-  const choice = page.locator("[data-change-choice]").first();
+  const choice = page.locator(".course-change-panel:visible").locator("[data-change-choice], [data-change-swaps]").first();
   await expect(choice).toBeVisible();
   await tabTo(page, choice, "the first choice in the change menu");
   await expect(choice).toBeFocused();
