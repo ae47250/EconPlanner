@@ -256,8 +256,8 @@ test('a student swaps ECO 321 for BUSN 323 and the PDF and a reload keep the swa
   const termName = term => term.term.replace('Spring/May','May');
   const to = updated.terms.find(term=>(term.slotId||term.term)===option.toTermId);
   const ending = to.courses.find(course=>course.course==='BUSN 323').publicationStatus==='PLANNING_PROJECTION' ? 'Schedule not yet published' : 'Plan checks pass';
-  const moved = (fromTerm.slotId||fromTerm.term)!==option.toTermId ? ` (${termName(fromTerm)})` : '';
-  await expect(row().locator('.comparison-edit-status')).toHaveText(new RegExp(`^ECO 321${moved.replace(/[()]/g,'\\$&')} replaced by BUSN 323 in ${termName(to)}\\. ${ending}\\.$`));
+  const moved = (fromTerm.slotId||fromTerm.term)!==option.toTermId ? ` in ${termName(fromTerm)}` : '';
+  await expect(row().locator('.comparison-edit-status')).toHaveText(new RegExp(`^ECO 321${moved} replaced by BUSN 323 in ${termName(to)}\\. ${ending}\\.$`));
   const student = { planCreationDate:'2026-11-21', academicStanding:'sophomore', majorDeclarationCatalogYear:'2025-2026',
     courses:[{code:'ECO 113',status:'completed'},{code:'ECO 114',status:'completed'}] };
   const html = await page.request.post('/api/reports/economics',{data:{student,preparedDate:'2026-11-21',selectedPlan:updated,
