@@ -31,9 +31,6 @@ const EXPECTED_REVIEWS = {
   "32:balanced": ["REVIEW-ADVANCED-COURSE-PREREQUISITE-CLOSURE"],
   "42:balanced": ["SCHEDULE_SECTION_FULL_REVIEW"]
 };
-// An open prerequisite question no longer stops the schedule, term-load and graduation-timing checks:
-// every plan is checked in full.
-const PARTLY_UNCHECKED = [];
 
 // The planning context (graduation horizon, standing, plan date) is worked out here from the student's own
 // answers and is the only context the Oracle sees. Nothing is taken from the planner.
@@ -115,10 +112,10 @@ test("the Oracle finds no rule violation in any plan shown to a panel student", 
   }
   t.diagnostic(`graded ${cases.length} plans for ${new Set(cases.map(item => item.profile.id)).size} students; ${data.students.length - new Set(cases.map(item => item.profile.id)).size} students have no plan`);
   for (const [key, codes] of Object.entries(reviews)) t.diagnostic(`open policy question on ${key}: ${codes.join(", ")}`);
-  for (const key of unchecked) t.diagnostic(`partly checked (schedule, term load and graduation timing skipped): ${key}`);
   assert.deepEqual(violations, []);
   assert.deepEqual(reviews, EXPECTED_REVIEWS);
-  assert.deepEqual(unchecked, PARTLY_UNCHECKED);
+  // An open prerequisite question no longer stops the schedule, term-load and timing checks: every plan is checked in full.
+  assert.deepEqual(unchecked, []);
 });
 
 // Planted mistakes: each is put into every real panel plan it fits, and the Oracle must report the
