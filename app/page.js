@@ -1534,8 +1534,13 @@ export default function Page() {
         const changedCourseId = changedCourse ? planCourseIdentity(changedCourse) : edit.courseId;
         // Approvals this change created, on the changed course or on a course it now shares a term with.
         const messages = { ...policyMessages.messages, ...(sourceReport?.policyMessages || {}) };
-        const approvalTags = plan => plan.terms.flatMap(term => term.courses).filter(courseNeedsApproval).map(course => courseApprovalTag(course, messages));
-        const newApprovals = [...new Set(approvalTags(data.plan))].filter(tag => !approvalTags(sourcePlan).includes(tag));
+        // An approval is new when the same course, prerequisite and term did not already need it before this change.
+        const approvalKeys = plan => new Set(plan.terms.flatMap(term => term.courses.flatMap(course => (course.approvalRequired || [])
+          .map(item => `${course.course}|${item.prerequisite || ""}|${item.authority || ""}|${term.slotId || term.term}`))));
+        const before = approvalKeys(sourcePlan);
+        const newApprovals = [...new Set(data.plan.terms.flatMap(term => term.courses.filter(course => courseNeedsApproval(course)
+          && ((course.approvalRequired || []).length === 0 ? !sourcePlan.terms.some(old => old.courses.some(item => item.course === course.course && courseNeedsApproval(item))) : course.approvalRequired.some(item => !before.has(`${course.course}|${item.prerequisite || ""}|${item.authority || ""}|${term.slotId || term.term}`))))
+          .map(course => courseApprovalTag(course, messages))))];
         const resultMessage = `${edit.type === "move" ? `Moved to ${targetTerm?.term ? studentTermLabel(targetTerm.term) : "selected term"}` : edit.type === "add-extra" ? "Extra course added" : edit.type === "remove-extra" ? "Extra course removed" : "Course updated"}.${newApprovals.length ? ` ${newApprovals.join(". ")}.`
           : changedCourse?.publicationStatus === "PLANNING_PROJECTION" ? "" : " Plan checks pass."}`;
         setPlanEditStatus("");

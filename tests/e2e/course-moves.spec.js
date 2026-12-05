@@ -1386,3 +1386,39 @@ test('a move that creates an approval need says so in its result message', async
   await menu.getByRole('button', { name: 'Apply change', exact: true }).click();
   await expect(plan.locator('.comparison-edit-status')).toHaveText('Moved to Fall 2027. ECO 213 instructor approval needed.');
 });
+
+test('closed terms with the same reason share one line, a swap-only menu opens on the keyboard, and a swap that moves an approval says so', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openPlan(page, 'sophomore', { completed: ['ECO 113', 'ECO 114'], date: '2026-10-17' });
+  const plan = page.locator('[data-plan-id="balanced"]');
+  for (const button of await plan.locator('button[data-course-edit-id]').all()) {
+    await button.click();
+    const sentences = await plan.locator('.course-change-panel:visible .change-menu-closed small').allInnerTexts();
+    const shapes = sentences.map(text => text.replace(/(Fall|Winter|May|Summer) 20\d\d/g, 'TERM'));
+    expect(new Set(shapes).size, `each closed-term reason is said once: ${sentences.join(' | ')}`).toBe(shapes.length);
+    await page.keyboard.press('Escape');
+  }
+  const finance = plan.locator('.comparison-editable-course[data-requirement-id="finance"] button[data-course-edit-id]');
+  await expect(finance).toHaveCount(1);
+  {
+    await finance.focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(plan.locator('.course-change-panel:visible').locator('[data-change-choice], [data-change-swaps]').first()).toBeFocused();
+    await page.keyboard.press('Escape');
+  }
+  await plan.getByRole('button', { name: /^Change MAT 113(?:-[A-Z])?$/ }).click();
+  const menu = plan.getByRole('region', { name: /^Change MAT 113(?:-[A-Z])? options$/ });
+  await menu.locator('[data-change-choice="move:fall-2027"]').click();
+  await menu.getByRole('button', { name: 'Apply change', exact: true }).click();
+  await expect(plan.locator('.comparison-edit-status')).toHaveText('Moved to Fall 2027. ECO 213 instructor approval needed.');
+  await plan.getByRole('button', { name: /^Change MAT 113(?:-[A-Z])?$/ }).click();
+  await menu.locator('[data-change-swaps="open"]').click();
+  const swap = menu.locator('[data-change-choice="replace:fall-2027:MAT 121"]');
+  await expect(swap).toHaveCount(1);
+  {
+    await swap.click();
+    await menu.getByRole('button', { name: 'Apply change', exact: true }).click();
+    await expect(plan.locator('.comparison-edit-status')).toContainText('ECO 213 instructor approval needed.');
+  }
+});
+

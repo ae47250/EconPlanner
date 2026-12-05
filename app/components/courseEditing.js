@@ -132,14 +132,21 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
     else groups.push({ label, items: [item] });
     return groups;
   }, []);
-  // Terms the course cannot move to, grouped so each reason is said once.
+  // Terms the course cannot move to, grouped so each reason is said once. A reason that names its own term
+  // ("no section fits in Winter 2027") is grouped with the same sentence for other terms, naming them all.
   const closed = moves.filter(item => !["ALLOWED", "CONDITIONAL"].includes(item.status)).reduce((groups, item) => {
+    const term = termWithYear(item.label);
     const reason = studentFriendlyUnavailableReason({ ...item, movingCourse: course.course }, menu.policyMessages);
-    const group = groups.find(entry => entry.reason === reason);
-    if (group) group.terms.push(termWithYear(item.label));
-    else groups.push({ reason, terms: [termWithYear(item.label)] });
+    const key = reason.split(term).join("\u0000");
+    const group = groups.find(entry => entry.key === key);
+    if (group) group.terms.push(term);
+    else groups.push({ key, terms: [term] });
     return groups;
-  }, []);
+  }, []).map(group => {
+    const names = group.terms.length > 1 ? `${group.terms.slice(0, -1).join(", ")} or ${group.terms.at(-1)}` : group.terms[0];
+    return group.key.includes("\u0000") ? { key: group.key, reason: group.key.split("\u0000").join(names) }
+      : { key: group.key, terms: group.terms.join(", "), reason: group.key };
+  });
   const isSwapGroup = group => group.items[0].edit.type === "replace-move" && group.items[0].edit.replacementCourse !== "ECO elective";
   const shownGroups = showSwaps ? optionGroups.filter(isSwapGroup) : optionGroups.filter(group => !isSwapGroup(group));
   const selected = usable.find(item => item.key === choice);
@@ -169,7 +176,7 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
       if (event.key === "Escape" && !busy) { event.stopPropagation(); close(); }
       if (event.key === "ArrowDown" && event.target === trigger.current) {
         event.preventDefault(); setOpen(true);
-        requestAnimationFrame(() => container.current?.querySelector("[data-change-choice]")?.focus());
+        requestAnimationFrame(() => container.current?.querySelector("[data-change-choice], [data-change-swaps]")?.focus());
       }
     }}>
     <button type="button" ref={trigger} data-course-edit-id={`${planId}:${planCourseIdentity(course)}:change`}
@@ -194,18 +201,18 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
         </button>)}
         {group.items.some(isUnpublishedScheduleCondition) && <small className="change-confirm-warning">{studentFriendlyMoveCondition(group.items.find(isUnpublishedScheduleCondition), course.course, menu.policyMessages)}</small>}
       </section>)}
-        {!showSwaps && optionGroups.some(isSwapGroup) && <button type="button" className="change-menu-option" data-change-swaps="open" disabled={busy} onClick={() => { setShowSwaps(true); requestAnimationFrame(() => panel.current?.querySelector('[data-change-swaps="back"]')?.focus()); }}>Take a different course…</button>}
+        {!showSwaps && optionGroups.some(isSwapGroup) && <button type="button" className="change-menu-option change-menu-swaps" data-change-swaps="open" disabled={busy} onClick={() => { setShowSwaps(true); requestAnimationFrame(() => panel.current?.querySelector('[data-change-swaps="back"]')?.focus()); }}>Take a different course…</button>}
       </> : <p>{all.length ? studentFriendlyBlockedMessage({ ...all[0], movingCourse: movingCourseFor(all[0]) }, menu.policyMessages, { anotherTermExists: false }) : "No other move is available right now."}</p>)}
       {!selected && !showSwaps && optionGroups.length > 0 && closed.length > 0 && <section className="change-option-group" aria-label="Not available">
         <strong className="change-menu-heading">Not available</strong>
-        {closed.map(group => <p className="change-menu-closed" key={group.reason}><span>{group.terms.join(", ")}</span>
+        {closed.map(group => <p className="change-menu-closed" key={group.key}>{group.terms && <span>{group.terms}</span>}
           <small>{group.reason}</small></p>)}
       </section>}
       {selected && <>
         <strong className="change-confirm-title">{selected.edit.type === "move" ? `Move ${compactPlanCourse(course)}` : `Replace with ${selected.edit.replacementCourse === "ECO elective" ? "ECO elective (200+)" : selected.edit.replacementCourse}`}</strong>
         <span className="change-confirm-term">{termWithYear(selected.label)}</span>
         {selected.edit.replacementCourse === "ECO elective" && <p>Choose the course when the schedule is published.</p>}
-        <p className="change-confirm-warning">{studentFriendlyMoveCondition(selected, course.course, menu.policyMessages)}</p>
+        {!feedback?.failed && <p className="change-confirm-warning">{studentFriendlyMoveCondition(selected, course.course, menu.policyMessages)}</p>}
         <details className="course-reason-details"><summary>Full check details</summary><p>{studentFriendlyMoveDetails(selected)}</p>
         </details>
         <div className="change-confirm-actions">
