@@ -150,7 +150,7 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
     data-current-term={`move:${termId}`} aria-label={`Changes for ${compactPlanCourse(course)}`}
     onPointerEnter={() => clearTimeout(dismissTimer.current)}
     onPointerLeave={event => {
-      if (event.pointerType !== "mouse" || busy || selected) return;
+      if (event.pointerType !== "mouse" || busy || selected || feedback?.failed) return;
       dismissTimer.current = setTimeout(() => { setOpen(false); setChoice(""); }, 350);
     }}
     onKeyDown={event => {
@@ -205,7 +205,6 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
 
     </div>
     {feedback && !feedback.failed && <p className="comparison-edit-status" role="status">{feedback.message}</p>}
-    {feedback?.failed && !open && <p className="comparison-edit-status is-error" role="alert">{feedback.message}</p>}
     {canUndo && <button type="button" className="comparison-undo" disabled={busy} onClick={onUndo}>Undo last plan edit</button>}
   </div>;
 }

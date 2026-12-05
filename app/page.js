@@ -769,10 +769,12 @@ export default function Page() {
   }, [editingPlanCourseKey, failureFocusTarget, isDownloadingPdf, isGenerating, pdfStatus, planEditStatus, status]);
 
   useEffect(() => {
-    if (editingPlanCourseKey || !planEditFeedback?.controlKey) return;
-    const control = document.querySelector(`[data-course-edit-id="${CSS.escape(planEditFeedback.controlKey)}"]`);
-    // Bring the changed course into view: a move to a far term would otherwise leave its message off screen.
-    const frame = window.requestAnimationFrame(() => { control?.focus({ preventScroll: true }); control?.closest(".comparison-editable-course")?.scrollIntoView({ block: "nearest" }); });
+    if (editingPlanCourseKey || !planEditFeedback) return;
+    // Focus the changed course and bring the message into view: a change in a far term would otherwise be off screen.
+    const frame = window.requestAnimationFrame(() => {
+      if (planEditFeedback.controlKey) document.querySelector(`[data-course-edit-id="${CSS.escape(planEditFeedback.controlKey)}"]`)?.focus({ preventScroll: true });
+      document.querySelector(`[data-plan-id="${CSS.escape(planEditFeedback.planId)}"] .comparison-edit-status`)?.scrollIntoView({ block: "nearest" });
+    });
     return () => window.cancelAnimationFrame(frame);
   }, [editingPlanCourseKey, planEditFeedback]);
 
@@ -1522,10 +1524,12 @@ export default function Page() {
         latestReportRef.current = nextReport;
         setReport(nextReport);
         const targetTerm = data.plan.terms.find(term => (term.slotId || term.term) === (edit.toTermId || edit.fromTermId));
-        const changedCourse = targetTerm?.courses.find(course => planCourseIdentity(course) === edit.courseId);
+        const changedCourse = targetTerm?.courses.find(course => edit.type === "add-extra"
+          ? course.extra === true && course.course === edit.course : planCourseIdentity(course) === edit.courseId);
+        const changedCourseId = changedCourse ? planCourseIdentity(changedCourse) : edit.courseId;
         const resultMessage = `${edit.type === "move" ? `Moved to ${targetTerm?.term ? studentTermLabel(targetTerm.term) : "selected term"}` : edit.type === "add-extra" ? "Extra course added" : edit.type === "remove-extra" ? "Extra course removed" : "Course updated"}.${changedCourse?.publicationStatus === "PLANNING_PROJECTION" ? "" : " Plan checks pass."}`;
         setPlanEditStatus("");
-        setPlanEditFeedback({ planId: sourcePlan.id, fromTermId: edit.toTermId || edit.fromTermId, courseId: edit.courseId, message: resultMessage, controlKey: `${sourcePlan.id}:${edit.courseId}:change` });
+        setPlanEditFeedback({ planId: sourcePlan.id, fromTermId: edit.toTermId || edit.fromTermId, courseId: changedCourseId, message: resultMessage, controlKey: `${sourcePlan.id}:${changedCourseId}:change` });
         return true;
       } catch (error) {
         if (!isCurrent()) return;
@@ -1646,6 +1650,7 @@ export default function Page() {
           editingPlanCourseKey={editingPlanCourseKey}
           planEditStatus={planEditStatus}
           planEditFeedback={planEditFeedback}
+          onClearPlanEditFeedback={() => setPlanEditFeedback(null)}
           undoPlanId={planEditUndo?.planId}
           onEditCourses={returnToCourseSelection}
           onReviewTimeline={() => returnToInputStep(1)}
