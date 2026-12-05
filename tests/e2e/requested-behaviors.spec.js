@@ -243,6 +243,7 @@ test('a student swaps ECO 321 for BUSN 323 and the PDF and a reload keep the swa
   const row = () => card.locator('.comparison-editable-course[data-requirement-id="finance"]');
   await row().getByRole('button',{name:/^Change ECO 321/}).press('Enter');
   await expect(row().getByText('Take a different course')).toBeVisible();
+  await row().locator('[data-change-swaps="open"]').press('Enter');
   await row().locator(`[data-change-choice="replace:${option.toTermId}:BUSN 323"]`).press('Enter');
   const pending = page.waitForResponse(item=>item.url().includes('/api/majors/map') && item.request().method()==='POST');
   await row().getByRole('button',{name:'Apply change',exact:true}).press('Enter');

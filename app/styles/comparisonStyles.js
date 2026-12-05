@@ -382,6 +382,7 @@ export const comparisonStyles = css.global`
         .comparison-page .course-change-panel .change-menu-option:focus-visible { background: #f1ebfa; }
         .comparison-page .change-menu-option small { display: block; flex-basis: 100%; color: #775715; font-size: 11px; font-weight: 400; }
         .comparison-page .course-change-panel .change-menu-option { flex-wrap: wrap; gap: .1rem; min-height: 36px; font-size: 13px; }
+        .comparison-page .course-change-panel .change-menu-swaps { margin-top: .35rem; border-top: 1px solid #ddd3ec; border-radius: 0; color: #49317c; font-weight: 600; }
         .comparison-page .course-change-panel .change-menu-closed { margin: 0; padding: .3rem .5rem; color: #5b6472; font-size: 13px; }
         .comparison-page .change-menu-closed small { display: block; font-size: 11px; }
         .comparison-page .change-confirm-title { font-size: 14px; }

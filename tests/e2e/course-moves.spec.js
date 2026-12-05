@@ -344,6 +344,7 @@ test("after an elective replacement the May 2027 card still rejects an unsupport
   await may.getByRole("button", {name:/^Change ECO 222(?:-[A-Z])?$/}).click();
   const replacement = moveControl(may, "ECO 222");
   const response = validationResponse(page);
+  await replacement.locator('[data-change-swaps="open"]').click();
   await replacement.locator('[data-change-choice="replace:spring-2027:ECO 224"]').click();
   await may.getByRole("button", {name:"Apply change",exact:true}).click();
   const replacementResponse = await response;
@@ -813,6 +814,7 @@ for (const destination of ['fall-2027', 'winter-2028', 'spring-2028']) {
     const requirement = () => selectedPlanCard(page).locator('.comparison-editable-course[data-requirement-id="eco-elective-1"]');
     const original = await requirement().locator('.plan-course-actions > button[data-course-edit-id]').getAttribute('aria-label');
     await requirement().getByRole('button',{name:/^Change /}).click();
+    await requirement().locator('[data-change-swaps="open"]').click();
     await requirement().locator('[data-change-choice="replace:spring-2027:ECO 222"]').click();
     let response = validationResponse(page);
     await requirement().getByRole('button',{name:'Apply change',exact:true}).click();
@@ -1247,6 +1249,7 @@ for (const width of [320, 1440]) {
     await row().getByRole('button',{name:/^Change /}).press('Enter');
     // Select a confirmed named May offering before exercising conversion back
     // to an unnamed elective in an unpublished term.
+    await row().locator('[data-change-swaps="open"]').click();
     await row().locator('[data-change-choice="replace:spring-2027:ECO 222"]').press('Enter');
     pending = validationResponse(page);
     await row().getByRole('button',{name:'Apply change',exact:true}).press('Enter');
@@ -1348,3 +1351,74 @@ test('a refusal clears when its menu closes, and an added or removed Extra cours
   await expect(winter.locator('.comparison-edit-status')).toBeInViewport({ ratio: 1 });
   await expect(winter.getByRole('button', { name: 'Undo last plan edit', exact: true })).toBeFocused();
 });
+
+test('the course menu keeps swaps behind one row and groups closed terms by reason', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const { selected } = await openPlan(page, 'freshman');
+  const plan = selectedPlanCard(page);
+  const courses = selected.terms.flatMap(term => term.courses);
+  const swappable = courses.find(item => (item.replacementDestinationOptions || []).some(option => option.course !== 'ECO elective' && ['ALLOWED', 'CONDITIONAL'].includes(option.status))
+    && (item.moveDestinationOptions || []).some(option => option.status === 'ALLOWED'));
+  expect(swappable).toBeTruthy();
+  const row = plan.locator(`.comparison-editable-course[data-requirement-id="${swappable.requirementId}"]`);
+  await row.locator('button[data-course-edit-id]').click();
+  await expect(row.locator('[data-change-choice^="move:"]').first()).toBeVisible();
+  await expect(row.locator('[data-change-choice^="replace:"]:not([data-change-choice$=":ECO elective"])')).toHaveCount(0);
+  const reasons = await row.locator('.change-menu-closed small').allInnerTexts();
+  expect(new Set(reasons).size, 'each closed-term reason is said once').toBe(reasons.length);
+  await row.locator('[data-change-swaps="open"]').press('Enter');
+  await expect(row.locator('[data-change-swaps="back"]')).toBeFocused();
+  await expect(row.locator('[data-change-choice^="move:"]')).toHaveCount(0);
+  await expect(row.locator('[data-change-choice^="replace:"]').first()).toBeVisible();
+  await row.locator('[data-change-swaps="back"]').press('Enter');
+  await expect(row.locator('[data-change-swaps="open"]')).toBeFocused();
+  await page.keyboard.press('Escape');
+
+});
+
+test('a move that creates an approval need says so in its result message', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openPlan(page, 'sophomore', { completed: ['ECO 113', 'ECO 114'], date: '2026-10-17' });
+  const plan = page.locator('[data-plan-id="balanced"]');
+  await plan.getByRole('button', { name: /^Change MAT 113(?:-[A-Z])?$/ }).click();
+  const menu = plan.getByRole('region', { name: /^Change MAT 113(?:-[A-Z])? options$/ });
+  await menu.locator('[data-change-choice="move:fall-2027"]').click();
+  await menu.getByRole('button', { name: 'Apply change', exact: true }).click();
+  await expect(plan.locator('.comparison-edit-status')).toHaveText('Moved to Fall 2027. ECO 213 instructor approval needed.');
+});
+
+test('closed terms with the same reason share one line, a swap-only menu opens on the keyboard, and a swap that moves an approval says so', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openPlan(page, 'sophomore', { completed: ['ECO 113', 'ECO 114'], date: '2026-10-17' });
+  const plan = page.locator('[data-plan-id="balanced"]');
+  for (const button of await plan.locator('button[data-course-edit-id]').all()) {
+    await button.click();
+    const sentences = await plan.locator('.course-change-panel:visible .change-menu-closed small').allInnerTexts();
+    const shapes = sentences.map(text => text.replace(/(Fall|Winter|May|Summer) 20\d\d/g, 'TERM'));
+    expect(new Set(shapes).size, `each closed-term reason is said once: ${sentences.join(' | ')}`).toBe(shapes.length);
+    await page.keyboard.press('Escape');
+  }
+  const finance = plan.locator('.comparison-editable-course[data-requirement-id="finance"] button[data-course-edit-id]');
+  await expect(finance).toHaveCount(1);
+  {
+    await finance.focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(plan.locator('.course-change-panel:visible').locator('[data-change-choice], [data-change-swaps]').first()).toBeFocused();
+    await page.keyboard.press('Escape');
+  }
+  await plan.getByRole('button', { name: /^Change MAT 113(?:-[A-Z])?$/ }).click();
+  const menu = plan.getByRole('region', { name: /^Change MAT 113(?:-[A-Z])? options$/ });
+  await menu.locator('[data-change-choice="move:fall-2027"]').click();
+  await menu.getByRole('button', { name: 'Apply change', exact: true }).click();
+  await expect(plan.locator('.comparison-edit-status')).toHaveText('Moved to Fall 2027. ECO 213 instructor approval needed.');
+  await plan.getByRole('button', { name: /^Change MAT 113(?:-[A-Z])?$/ }).click();
+  await menu.locator('[data-change-swaps="open"]').click();
+  const swap = menu.locator('[data-change-choice="replace:fall-2027:MAT 121"]');
+  await expect(swap).toHaveCount(1);
+  {
+    await swap.click();
+    await menu.getByRole('button', { name: 'Apply change', exact: true }).click();
+    await expect(plan.locator('.comparison-edit-status')).toContainText('ECO 213 instructor approval needed.');
+  }
+});
+
