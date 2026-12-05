@@ -1311,11 +1311,16 @@ test('a refusal clears when its menu closes, and an added or removed Extra cours
   await openPlan(page, 'freshman', { early: true });
   const plan = selectedPlanCard(page);
   let refuse = true;
-  await page.route('**/api/majors/map', route => refuse && route.request().postDataJSON()?.action === 'validate-plan'
-    ? route.fulfill({ status: 422, json: { error: 'This change fails complete plan validation.' } }) : route.continue());
+  await page.route('**/api/majors/map', async route => {
+    if (!(refuse && route.request().postDataJSON()?.action === 'validate-plan')) return route.continue();
+    await new Promise(resolve => setTimeout(resolve, 700));
+    return route.fulfill({ status: 422, json: { error: 'This change fails complete plan validation.' } });
+  });
   await plan.getByRole('button', { name: /^Change MAT 217(?:-[A-Z])?$/ }).click();
   const options = plan.getByRole('region', { name: /^Change MAT 217(?:-[A-Z])? options$/ });
   await options.locator('[data-change-choice="move:winter-2027"]').click();
+  // A click elsewhere while the change is being checked must not close the menu and lose the answer.
+  await page.getByRole('heading', { name: /^(Compare your course plans|Your plan)$/ }).click();
   await expect(options.getByRole('alert')).toBeVisible();
   await page.mouse.move(5, 5);
   await page.waitForTimeout(600);
@@ -1341,4 +1346,5 @@ test('a refusal clears when its menu closes, and an added or removed Extra cours
   await expect(winter.locator('.comparison-edit-status')).toHaveText(/^Extra course removed\./);
   await expect(plan.locator('.comparison-edit-status')).toHaveCount(1);
   await expect(winter.locator('.comparison-edit-status')).toBeInViewport({ ratio: 1 });
+  await expect(winter.getByRole('button', { name: 'Undo last plan edit', exact: true })).toBeFocused();
 });

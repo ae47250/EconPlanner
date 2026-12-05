@@ -770,10 +770,14 @@ export default function Page() {
 
   useEffect(() => {
     if (editingPlanCourseKey || !planEditFeedback) return;
-    // Focus the changed course and bring the message into view: a change in a far term would otherwise be off screen.
+    // Focus the changed course (or Undo, when the course is gone) and bring its row into view:
+    // a change in a far term would otherwise be off screen.
     const frame = window.requestAnimationFrame(() => {
-      if (planEditFeedback.controlKey) document.querySelector(`[data-course-edit-id="${CSS.escape(planEditFeedback.controlKey)}"]`)?.focus({ preventScroll: true });
-      document.querySelector(`[data-plan-id="${CSS.escape(planEditFeedback.planId)}"] .comparison-edit-status`)?.scrollIntoView({ block: "nearest" });
+      const message = [...document.querySelectorAll(`[data-plan-id="${CSS.escape(planEditFeedback.planId)}"] .comparison-edit-status`)]
+        .find(element => element.getClientRects().length > 0);
+      const control = planEditFeedback.controlKey && document.querySelector(`[data-course-edit-id="${CSS.escape(planEditFeedback.controlKey)}"]`);
+      (control || (message?.nextElementSibling?.matches(".comparison-undo") ? message.nextElementSibling : null))?.focus({ preventScroll: true });
+      (message?.closest(".comparison-editable-course, td") || message)?.scrollIntoView({ block: "nearest" });
     });
     return () => window.cancelAnimationFrame(frame);
   }, [editingPlanCourseKey, planEditFeedback]);
@@ -1517,6 +1521,7 @@ export default function Page() {
           inputSignature, reportContextId,
           planId: sourcePlan.id,
           courseId: edit.courseId,
+          termId: edit.toTermId || edit.fromTermId,
           plan: sourcePlan,
           planSetValidation: result.economicsPlanValidation
         });
@@ -1563,10 +1568,12 @@ export default function Page() {
       planEditUndo.planSetValidation
     ));
     const restoredTerm = restoredPlan.terms.find(term => term.courses.some(course => planCourseIdentity(course) === planEditUndo.courseId));
-    setPlanEditFeedback(restoredTerm ? { planId: restoredPlan.id, fromTermId: restoredTerm.slotId || restoredTerm.term,
-      courseId: planEditUndo.courseId, message: "Change undone.", controlKey: `${restoredPlan.id}:${planEditUndo.courseId}:change` } : null);
+    // An undone Add has no course left to point at, so the message goes on the term row the course was added to.
+    setPlanEditFeedback({ planId: restoredPlan.id, fromTermId: restoredTerm ? restoredTerm.slotId || restoredTerm.term : planEditUndo.termId,
+      courseId: planEditUndo.courseId || "undone-add", message: "Change undone.",
+      ...(restoredTerm ? { controlKey: `${restoredPlan.id}:${planEditUndo.courseId}:change` } : {}) });
     setPlanEditUndo(null);
-    setPlanEditStatus(restoredTerm ? "" : `${restoredPlan.label} was restored.`);
+    setPlanEditStatus("");
   }
 
   function returnToInputStep(step) {
