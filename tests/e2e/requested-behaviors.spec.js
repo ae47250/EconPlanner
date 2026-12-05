@@ -251,6 +251,13 @@ test('a student swaps ECO 321 for BUSN 323 and the PDF and a reload keep the swa
   expect(edited.status()).toBe(200);
   const updated = (await edited.json()).plan;
   await expect(row().getByRole('button',{name:/^Change BUSN 323/})).toBeVisible();
+  // The result names what left and from where, and a term without a published schedule says so.
+  const fromTerm = plan.terms.find(term=>term.courses.some(course=>course.requirementId==='finance'));
+  const termName = term => term.term.replace('Spring/May','May');
+  const to = updated.terms.find(term=>(term.slotId||term.term)===option.toTermId);
+  const ending = to.courses.find(course=>course.course==='BUSN 323').publicationStatus==='PLANNING_PROJECTION' ? 'Schedule not yet published' : 'Plan checks pass';
+  const moved = (fromTerm.slotId||fromTerm.term)!==option.toTermId ? ` (${termName(fromTerm)})` : '';
+  await expect(row().locator('.comparison-edit-status')).toHaveText(new RegExp(`^ECO 321${moved.replace(/[()]/g,'\\$&')} replaced by BUSN 323 in ${termName(to)}\\. ${ending}\\.$`));
   const student = { planCreationDate:'2026-11-21', academicStanding:'sophomore', majorDeclarationCatalogYear:'2025-2026',
     courses:[{code:'ECO 113',status:'completed'},{code:'ECO 114',status:'completed'}] };
   const html = await page.request.post('/api/reports/economics',{data:{student,preparedDate:'2026-11-21',selectedPlan:updated,
