@@ -26,8 +26,10 @@ test("non-registration notes have an advisor heading and the derived catalog yea
   }, template);
   assert.match(html, /<h3>Before you register<\/h3><ul>.*Check seats/);
   assert.match(html, /<h3>Check with your advisor<\/h3><ul>.*Check this history/);
-  const notice = resolveCatalogApplicability({ entryCatalogYear: "2026-2027", availableCatalogYears: ["2025-2026"] }).advisorNotice;
-  assert.equal(notice.message, "Based on your class year, your catalog year is likely 2026–2027. The Economics major requirements are the same for both years.");
+  // 2026-27 has the same Economics requirements as 2025-26, so it raises no notice; a later year still does.
+  assert.equal(resolveCatalogApplicability({ entryCatalogYear: "2026-2027", availableCatalogYears: ["2025-2026"] }).advisorNotice, null);
+  const notice = resolveCatalogApplicability({ entryCatalogYear: "2027-2028", availableCatalogYears: ["2025-2026"] }).advisorNotice;
+  assert.equal(notice.message, "Based on your class year, your catalog year is likely 2027–2028. Ask your advisor to confirm which Economics major requirements apply.");
 });
 
 test("ECO 213 advisor status names the uncertain MAT 113 answer and explains the review", () => {

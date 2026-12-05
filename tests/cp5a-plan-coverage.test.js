@@ -167,6 +167,18 @@ test("2026-2027 Hanover Core separates completed, taking-now, and planned course
   assert.notEqual(typedYearIgnored.curriculum, "HANOVER_CORE");
 });
 
+test("2026-2027 Hanover Core counts ECO 161 toward HS, like the older rules", () => {
+  for (const entryCatalogYear of ["2026-2027", "2025-2026"]) {
+    const information = buildDegreeDesignationInformation({
+      student: { courses: [{ code: "ECO 161", status: "completed" }] },
+      plan: {}, planningContext: { entryCatalogYear }
+    });
+    const hs = information.items.find(item => item.code === "HS");
+    assert.deepEqual(hs.courses.completed, ["ECO 161"], entryCatalogYear);
+    assert.match(hs.detail, /ECO 161 can count toward Historical and Social Perspectives \(HS\)/);
+  }
+});
+
 test("two planned Economics courses share only one HS Knowledge designation", () => {
   const information = buildDegreeDesignationInformation({
     student: { entryCatalogYear: "2026-2027", courses: [] },

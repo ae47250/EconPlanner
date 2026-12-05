@@ -462,7 +462,7 @@ test("major mapper uses the inferred entry catalog and reports an unavailable ne
   assert.deepEqual(data.catalog.candidateCatalogYears, ["2025-2026"]);
 });
 
-test("missing 2026-2027 entry catalog uses 2025-2026 and returns Advisor Attention", async () => {
+test("a 2026-2027 freshman uses the identical 2025-2026 requirements with no catalog notice", async () => {
   const response = await POST(new Request("http://localhost/api/majors/map", {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -479,8 +479,8 @@ test("missing 2026-2027 entry catalog uses 2025-2026 and returns Advisor Attenti
   assert.equal(response.status, 200);
   assert.equal(data.catalog.requestedCatalogYear, "2026-2027");
   assert.equal(data.catalog.selectedCatalogYear, "2025-2026");
-  assert.equal(data.catalog.catalogResolutionStatus, "owner_designated_flexible_requirements");
-  assert.equal(data.catalog.advisorAttention[0].code, "FLEXIBLE_MAJOR_REQUIREMENTS_INCOMING_YEAR_UNKNOWN");
+  assert.equal(data.catalog.catalogResolutionStatus, "owner_designated_matches_incoming");
+  assert.ok(!data.catalog.advisorAttention.some(item => item.code.startsWith("FLEXIBLE_MAJOR_REQUIREMENTS")));
   assert.equal(data.catalog.catalogApplicability.latestAvailableCatalogYear, "2025-2026");
   assert.ok(data.catalog.catalogApplicability.candidateCatalogYears.includes("2026-2027"));
 });
