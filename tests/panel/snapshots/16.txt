@@ -20,7 +20,7 @@ None
 Status
 Needs advisor attention
 The notes also list paperwork to file.
-Why: Your plan has ECO 113 in Winter 2027. If you already took it, mark it Completed.
+Why: Check whether you already took ECO 113.
 Your plan
 Click a course to see where it can move.
 SCREEN > Plan: Balanced

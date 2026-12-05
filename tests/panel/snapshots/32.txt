@@ -19,7 +19,7 @@ Taking now
 None
 Status
 Needs advisor attention
-Why: Your plan has MAT 113 in Winter 2027. If you already took MAT 113 or MAT 121, mark it Completed.
+Why: Check whether you already took MAT 113 or MAT 121.
 Your plan
 Click a course to see where it can move.
 SCREEN > Plan: Balanced
