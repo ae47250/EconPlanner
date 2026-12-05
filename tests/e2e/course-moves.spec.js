@@ -820,6 +820,7 @@ for (const destination of ['fall-2027', 'winter-2028', 'spring-2028']) {
     await requirement().getByRole('button',{name:'Apply change',exact:true}).click();
     expect((await response).status()).toBe(200);
     await expect(requirement().locator('.plan-course-actions > button[data-course-edit-id]')).toHaveAttribute('aria-label', /^Change ECO 222(?:-[A-Z])?$/);
+    await expect(selectedPlanCard(page).locator('.comparison-edit-status')).toHaveText(/^Replaced with ECO 222 in May 2027\./);
     const namedSnapshot = await page.evaluate(()=>JSON.parse(sessionStorage.getItem('econ-planner-generated-session')).report);
     await requirement().getByRole('button',{name:/^Change ECO 222(?:-[A-Z])?$/}).press('Enter');
     const choice = requirement().locator(`[data-change-choice="replace:${destination}:ECO elective"]`);
@@ -839,6 +840,7 @@ for (const destination of ['fall-2027', 'winter-2028', 'spring-2028']) {
     expect(placed.course).toBe('ECO elective');
     expect(placed.minimumLevel).toBe(200);
     await expect(requirement().getByRole('button',{name:'Change ECO elective (200+)',exact:true})).toBeFocused();
+    await expect(selectedPlanCard(page).locator('.comparison-edit-status')).toHaveText(/^Replaced with ECO elective \(200\+\) in (Fall|Winter|May) 20\d\d\./);
       await expect(selectedPlanCard(page).locator('.comparison-edit-status')).not.toHaveClass(/is-error/);
     await expect(selectedPlanCard(page).getByRole('button',{name:'Undo last plan edit',exact:true})).toBeVisible();
     await reloadPlanner(page);
@@ -1418,7 +1420,7 @@ test('closed terms with the same reason share one line, a swap-only menu opens o
   {
     await swap.click();
     await menu.getByRole('button', { name: 'Apply change', exact: true }).click();
-    await expect(plan.locator('.comparison-edit-status')).toContainText('ECO 213 instructor approval needed.');
+    await expect(plan.locator('.comparison-edit-status')).toHaveText('Replaced with MAT 121 in Fall 2027. ECO 213 instructor approval needed.');
   }
 });
 
