@@ -683,6 +683,12 @@
         "30",
         "32"
       ]
+    },
+    {
+      "messageKey": "why.instructorApproval",
+      "studentIds": [
+        "19"
+      ]
     }
   ],
   "sources": [
@@ -14382,7 +14388,29 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "Why: The listed section for MAT 217 was recorded as full.",
+      "sentence": "Why: Check whether you already took ECO 113.",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "16"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "Why: Check whether you already took MAT 113 or MAT 121.",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "32"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "Why: The listed MAT 217 section was recorded as full.",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
@@ -14426,24 +14454,13 @@
     },
     {
       "section": "SCREEN",
-      "sentence": "Why: Your plan has ECO 113 in Winter 2027.",
+      "sentence": "Why: Your ECO 213 and ECO 113 answers conflict.",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
         "function": "PlanComparisonScreen"
       },
       "studentIds": [
-        "16"
-      ]
-    },
-    {
-      "section": "SCREEN",
-      "sentence": "Why: Your plan has MAT 113 in Winter 2027.",
-      "source": {
-        "file": "app/components/PlanComparisonScreen.js",
-        "function": "PlanComparisonScreen"
-      },
-      "studentIds": [
-        "32"
+        "18"
       ]
     },
     {

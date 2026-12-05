@@ -19,7 +19,7 @@ Taking now
 ECO 113
 Status
 Needs advisor attention
-Why: ECO 213 is marked completed, but ECO 113 is marked Taking now. Fix one of them, or your advisor will check.
+Why: Your ECO 213 and ECO 113 answers conflict.
 Your plan
 Click a course to see where it can move.
 SCREEN > Plan: Balanced

@@ -20,7 +20,7 @@ None
 Status
 Needs advisor attention
 The notes also list paperwork to file.
-Why: The listed section for MAT 217 was recorded as full. Check the registration system for current availability.
+Why: The listed MAT 217 section was recorded as full.
 Your plan
 Click a course to see where it can move.
 SCREEN > Plan: Balanced
