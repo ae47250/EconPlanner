@@ -38,7 +38,7 @@ test("the card says whether it states a cause, so the general 'No plan fits' lin
   // A cause in the data that the card does not print leaves the general line in place.
   assert.equal(noPlanPresentation("NEEDS_ADVISOR_ATTENTION", "MISSING_OFFERING", { blockingReasons: [{ message: "Hidden cause." }] }).statesCause, undefined);
   assert.equal(noPlanPresentation("INFEASIBLE_PROVEN", "OTHER", {}).statesCause, false);
-  assert.equal(noPlanPresentation("NEEDS_ADVISOR_ATTENTION", "OTHER", { message: "No advisor words here." }).statesCause, false);
+  assert.equal(noPlanPresentation("NEEDS_ADVISOR_ATTENTION", "OTHER", { message: "A cause the card does not print." }).statesCause, false);
   // Cards that print the cause.
   assert.equal(noPlanPresentation("NEEDS_ADVISOR_ATTENTION", "OTHER", { message: "An extra elective may be possible, so ask your advisor." }).statesCause, true);
   assert.equal(noPlanPresentation("NEEDS_ADVISOR_ATTENTION", "RESERVED_ROOM_BLOCKS_PLAN", {}).statesCause, true);
