@@ -16,7 +16,7 @@ import permissionPolicy from "../policy/rules/permissions-exceptions.json";
 import policyMessages from "../policy/messages/en-US.json";
 import { historicalPrerequisiteCourseMessage } from "../lib/planning/historical-prerequisites.js";
 import { planningRequirementsNote } from "../lib/catalog/planning-requirements-note.js";
-import { courseApprovalTag, courseNeedsApproval, pluralize, studentTermLabel } from "../lib/planning/student-language.js";
+import { courseApprovalTag, courseNeedsApproval, displayMessage, pluralize, studentTermLabel } from "../lib/planning/student-language.js";
 import { plannerStyles } from "./styles/plannerStyles";
 import { COURSE_CATALOG, COURSE_PREREQUISITES, isTaken, courseTitle, economicsResult, planCourseIdentity, planningSlotsLabel } from "./plannerShared.js";
 import { PlanComparisonScreen } from "./components/PlanComparisonScreen.js";
@@ -1538,13 +1538,26 @@ export default function Page() {
         const approvalKeys = plan => new Set(plan.terms.flatMap(term => term.courses.flatMap(course => (course.approvalRequired || [])
           .map(item => `${course.course}|${item.prerequisite || ""}|${item.authority || ""}|${term.slotId || term.term}`))));
         const before = approvalKeys(sourcePlan);
-        const newApprovals = [...new Set(data.plan.terms.flatMap(term => term.courses.filter(course => courseNeedsApproval(course)
-          && ((course.approvalRequired || []).length === 0 ? !sourcePlan.terms.some(old => old.courses.some(item => item.course === course.course && courseNeedsApproval(item))) : course.approvalRequired.some(item => !before.has(`${course.course}|${item.prerequisite || ""}|${item.authority || ""}|${term.slotId || term.term}`))))
-          .map(course => courseApprovalTag(course, messages))))];
-        const resultMessage = `${edit.type === "move" ? `Moved to ${targetTerm?.term ? studentTermLabel(targetTerm.term) : "selected term"}` : edit.type === "add-extra" ? "Extra course added" : edit.type === "remove-extra" ? "Extra course removed"
-          : edit.type === "replace-move" ? `Replaced with ${edit.replacementCourse === "ECO elective" ? "ECO elective (200+)" : edit.replacementCourse} in ${targetTerm?.term ? studentTermLabel(targetTerm.term) : "the selected term"}`
-          : "Course updated"}.${newApprovals.length ? ` ${newApprovals.join(". ")}.`
-          : changedCourse?.publicationStatus === "PLANNING_PROJECTION" ? "" : " Plan checks pass."}`;
+        const isNewApproval = (course, item, term) => !before.has(`${course.course}|${item.prerequisite || ""}|${item.authority || ""}|${term.slotId || term.term}`);
+        // Each new approval says why: the instructor sentence the course checklist uses, or the short tag otherwise.
+        const newApprovals = [...new Set(data.plan.terms.flatMap(term => term.courses.filter(courseNeedsApproval).flatMap(course => {
+          const items = course.approvalRequired || [];
+          if (!items.length) return sourcePlan.terms.some(old => old.courses.some(item => item.course === course.course && courseNeedsApproval(item))) ? [] : [courseApprovalTag(course, messages)];
+          return items.filter(item => isNewApproval(course, item, term)).map(item => item.type === "instructor" && item.prerequisite
+            ? displayMessage(messages, "checklist.concurrentPrerequisite", { prerequisite: item.prerequisite, course: course.course }) : `${courseApprovalTag(course, messages)}.`);
+        })))];
+        const termName = term => term?.term ? studentTermLabel(term.term) : "the selected term";
+        const courseName = code => code === "ECO elective" ? "ECO elective (200+)" : code;
+        const fromTerm = sourcePlan.terms.find(term => (term.slotId || term.term) === edit.fromTermId);
+        const replaced = fromTerm?.courses.find(course => planCourseIdentity(course) === edit.courseId);
+        const fromLabel = edit.toTermId && edit.toTermId !== edit.fromTermId ? ` (${termName(fromTerm)})` : "";
+        const action = edit.type === "move" ? `Moved to ${termName(targetTerm)}` : edit.type === "add-extra" ? "Extra course added"
+          : edit.type === "remove-extra" ? "Extra course removed"
+          : edit.type === "replace-move" ? `${replaced ? `${courseName(replaced.course)}${fromLabel} replaced by` : "Replaced with"} ${courseName(edit.replacementCourse)} in ${termName(targetTerm)}`
+          : "Course updated";
+        const ending = newApprovals.length ? newApprovals.map(text => text.replace(/\.?$/, ".")).join(" ")
+          : changedCourse?.publicationStatus === "PLANNING_PROJECTION" ? displayMessage(messages, "offering.unpublishedSchedule") : "Plan checks pass.";
+        const resultMessage = `${action}. ${ending}`;
         setPlanEditStatus("");
         setPlanEditFeedback({ planId: sourcePlan.id, fromTermId: edit.toTermId || edit.fromTermId, courseId: changedCourseId, message: resultMessage, controlKey: `${sourcePlan.id}:${changedCourseId}:change` });
         return true;
