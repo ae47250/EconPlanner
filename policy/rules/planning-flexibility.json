@@ -120,16 +120,6 @@
     "hanoverCore": {
       "catalogYear": "2026-2027",
       "name": "Hanover Core: Knowledge and Skills",
-      "hsCourses": [
-        "ECO 113",
-        "ECO 114",
-        "ECO 161"
-      ],
-      "hsRequiredUnits": 2,
-      "hsDifferentDisciplinesRequired": true,
-      "w2Courses": [
-        "ECO 461"
-      ],
       "sourceRefs": [
         "HANOVER-CATALOG-2026-2027#Hanover-Core-Curriculum",
         "HANOVER-CATALOG-2026-2027#Economics-Courses"
@@ -208,7 +198,6 @@
     "designationId": "economics-most-flexible-2025-2026",
     "catalogYear": "2025-2026",
     "identicalCatalogYears": ["2026-2027"],
-    "identicalCatalogYearsSource": "policy/provenance/catalog-planning-note-2026-11-21.md",
     "requirementSetPolicyVersion": "econ-catalog-2025-2026.3",
     "selectionMethod": "LATEST_VERIFIED_ACTIVATED_OWNER_APPROVED",
     "requiresVerifiedActivation": true,

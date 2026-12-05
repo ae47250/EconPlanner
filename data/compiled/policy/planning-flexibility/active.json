@@ -2,7 +2,7 @@
   "activationStatus": "OWNER_APPROVED",
   "activeRuntimeMappingChanged": false,
   "bundleVersion": "econ-planning-flexibility.18",
-  "contentHash": "sha256:c2129851067a4e64ac4ec23d4aa667fea28de81380cd80ca1117fdf552642da8",
+  "contentHash": "sha256:1b04d18aba89fd990f4c6e3fd80dfee7606023fe4bfbb1138c306a1a37f8ac88",
   "policy": {
     "acceleratedSeniorStanding": {
       "basis": "accelerated_plan_assumes_senior_standing_in_final_year",
@@ -352,20 +352,10 @@
       ],
       "hanoverCore": {
         "catalogYear": "2026-2027",
-        "hsCourses": [
-          "ECO 113",
-          "ECO 114",
-          "ECO 161"
-        ],
-        "hsDifferentDisciplinesRequired": true,
-        "hsRequiredUnits": 2,
         "name": "Hanover Core: Knowledge and Skills",
         "sourceRefs": [
           "HANOVER-CATALOG-2026-2027#Hanover-Core-Curriculum",
           "HANOVER-CATALOG-2026-2027#Economics-Courses"
-        ],
-        "w2Courses": [
-          "ECO 461"
         ]
       },
       "latestCatalogInferencePermitted": false,
@@ -428,7 +418,6 @@
       "identicalCatalogYears": [
         "2026-2027"
       ],
-      "identicalCatalogYearsSource": "policy/provenance/catalog-planning-note-2026-11-21.md",
       "incomingCatalogRole": "AUDIT_AND_COMPARISON_METADATA",
       "knownFlexibleDifferences": [
         "PSY_217_STATISTICS_OPTION",
