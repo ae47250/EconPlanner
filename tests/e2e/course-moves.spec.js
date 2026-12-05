@@ -1065,14 +1065,20 @@ test('one Add button per plan selects a term and an eligible Extra course, and r
   const added = await (await addedResponse).json();
   expect(added.plan.terms.flatMap(term=>term.courses).some(course=>course.course==='ECO elective' && course.extra)).toBe(true);
   await expect(balanced.locator('.compact-schedule [data-term-id="spring-2028"]')).toContainText('Extra');
-  const before = await balanced.locator('.compact-schedule tbody').innerText();
+  // The table text without the transient result message and Undo, which now sit on the changed course's row.
+  const scheduleText = () => balanced.locator('.compact-schedule tbody').evaluate(body => {
+    const copy = body.cloneNode(true);
+    copy.querySelectorAll('.comparison-edit-status, .comparison-undo').forEach(node => node.remove());
+    return copy.textContent;
+  });
+  const before = await scheduleText();
   const cards = page.locator('.comparison-plan-card');
   const other = cards.nth(1);
   const regenerated = validationResponse(page);
   await other.getByRole('button', {name:/^Regenerate this plan:/}).click();
   expect((await regenerated).status()).toBe(200);
   await expect(other).toContainText('This plan was regenerated.');
-  expect(await balanced.locator('.compact-schedule tbody').innerText()).toBe(before);
+  expect(await scheduleText()).toBe(before);
   await expect(page.getByRole('button', {name:'Regenerate all plans',exact:true})).toBeVisible();
   const resetResponse = validationResponse(page);
   await balanced.getByRole('button', {name:'Regenerate this plan: Balanced',exact:true}).click();
@@ -1299,3 +1305,46 @@ for (const width of [320, 1440]) {
     expect((await savedBalanced()).terms).toEqual(expectedBalanced.terms);
   });
 }
+
+test('a refusal clears when its menu closes, and an added or removed Extra course reports on its own row', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openPlan(page, 'freshman', { early: true });
+  const plan = selectedPlanCard(page);
+  let refuse = true;
+  await page.route('**/api/majors/map', async route => {
+    if (!(refuse && route.request().postDataJSON()?.action === 'validate-plan')) return route.continue();
+    await new Promise(resolve => setTimeout(resolve, 700));
+    return route.fulfill({ status: 422, json: { error: 'This change fails complete plan validation.' } });
+  });
+  await plan.getByRole('button', { name: /^Change MAT 217(?:-[A-Z])?$/ }).click();
+  const options = plan.getByRole('region', { name: /^Change MAT 217(?:-[A-Z])? options$/ });
+  await options.locator('[data-change-choice="move:winter-2027"]').click();
+  // A click elsewhere while the change is being checked must not close the menu and lose the answer.
+  await page.getByRole('heading', { name: /^(Compare your course plans|Your plan)$/ }).click();
+  await expect(options.getByRole('alert')).toBeVisible();
+  await page.mouse.move(5, 5);
+  await page.waitForTimeout(600);
+  await expect(options.getByRole('alert'), 'the menu stays open while it shows a refusal').toBeVisible();
+  await options.getByRole('button', { name: 'Close course options' }).click();
+  await expect(plan.getByRole('alert')).toHaveCount(0);
+  await plan.getByRole('button', { name: /^Change MAT 217(?:-[A-Z])?$/ }).click();
+  await expect(options.getByRole('alert')).toHaveCount(0);
+  await options.getByRole('button', { name: 'Close course options' }).click();
+
+  refuse = false;
+  await plan.getByRole('button', { name: /^Add Econ course/ }).click();
+  const add = plan.getByRole('region', { name: /^Add Econ course options/ });
+  await add.getByRole('button', { name: 'Winter 2027', exact: true }).click();
+  await add.locator('section .change-menu-option').first().click();
+  if (await add.getByRole('button', { name: 'Add course', exact: true }).isVisible()) await add.getByRole('button', { name: 'Add course', exact: true }).click();
+  const winter = plan.locator('.compact-schedule [data-term-id="winter-2027"]');
+  await expect(winter.locator('.comparison-editable-course .comparison-edit-status')).toHaveText(/^Extra course added\./);
+  await expect(plan.locator('.comparison-edit-status')).toHaveCount(1);
+  await expect(winter.locator('.comparison-edit-status')).toBeInViewport({ ratio: 1 });
+  await winter.locator('.comparison-editable-course:has(.comparison-edit-status) button[data-course-edit-id]').click();
+  await plan.getByRole('button', { name: 'Remove Extra course', exact: true }).click();
+  await expect(winter.locator('.comparison-edit-status')).toHaveText(/^Extra course removed\./);
+  await expect(plan.locator('.comparison-edit-status')).toHaveCount(1);
+  await expect(winter.locator('.comparison-edit-status')).toBeInViewport({ ratio: 1 });
+  await expect(winter.getByRole('button', { name: 'Undo last plan edit', exact: true })).toBeFocused();
+});

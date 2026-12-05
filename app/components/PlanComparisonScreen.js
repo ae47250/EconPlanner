@@ -67,6 +67,7 @@ function PlanComparisonScreen({
   editingPlanCourseKey,
   planEditStatus,
   planEditFeedback,
+  onClearPlanEditFeedback,
   undoPlanId,
   onEditCourses,
   onReviewTimeline,
@@ -98,7 +99,14 @@ function PlanComparisonScreen({
     && plans.some(plan => plan.id === "one-year-early");
   const [openCourseMenuId, setOpenCourseMenuId] = useState(null);
   const [confirmingCourseMenuId, setConfirmingCourseMenuId] = useState(null);
-  useEffect(() => { setOpenCourseMenuId(null); setConfirmingCourseMenuId(null); }, [selectedPlanId]);
+  useEffect(() => { setOpenCourseMenuId(null); setConfirmingCourseMenuId(null); if (planEditFeedback?.failed) onClearPlanEditFeedback(); }, [selectedPlanId]);
+  // A refusal belongs to the menu it happened in: closing that menu (or opening another) clears it.
+  const refusalMenuId = useRef(undefined);
+  useEffect(() => {
+    if (!planEditFeedback?.failed) refusalMenuId.current = undefined;
+    else if (refusalMenuId.current === undefined) refusalMenuId.current = openCourseMenuId;
+    else if (refusalMenuId.current !== openCourseMenuId) onClearPlanEditFeedback();
+  }, [planEditFeedback, openCourseMenuId]);
   const [highlightDifferences, setHighlightDifferences] = useState(false);
   const resultHeadingRef = useRef(null);
   const planningContext = comparisonContext;
@@ -248,12 +256,15 @@ function PlanComparisonScreen({
               const selected = selectedPlanId === plan.id;
               const invalid = plan.validation?.valid === false;
               const showEarlyGraduationDetails = mergePossibleEarlyResult && plan.id === "one-year-early";
-              const addMenuOpen = openCourseMenuId === `${plan.id}:add`;
               // The course a result message belongs to, so the message and Undo show on that course's row.
-              const feedbackCourse = planEditFeedback?.planId === plan.id && planEditFeedback.courseId
-                ? rows.find(row => (row.sourceTerm.slotId || row.sourceTerm.term) === planEditFeedback.fromTermId)?.sourceTerm.courses
-                  .find(course => planCourseIdentity(course) === planEditFeedback.courseId && !course.fixedInProgress && courseHasMoveControl(course))
-                : null;
+              const feedbackTermRow = planEditFeedback?.planId === plan.id && planEditFeedback.courseId
+                ? rows.find(row => (row.sourceTerm.slotId || row.sourceTerm.term) === planEditFeedback.fromTermId) : null;
+              const feedbackCourse = feedbackTermRow?.sourceTerm.courses
+                .find(course => planCourseIdentity(course) === planEditFeedback.courseId && !course.fixedInProgress && courseHasMoveControl(course));
+              // A result whose course is gone (a removed Extra course) shows on the term row it left.
+              const feedbackRow = !feedbackCourse && !planEditFeedback?.failed ? feedbackTermRow : null;
+              // A refusal shows inside the open menu it came from; with that menu closed it shows under the plan.
+              const failedInMenu = planEditFeedback?.failed && openCourseMenuId === `${plan.id}:${feedbackCourse ? planEditFeedback.courseId : "add"}`;
               return (
                 <article
                   className={`comparison-plan-card${selected ? " is-selected" : ""}`}
@@ -302,7 +313,7 @@ function PlanComparisonScreen({
                                     <CourseChange compact course={course} termId={termId} planId={plan.id} onEdit={onEditPlanCourse}
                                       busy={Boolean(editingPlanCourseKey) || isGenerating || isDownloadingPdf}
                                       feedback={feedbackCourse === course ? planEditFeedback : null}
-                                      canUndo={feedbackCourse === course && undoPlanId === plan.id} onUndo={onUndoPlanEdit} />
+                                      canUndo={feedbackCourse === course && !planEditFeedback.failed && undoPlanId === plan.id} onUndo={onUndoPlanEdit} />
                                     {course.extra === true && <small>Extra</small>}
                                   </div> : <span className="comparison-fixed-course"><strong>{compactPlanCourse(course)}</strong>{course.fixedInProgress && <small>Taking now</small>}</span>}
                                   <div className="comparison-course-meta">
@@ -319,6 +330,10 @@ function PlanComparisonScreen({
                                   </div>
                                 </div>;
                               }) : <span className="comparison-empty-term">{studyAbroadIds.includes(row.sourceTerm.slotId) ? "Study abroad" : "No Economics course this term"}</span>}
+                              {feedbackRow === row && <>
+                                <p className="comparison-edit-status" role="status">{planEditFeedback.message}</p>
+                                {undoPlanId === plan.id && <button type="button" className="comparison-undo" disabled={Boolean(editingPlanCourseKey)} onClick={onUndoPlanEdit}>Undo last plan edit</button>}
+                              </>}
                             </td>
                           </tr>
                         ))}
@@ -328,8 +343,8 @@ function PlanComparisonScreen({
 
                   {advisorContext.length > 0 && <section className="plan-notes" data-student-advisor-context><h3>Ask your advisor</h3><ul>{advisorContext.map((item, index) => <li key={index}>{item}</li>)}</ul></section>}
 
-                  {planEditFeedback?.planId === plan.id && !feedbackCourse && !(planEditFeedback.failed && addMenuOpen) && <p className={`comparison-edit-status${planEditFeedback.failed ? " is-error" : ""}`} role={planEditFeedback.failed ? "alert" : "status"}>{planEditFeedback.message}</p>}
-                  {undoPlanId === plan.id && !feedbackCourse && <button className="comparison-undo" type="button" disabled={Boolean(editingPlanCourseKey)} onClick={onUndoPlanEdit}>Undo last plan edit</button>}
+                  {planEditFeedback?.planId === plan.id && !feedbackRow && (planEditFeedback.failed ? !failedInMenu : !feedbackCourse) && <p className={`comparison-edit-status${planEditFeedback.failed ? " is-error" : ""}`} role={planEditFeedback.failed ? "alert" : "status"}>{planEditFeedback.message}</p>}
+                  {undoPlanId === plan.id && !(feedbackCourse && !planEditFeedback.failed) && !feedbackRow && <button className="comparison-undo" type="button" disabled={Boolean(editingPlanCourseKey)} onClick={onUndoPlanEdit}>Undo last plan edit</button>}
                   <ExtraCoursePicker plan={plan} onEdit={onEditPlanCourse} busy={Boolean(editingPlanCourseKey) || isGenerating || isDownloadingPdf}
                     feedback={planEditFeedback?.planId === plan.id && planEditFeedback.failed && !feedbackCourse ? planEditFeedback : null} />
                   <button type="button" className="comparison-undo" disabled={isGenerating || Boolean(editingPlanCourseKey) || isDownloadingPdf}

@@ -45,10 +45,10 @@ function ExtraCoursePicker({ plan, onEdit, busy, feedback }) {
   const close = () => { menu.setOpenId(current => current === menuId ? null : current); setSelected(null); setTermId(""); };
   useEffect(() => {
     if (!open) { setSelected(null); return; }
-    const dismiss = event => { if (!event.composedPath().includes(container.current)) close(); };
+    const dismiss = event => { if (!busy && !event.composedPath().includes(container.current)) close(); };
     document.addEventListener("click", dismiss);
     return () => document.removeEventListener("click", dismiss);
-  }, [open]);
+  }, [open, busy]);
   const add = async (item, control) => {
     if (await onEdit({type:"add-extra",planId,toTermId:term.slotId,course:item.course},control)) close();
   };
@@ -103,12 +103,13 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
   useEffect(() => () => clearTimeout(dismissTimer.current), []);
   useEffect(() => {
     if (!open) return;
+    // A click elsewhere does not close the menu while a change is being checked, so its answer is not lost.
     const dismiss = event => {
-      if (!event.composedPath().includes(container.current)) { setOpen(false); setChoice(""); }
+      if (!busy && !event.composedPath().includes(container.current)) { setOpen(false); setChoice(""); }
     };
     document.addEventListener("click", dismiss);
     return () => document.removeEventListener("click", dismiss);
-  }, [open]);
+  }, [open, busy]);
   useEffect(() => { if (!open) setChoice(""); }, [open]);
   const moves = (course.moveDestinationOptions || []).filter(item => item.status !== "CURRENT")
     .map(item => ({ ...item, key: `move:${item.id}`, edit: { type: "move", toTermId: item.id } }));
@@ -143,6 +144,7 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
   }, [open, choice]);
   const close = () => { setOpen(false); setChoice(""); trigger.current?.focus(); };
   const apply = async (item, control) => {
+    clearTimeout(dismissTimer.current);
     const saved = await onEdit({ ...item.edit, planId, fromTermId: termId, courseId: planCourseIdentity(course) }, control);
     if (saved) close();
   };
@@ -150,7 +152,7 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
     data-current-term={`move:${termId}`} aria-label={`Changes for ${compactPlanCourse(course)}`}
     onPointerEnter={() => clearTimeout(dismissTimer.current)}
     onPointerLeave={event => {
-      if (event.pointerType !== "mouse" || busy || selected) return;
+      if (event.pointerType !== "mouse" || busy || selected || feedback?.failed) return;
       dismissTimer.current = setTimeout(() => { setOpen(false); setChoice(""); }, 350);
     }}
     onKeyDown={event => {
@@ -205,7 +207,6 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
 
     </div>
     {feedback && !feedback.failed && <p className="comparison-edit-status" role="status">{feedback.message}</p>}
-    {feedback?.failed && !open && <p className="comparison-edit-status is-error" role="alert">{feedback.message}</p>}
     {canUndo && <button type="button" className="comparison-undo" disabled={busy} onClick={onUndo}>Undo last plan edit</button>}
   </div>;
 }
