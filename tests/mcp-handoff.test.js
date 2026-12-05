@@ -197,6 +197,9 @@ test("the plugin returns the website's taking-now courses, advice and notes word
   const screen = (await import("node:fs")).readFileSync(new URL("./panel/snapshots/17.txt", import.meta.url), "utf8");
   const balanced = generated.plans.find(plan => plan.id === "balanced");
   assert.deepEqual(balanced.takingNow, ["ECO 214"]);
+  // Same status and reason as the website.
+  assert.ok(screen.includes(`Status\n${balanced.status}\n`), balanced.status);
+  assert.ok(!balanced.statusNote || screen.includes(balanced.statusNote), balanced.statusNote);
   assert.equal(generated.planningGuide, "EconPlanner is a planning guide, not an official degree audit.");
   const advice = [...balanced.advice.classesToFinishFirst, ...balanced.advice.beforeYouRegister, ...balanced.advice.checkWithYourAdvisor];
   assert.ok(advice.length >= 6);
