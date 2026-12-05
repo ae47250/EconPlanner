@@ -771,7 +771,8 @@ export default function Page() {
   useEffect(() => {
     if (editingPlanCourseKey || !planEditFeedback?.controlKey) return;
     const control = document.querySelector(`[data-course-edit-id="${CSS.escape(planEditFeedback.controlKey)}"]`);
-    const frame = window.requestAnimationFrame(() => control?.focus({ preventScroll: true }));
+    // Bring the changed course into view: a move to a far term would otherwise leave its message off screen.
+    const frame = window.requestAnimationFrame(() => { control?.focus({ preventScroll: true }); control?.closest(".comparison-editable-course")?.scrollIntoView({ block: "nearest" }); });
     return () => window.cancelAnimationFrame(frame);
   }, [editingPlanCourseKey, planEditFeedback]);
 
@@ -1484,7 +1485,6 @@ export default function Page() {
 
       setEditingPlanCourseKey(editKey);
       setPlanEditFeedback(null);
-      setPlanEditStatus("Checking change…");
       try {
         const response = await fetch("/api/majors/map", {
           method: "POST",
@@ -1534,7 +1534,6 @@ export default function Page() {
           "The plan edit could not be validated.",
           "The plan edit could not be validated. Please try again."
         );
-        setPlanEditStatus("Change could not be saved.");
         setPlanEditFeedback({ planId: sourcePlan.id, fromTermId: edit.fromTermId, courseId: edit.courseId, message, failed: true });
         restoreFocusAfterFailure("plan-edit");
       } finally {

@@ -241,7 +241,7 @@ test("clash next step: names every clashing course; no clash named means no next
   assert.equal(studentFriendlyMoveNextStep({ reasonCodes: ["NO_VERIFIED_CONFLICT_FREE_SECTION"] }, messages), "");
 });
 
-test("Move menu and drag message: a clash gets its next step; other blocked reasons are unchanged", () => {
+test("Move menu message: a clash gets its next step; other blocked reasons are unchanged", () => {
   const clash = { status: "BLOCKED", reasonCodes: ["NO_VERIFIED_CONFLICT_FREE_SECTION"], reasonTerm: "Winter 2027", movingCourse: "ECO 161",
     message: "ECO 161 has no verified, conflict-free section in Winter 2027.", conflictingCourses: ["ECO 321"] };
   assert.equal(studentFriendlyBlockedMessage(clash, messages),

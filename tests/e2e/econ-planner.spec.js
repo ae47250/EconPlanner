@@ -73,8 +73,7 @@ for (const responseStatus of [422, 200]) {
     await expect(moveControl.locator('button[data-change-choice="move:2027-WINTER"]')).toHaveCount(1);
     await moveControl.locator('[data-change-choice="move:2027-WINTER"]').click();
     await expect(card.locator(".comparison-edit-status")).toContainText("same material schedule");
-    await expect(page.locator(".plan-edit-status")).toHaveText("Change could not be saved.");
-    await expect(page.locator(".plan-edit-status")).not.toContainText("updated and remains valid");
+    await expect(page.locator(".plan-edit-status")).toHaveCount(0);
     await expect.poll(() => visibleSchedule(page)).toEqual(originalSchedule);
     await expect(card.getByRole("button", { name: "Undo last plan edit" })).toHaveCount(0);
     await expect(moveControl.locator('[data-change-choice="move:2027-WINTER"]')).toBeFocused();

@@ -20,7 +20,6 @@ None
 Status
 Not possible
 Your planning result
-SCREEN > Other details
 SCREEN > Your remaining classes do not fit before this graduation target.
 Your remaining classes do not fit before this graduation target.
 You have 3 required courses left and 1 term left by May 2027. Even with a full course load each term, they cannot all fit. Choose a later graduation year or talk with your advisor.

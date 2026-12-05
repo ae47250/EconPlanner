@@ -164,7 +164,6 @@ export const comparisonStyles = css.global`
         .comparison-plan-details .plan-notes { margin: 0; padding: .5rem; font-size: 13px; }
         .comparison-page .plan-edit-instructions { margin: .7rem 0 0; padding: .65rem .85rem; border-left: 3px solid #8065b0; background: #eee9f6; border-radius: 0 .4rem .4rem 0; color: #30234c; }
         .comparison-page .plan-edit-instructions strong { display: block; font-size: 17px; line-height: 1.4; }
-        .comparison-page .plan-edit-instructions span { display: block; margin-top: .2rem; font-size: 13px; color: #53617a; }
         .comparison-grid {
           display: grid;
           grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
@@ -296,18 +295,6 @@ export const comparisonStyles = css.global`
           text-align: center;
         }
         .plan-validation.is-invalid { color: #a52a1f; }
-        .comparison-page .course-drag-handle { display: inline-block; padding: .35rem .55rem; margin-bottom: .4rem; border: 1px solid #c4b5df; border-radius: .4rem; color: #49317c; background: #f7f3ff; cursor: grab; user-select: none; touch-action: none; font-size: .8rem; }
-        .comparison-page .course-drag-handle:active { cursor: grabbing; }
-        .comparison-page .drop-confirmation { padding: 1rem; margin-bottom: 1rem; border: 1px solid #946200; border-radius: .75rem; background: #fffbeb; }
-        .comparison-page .drop-confirmation button { margin: .5rem .5rem 0 0; }
-        .comparison-page .compact-schedule tr.drop-pending { outline: 2px solid #946200; background: #fffbeb; }
-        .comparison-page .drop-confirmation-popover { position: fixed; z-index: 50; margin: 0; padding: .75rem; max-height: calc(100vh - 24px); overflow-y: auto; box-shadow: 0 8px 28px #24174330; font-size: 14px; line-height: 1.4; }
-        .comparison-page .drop-confirmation-popover p { margin: .5rem 0; font-size: 13px; overflow-wrap: anywhere; }
-        .comparison-page .drop-confirmation-popover details { margin: .4rem 0; font-size: 12px; }
-        .comparison-page .drop-confirmation-actions { display: flex; gap: .5rem; }
-        .comparison-page .drop-confirmation-actions button { margin: .25rem 0 0; padding: .4rem .65rem; min-height: 36px; font-size: 13px; }
-        .comparison-page .drop-confirmation-actions button:first-child { background: #49317c; border-color: #49317c; }
-        .comparison-page .drop-confirmation-actions button:last-child { background: white; color: #49317c; border-color: #b8a7d0; }
         .comparison-page .plan-course-availability.is-open { color: #167c32; font-weight: 700; }
         .comparison-page .plan-course-availability.is-full { color: #b42318; font-weight: 700; }
         .comparison-page .plan-course-availability.is-unavailable,
@@ -339,21 +326,21 @@ export const comparisonStyles = css.global`
         .comparison-page .plan-course-actions select,
         .comparison-page .plan-course-actions button { width: 100%; min-height: 44px; font-size: 14px; }
         .comparison-page .plan-course-actions button { border: 1px solid #b8b8c0; border-radius: .7rem; background: #fff; color: #253753; cursor: pointer; }
-        .comparison-page .plan-course-edit-feedback.is-error { padding: .45rem .55rem; border: 1px solid #c85a4c; border-radius: .25rem; background: #fff2ef; color: #6f2119; font-weight: 600; }
-        .comparison-page .plan-course-edit-feedback { padding: .65rem; margin: .25rem 0; background: #edf7f0; color: #195e36; border: 1px solid #a5c9b1; border-radius: .7rem; }
+        .comparison-page .comparison-editable-course .comparison-edit-status { padding: .65rem; margin: .25rem 0; background: #edf7f0; color: #195e36; border: 1px solid #a5c9b1; border-radius: .7rem; }
+        .comparison-page .comparison-plan-card .comparison-edit-status.is-error { padding: .45rem .55rem; border: 1px solid #c85a4c; border-radius: .25rem; background: #fff2ef; color: #6f2119; font-weight: 600; }
         .comparison-page .compact-schedule .comparison-editable-course { display: grid; gap: .05rem; padding: 0; font-size: 13px; }
         .comparison-page .comparison-course-controls { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: .1rem; min-width: 0; }
         .comparison-page .comparison-editable-course .plan-course-actions { display: block; flex: 1; margin: 0; min-width: 0; }
-        .comparison-page .comparison-editable-course .course-drag-handle { flex: 0 0 20px; padding: 2px; margin: 0; font-size: 15px; line-height: 24px; border: 0; background: transparent; text-align: center; }
         .comparison-page .comparison-editable-course .plan-course-actions > button { display: block; padding: 3px 2px; margin: 0; font-size: 16px; font-weight: 700; line-height: 1.3; min-height: 30px; width: auto; text-align: left; border: 0; border-radius: 4px; background: transparent; box-shadow: none; }
         .comparison-page .comparison-editable-course .plan-course-actions > button:hover { background: #f1ebfa; }
+        .comparison-page .comparison-editable-course .plan-course-actions > button.comparison-undo { width: auto; min-height: 32px; margin: 0 0 .25rem; padding: .3rem .6rem; font-size: 13px; font-weight: 600; border: 1px solid #b8a7d0; background: white; }
         .comparison-page .comparison-editable-course.comparison-different-course { background: #eee3ff; box-shadow: inset 4px 0 #6b3fa0; border-radius: 4px; }
         .comparison-page .comparison-editable-course.comparison-different-course button { color: #351b57; }
         .comparison-page .comparison-editable-course.comparison-shared-course button { color: #334155; }
-        .comparison-page .comparison-fixed-course { display: grid; gap: 2px; margin-left: calc(20px + .1rem); padding: 3px 2px; line-height: 1.35; }
+        .comparison-page .comparison-fixed-course { display: grid; gap: 2px; padding: 3px 2px; line-height: 1.35; }
         .comparison-page .comparison-fixed-course strong { font-size: 16px; }
         .comparison-page .comparison-fixed-course small { font-size: 11px; font-weight: 400; color: #64748b; }
-        .comparison-page .comparison-course-meta { display: grid; gap: .08rem; margin: 0 0 .25rem calc(20px + .1rem); color: #53627a; font-size: 12px; font-weight: 400; line-height: 1.35; }
+        .comparison-page .comparison-course-meta { display: grid; gap: .08rem; margin: 0 0 .25rem; color: #53627a; font-size: 12px; font-weight: 400; line-height: 1.35; }
         .comparison-page .comparison-course-meta .comparison-course-title { color: #3f4e64; font-size: 14px; line-height: 1.35; }
         .comparison-page .comparison-course-meta .plan-course-availability { font-size: 12px; }
         .comparison-page .comparison-course-meta .plan-course-approval strong { display: block; color: #76510b; font-weight: 700; }
@@ -383,10 +370,6 @@ export const comparisonStyles = css.global`
           font-size: 14px;
           line-height: 1.2;
         }
-        .comparison-page .compact-schedule tr.drop-allowed { background: #eaf8f0; outline: 2px solid #168264; }
-        .comparison-page .compact-schedule tr.drop-conditional { background: #fffbeb; outline: 2px dashed #946200; }
-        .comparison-page .compact-schedule tr.drop-unavailable, .comparison-page .compact-schedule tr.drop-blocked, .comparison-page .compact-schedule tr.drop-review_required { background: #f3f3f5; outline: 2px solid #a6a6af; }
-        .comparison-page .comparison-drop-hint { display: block; font-size: .7rem; font-weight: normal; }
         .comparison-page .download-plan-button { margin: .5rem 0; width: 100%; background: #49317c; border-color: #49317c; color: white; }
         .comparison-page .plan-course-actions { position: relative; }
         .comparison-page .course-change-panel { position: static; width: 100%; min-width: 0; box-sizing: border-box; margin: .25rem 0 .5rem; padding: .4rem; border: 1px solid #e4dfee; border-radius: .4rem; background: #faf8fd; display: grid; gap: .3rem; overflow-wrap: anywhere; }
@@ -399,6 +382,8 @@ export const comparisonStyles = css.global`
         .comparison-page .course-change-panel .change-menu-option:focus-visible { background: #f1ebfa; }
         .comparison-page .change-menu-option small { display: block; flex-basis: 100%; color: #775715; font-size: 11px; font-weight: 400; }
         .comparison-page .course-change-panel .change-menu-option { flex-wrap: wrap; gap: .1rem; min-height: 36px; font-size: 13px; }
+        .comparison-page .course-change-panel .change-menu-closed { margin: 0; padding: .3rem .5rem; color: #5b6472; font-size: 13px; }
+        .comparison-page .change-menu-closed small { display: block; font-size: 11px; }
         .comparison-page .change-confirm-title { font-size: 14px; }
         .comparison-page .change-confirm-term { font-size: 13px; color: #53627a; }
         .comparison-page .change-confirm-actions { display: flex; gap: .5rem; }

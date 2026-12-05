@@ -21,8 +21,7 @@ Status
 Needs confirmation
 Before you register, confirm the approval in the notes below.
 Your plan
-Click a course to see where it can move. You can also drag it by the ⠿ handle.
-While you drag, green terms are open, amber terms need approval or a check first, and gray terms show why the course can't go there.
+Click a course to see where it can move.
 Graduate next year: Not possible
 You cannot finish by May 2027. The plan below is for May 2028.
 You have 10 required courses left and 2 terms left by May 2027. Even with a full course load each term, they cannot all fit. Choose a later graduation year or talk with your advisor.
@@ -104,7 +103,6 @@ ECO 222 · Economics of the European Union
 — Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
 Courses in future years
 Courses in terms without published schedules are tentative. ECO 224 and ECO 331 have run only in May in past years. If you want to take one of these courses, keep a May term open. Check the schedule again when it is published.
-SCREEN > Other details
 SCREEN > More planning details
 More planning details
 One Year Early: No complete plan found — These requirements did not fit by May 2027: ECO 213

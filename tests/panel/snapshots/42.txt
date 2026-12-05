@@ -22,8 +22,7 @@ Needs advisor attention
 The notes also list paperwork to file.
 Why: The listed section for MAT 217 was recorded as full. Check the registration system for current availability.
 Your plan
-Click a course to see where it can move. You can also drag it by the ⠿ handle.
-While you drag, green terms are open, amber terms need approval or a check first, and gray terms show why the course can't go there.
+Click a course to see where it can move.
 SCREEN > Plan: Balanced
 STATUS: Needs advisor attention
 Balanced
@@ -83,7 +82,6 @@ ECO 161 · Foundations of Economics
 — Tue/Thu, 12:20–2:05 p.m.
 ECO 461 · Senior Seminar: Econometrics
 — Mon/Wed/Fri, 10:40–11:50 a.m.
-SCREEN > Other details
 SCREEN > Other details
 EconPlanner is a planning guide, not an official degree audit.
 PDF

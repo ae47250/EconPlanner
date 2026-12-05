@@ -30,7 +30,7 @@ function useEditorPosition(open, anchorRef, placement = "left") {
   return position;
 }
 
-function ExtraCoursePicker({ plan, onEdit, busy }) {
+function ExtraCoursePicker({ plan, onEdit, busy, feedback }) {
   const planId = plan.id;
   const [termId, setTermId] = useState("");
   const term = plan.terms.find(item => item.slotId === termId);
@@ -62,6 +62,8 @@ function ExtraCoursePicker({ plan, onEdit, busy }) {
     <div hidden={!open} ref={panel} style={editorPosition} className="course-change-panel" role="region" aria-label={`Add Econ course options: ${plan.label}`}>
       <button type="button" className="close-course-options" onClick={close}>Close ×</button>
       <strong className="change-menu-heading">{selected ? "Add Extra course" : "Add Economics course"}</strong>
+      {busy && <p role="status">Checking…</p>}
+      {feedback && <p className="comparison-edit-status is-error" role="alert">{feedback.message}</p>}
       {!term ? <>
         <span>Which term?</span>
         {plan.terms.map(item => <button type="button" className="change-menu-option" key={item.slotId} onClick={() => setTermId(item.slotId)}>{studentTermLabel(item.term)}</button>)}
@@ -128,6 +130,7 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
     else groups.push({ label, items: [item] });
     return groups;
   }, []);
+  const closed = moves.filter(item => !["ALLOWED", "CONDITIONAL"].includes(item.status));
   const selected = usable.find(item => item.key === choice);
   useEffect(() => {
     menu.setConfirmingId(current => open && selected ? menuId : current === menuId ? null : current);
@@ -162,6 +165,8 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
       disabled={busy} onClick={() => { setOpen(true); setChoice(""); }}>{compact ? compactPlanCourse(course) : "Change"} ▾</button>
     <div hidden={!open} ref={panel} style={editorPosition} className="course-change-panel" role="region" aria-label={`Change ${compactPlanCourse(course)} options`}>
       <div className="course-editor-title"><strong>{compactPlanCourse(course)}</strong><button type="button" className="close-course-options" onClick={close} aria-label="Close course options">Close ×</button></div>
+      {busy && !selected && <p role="status">Checking…</p>}
+      {feedback?.failed && <p className="comparison-edit-status is-error" role="alert">{feedback.message}</p>}
       {!selected && (course.course !== "ECO 461" || optionGroups.length > 0) && (optionGroups.length ? optionGroups.map((group, groupIndex) => <section className="change-option-group" aria-label={group.label} key={group.label}>
         {group.items[0].edit.type === "replace-move" && group.items[0].edit.replacementCourse !== "ECO elective" && !optionGroups.slice(0, groupIndex).some(item => item.items[0].edit.type === "replace-move" && item.items[0].edit.replacementCourse !== "ECO elective") && <strong className="change-menu-heading">Take a different course</strong>}
         <strong className="change-menu-heading">{group.label}</strong>
@@ -176,6 +181,11 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
         </button>)}
         {group.items.some(isUnpublishedScheduleCondition) && <small className="change-confirm-warning">{studentFriendlyMoveCondition(group.items.find(isUnpublishedScheduleCondition), course.course, menu.policyMessages)}</small>}
       </section>) : <p>{all.length ? studentFriendlyBlockedMessage({ ...all[0], movingCourse: movingCourseFor(all[0]) }, menu.policyMessages, { anotherTermExists: false }) : "No other move is available right now."}</p>)}
+      {!selected && optionGroups.length > 0 && closed.length > 0 && <section className="change-option-group" aria-label="Not available">
+        <strong className="change-menu-heading">Not available</strong>
+        {closed.map(item => <p className="change-menu-closed" key={item.key}><span>{termWithYear(item.label)}</span>
+          <small>{studentFriendlyUnavailableReason({ ...item, movingCourse: course.course }, menu.policyMessages)}</small></p>)}
+      </section>}
       {selected && <>
         <strong className="change-confirm-title">{selected.edit.type === "move" ? `Move ${compactPlanCourse(course)}` : `Replace with ${selected.edit.replacementCourse === "ECO elective" ? "ECO elective (200+)" : selected.edit.replacementCourse}`}</strong>
         <span className="change-confirm-term">{termWithYear(selected.label)}</span>
@@ -194,106 +204,10 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
       }}>Remove Extra course</button>}
 
     </div>
-    {feedback && <p className={`plan-course-edit-feedback${feedback.failed ? " is-error" : ""}`} role={feedback.failed ? "alert" : "status"}>{feedback.message}</p>}
-    {canUndo && <button type="button" disabled={busy} onClick={onUndo}>Undo last plan edit</button>}
+    {feedback && !feedback.failed && <p className="comparison-edit-status" role="status">{feedback.message}</p>}
+    {feedback?.failed && !open && <p className="comparison-edit-status is-error" role="alert">{feedback.message}</p>}
+    {canUndo && <button type="button" className="comparison-undo" disabled={busy} onClick={onUndo}>Undo last plan edit</button>}
   </div>;
 }
 
-function CourseDragHandle({ course, termId, planId, compact = false, busy, setPendingDrop, setDropMessage, setDraggedCourse, applyDrop }) {
-  const { policyMessages } = useContext(CourseMenuContext);
-  const pointerDragRef = useRef(null);
-  useEffect(() => {
-    const cancel = event => {
-      if (event.key === "Escape" && pointerDragRef.current) {
-        pointerDragRef.current = null; setDraggedCourse(null); setDropMessage("Move cancelled.");
-      }
-    };
-    window.addEventListener("keydown", cancel);
-    return () => window.removeEventListener("keydown", cancel);
-  }, [setDraggedCourse, setDropMessage]);
-  return <span
-                                className="course-drag-handle"
-                                title={`Drag ${compactPlanCourse(course)} to another term`}
-                                aria-hidden="true"
-                                onPointerDown={event => {
-                                  if (busy || event.button !== 0) return;
-                                  event.preventDefault();
-                                  event.currentTarget.setPointerCapture(event.pointerId);
-                                  pointerDragRef.current = { x: event.clientX, y: event.clientY, active: false,
-                                    planId: planId, fromTermId: termId, course,
-                                    trigger: event.currentTarget.parentElement.querySelector("[data-course-edit-id]") };
-                                }}
-                                onPointerMove={event => {
-                                  const moving = pointerDragRef.current;
-                                  if (!moving) return;
-                                  if (!moving.active && Math.hypot(event.clientX - moving.x, event.clientY - moving.y) > 5) {
-                                    moving.active = true;
-                                    setPendingDrop(null);
-                                    setDropMessage(`Moving ${compactPlanCourse(course)}. Release over a destination term.`);
-                                    setDraggedCourse(moving);
-                                  }
-                                  if (moving.active) {
-                                    if (event.clientY < 80) window.scrollBy(0, -20);
-                                    else if (event.clientY > window.innerHeight - 80) window.scrollBy(0, 20);
-                                  }
-                                }}
-                                onPointerUp={event => {
-                                  const moving = pointerDragRef.current;
-                                  pointerDragRef.current = null;
-                                  setDraggedCourse(null);
-                                  setDropMessage("");
-                                  if (!moving?.active || busy || moving.planId !== planId) return;
-                                  const target = document.elementFromPoint(event.clientX, event.clientY)?.closest("[data-term-id]");
-                                  const destination = moving.course.moveDestinationOptions?.find(option => option.id === target?.dataset.termId);
-                                  if (!target || target.dataset.planScope !== planId || destination?.status === "CURRENT") return;
-                                  if (!["ALLOWED", "CONDITIONAL"].includes(destination?.status)) {
-                                    setDropMessage(studentFriendlyBlockedMessage({ ...destination, movingCourse: moving.course.course }, policyMessages));
-                                    return;
-                                  }
-                                  const drop = { ...moving, destination, anchorElement: target };
-                                  if (destination.status === "CONDITIONAL") setPendingDrop(drop);
-                                  else applyDrop(drop, moving.trigger);
-                                }}
-                                onPointerCancel={() => { pointerDragRef.current = null; setDraggedCourse(null); setDropMessage(""); }}
-                              >{compact ? "⠿" : "⠿ Drag"}</span>;
-}
-
-function MoveConfirmation({ drop, onApply, onCancel, busy }) {
-  const { policyMessages } = useContext(CourseMenuContext);
-  const panel = useRef(null);
-  const [position, setPosition] = useState({});
-  useLayoutEffect(() => {
-    const place = () => {
-      const margin = 12;
-      const width = Math.min(340, window.innerWidth - margin * 2);
-      const height = panel.current?.getBoundingClientRect().height || 200;
-      const anchor = drop.anchorElement?.getBoundingClientRect();
-      const rightFits = anchor && anchor.right + width + margin <= window.innerWidth;
-      const leftFits = anchor && anchor.left - width - margin >= margin;
-      const left = rightFits ? anchor.right + 6 : leftFits ? anchor.left - width - 6 : anchor?.left || margin;
-      const top = rightFits || leftFits ? anchor.top : anchor?.bottom || margin;
-      setPosition({ width,
-        left: Math.max(margin, Math.min(left, window.innerWidth - width - margin)),
-        top: Math.max(margin, Math.min(top, window.innerHeight - height - margin))
-      });
-    };
-    place();
-    panel.current?.focus({ preventScroll: true });
-    window.addEventListener("resize", place);
-    window.addEventListener("scroll", place, true);
-    return () => { window.removeEventListener("resize", place); window.removeEventListener("scroll", place, true); };
-  }, [drop]);
-  return <div className="drop-confirmation drop-confirmation-popover" role="region"
-    aria-label="Review move conditions" ref={panel} style={position} tabIndex={-1}
-    onKeyDown={event => { if (event.key === "Escape" && !busy) { event.stopPropagation(); onCancel(); } }}>
-    <strong>Move {compactPlanCourse(drop.course)} to {termWithYear(drop.destination.label)}?</strong>
-    <p>{studentFriendlyMoveCondition(drop.destination, drop.course.course, policyMessages)}</p>
-    <details><summary>Check details</summary><p>{drop.destination.message}</p></details>
-    <div className="drop-confirmation-actions">
-      <button type="button" disabled={busy} onClick={event => onApply(drop, event.currentTarget)}>Apply move</button>
-      <button type="button" disabled={busy} onClick={onCancel}>Cancel move</button>
-    </div>
-  </div>;
-}
-
-export { CourseMenuContext, useEditorPosition, ExtraCoursePicker, CourseChange, CourseDragHandle, MoveConfirmation };
+export { CourseMenuContext, useEditorPosition, ExtraCoursePicker, CourseChange };

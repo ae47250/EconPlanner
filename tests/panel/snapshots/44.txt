@@ -21,8 +21,7 @@ Status
 Needs confirmation
 Your catalog needs a petition for this plan. See the notes below for paperwork to file.
 Your plan
-Click a course to see where it can move. You can also drag it by the ⠿ handle.
-While you drag, green terms are open, amber terms need approval or a check first, and gray terms show why the course can't go there.
+Click a course to see where it can move.
 SCREEN > Plan: Balanced
 STATUS: Needs confirmation
 Balanced
@@ -74,7 +73,6 @@ Courses confirmed to be offered, with class times (as of January 12, 2027)
 May 2027:
 ECO 222 · Economics of the European Union
 — Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
-SCREEN > Other details
 SCREEN > Other details
 EconPlanner is a planning guide, not an official degree audit.
 PDF
