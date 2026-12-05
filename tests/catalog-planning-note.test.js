@@ -93,6 +93,8 @@ test("an entered declaration year overrides the derived year in the plan and PDF
   const report = await buildEconomicsReportFromStudent(student, date, plans[0], plans);
   const html = renderEconomicsHtml(report, template);
   assert.ok(html.includes(note.details[0].replaceAll("'", "&#39;")));
+  // The PDF carries the screen's "not official" sentence once.
+  assert.equal(html.split("EconPlanner is a planning guide, not an official degree audit.").length - 1, 1);
   // Heading is empty when a counted course needs an exception, otherwise the plain sentence appears once.
   if (note.heading) assert.equal(html.split(note.heading).length - 1, 1);
   else assert.doesNotMatch(html, /This plan uses the current Economics major requirements/);

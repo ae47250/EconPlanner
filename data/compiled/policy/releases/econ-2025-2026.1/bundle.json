@@ -3,7 +3,7 @@
   "catalogApplicability": [
     "2025-2026"
   ],
-  "contentHash": "sha256:5b99d0e41f25ad62403b28062d529e673aa53c2c51d6c174acded67b09efdd59",
+  "contentHash": "sha256:10497d903b1037a7951e06475f609d9dfb7a4bea57444f869e104e057271f4cf",
   "indexes": {
     "byCourse": {
       "BUSN 323": [
@@ -7162,6 +7162,7 @@
     "prerequisite.move": "This destination must preserve prerequisite timing.",
     "prerequisite.report": "Prerequisites must be completed before the course unless a documented concurrency approval applies.",
     "prerequisite.student": "Finish the listed prerequisite before this course unless an approved exception applies.",
+    "report.planningGuide": "EconPlanner is a planning guide, not an official degree audit.",
     "requirement.advisor": "This rule defines a required Economics major or cognate slot.",
     "requirement.move": "The edited plan must continue to satisfy this requirement.",
     "requirement.report": "This course satisfies the identified Economics requirement.",

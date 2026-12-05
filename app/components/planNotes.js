@@ -1,6 +1,6 @@
 "use client";
 
-import { planningRequirementsNote, replacesLegacyCatalogNotice } from "../../lib/catalog/planning-requirements-note.js";
+import { CATALOG_PETITION_PROMPT, planAdvice } from "../../lib/planning/plan-advice.js";
 import { studentTermLabel } from "../../lib/planning/student-language.js";
 
 function PlanningGaps({ items = [] }) {
@@ -18,11 +18,6 @@ function PlanningGaps({ items = [] }) {
       </ul>
     </div>
   );
-}
-
-function isFlattenedPlanNotice(notice) {
-  return String(notice?.code || "").startsWith("PLAN_")
-    || ["Graduation planning assumption", "Graduation plan advisor review"].includes(notice?.title);
 }
 
 function PlanNoteText({ text = "", emphasizeSectionIds = false }) {
@@ -81,23 +76,9 @@ function AdvisorAttention({ plan }) {
 }
 
 function PlanConditions({ plan, catalog, showPlanName = false, hideHeading = false }) {
-  const conditions = (plan?.planConditions || []).filter(item => item.kind !== "unmet"
-    || !plan?.majorRequirementsChecklist?.unmetRequirements?.some(row => row.id === item.requirementId));
-  const prerequisiteConditions = conditions.filter(item => item.kind === "prerequisite");
-  const seatConditions = conditions.filter(item => ["seat", "registration"].includes(item.kind));
-  const otherConditions = conditions.filter(item => !["prerequisite", "seat", "registration"].includes(item.kind));
-  const messages = new Set(conditions.flatMap(item => [item.message, ...(item.sourceMessages || [])]));
-  const coveredNotices = new Set(conditions.flatMap(item => item.noticeCodes || []));
-  const notices = (catalog?.advisorAttention || []).filter(item => !isFlattenedPlanNotice(item)
-    && !["FUTURE_SCHEDULE_PROJECTION_NOTICE", "ACCELERATED_PLAN_SENIOR_STANDING_ASSUMED"].includes(item.code)
-    && !coveredNotices.has(item.code) && !messages.has(item.message));
-  const catalogNote = plan && planningRequirementsNote(plan.planningContext, plan);
-  const visibleNotices = notices.filter(item => !replacesLegacyCatalogNotice(plan?.planningContext)
-    || !["FLEXIBLE_MAJOR_REQUIREMENTS_SAC_PETITION_NOTICE", "FLEXIBLE_MAJOR_REQUIREMENTS_INCOMING_YEAR_UNKNOWN"].includes(item.code));
-  if (!conditions.length && !visibleNotices.length && !catalogNote) return null;
-  // The sentence alone tells the student nothing to check, so it sits outside the advisor list. When the note
-  // carries petition or evaluation text, that text still needs the advisor and stays in the list.
-  const catalogNoteNeedsAdvisor = Boolean(catalogNote?.details?.length);
+  const { catalogNote, catalogNoteNeedsAdvisor, prerequisites: prerequisiteConditions, beforeRegister: seatConditions,
+    otherConditions, notices: visibleNotices } = planAdvice(plan, catalog?.advisorAttention || []);
+  if (!prerequisiteConditions.length && !seatConditions.length && !otherConditions.length && !visibleNotices.length && !catalogNote) return null;
   return <section className="plan-notes upfront-conditions" data-plan-conditions>
     {!hideHeading && <h2>Things to keep in mind{showPlanName && ` — ${plan.label}`}</h2>}
     {catalogNote && !catalogNoteNeedsAdvisor && <p className="plan-requirements-note" data-plan-requirements-note>{catalogNote.heading}</p>}
@@ -107,7 +88,7 @@ function PlanConditions({ plan, catalog, showPlanName = false, hideHeading = fal
       {otherConditions.map(item => <li key={item.id}>{item.message}</li>)}
       {catalogNoteNeedsAdvisor && <li>{catalogNote.heading && <strong>{catalogNote.heading} </strong>}{catalogNote.details.join(" ")}</li>}
       {visibleNotices.map((item, index) => <li key={item.noticeId || `${item.code}-${index}`}>{item.code === "FLEXIBLE_MAJOR_REQUIREMENTS_SAC_PETITION_NOTICE"
-        ? <><strong>Ask your advisor whether a catalog petition is needed.</strong><details><summary>Catalog details</summary><p>{item.message}</p></details></>
+        ? <><strong>{CATALOG_PETITION_PROMPT}</strong><details><summary>Catalog details</summary><p>{item.message}</p></details></>
         : item.message}</li>)}
     </ul></div>}
   </section>;
@@ -145,4 +126,4 @@ function MajorRequirementsChecklist({ plan, showPlanName = false }) {
   </section>;
 }
 
-export { PlanningGaps, isFlattenedPlanNotice, PlanNoteText, UpcomingCourseEntry, AdvisorAttention, PlanConditions, MajorRequirementsChecklist };
+export { PlanningGaps, PlanNoteText, UpcomingCourseEntry, AdvisorAttention, PlanConditions, MajorRequirementsChecklist };
