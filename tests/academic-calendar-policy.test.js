@@ -22,11 +22,10 @@ test("normalized academic calendar is a byte-derived projection of canonical sou
     approvalStatus: source.status,
     academicYears: source.academicYears,
     summerClarificationWindows: source.summerClarificationWindows,
-    initialDropAddWindows: source.initialDropAddWindows.map(window => ({
-      ...window,
-      source: source.source,
-      retrievedOn: source.retrievedOn
-    }))
+    initialDropAddWindows: source.initialDropAddWindows.map(window => {
+      const record = provenance.sources.find(item => item.sourceId === window.sourceRef.split("#")[0]);
+      return { ...window, source: record.url, retrievedOn: record.retrievedOn };
+    })
   };
   assert.deepEqual(normalized, expected);
   assert.ok(provenance.sources.some(item => (

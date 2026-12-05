@@ -6,6 +6,10 @@
     "2026-2027": {
       "fallTermStart": "2026-08-24",
       "springTermEnd": "2027-05-28"
+    },
+    "2027-2028": {
+      "fallTermStart": "2027-08-23",
+      "springTermEnd": "2028-05-26"
     }
   },
   "approvalStatus": "OFFICIAL_HANOVER_SOURCE",
@@ -70,6 +74,37 @@
       "source": "https://www.hanover.edu/academics/calendar/",
       "sourceRef": "HANOVER-UNDERGRADUATE-ACADEMIC-CALENDAR-2026-08-10#INITIAL-DROP-ADD",
       "start": "2027-05-03"
+    },
+    {
+      "academicYear": "2027-2028",
+      "canonicalTerm": "FALL",
+      "displayTerm": "Fall 2027",
+      "end": "2027-08-27",
+      "retrievedOn": "2026-12-04",
+      "source": "https://www.hanover.edu/academics/calendar/",
+      "sourceRef": "HANOVER-UNDERGRADUATE-ACADEMIC-CALENDAR-2026-12-04#INITIAL-DROP-ADD",
+      "start": "2027-08-23"
+    },
+    {
+      "academicYear": "2027-2028",
+      "basis": "Hanover's 2027-28 calendar gives Winter classes beginning Monday, January 10, 2028. Owner rule (Dec 4, 2026): drop/add is the first week (Monday to Friday) of Fall and Winter terms and the first two days of May term.",
+      "canonicalTerm": "WINTER",
+      "displayTerm": "Winter 2028",
+      "end": "2028-01-14",
+      "retrievedOn": "2026-12-04",
+      "source": null,
+      "sourceRef": "OWNER-DROP-ADD-RULE-2026-12-04#INITIAL-DROP-ADD",
+      "start": "2028-01-10"
+    },
+    {
+      "academicYear": "2027-2028",
+      "canonicalTerm": "MAY",
+      "displayTerm": "Spring/May 2028",
+      "end": "2028-05-02",
+      "retrievedOn": "2026-12-04",
+      "source": "https://www.hanover.edu/academics/calendar/",
+      "sourceRef": "HANOVER-UNDERGRADUATE-ACADEMIC-CALENDAR-2026-12-04#INITIAL-DROP-ADD",
+      "start": "2028-05-01"
     }
   ],
   "retrievedOn": "2026-08-10",
@@ -80,6 +115,12 @@
       "end": "2026-08-23",
       "start": "2026-05-23",
       "upcomingFallYear": 2026
+    },
+    {
+      "basis": "Day after Spring 2027 classes end through day before Fall 2027 classes begin",
+      "end": "2027-08-22",
+      "start": "2027-05-29",
+      "upcomingFallYear": 2027
     }
   ]
 }

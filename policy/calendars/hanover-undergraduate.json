@@ -12,6 +12,10 @@
     "2026-2027": {
       "fallTermStart": "2026-08-24",
       "springTermEnd": "2027-05-28"
+    },
+    "2027-2028": {
+      "fallTermStart": "2027-08-23",
+      "springTermEnd": "2028-05-26"
     }
   },
   "summerClarificationWindows": [
@@ -20,6 +24,12 @@
       "end": "2026-08-23",
       "upcomingFallYear": 2026,
       "basis": "Day after Spring 2026 classes ended through day before Fall 2026 classes begin"
+    },
+    {
+      "start": "2027-05-29",
+      "end": "2027-08-22",
+      "upcomingFallYear": 2027,
+      "basis": "Day after Spring 2027 classes end through day before Fall 2027 classes begin"
     }
   ],
   "initialDropAddWindows": [
@@ -70,6 +80,31 @@
       "start": "2027-05-03",
       "end": "2027-05-04",
       "sourceRef": "HANOVER-UNDERGRADUATE-ACADEMIC-CALENDAR-2026-08-10#INITIAL-DROP-ADD"
+    },
+    {
+      "academicYear": "2027-2028",
+      "canonicalTerm": "FALL",
+      "displayTerm": "Fall 2027",
+      "start": "2027-08-23",
+      "end": "2027-08-27",
+      "sourceRef": "HANOVER-UNDERGRADUATE-ACADEMIC-CALENDAR-2026-12-04#INITIAL-DROP-ADD"
+    },
+    {
+      "academicYear": "2027-2028",
+      "canonicalTerm": "WINTER",
+      "displayTerm": "Winter 2028",
+      "start": "2028-01-10",
+      "end": "2028-01-14",
+      "sourceRef": "OWNER-DROP-ADD-RULE-2026-12-04#INITIAL-DROP-ADD",
+      "basis": "Hanover's 2027-28 calendar gives Winter classes beginning Monday, January 10, 2028. Owner rule (Dec 4, 2026): drop/add is the first week (Monday to Friday) of Fall and Winter terms and the first two days of May term."
+    },
+    {
+      "academicYear": "2027-2028",
+      "canonicalTerm": "MAY",
+      "displayTerm": "Spring/May 2028",
+      "start": "2028-05-01",
+      "end": "2028-05-02",
+      "sourceRef": "HANOVER-UNDERGRADUATE-ACADEMIC-CALENDAR-2026-12-04#INITIAL-DROP-ADD"
     }
   ]
 }
