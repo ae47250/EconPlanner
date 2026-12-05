@@ -95,6 +95,7 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
   const open = menu.openId === menuId;
   const setOpen = value => menu.setOpenId(current => value ? menuId : current === menuId ? null : current);
   const [choice, setChoice] = useState("");
+  const [showSwaps, setShowSwaps] = useState(false);
   const trigger = useRef(null);
   const editorPosition = useEditorPosition(open, trigger);
   const container = useRef(null);
@@ -110,7 +111,7 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
     document.addEventListener("click", dismiss);
     return () => document.removeEventListener("click", dismiss);
   }, [open, busy]);
-  useEffect(() => { if (!open) setChoice(""); }, [open]);
+  useEffect(() => { if (!open) { setChoice(""); setShowSwaps(false); } }, [open]);
   const moves = (course.moveDestinationOptions || []).filter(item => item.status !== "CURRENT")
     .map(item => ({ ...item, key: `move:${item.id}`, edit: { type: "move", toTermId: item.id } }));
   const replacements = (course.replacementDestinationOptions || []).map(item => ({ ...item,
@@ -131,7 +132,16 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
     else groups.push({ label, items: [item] });
     return groups;
   }, []);
-  const closed = moves.filter(item => !["ALLOWED", "CONDITIONAL"].includes(item.status));
+  // Terms the course cannot move to, grouped so each reason is said once.
+  const closed = moves.filter(item => !["ALLOWED", "CONDITIONAL"].includes(item.status)).reduce((groups, item) => {
+    const reason = studentFriendlyUnavailableReason({ ...item, movingCourse: course.course }, menu.policyMessages);
+    const group = groups.find(entry => entry.reason === reason);
+    if (group) group.terms.push(termWithYear(item.label));
+    else groups.push({ reason, terms: [termWithYear(item.label)] });
+    return groups;
+  }, []);
+  const isSwapGroup = group => group.items[0].edit.type === "replace-move" && group.items[0].edit.replacementCourse !== "ECO elective";
+  const shownGroups = showSwaps ? optionGroups.filter(isSwapGroup) : optionGroups.filter(group => !isSwapGroup(group));
   const selected = usable.find(item => item.key === choice);
   useEffect(() => {
     menu.setConfirmingId(current => open && selected ? menuId : current === menuId ? null : current);
@@ -169,8 +179,9 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
       <div className="course-editor-title"><strong>{compactPlanCourse(course)}</strong><button type="button" className="close-course-options" onClick={close} aria-label="Close course options">Close ×</button></div>
       {busy && !selected && <p role="status">Checking…</p>}
       {feedback?.failed && <p className="comparison-edit-status is-error" role="alert">{feedback.message}</p>}
-      {!selected && (course.course !== "ECO 461" || optionGroups.length > 0) && (optionGroups.length ? optionGroups.map((group, groupIndex) => <section className="change-option-group" aria-label={group.label} key={group.label}>
-        {group.items[0].edit.type === "replace-move" && group.items[0].edit.replacementCourse !== "ECO elective" && !optionGroups.slice(0, groupIndex).some(item => item.items[0].edit.type === "replace-move" && item.items[0].edit.replacementCourse !== "ECO elective") && <strong className="change-menu-heading">Take a different course</strong>}
+      {!selected && (course.course !== "ECO 461" || optionGroups.length > 0) && (optionGroups.length ? <>
+        {showSwaps && <button type="button" className="change-menu-option" data-change-swaps="back" onClick={() => { setShowSwaps(false); requestAnimationFrame(() => panel.current?.querySelector('[data-change-swaps="open"]')?.focus()); }}>← Take a different course</button>}
+        {shownGroups.map(group => <section className="change-option-group" aria-label={group.label} key={group.label}>
         <strong className="change-menu-heading">{group.label}</strong>
         {group.items.map(item => <button type="button" className="change-menu-option"
           data-change-choice={item.key} data-change-status={item.status} key={item.key} disabled={busy}
@@ -182,11 +193,13 @@ function CourseChange({ course, termId, planId, onEdit, busy, feedback, onUndo, 
           {item.status === "CONDITIONAL" && !isUnpublishedScheduleCondition(item) && <small>{studentFriendlyMoveCondition(item, course.course, menu.policyMessages)}</small>}
         </button>)}
         {group.items.some(isUnpublishedScheduleCondition) && <small className="change-confirm-warning">{studentFriendlyMoveCondition(group.items.find(isUnpublishedScheduleCondition), course.course, menu.policyMessages)}</small>}
-      </section>) : <p>{all.length ? studentFriendlyBlockedMessage({ ...all[0], movingCourse: movingCourseFor(all[0]) }, menu.policyMessages, { anotherTermExists: false }) : "No other move is available right now."}</p>)}
-      {!selected && optionGroups.length > 0 && closed.length > 0 && <section className="change-option-group" aria-label="Not available">
+      </section>)}
+        {!showSwaps && optionGroups.some(isSwapGroup) && <button type="button" className="change-menu-option" data-change-swaps="open" disabled={busy} onClick={() => { setShowSwaps(true); requestAnimationFrame(() => panel.current?.querySelector('[data-change-swaps="back"]')?.focus()); }}>Take a different course…</button>}
+      </> : <p>{all.length ? studentFriendlyBlockedMessage({ ...all[0], movingCourse: movingCourseFor(all[0]) }, menu.policyMessages, { anotherTermExists: false }) : "No other move is available right now."}</p>)}
+      {!selected && !showSwaps && optionGroups.length > 0 && closed.length > 0 && <section className="change-option-group" aria-label="Not available">
         <strong className="change-menu-heading">Not available</strong>
-        {closed.map(item => <p className="change-menu-closed" key={item.key}><span>{termWithYear(item.label)}</span>
-          <small>{studentFriendlyUnavailableReason({ ...item, movingCourse: course.course }, menu.policyMessages)}</small></p>)}
+        {closed.map(group => <p className="change-menu-closed" key={group.reason}><span>{group.terms.join(", ")}</span>
+          <small>{group.reason}</small></p>)}
       </section>}
       {selected && <>
         <strong className="change-confirm-title">{selected.edit.type === "move" ? `Move ${compactPlanCourse(course)}` : `Replace with ${selected.edit.replacementCourse === "ECO elective" ? "ECO elective (200+)" : selected.edit.replacementCourse}`}</strong>
