@@ -3,7 +3,7 @@
   "catalogApplicability": [
     "2025-2026"
   ],
-  "contentHash": "sha256:d847153b414dba1549707c1dd11c8c500dc3915641fe9410fe5c5c8e271f3cc1",
+  "contentHash": "sha256:8d8f8c497824692697b8c7c3e290835ae33a75f3cdff93b8ee7dd5214835827f",
   "indexes": {
     "byCourse": {
       "BUSN 323": [
@@ -7042,6 +7042,13 @@
     "checklist.reviewRecord": "Ask your advisor to review the record for {course}.",
     "checklist.statisticsAlreadyFilled": "{course} isn’t needed for the major, because {statisticsCourse} already fills your Statistics requirement.",
     "course.approvalTagByAuthority": "{authority} approval needed",
+    "edit.checksPass": "Plan checks pass.",
+    "edit.extraAdded": "Extra course added.",
+    "edit.extraRemoved": "Extra course removed.",
+    "edit.moved": "Moved to {term}.",
+    "edit.replaced": "{oldCourse} replaced by {newCourse} in {term}.",
+    "edit.replacedFromTerm": "{oldCourse} in {oldTerm} replaced by {newCourse} in {term}.",
+    "edit.updated": "Course updated.",
     "elective.placeholderTitle": "any Economics course at the 200 level or higher. Choose it when the schedule is published.",
     "electivePlanning.limit": "At most one Economics elective may be planned in an unpublished Fall, Winter or May term. Extra electives require matching verified sections and all academic checks.",
     "electivePlanning.named": "This named future course needs a matching verified offering. Use an eligible elective slot or confirm the finance requirement with your advisor.",
@@ -7119,6 +7126,7 @@
     "move.termFull": "Term full. Move a course out first.",
     "move.winterOnly": "{course} is offered only in Winter.",
     "noPlan.noneFits": "No plan fits all your choices. Change your answers, choose a later graduation year, or talk with your advisor.",
+    "noPlan.onlyOne": "Only one plan fits your situation.",
     "noPlan.reservedRoomManyTerms": "You saved room for {count} other courses across {termCount} terms. That leaves too little room for the major. Save room for fewer courses and try again, because you have {remaining} major {remainingNoun} left.",
     "noPlan.reservedRoomOneTerm": "You saved room for {count} other {courseNoun} in {term}. That leaves too little room for the major. Save room for fewer courses and try again, because you have {remaining} major {remainingNoun} left.",
     "offering.advisor": "The placement is based on preliminary offering evidence and needs schedule confirmation.",
@@ -7154,6 +7162,7 @@
     "prerequisite.move": "This destination must preserve prerequisite timing.",
     "prerequisite.report": "Prerequisites must be completed before the course unless a documented concurrency approval applies.",
     "prerequisite.student": "Finish the listed prerequisite before this course unless an approved exception applies.",
+    "report.planningGuide": "EconPlanner is a planning guide, not an official degree audit.",
     "requirement.advisor": "This rule defines a required Economics major or cognate slot.",
     "requirement.move": "The edited plan must continue to satisfy this requirement.",
     "requirement.report": "This course satisfies the identified Economics requirement.",

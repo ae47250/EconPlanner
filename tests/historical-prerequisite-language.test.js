@@ -114,9 +114,8 @@ test("freshman completed ECO 214 shows the same prerequisite-gap advice in the p
   assert.equal(html.match(/<li data-plan-warning>ECO 214 is marked completed/g)?.length, 1);
   for (const message of messages) assert.ok(html.includes(`<li data-plan-warning>${message}</li>`));
   assert.ok(html.includes(review[0].advisorPrompt.replaceAll("'", "&#39;")));
-  const catalog = report.catalog.advisorAttention.find(item => item.code === "FLEXIBLE_MAJOR_REQUIREMENTS_INCOMING_YEAR_UNKNOWN");
-  assert.ok(catalog);
-  assert.ok(!html.includes(catalog.message));
+  // 2026-27 has the same Economics requirements as 2025-26, so no catalog-year notice is raised.
+  assert.ok(!report.catalog.advisorAttention.some(item => item.code === "FLEXIBLE_MAJOR_REQUIREMENTS_INCOMING_YEAR_UNKNOWN"));
 });
 
 test("freshman ECO 213 taking now is retained, flagged, and shown in the plan and PDF", async () => {

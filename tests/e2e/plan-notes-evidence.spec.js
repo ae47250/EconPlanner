@@ -5,7 +5,7 @@ import { writeFile } from 'node:fs/promises';
 import { resetPlanner, reloadPlanner, chooseStanding, continueToCourses, generatePlans, setCourseStatus } from './cp7-helpers.js';
 
 const normalize = value => value.replace(/\s+/g, ' ').trim();
-const studentNoteTitles = { 'ccr-ace':'Other graduation requirements', history:'When these classes ran before',
+const studentNoteTitles = { 'ccr-ace':'Hanover Core', history:'When these classes ran before',
   upcoming:'Courses confirmed to be offered, with class times (as of September 28, 2026)', future:'Courses in future years' };
 const expectedNoteText = note => normalize([studentNoteTitles[note.id] || note.title, note.description,
   ...note.items.map(item => [item.code === 'W2' ? '' : item.code, item.label ? item.label + ':' : '', ...(item.lines || [item.text])].filter(Boolean).join(' ')), note.caveat].filter(Boolean).join(' '));

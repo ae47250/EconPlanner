@@ -428,8 +428,9 @@ export function auditExternalEconomicsPlanWithPrerequisites(input) {
 
 export function auditExternalEconomicsPlanComplete(input) {
   const prerequisitesAudit = auditExternalEconomicsPlanWithPrerequisites(input);
-  if (prerequisitesAudit.violations.length
-    || prerequisitesAudit.prerequisiteValidation?.status !== "VALID_PREREQUISITES") {
+  // Schedule, load and timing checks need a usable requirement allocation; without one they cannot run
+  // (uncheckedRuleFamilies then names them).
+  if (!prerequisitesAudit.prerequisiteValidation) {
     return prerequisitesAudit;
   }
 
@@ -446,13 +447,18 @@ export function auditExternalEconomicsPlanComplete(input) {
     ...prerequisitesAudit.reviewItems.filter(item => !reviewedFamilies.has(item.family)),
     ...scheduleAndHorizon.reviewItems
   ];
+  // A prerequisite question or violation no longer hides schedule, load or timing findings: both are reported.
+  const prerequisitesValid = prerequisitesAudit.prerequisiteValidation.status === "VALID_PREREQUISITES";
+  const prerequisiteViolations = prerequisitesAudit.violations;
+  const status = !prerequisitesValid && (prerequisiteViolations.length || scheduleAndHorizon.valid)
+    ? prerequisitesAudit.status : scheduleAndHorizon.status;
 
   return {
     ...prerequisitesAudit,
-    valid: scheduleAndHorizon.valid,
-    status: scheduleAndHorizon.status,
+    valid: prerequisitesValid && scheduleAndHorizon.valid,
+    status,
     feasibilityStatus: scheduleAndHorizon.feasibilityStatus,
-    violations: scheduleAndHorizon.violations,
+    violations: [...prerequisiteViolations, ...scheduleAndHorizon.violations],
     warnings: scheduleAndHorizon.warnings,
     reviewItems,
     enrollmentConditions: scheduleAndHorizon.enrollmentConditions,
