@@ -264,11 +264,12 @@ test("saved/direct API data cannot forge checklist credit or remove real approva
 });
 
 test("2024–25 catalog receives the confirmed Hanover Core HS and W2 notes", async () => {
-  const student = { ...sample, generalDegreeCatalogYear: "2024-2025", courses: completed(["ECO 113", "ECO 114"]) };
+  const student = { ...sample, academicStanding: "junior", courses: completed(["ECO 113", "ECO 114"]) };
   const result = economics((await post({ student })).data);
   for (const plan of result.economicsPlans) {
     const note = plan.planNotes.find(item => item.id === "ccr-ace");
     assert.equal(plan.degreeRequirementInformation.evidenceStatus, "SUPPORTED");
+    assert.equal(plan.degreeRequirementInformation.generalDegreeCatalogYear, "2024-2025");
     assert.ok(note.items.some(item => /Historical and Social Perspectives \(HS\)/.test(item.text)));
     assert.ok(!note.items.some(item => /We have not confirmed/.test(item.text)));
     const report = await buildEconomicsReportFromStudent(student, sample.planCreationDate, plan);

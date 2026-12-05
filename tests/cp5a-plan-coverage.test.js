@@ -138,7 +138,6 @@ test("2026-2027 Hanover Core separates completed, taking-now, and planned course
   const information = buildDegreeDesignationInformation({
     student: {
       entryCatalogYear: "2026-2027",
-      generalDegreeCatalogYear: "2026-2027",
       courses: [
         { code: "ECO 113", status: "completed" },
         { code: "ECO 114", status: "in_progress" }
@@ -159,17 +158,18 @@ test("2026-2027 Hanover Core separates completed, taking-now, and planned course
   assert.equal(w2.detail, "ECO 461 also counts toward your Writing 2 (W2) requirement.");
   assert.equal(w2.feasibilityImpact, "NONE");
 
-  const conflicting = buildDegreeDesignationInformation({
-    student: { entryCatalogYear: "2025-2026", generalDegreeCatalogYear: "2026-2027" },
+  // A typed year cannot override the start year the planner worked out: the student started in 2025-26, so the older Core applies.
+  const typedYearIgnored = buildDegreeDesignationInformation({
+    student: { entryCatalogYear: "2026-2027", courses: [{ code: "ECO 113", status: "completed" }] },
     plan: {}, planningContext: { entryCatalogYear: "2025-2026" }
   });
-  assert.equal(conflicting.evidenceStatus, "UNAVAILABLE_FOR_APPLICABLE_GENERAL_DEGREE_CATALOG");
-  assert.deepEqual(conflicting.items, []);
+  assert.equal(typedYearIgnored.generalDegreeCatalogYear, "2025-2026");
+  assert.notEqual(typedYearIgnored.curriculum, "HANOVER_CORE");
 });
 
 test("two planned Economics courses share only one HS Knowledge designation", () => {
   const information = buildDegreeDesignationInformation({
-    student: { entryCatalogYear: "2026-2027", generalDegreeCatalogYear: "2026-2027", courses: [] },
+    student: { entryCatalogYear: "2026-2027", courses: [] },
     plan: { terms: [{ courses: [{ course: "ECO 113" }, { course: "ECO 114" }] }] },
     planningContext: { entryCatalogYear: "2026-2027" }
   });
@@ -192,7 +192,6 @@ test("W2 course wording follows catalog cohort while actual course status stays 
     for (const [courseStatus, expected] of Object.entries(expectedStatuses)) {
       const student = {
         entryCatalogYear: catalogYear,
-        generalDegreeCatalogYear: catalogYear,
         courses: courseStatus === "planned" ? [] : [{ code: "ECO 461", status: courseStatus }]
       };
       const plan = { terms: courseStatus === "planned" ? [{ courses: [{ course: "ECO 461" }] }] : [] };
