@@ -46,6 +46,7 @@ Rule or reason code → policy message keys → panel students.
 - **move.takePrerequisiteFirst** → 16, 17, 18, 32
 - **move.winterOnly** → 04, 06, 35, 43
 - **noPlan.noneFits** → 34
+- **noPlan.onlyOne** → 12
 - **noPlan.reservedRoomManyTerms** → 29, 50
 - **noPlan.reservedRoomOneTerm** → 29, 50
 - **plan.mayOnlyElectives** → 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 46, 47, 48, 49
@@ -677,6 +678,7 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03): GRID ROW: MAT 217-S ▾ | Applied Statistics
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 08, 12, 14, 18, 19, 42, 46, 47, 48, 49): GRID ROW: No Economics course this term
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 21): GRID ROW: Study abroad
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Hanover Core
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 08, 19, 46, 47, 48, 49): Highlight differences
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24, 25, 26, 28, 30, 32, 36, 44, 46, 47, 49): HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 11, 16, 27, 39, 42, 47, 48): HS ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.
@@ -711,8 +713,6 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 08): One Year Early
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 12): One Year Early: No complete plan found
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 09, 10, 11): One Year Early: No complete plan found — These requirements did not fit by May 2027: ECO 213
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 12): Only one plan fits your situation.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Other graduation requirements
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 09, 12, 14, 15, 22, 25, 26, 48, 49): Plan meets the major rules
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 19, 46, 47, 48, 49): Plans fewer major classes this year than Balanced.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 08): Possible
