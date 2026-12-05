@@ -435,7 +435,7 @@ function PlanComparisonScreen({
           plans={plans}
           noPlanStatesCause={noPlan.statesCause === true}
         />
-        <p className="planning-guide-disclaimer">EconPlanner is a planning guide, not an official degree audit.</p>
+        <p className="planning-guide-disclaimer">{statusMessages["report.planningGuide"]}</p>
       </div>
     </main>
     </CourseMenuContext.Provider>

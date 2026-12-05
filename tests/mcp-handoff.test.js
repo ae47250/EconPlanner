@@ -187,3 +187,33 @@ test("handoff links require a deployed HTTPS site, never localhost", () => {
     else process.env.ECONPLANNER_PUBLIC_URL = previous;
   }
 });
+
+test("the plugin returns the website's taking-now courses, advice and notes word for word, also after a move", async () => {
+  const tools = toolHandlers();
+  const generated = (await tools.get("generate_plans")({
+    planningDate: "2026-11-22", standing: "junior", catalogYear: "2024-2025",
+    courses: [{ code: "ECO 214", status: "in_progress" }, { code: "ECO 113", status: "completed" }, { code: "MAT 121", status: "completed" }]
+  })).structuredContent;
+  const screen = (await import("node:fs")).readFileSync(new URL("./panel/snapshots/17.txt", import.meta.url), "utf8");
+  const balanced = generated.plans.find(plan => plan.id === "balanced");
+  assert.deepEqual(balanced.takingNow, ["ECO 214"]);
+  // Same status and reason as the website.
+  assert.ok(screen.includes(`Status\n${balanced.status}\n`), balanced.status);
+  assert.ok(!balanced.statusNote || screen.includes(balanced.statusNote), balanced.statusNote);
+  assert.equal(generated.planningGuide, "EconPlanner is a planning guide, not an official degree audit.");
+  const advice = [...balanced.advice.classesToFinishFirst, ...balanced.advice.beforeYouRegister, ...balanced.advice.checkWithYourAdvisor];
+  assert.ok(advice.length >= 6);
+  for (const sentence of advice) assert.ok(screen.includes(sentence), sentence);
+  assert.ok(balanced.advice.checkWithYourAdvisor.some(sentence => /BUSN 323 needs an exception/.test(sentence)));
+  assert.ok(balanced.notes.some(note => note.title === "Hanover Core"));
+
+  const course = placement(balanced, "MAT 217");
+  const target = balanced.terms.find(term => course.termId !== term.id && term.courses.some(item => item.code === "MAT 217") === false
+    && balanced.terms.flatMap(t => t.courses).find(item => item.id === course.courseId)?.moveDestinationIds?.includes(term.id));
+  const moved = (await tools.get("move_course")({
+    stateToken: generated.stateToken, planId: "balanced", courseId: course.courseId, fromTermId: course.termId, toTermId: target.id
+  })).structuredContent;
+  assert.equal(moved.accepted, true);
+  assert.deepEqual(moved.plan.takingNow, ["ECO 214"]);
+  assert.ok(moved.plan.advice.checkWithYourAdvisor.some(sentence => /BUSN 323 needs an exception/.test(sentence)));
+});
