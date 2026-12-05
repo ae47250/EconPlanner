@@ -771,7 +771,8 @@ export default function Page() {
   useEffect(() => {
     if (editingPlanCourseKey || !planEditFeedback?.controlKey) return;
     const control = document.querySelector(`[data-course-edit-id="${CSS.escape(planEditFeedback.controlKey)}"]`);
-    const frame = window.requestAnimationFrame(() => control?.focus({ preventScroll: true }));
+    // Bring the changed course into view: a move to a far term would otherwise leave its message off screen.
+    const frame = window.requestAnimationFrame(() => { control?.focus({ preventScroll: true }); control?.closest(".comparison-editable-course")?.scrollIntoView({ block: "nearest" }); });
     return () => window.cancelAnimationFrame(frame);
   }, [editingPlanCourseKey, planEditFeedback]);
 

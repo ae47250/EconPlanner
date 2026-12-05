@@ -248,6 +248,7 @@ function PlanComparisonScreen({
               const selected = selectedPlanId === plan.id;
               const invalid = plan.validation?.valid === false;
               const showEarlyGraduationDetails = mergePossibleEarlyResult && plan.id === "one-year-early";
+              const addMenuOpen = openCourseMenuId === `${plan.id}:add`;
               // The course a result message belongs to, so the message and Undo show on that course's row.
               const feedbackCourse = planEditFeedback?.planId === plan.id && planEditFeedback.courseId
                 ? rows.find(row => (row.sourceTerm.slotId || row.sourceTerm.term) === planEditFeedback.fromTermId)?.sourceTerm.courses
@@ -289,7 +290,7 @@ function PlanComparisonScreen({
                       </thead>
                       <tbody>
                         {rows.map(row => (
-                          <tr key={`${plan.id}-${row.key}`} data-year-start={row.yearRowSpan ? "true" : "false"} data-term-id={row.sourceTerm.slotId || row.sourceTerm.term} data-plan-scope={plan.id}>
+                          <tr key={`${plan.id}-${row.key}`} data-year-start={row.yearRowSpan ? "true" : "false"} data-term-id={row.sourceTerm.slotId || row.sourceTerm.term}>
                             {row.yearRowSpan && <td className="comparison-academic-year" rowSpan={row.yearRowSpan}><NarrowLabel full={row.academicYear} short={shortAcademicYear(row.academicYear)} /></td>}
                             <td><NarrowLabel full={row.term} short={shortTermLabel(row.term)} /></td>
                             <td>
@@ -327,9 +328,10 @@ function PlanComparisonScreen({
 
                   {advisorContext.length > 0 && <section className="plan-notes" data-student-advisor-context><h3>Ask your advisor</h3><ul>{advisorContext.map((item, index) => <li key={index}>{item}</li>)}</ul></section>}
 
-                  {planEditFeedback?.planId === plan.id && !feedbackCourse && <p className="comparison-edit-status" role={planEditFeedback.failed ? "alert" : "status"}>{planEditFeedback.message}</p>}
+                  {planEditFeedback?.planId === plan.id && !feedbackCourse && !(planEditFeedback.failed && addMenuOpen) && <p className={`comparison-edit-status${planEditFeedback.failed ? " is-error" : ""}`} role={planEditFeedback.failed ? "alert" : "status"}>{planEditFeedback.message}</p>}
                   {undoPlanId === plan.id && !feedbackCourse && <button className="comparison-undo" type="button" disabled={Boolean(editingPlanCourseKey)} onClick={onUndoPlanEdit}>Undo last plan edit</button>}
-                  <ExtraCoursePicker plan={plan} onEdit={onEditPlanCourse} busy={Boolean(editingPlanCourseKey) || isGenerating || isDownloadingPdf} />
+                  <ExtraCoursePicker plan={plan} onEdit={onEditPlanCourse} busy={Boolean(editingPlanCourseKey) || isGenerating || isDownloadingPdf}
+                    feedback={planEditFeedback?.planId === plan.id && planEditFeedback.failed && !feedbackCourse ? planEditFeedback : null} />
                   <button type="button" className="comparison-undo" disabled={isGenerating || Boolean(editingPlanCourseKey) || isDownloadingPdf}
                     aria-label={`Regenerate this plan: ${plan.label}`} onClick={() => onRegeneratePlan(plan.id)}>Regenerate this plan</button>
                   <button type="button" className="download-plan-button" disabled={invalid || isGenerating || isDownloadingPdf || Boolean(editingPlanCourseKey)}

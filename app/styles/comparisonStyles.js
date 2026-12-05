@@ -326,15 +326,14 @@ export const comparisonStyles = css.global`
         .comparison-page .plan-course-actions select,
         .comparison-page .plan-course-actions button { width: 100%; min-height: 44px; font-size: 14px; }
         .comparison-page .plan-course-actions button { border: 1px solid #b8b8c0; border-radius: .7rem; background: #fff; color: #253753; cursor: pointer; }
-        .comparison-page .comparison-edit-status.is-error { padding: .45rem .55rem; border: 1px solid #c85a4c; border-radius: .25rem; background: #fff2ef; color: #6f2119; font-weight: 600; }
         .comparison-page .comparison-editable-course .comparison-edit-status { padding: .65rem; margin: .25rem 0; background: #edf7f0; color: #195e36; border: 1px solid #a5c9b1; border-radius: .7rem; }
+        .comparison-page .comparison-plan-card .comparison-edit-status.is-error { padding: .45rem .55rem; border: 1px solid #c85a4c; border-radius: .25rem; background: #fff2ef; color: #6f2119; font-weight: 600; }
         .comparison-page .compact-schedule .comparison-editable-course { display: grid; gap: .05rem; padding: 0; font-size: 13px; }
         .comparison-page .comparison-course-controls { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: .1rem; min-width: 0; }
         .comparison-page .comparison-editable-course .plan-course-actions { display: block; flex: 1; margin: 0; min-width: 0; }
         .comparison-page .comparison-editable-course .plan-course-actions > button { display: block; padding: 3px 2px; margin: 0; font-size: 16px; font-weight: 700; line-height: 1.3; min-height: 30px; width: auto; text-align: left; border: 0; border-radius: 4px; background: transparent; box-shadow: none; }
         .comparison-page .comparison-editable-course .plan-course-actions > button:hover { background: #f1ebfa; }
         .comparison-page .comparison-editable-course .plan-course-actions > button.comparison-undo { width: auto; min-height: 32px; margin: 0 0 .25rem; padding: .3rem .6rem; font-size: 13px; font-weight: 600; border: 1px solid #b8a7d0; background: white; }
-        .comparison-page .comparison-editable-course .comparison-edit-status { margin-left: 0; margin-right: 0; }
         .comparison-page .comparison-editable-course.comparison-different-course { background: #eee3ff; box-shadow: inset 4px 0 #6b3fa0; border-radius: 4px; }
         .comparison-page .comparison-editable-course.comparison-different-course button { color: #351b57; }
         .comparison-page .comparison-editable-course.comparison-shared-course button { color: #334155; }

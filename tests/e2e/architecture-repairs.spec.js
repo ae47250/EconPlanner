@@ -79,7 +79,7 @@ async function exportLocalPdf(page, browser, testInfo, name, expectedTarget, {fa
     const planCard = page.locator(`article.comparison-plan-card[data-plan-id="${actual.selectedPlan.id}"]`);
     for (const term of actual.selectedPlan.terms) {
       const displayed = await planCard.locator(`.compact-schedule [data-term-id="${term.slotId}"] .comparison-editable-course`).evaluateAll(rows => rows.map(row => {
-        const control = row.querySelector('.plan-course-actions > button');
+        const control = row.querySelector('.plan-course-actions > button[data-course-edit-id]');
         return control ? control.getAttribute('aria-label').replace(/^Change /, '').replace('ECO elective (200+)', 'ECO elective') : row.querySelector('.comparison-fixed-course > strong')?.textContent.trim();
       }));
       expect(displayed.map(value => value?.replace(/-[A-Z]$/, "")).sort()).toEqual(term.courses.map(course=>course.course).sort());

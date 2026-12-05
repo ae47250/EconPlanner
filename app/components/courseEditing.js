@@ -30,7 +30,7 @@ function useEditorPosition(open, anchorRef, placement = "left") {
   return position;
 }
 
-function ExtraCoursePicker({ plan, onEdit, busy }) {
+function ExtraCoursePicker({ plan, onEdit, busy, feedback }) {
   const planId = plan.id;
   const [termId, setTermId] = useState("");
   const term = plan.terms.find(item => item.slotId === termId);
@@ -62,6 +62,8 @@ function ExtraCoursePicker({ plan, onEdit, busy }) {
     <div hidden={!open} ref={panel} style={editorPosition} className="course-change-panel" role="region" aria-label={`Add Econ course options: ${plan.label}`}>
       <button type="button" className="close-course-options" onClick={close}>Close ×</button>
       <strong className="change-menu-heading">{selected ? "Add Extra course" : "Add Economics course"}</strong>
+      {busy && <p role="status">Checking…</p>}
+      {feedback && <p className="comparison-edit-status is-error" role="alert">{feedback.message}</p>}
       {!term ? <>
         <span>Which term?</span>
         {plan.terms.map(item => <button type="button" className="change-menu-option" key={item.slotId} onClick={() => setTermId(item.slotId)}>{studentTermLabel(item.term)}</button>)}

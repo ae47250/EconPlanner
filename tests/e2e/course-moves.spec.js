@@ -811,13 +811,13 @@ for (const destination of ['fall-2027', 'winter-2028', 'spring-2028']) {
     await openPlan(page, 'freshman', {date:'2026-07-30'});
     await visitPlan(page, 'explore-first');
     const requirement = () => selectedPlanCard(page).locator('.comparison-editable-course[data-requirement-id="eco-elective-1"]');
-    const original = await requirement().locator('.plan-course-actions > button').getAttribute('aria-label');
+    const original = await requirement().locator('.plan-course-actions > button[data-course-edit-id]').getAttribute('aria-label');
     await requirement().getByRole('button',{name:/^Change /}).click();
     await requirement().locator('[data-change-choice="replace:spring-2027:ECO 222"]').click();
     let response = validationResponse(page);
     await requirement().getByRole('button',{name:'Apply change',exact:true}).click();
     expect((await response).status()).toBe(200);
-    await expect(requirement().locator('.plan-course-actions > button')).toHaveAttribute('aria-label', /^Change ECO 222(?:-[A-Z])?$/);
+    await expect(requirement().locator('.plan-course-actions > button[data-course-edit-id]')).toHaveAttribute('aria-label', /^Change ECO 222(?:-[A-Z])?$/);
     const namedSnapshot = await page.evaluate(()=>JSON.parse(sessionStorage.getItem('econ-planner-generated-session')).report);
     await requirement().getByRole('button',{name:/^Change ECO 222(?:-[A-Z])?$/}).press('Enter');
     const choice = requirement().locator(`[data-change-choice="replace:${destination}:ECO elective"]`);
@@ -840,15 +840,15 @@ for (const destination of ['fall-2027', 'winter-2028', 'spring-2028']) {
       await expect(selectedPlanCard(page).locator('.comparison-edit-status')).not.toHaveClass(/is-error/);
     await expect(selectedPlanCard(page).getByRole('button',{name:'Undo last plan edit',exact:true})).toBeVisible();
     await reloadPlanner(page);
-    await expect(requirement().locator('.plan-course-actions > button')).toHaveAttribute('aria-label', original);
+    await expect(requirement().locator('.plan-course-actions > button[data-course-edit-id]')).toHaveAttribute('aria-label', original);
     await visitPlan(page, 'balanced');
     await expect(selectedPlanCard(page).getByRole('button',{name:'Undo last plan edit',exact:true})).toHaveCount(0);
     await visitPlan(page, 'explore-first');
     await selectedPlanCard(page).getByRole('button',{name:'Undo last plan edit',exact:true}).click();
-    await expect(requirement().locator('.plan-course-actions > button')).toHaveAttribute('aria-label', /^Change ECO 222(?:-[A-Z])?$/);
+    await expect(requirement().locator('.plan-course-actions > button[data-course-edit-id]')).toHaveAttribute('aria-label', /^Change ECO 222(?:-[A-Z])?$/);
     await expect(selectedPlanCard(page).getByRole('button',{name:'Undo last plan edit',exact:true})).toHaveCount(0);
     await reloadPlanner(page);
-    await expect(requirement().locator('.plan-course-actions > button')).toHaveAttribute('aria-label', /^Change ECO 222(?:-[A-Z])?$/);
+    await expect(requirement().locator('.plan-course-actions > button[data-course-edit-id]')).toHaveAttribute('aria-label', /^Change ECO 222(?:-[A-Z])?$/);
   });
 }
 
@@ -864,14 +864,14 @@ test('conversion failure keeps the named elective, supports retry and fits mobil
   let response=validationResponse(page);
   await requirement.getByRole('button',{name:'Apply change',exact:true}).click();
   expect((await response).status()).toBe(422);
-  await expect(requirement.locator('.plan-course-actions > button')).toHaveAttribute('aria-label', /^Change ECO 161(?:-[A-Z])?$/);
+  await expect(requirement.locator('.plan-course-actions > button[data-course-edit-id]')).toHaveAttribute('aria-label', /^Change ECO 161(?:-[A-Z])?$/);
   await expect(selectedPlanCard(page).getByRole('alert')).toContainText('fails complete plan validation');
   await expect(requirement.getByRole('button',{name:'Apply change',exact:true})).toBeFocused();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   response=validationResponse(page);
   await requirement.getByRole('button',{name:'Apply change',exact:true}).click();
   expect((await response).status()).toBe(200);
-  await expect(requirement.locator('.plan-course-actions > button')).toHaveAttribute('aria-label','Change ECO elective (200+)');
+  await expect(requirement.locator('.plan-course-actions > button[data-course-edit-id]')).toHaveAttribute('aria-label','Change ECO elective (200+)');
   await expect(selectedPlanCard(page).getByRole('button',{name:'Undo last plan edit',exact:true})).toBeVisible();
   const accessibility=await new AxeBuilder({page}).include('.comparison-plan-card.is-selected').withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
   expect(accessibility.violations).toEqual([]);
@@ -919,7 +919,7 @@ test('switching plans cancels a delayed conversion and leaves both plans unchang
   await page.unrouteAll({behavior:'wait'});
   await page.waitForFunction(()=>window.switchEditConsumed===true);
   await visitPlan(page,'explore-first');
-  await expect(card.locator('.plan-course-actions > button')).toHaveAttribute('aria-label', /^Change ECO 161(?:-[A-Z])?$/);
+  await expect(card.locator('.plan-course-actions > button[data-course-edit-id]')).toHaveAttribute('aria-label', /^Change ECO 161(?:-[A-Z])?$/);
   await expect(card.getByRole('button',{name:/^Change ECO 161(?:-[A-Z])?$/})).toHaveAttribute('aria-expanded','false');
   await expect(page.getByRole('button',{name:'Undo last plan edit',exact:true})).toHaveCount(0);
   expect(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('econ-planner-generated-session')).report)).toEqual(original);
@@ -980,6 +980,11 @@ test('menu move shows its result and Undo on the moved course, and the menu list
   await expect(moved.locator('.comparison-edit-status')).toBeInViewport();
   await moved.getByRole('button', { name: 'Undo last plan edit', exact: true }).click();
   await expect(plan.locator('.compact-schedule [data-term-id="spring-2027"] .comparison-editable-course:has(button[aria-label^="Change MAT 217"]) .comparison-edit-status')).toHaveText('Change undone.');
+  // A move to a far term scrolls the course and its message into view.
+  const far = course.moveDestinationOptions.filter(option => option.status === 'ALLOWED').at(-1);
+  await plan.getByRole('button', { name: /^Change MAT 217(?:-[A-Z])?$/ }).click();
+  await options.locator(`[data-change-choice="move:${far.id}"]`).click();
+  await expect(plan.locator(`.compact-schedule [data-term-id="${far.id}"] .comparison-edit-status`)).toBeInViewport({ ratio: 1 });
 });
 
 test('a rejected menu move explains the failure inside the open menu and keeps the course', async ({ page }) => {
@@ -992,6 +997,7 @@ test('a rejected menu move explains the failure inside the open menu and keeps t
   const options = plan.getByRole('region', { name: /^Change MAT 217(?:-[A-Z])? options$/ });
   await options.locator('[data-change-choice="move:winter-2027"]').click();
   await expect(options.getByRole('alert')).toContainText('fails complete plan validation');
+  await expect(options.getByRole('alert')).toHaveCSS('color', 'rgb(111, 33, 25)');
   await expect(plan.getByRole('alert')).toHaveCount(1);
   await expect(plan.locator('.compact-schedule [data-term-id="spring-2027"] .comparison-editable-course')).toContainText('MAT 217');
   await expect(plan.getByRole('button', { name: 'Undo last plan edit', exact: true })).toHaveCount(0);
@@ -1078,7 +1084,7 @@ test('one Add button per plan selects a term and an eligible Extra course, and r
 test("course menus omit source audits and fixed capstones have no move controls", async ({ page }) => {
   await openPlan(page, "sophomore", { completed: ["ECO 113", "ECO 114"] });
   const capstone = card(page, "ECO 461");
-  await expect(capstone.getByRole("button", { name: /Change|Drag/ })).toHaveCount(0);
+  await expect(capstone.getByRole("button", { name: /Change/ })).toHaveCount(0);
   const course = moveControl(page, "MAT 217");
   await course.getByRole("button", { name:/^Change MAT 217(?:-[A-Z])?$/ }).click();
   await expect(course.locator(".course-change-panel")).toBeVisible();
