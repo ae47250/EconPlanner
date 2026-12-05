@@ -1,6 +1,6 @@
 # Owner-approved planning-flexibility contract
 
-Compiled policy: `econ-planning-flexibility.18` (`sha256:1b04d18aba89fd990f4c6e3fd80dfee7606023fe4bfbb1138c306a1a37f8ac88`).
+Compiled policy: `econ-planning-flexibility.19` (`sha256:e73ad4893e4490664283f2ee11e277043dd1d876fa7b332cb89db4a81097151b`).
 
 - Accelerated one-year-early plans assume senior standing in the final planning year; no student confirmation is requested and readiness is unchanged by the assumption alone.
 - Published schedules remain authoritative. Later unpublished schedules use academically checked placements with `PLANNING_PROJECTION` provenance and one informational notice.

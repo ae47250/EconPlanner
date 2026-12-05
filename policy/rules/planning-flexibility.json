@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "policyVersion": "econ-planning-flexibility.18",
+  "policyVersion": "econ-planning-flexibility.19",
   "status": "OWNER_APPROVED",
   "confirmation": {
     "date": "2026-11-23",
@@ -144,6 +144,17 @@
       "W2": {
         "courses": [
           "ECO 461"
+        ]
+      },
+      "SM": {
+        "courses": [
+          "ECO 234"
+        ],
+        "economicsCoursesMayOnlyPartlySatisfy": true
+      },
+      "QL": {
+        "courses": [
+          "ECO 234"
         ]
       }
     },

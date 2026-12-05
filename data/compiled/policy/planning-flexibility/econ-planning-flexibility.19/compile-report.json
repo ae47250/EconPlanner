@@ -1,15 +1,15 @@
 {
   "activationStatus": "OWNER_APPROVED",
   "activeRuntimeMappingChanged": false,
-  "bundleVersion": "econ-planning-flexibility.18",
-  "contentHash": "sha256:1b04d18aba89fd990f4c6e3fd80dfee7606023fe4bfbb1138c306a1a37f8ac88",
+  "bundleVersion": "econ-planning-flexibility.19",
+  "contentHash": "sha256:e73ad4893e4490664283f2ee11e277043dd1d876fa7b332cb89db4a81097151b",
   "determinism": {
     "canonicalFormat": "UTF-8 JSON with canonical key and ID-array ordering",
     "requiredCleanCompilations": 3
   },
   "inputs": [
     "policy/rules/planning-flexibility.json",
-    "policy/provenance/planning-flexibility.18.json"
+    "policy/provenance/planning-flexibility.19.json"
   ],
   "schemaVersion": "1.0.0",
   "validation": {
