@@ -195,8 +195,8 @@ test("catalog applicability always applies the owner-designated flexible set and
   assert.equal(exact.incomingCatalogYear, "2024-2025");
   assert.equal(exact.advisorNotice.reasonCode, "FLEXIBLE_MAJOR_REQUIREMENTS_SAC_PETITION_NOTICE");
   const unavailable = resolveCatalogApplicability({ majorDeclarationCatalogYear: "2026-2027", availableCatalogYears: ["2025-2026"] });
-  assert.equal(unavailable.status, "OWNER_DESIGNATED_REQUIREMENTS_INCOMING_YEAR_UNKNOWN");
-  assert.equal(unavailable.requestedUnavailableCatalogYear, "2026-2027");
+  assert.equal(unavailable.status, "OWNER_DESIGNATED_REQUIREMENTS_MATCH_INCOMING_CATALOG");
+  assert.equal(unavailable.requestedUnavailableCatalogYear, null);
   assert.equal(unavailable.appliedMajorCatalogYear, "2025-2026");
-  assert.equal(unavailable.advisorNotice.reasonCode, "FLEXIBLE_MAJOR_REQUIREMENTS_INCOMING_YEAR_UNKNOWN");
+  assert.equal(unavailable.advisorNotice, null);
 });

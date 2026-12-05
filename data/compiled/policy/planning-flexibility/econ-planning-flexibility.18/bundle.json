@@ -1,8 +1,8 @@
 {
   "activationStatus": "OWNER_APPROVED",
   "activeRuntimeMappingChanged": false,
-  "bundleVersion": "econ-planning-flexibility.17",
-  "contentHash": "sha256:f3c28bffb4d331f7c819c28d1bd5f38635117ebdafae88ef9b50f84f349597e0",
+  "bundleVersion": "econ-planning-flexibility.18",
+  "contentHash": "sha256:c2129851067a4e64ac4ec23d4aa667fea28de81380cd80ca1117fdf552642da8",
   "policy": {
     "acceleratedSeniorStanding": {
       "basis": "accelerated_plan_assumes_senior_standing_in_final_year",
@@ -354,7 +354,8 @@
         "catalogYear": "2026-2027",
         "hsCourses": [
           "ECO 113",
-          "ECO 114"
+          "ECO 114",
+          "ECO 161"
         ],
         "hsDifferentDisciplinesRequired": true,
         "hsRequiredUnits": 2,
@@ -424,6 +425,10 @@
       "declarationCatalogMayOverride": false,
       "designationId": "economics-most-flexible-2025-2026",
       "discoveryMayAutoActivate": false,
+      "identicalCatalogYears": [
+        "2026-2027"
+      ],
+      "identicalCatalogYearsSource": "policy/provenance/catalog-planning-note-2026-11-21.md",
       "incomingCatalogRole": "AUDIT_AND_COMPARISON_METADATA",
       "knownFlexibleDifferences": [
         "PSY_217_STATISTICS_OPTION",
@@ -437,7 +442,6 @@
           "code": "FLEXIBLE_MAJOR_REQUIREMENTS_INCOMING_YEAR_UNKNOWN",
           "message": "This plan uses the department’s current, more flexible Economics major requirements (2025–2026). The student’s incoming catalog year is not known, so the advisor should confirm it for degree-audit records.",
           "messageWhenOtherYearKnownButRequirementsUnavailableTemplate": "Based on your class year, your catalog year is likely [incoming year]. Ask your advisor to confirm which Economics major requirements apply.",
-          "messageWhenYearKnownButRequirementsUnavailableTemplate": "Based on your class year, your catalog year is likely [incoming year]. The Economics major requirements are the same for both years.",
           "readinessImpact": "NONE",
           "responsibleParty": "ACADEMIC_ADVISOR_AND_STUDENT",
           "sacPetitionRequired": false
@@ -489,7 +493,7 @@
       "sourceRef": "OWNER-PANEL-REVIEW-2026-11-22#OD8",
       "spreadExceptionNote": false
     },
-    "policyVersion": "econ-planning-flexibility.17",
+    "policyVersion": "econ-planning-flexibility.18",
     "schemaVersion": "1.0.0",
     "sourceRefs": [
       "HANOVER-CATALOG-2026-2027#Hanover-Core-Curriculum",
@@ -543,7 +547,7 @@
     }
   },
   "provenance": {
-    "provenancePath": "policy/provenance/planning-flexibility.17.json",
+    "provenancePath": "policy/provenance/planning-flexibility.18.json",
     "sourcePath": "policy/rules/planning-flexibility.json",
     "sourceRefs": [
       "HANOVER-CATALOG-2026-2027#Hanover-Core-Curriculum",
@@ -580,7 +584,7 @@
         "catalogYear": "2026-2027",
         "path": "data/raw/hanover/catalog/2026-2027/general-degree-evidence.md",
         "retrievedOn": "2026-11-15",
-        "sha256": "d5b7362b46afaaa65cc86f27ca4f3c330205eb9eb5eb0f0373ba2bb68d9ae936",
+        "sha256": "61b81e198648733157732336169c1ed6ecc3ff1077b58704831f33512d489b76",
         "sourceId": "HANOVER-CATALOG-2026-2027",
         "sourceType": "OFFICIAL_CATALOG",
         "supersedes": null,

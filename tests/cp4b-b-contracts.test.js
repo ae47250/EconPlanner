@@ -153,16 +153,19 @@ test("even a differing incoming record remains metadata under the explicit owner
   assert.equal(applicability.advisorNotice.category, "ADMINISTRATIVE_FOLLOW_UP");
 });
 
-test("missing 2026-2027 is preserved and never invented", () => {
+test("2026-2027 reads as the identical 2025-2026 requirements and no catalog is invented", () => {
   const applicability = resolveCatalogApplicability({
     majorDeclarationCatalogYear: "2026-2027",
     availableCatalogYears: YEARS
   });
-  assert.equal(applicability.status, CATALOG_APPLICABILITY_STATUS.OWNER_DESIGNATED_INCOMING_UNKNOWN);
-  assert.equal(applicability.requestedUnavailableCatalogYear, "2026-2027");
+  assert.equal(applicability.status, CATALOG_APPLICABILITY_STATUS.OWNER_DESIGNATED_MATCH);
+  assert.equal(applicability.incomingCatalogYear, "2026-2027");
+  assert.equal(applicability.requestedUnavailableCatalogYear, null);
   assert.equal(applicability.appliedMajorCatalogYear, "2025-2026");
-  assert.equal(applicability.advisorNotice.code, "FLEXIBLE_MAJOR_REQUIREMENTS_INCOMING_YEAR_UNKNOWN");
+  assert.equal(applicability.advisorNotice, null);
   assert.ok(!loadCatalogPolicyReleases().releases.some(release => release.catalogYear === "2026-2027"));
+  assert.equal(validateSubmittedCatalogYear("2026-2027", YEARS).valid, true);
+  assert.equal(validateSubmittedCatalogYear("2027-2028", YEARS).reasonCode, "UNSUPPORTED_MAJOR_DECLARATION_CATALOG_YEAR");
 });
 
 test("catalog comparison classifies known changes as flexible", () => {
