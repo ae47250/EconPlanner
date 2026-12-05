@@ -1548,15 +1548,17 @@ export default function Page() {
         })))];
         const termName = term => term?.term ? studentTermLabel(term.term) : "the selected term";
         const courseName = code => code === "ECO elective" ? "ECO elective (200+)" : code;
-        const fromLabel = edit.toTermId && edit.toTermId !== edit.fromTermId ? ` in ${termName(sourceTerm)}` : "";
-        const action = edit.type === "move" ? `Moved to ${termName(targetTerm)}` : edit.type === "add-extra" ? "Extra course added"
-          : edit.type === "remove-extra" ? "Extra course removed"
-          : edit.type === "replace-move" ? `${courseName(selectedCourse.course)}${fromLabel} replaced by ${courseName(edit.replacementCourse)} in ${termName(targetTerm)}`
-          : "Course updated";
+        const termMoved = edit.toTermId && edit.toTermId !== edit.fromTermId;
+        const action = edit.type === "move" ? displayMessage(messages, "edit.moved", { term: termName(targetTerm) })
+          : edit.type === "add-extra" ? displayMessage(messages, "edit.extraAdded")
+          : edit.type === "remove-extra" ? displayMessage(messages, "edit.extraRemoved")
+          : edit.type === "replace-move" ? displayMessage(messages, termMoved ? "edit.replacedFromTerm" : "edit.replaced", {
+            oldCourse: courseName(selectedCourse.course), oldTerm: termName(sourceTerm), newCourse: courseName(edit.replacementCourse), term: termName(targetTerm) })
+          : displayMessage(messages, "edit.updated");
         const unpublished = changedCourse?.publicationStatus === "PLANNING_PROJECTION";
         const ending = [...newApprovals.map(text => text.replace(/\.?$/, ".")),
-          unpublished ? displayMessage(messages, "offering.unpublishedSchedule") : newApprovals.length ? "" : "Plan checks pass."].filter(Boolean).join(" ");
-        const resultMessage = `${action}. ${ending}`;
+          unpublished ? displayMessage(messages, "offering.unpublishedSchedule") : newApprovals.length ? "" : displayMessage(messages, "edit.checksPass")].filter(Boolean).join(" ");
+        const resultMessage = `${action} ${ending}`.trim();
         setPlanEditStatus("");
         setPlanEditFeedback({ planId: sourcePlan.id, fromTermId: edit.toTermId || edit.fromTermId, courseId: changedCourseId, message: resultMessage, controlKey: `${sourcePlan.id}:${changedCourseId}:change` });
         return true;

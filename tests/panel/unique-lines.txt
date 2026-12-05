@@ -445,7 +445,6 @@
 12	One Year Early: No complete plan found
 09, 10, 11	One Year Early: No complete plan found — These requirements did not fit by May 2027: ECO 213
 12	Only one plan fits your situation.
-01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49	Other graduation requirements
 01	Panel Student 01 | Balanced | Prepared November 22, 2026
 01	Panel Student 01 | Balanced | Prepared November 22, 2026 | Class standing: Freshman
 01	Panel Student 01 | Explore the Major | Prepared November 22, 2026
