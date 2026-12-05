@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "policyVersion": "econ-planning-flexibility.17",
+  "policyVersion": "econ-planning-flexibility.18",
   "status": "OWNER_APPROVED",
   "confirmation": {
     "date": "2026-11-23",
@@ -120,15 +120,6 @@
     "hanoverCore": {
       "catalogYear": "2026-2027",
       "name": "Hanover Core: Knowledge and Skills",
-      "hsCourses": [
-        "ECO 113",
-        "ECO 114"
-      ],
-      "hsRequiredUnits": 2,
-      "hsDifferentDisciplinesRequired": true,
-      "w2Courses": [
-        "ECO 461"
-      ],
       "sourceRefs": [
         "HANOVER-CATALOG-2026-2027#Hanover-Core-Curriculum",
         "HANOVER-CATALOG-2026-2027#Economics-Courses"
@@ -206,6 +197,7 @@
     "ruleId": "ECONOMICS-OWNER-DESIGNATED-MOST-FLEXIBLE-REQUIREMENTS",
     "designationId": "economics-most-flexible-2025-2026",
     "catalogYear": "2025-2026",
+    "identicalCatalogYears": ["2026-2027"],
     "requirementSetPolicyVersion": "econ-catalog-2025-2026.3",
     "selectionMethod": "LATEST_VERIFIED_ACTIVATED_OWNER_APPROVED",
     "requiresVerifiedActivation": true,
@@ -237,7 +229,6 @@
         "sacPetitionRequired": false,
         "responsibleParty": "ACADEMIC_ADVISOR_AND_STUDENT",
         "message": "This plan uses the department’s current, more flexible Economics major requirements (2025–2026). The student’s incoming catalog year is not known, so the advisor should confirm it for degree-audit records.",
-        "messageWhenYearKnownButRequirementsUnavailableTemplate": "Based on your class year, your catalog year is likely [incoming year]. The Economics major requirements are the same for both years.",
         "messageWhenOtherYearKnownButRequirementsUnavailableTemplate": "Based on your class year, your catalog year is likely [incoming year]. Ask your advisor to confirm which Economics major requirements apply."
       }
     }

@@ -45,7 +45,7 @@ Rule or reason code → policy message keys → panel students.
 - **move.sameTermPrerequisiteOtherApproval** → 16, 19, 32
 - **move.takePrerequisiteFirst** → 16, 17, 18, 32
 - **move.winterOnly** → 04, 06, 35, 43
-- **noPlan.noneFits** → 20, 29, 34, 41, 50
+- **noPlan.noneFits** → 34
 - **noPlan.onlyOne** → 12
 - **noPlan.reservedRoomManyTerms** → 29, 50
 - **noPlan.reservedRoomOneTerm** → 29, 50
@@ -805,7 +805,7 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 49): We don’t know if there are open seats in ECO 321.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 36): We don’t know if there are open seats in ECO 461 and ECO 222.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 46): We don’t know if there are open seats in MAT 217.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 12, 20, 29, 34, 41, 50): What still needs attention
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 12, 34): What still needs attention
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 20, 29, 34, 41, 50): Why am I seeing this result?
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 42): Why: The listed section for MAT 217 was recorded as full.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05): Why: Your advisor needs to confirm that your AP credit for ECO 113 and MAT 121 counts toward the major.
