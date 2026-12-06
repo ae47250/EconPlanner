@@ -141,6 +141,32 @@
       ]
     },
     {
+      "messageKey": "elective.placeholderTitle",
+      "studentIds": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "21",
+        "46",
+        "47",
+        "48",
+        "49"
+      ]
+    },
+    {
       "messageKey": "electives.extraNeededMany",
       "studentIds": [
         "41"
@@ -3355,7 +3381,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "ECO elective (200+)",
+      "sentence": "ECO elective (200+) — any Economics course at the 200 level or higher.",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"

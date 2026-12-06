@@ -150,21 +150,7 @@ NOTE: Offered only in Winter.
 NOTE: ECO 461 instructor approval needed
 TERM: 2027–28 May
 GRID ROW: ECO elective (200+)
-ECO elective (200+)
-PDF > Plan: Balanced > What to check for this plan
-What to check for this plan
-Finish these classes first
-Before taking ECO 213 in Fall 2027, finish MAT 113.
-Before taking ECO 214 in Winter 2028, finish ECO 114 and MAT 113.
-Before taking ECO 461 in Winter 2028, finish ECO 213.
-Before you register
-We don’t know if there are open seats in ECO 161, ECO 221, MAT 113, and ECO 224. Check the registration system before you register.
-Check with your advisor
-Taking ECO 214 and ECO 461 together in Winter 2028 needs approval from the ECO 461 instructor.
-Your 2024–25 catalog lists only ECO 321 for the Finance requirement, so BUSN 323 needs an exception. Ask your advisor to help you file a petition with the Student Academic Assistance Committee. This is a routine request.
-PDF > Plan: Balanced > For your advisor
-For your advisor
-Confirm the ECO 461 instructor approves taking ECO 214 and ECO 461 together in Winter 2028.
+ECO elective (200+) — any Economics course at the 200 level or higher. Choose it when the schedule is published.
 PDF > Plan: Balanced > Checklist
 Your Economics major checklist
 TABLE HEADER: Requirement
@@ -207,6 +193,20 @@ CHECKLIST CELL: Economics elective 4
 CHECKLIST CELL: ECO elective (200+) — May 2028
 CHECKLIST CELL: Planned
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257 or MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
+PDF > Plan: Balanced > What to check for this plan
+What to check for this plan
+Finish these classes first
+Before taking ECO 213 in Fall 2027, finish MAT 113.
+Before taking ECO 214 in Winter 2028, finish ECO 114 and MAT 113.
+Before taking ECO 461 in Winter 2028, finish ECO 213.
+Before you register
+We don’t know if there are open seats in ECO 161, ECO 221, MAT 113, and ECO 224. Check the registration system before you register.
+Check with your advisor
+Taking ECO 214 and ECO 461 together in Winter 2028 needs approval from the ECO 461 instructor.
+Your 2024–25 catalog lists only ECO 321 for the Finance requirement, so BUSN 323 needs an exception. Ask your advisor to help you file a petition with the Student Academic Assistance Committee. This is a routine request.
+PDF > Plan: Balanced > For your advisor
+For your advisor
+Confirm the ECO 461 instructor approves taking ECO 214 and ECO 461 together in Winter 2028.
 PDF > Plan: Balanced > Plan Notes
 Plan Notes
 Panel Student 11 | Balanced | Prepared November 22, 2026

@@ -191,7 +191,8 @@ test("qualified completed credit and current enrollment are separate from future
         const label = row.status === "in_progress" ? "Taking now" : row.statusLabel;
         assert.ok(html.includes(`status-icon-${row.status}\" aria-hidden=\"true\"></span> ${label}`));
       }
-      assert.equal((html.match(/class="status-icon status-icon-/g) || []).length, 15);
+      // One icon per checklist row; the separate legend is gone (each row already says its status in words).
+      assert.equal((html.match(/class="status-icon status-icon-/g) || []).length, rows.length);
       assert.doesNotMatch(html, /aria-hidden="true">[✓◐○]</);
       assert.match(html, /status-icon-completed\{[^}]+border:/);
       assert.match(html, /status-icon-in_progress:before\{[^}]+background:currentColor/);

@@ -229,7 +229,7 @@ async function capturePdf(reportPage, html, planName) {
             }
           }
         }
-        for (const node of block.querySelectorAll(".course-titles > *")) grid.push(...lines(node));
+        for (const node of block.querySelectorAll(".course-titles")) grid.push(...lines(node));
         for (const node of block.querySelectorAll(".seat-note")) grid.push(...lines(node));
         add(`${prefix} > Grid`, grid);
       } else if (block.classList.contains("checklist-section")) {

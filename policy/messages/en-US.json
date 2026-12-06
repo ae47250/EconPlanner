@@ -111,6 +111,7 @@
     "infeasibility.electives.termOffers": "{term} offers only {courses}.",
     "infeasibility.electives.termOffersRoom": "{term} offers {courses}, but has room for only {room}.",
     "infeasibility.electives.termOffersNone": "{term} offers none you still need.",
+    "infeasibility.electives.termOffersNoRoom": "{term} offers {courses}, but has no room left.",
     "history.scheduledPrerequisite": "{prerequisite} comes before {course}, which you marked completed. Check with your advisor.",
     "checklist.statisticsAlreadyFilled": "{course} isn’t needed for the major, because {statisticsCourse} already fills your Statistics requirement.",
     "checklist.prerequisiteNotCompleted": "{prerequisite} isn’t marked completed, and {course} needs it first. Ask your advisor to check.",

@@ -109,16 +109,6 @@ NOTE: Ask your advisor and the Registrar to confirm senior standing
 TERM: 2026–27 May
 GRID ROW: ECO 222-S
 NOTE: Economics of the European Union
-PDF > Plan: Balanced > What to check for this plan
-What to check for this plan
-Before you register
-We don’t know if there are open seats in ECO 221, ECO 461, and ECO 222. Check the registration system before you register.
-Check with your advisor
-This plan assumes you will have senior standing in 2026–2027. Ask your advisor and the Registrar to confirm you can take ECO 461 then.
-Your 2024–25 catalog lists only ECO 321 for the Finance requirement, so BUSN 323 needs an exception. Ask your advisor to help you file a petition with the Student Academic Assistance Committee. This is a routine request.
-PDF > Plan: Balanced > For your advisor
-For your advisor
-Confirm the student will be eligible for ECO 461 in 2026–2027.
 PDF > Plan: Balanced > Checklist
 Your Economics major checklist
 TABLE HEADER: Requirement
@@ -163,6 +153,16 @@ CHECKLIST CELL: Economics elective 4
 CHECKLIST CELL: ECO 222 — May 2027
 CHECKLIST CELL: Planned
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257 or MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
+PDF > Plan: Balanced > What to check for this plan
+What to check for this plan
+Before you register
+We don’t know if there are open seats in ECO 221, ECO 461, and ECO 222. Check the registration system before you register.
+Check with your advisor
+This plan assumes you will have senior standing in 2026–2027. Ask your advisor and the Registrar to confirm you can take ECO 461 then.
+Your 2024–25 catalog lists only ECO 321 for the Finance requirement, so BUSN 323 needs an exception. Ask your advisor to help you file a petition with the Student Academic Assistance Committee. This is a routine request.
+PDF > Plan: Balanced > For your advisor
+For your advisor
+Confirm the student will be eligible for ECO 461 in 2026–2027.
 PDF > Plan: Balanced > Plan Notes
 Plan Notes
 Panel Student 07 | Balanced | Prepared November 22, 2026

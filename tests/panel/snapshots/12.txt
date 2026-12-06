@@ -129,12 +129,7 @@ NOTE: Offered only in Winter.
 GRID ROW: ECO elective (200+)
 TERM: 2027–28 May
 GRID ROW: -
-ECO elective (200+)
-PDF > Plan: Balanced > What to check for this plan
-What to check for this plan
-This plan uses the current Economics major requirements.
-Before you register
-We don’t know if there are open seats in ECO 221, ECO 321, and ECO 222. Check the registration system before you register.
+ECO elective (200+) — any Economics course at the 200 level or higher. Choose it when the schedule is published.
 PDF > Plan: Balanced > Checklist
 Your Economics major checklist
 TABLE HEADER: Requirement
@@ -177,6 +172,11 @@ CHECKLIST CELL: Economics elective 4
 CHECKLIST CELL: ECO elective (200+) — Winter 2028
 CHECKLIST CELL: Planned
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257 or MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
+PDF > Plan: Balanced > What to check for this plan
+What to check for this plan
+This plan uses the current Economics major requirements.
+Before you register
+We don’t know if there are open seats in ECO 221, ECO 321, and ECO 222. Check the registration system before you register.
 PDF > Plan: Balanced > Plan Notes
 Plan Notes
 Panel Student 12 | Balanced | Prepared November 22, 2026

@@ -3,7 +3,7 @@
   "catalogApplicability": [
     "2025-2026"
   ],
-  "contentHash": "sha256:df21304d269d29d4fc1a7283c548315ecf607325590b7f8c6803f53943204ac2",
+  "contentHash": "sha256:377ffd29b9e116df8ad732eb374f7ad3eb539e6991cecf1a8694dff211f3dc64",
   "indexes": {
     "byCourse": {
       "BUSN 323": [
@@ -7097,6 +7097,7 @@
     "infeasibility.electives.conflict": "{leftCourse} and {rightCourse} also meet at the same time.",
     "infeasibility.electives.spring": "You still need {remainingElectives} Economics electives. No other eligible elective is offered in {winterTerm}. You can take only one of {springOptions} in {springTerm}.",
     "infeasibility.electives.termOffers": "{term} offers only {courses}.",
+    "infeasibility.electives.termOffersNoRoom": "{term} offers {courses}, but has no room left.",
     "infeasibility.electives.termOffersNone": "{term} offers none you still need.",
     "infeasibility.electives.termOffersRoom": "{term} offers {courses}, but has room for only {room}.",
     "infeasibility.finance.forced": "{financeCourse} counts only for Finance, never as an Economics elective.",
