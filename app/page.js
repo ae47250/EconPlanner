@@ -1566,7 +1566,7 @@ export default function Page() {
         if (!isCurrent()) return;
         const message = studentFacingRequestError(
           error,
-          "The plan edit could not be validated.",
+          policyMessages.messages["edit.notValidated"],
           "The plan edit could not be validated. Please try again."
         );
         setPlanEditFeedback({ planId: sourcePlan.id, fromTermId: edit.fromTermId, courseId: edit.courseId, message, failed: true });
