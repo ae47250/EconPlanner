@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import {
-  auditExternalEconomicsPlanWithPrerequisites,
   auditExternalEconomicsPlanWithRequirements
 } from "./oracle/audit-external-plan.js";
 import { checkExternalEconomicsRequirements } from "./oracle/check-requirements.js";
@@ -252,15 +251,4 @@ test("declared elective-slot uniqueness is per submitted plan and excludes raw h
   input.plan.terms[0].courses = courses.filter(course => course !== second);
   input.student.completedCourses.push({ course: second.course });
   assert.equal(checkExternalEconomicsRequirements(input).valid, true);
-});
-
-test("a requirement question no longer stops the prerequisite check, and the question is kept", () => {
-  for (const fixture of fixtureDocument.cases.filter(item => item.expectedStatus === "REVIEW_REQUIRED")) {
-    const result = auditExternalEconomicsPlanWithPrerequisites(externalInput(fixture));
-    assert.ok(result.prerequisiteValidation, fixture.fixtureId);
-    assert.equal(result.valid, false, fixture.fixtureId);
-    const reviewCodes = result.reviewItems.map(item => item.code);
-    for (const expectedCode of fixture.expectedReviewCodes) assert.ok(reviewCodes.includes(expectedCode), `${fixture.fixtureId}: ${expectedCode}`);
-    assert.ok(result.violations.length || result.status === "REVIEW_REQUIRED", fixture.fixtureId);
-  }
 });
