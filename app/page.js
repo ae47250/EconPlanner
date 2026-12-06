@@ -1108,7 +1108,7 @@ export default function Page() {
         latestReportRef.current = updated;
         setReport(updated);
         setPlanEditUndo(null);
-        setPlanEditFeedback({planId:regeneratePlanId,message:"This plan was regenerated."});
+        setPlanEditFeedback({planId:regeneratePlanId,message:policyMessages.messages["edit.regenerated"]});
         setPlanEditStatus("");
         setStatus("");
         return;
@@ -1483,7 +1483,7 @@ export default function Page() {
       const sourceTerm = sourcePlan.terms.find(term => (term.slotId || term.term) === edit.fromTermId);
       const selectedCourse = sourceTerm?.courses.find(course => planCourseIdentity(course) === edit.courseId);
       if (!selectedCourse && edit.type !== "add-extra") {
-        setPlanEditStatus("That course could not be found in the selected plan.");
+        setPlanEditStatus(policyMessages.messages["edit.courseNotFound"]);
         return;
       }
 
@@ -1509,12 +1509,12 @@ export default function Page() {
         });
         const data = await response.json().catch(() => ({}));
         if (!isCurrent()) return;
-        if (!response.ok) throw new Error(data.error || "The plan edit could not be validated.");
+        if (!response.ok) throw new Error(data.error || policyMessages.messages["edit.notValidated"]);
         if (!data.plan?.validation?.valid) {
-          throw new Error(data.plan?.validation?.errors?.[0] || "This change does not meet a requirement. Ask your advisor which one.");
+          throw new Error(data.plan?.validation?.errors?.[0] || policyMessages.messages["edit.requirementUnmet"]);
         }
         if (data.planSetValidation?.valid !== true) {
-          throw new Error(data.planSetValidation?.errors?.[0] || "These plans can no longer be compared. Check that they use the same student answers and graduation goal.");
+          throw new Error(data.planSetValidation?.errors?.[0] || policyMessages.messages["edit.plansNotComparable"]);
         }
 
         setPlanEditUndo({
@@ -1566,7 +1566,7 @@ export default function Page() {
         if (!isCurrent()) return;
         const message = studentFacingRequestError(
           error,
-          "The plan edit could not be validated.",
+          policyMessages.messages["edit.notValidated"],
           "The plan edit could not be validated. Please try again."
         );
         setPlanEditFeedback({ planId: sourcePlan.id, fromTermId: edit.fromTermId, courseId: edit.courseId, message, failed: true });
@@ -1596,7 +1596,7 @@ export default function Page() {
     const restoredTerm = restoredPlan.terms.find(term => term.courses.some(course => planCourseIdentity(course) === planEditUndo.courseId));
     // An undone Add has no course left to point at, so the message goes on the term row the course was added to.
     setPlanEditFeedback({ planId: restoredPlan.id, fromTermId: restoredTerm ? restoredTerm.slotId || restoredTerm.term : planEditUndo.termId,
-      courseId: planEditUndo.courseId || "undone-add", message: "Change undone.",
+      courseId: planEditUndo.courseId || "undone-add", message: policyMessages.messages["edit.undone"],
       ...(restoredTerm ? { controlKey: `${restoredPlan.id}:${planEditUndo.courseId}:change` } : {}) });
     setPlanEditUndo(null);
     setPlanEditStatus("");

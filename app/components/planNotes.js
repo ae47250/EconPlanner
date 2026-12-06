@@ -45,16 +45,12 @@ function UpcomingCourseEntry({ line }) {
 function AdvisorAttention({ plan }) {
   const notes = (plan?.planNotes || []).filter(note => note.id !== "history");
   if (!notes.length) return null;
-  const presentation = {
-    future: { title: "Courses in future years" }
-  };
   return (
     <div className="student-evidence-groups" data-plan-id={plan?.id || ""} data-plan-notes>
       {notes.map(note => {
-        const display = note.id === "upcoming" ? { title: note.title } : presentation[note.id] || { title: note.title };
         return <section className="student-evidence-group" data-plan-note={note.id}
           data-degree-requirement-information={note.id === "ccr-ace" ? "" : undefined} key={note.id}>
-          <h3 className="student-evidence-title">{display.title}</h3>
+          <h3 className="student-evidence-title">{note.title}</h3>
           <div className="student-evidence-content">
             {note.description && <p>{note.description}</p>}
             <ul>{note.items.map((item, index) => (
