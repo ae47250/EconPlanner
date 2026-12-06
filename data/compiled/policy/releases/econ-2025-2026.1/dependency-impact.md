@@ -1,6 +1,6 @@
 # Dependency impact: econ-2025-2026.1
 
-Bundle digest: `sha256:377ffd29b9e116df8ad732eb374f7ad3eb539e6991cecf1a8694dff211f3dc64`
+Bundle digest: `sha256:63546aa5d948896bb035d78fca3e4b21315a743ffe57e0d708f1774d8eb88eb1`
 
 The canonical policy hub compiles this pinned runtime bundle and its compatibility projections. The bundle digest includes scoped exact and preliminary schedule evidence.
 

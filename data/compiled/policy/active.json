@@ -11,7 +11,7 @@
           "compatibility/requirements.json": "sha256:2cbd0e1a448cb84f087377079e875a12ebc616e12eab2840baa6eecc22898683",
           "compatibility/schedule-2026-2027.json": "sha256:c5d790588a082e4a7076d5cb0e4d8b533aa7e66f54bce9cad7a88d887a5599b3"
         },
-        "contentHash": "sha256:377ffd29b9e116df8ad732eb374f7ad3eb539e6991cecf1a8694dff211f3dc64",
+        "contentHash": "sha256:63546aa5d948896bb035d78fca3e4b21315a743ffe57e0d708f1774d8eb88eb1",
         "releasePath": "releases/econ-2025-2026.1/bundle.json"
       }
     }

@@ -104,6 +104,7 @@ jobs:
             tests/cp5-bounded-reference.test.js \
             tests/cp5a-plan-coverage.test.js \
             tests/core-designations-catalogue.test.js \
+            tests/busn323-elective-petition.test.js \
             tests/dsl.test.js \
             tests/economics-planning-profile-matrix.test.js \
             tests/economics-schedule.test.js \
