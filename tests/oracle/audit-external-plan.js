@@ -388,10 +388,13 @@ export function auditExternalEconomicsPlanWithRequirements(input) {
 
 export function auditExternalEconomicsPlanWithPrerequisites(input) {
   const requirementsAudit = auditExternalEconomicsPlanWithRequirements(input);
-  if (requirementsAudit.violations.length
-    || requirementsAudit.requirementAllocation?.status !== "VALID_REQUIREMENTS") {
+  // A requirement question (for example an unconfirmed substitution) no longer stops the prerequisite check;
+  // only a requirement violation or a broken plan does.
+  if (requirementsAudit.violations.length || !requirementsAudit.requirementAllocation
+    || requirementsAudit.requirementAllocation.status === "INVALID_REQUIREMENTS") {
     return requirementsAudit;
   }
+  const requirementsValid = requirementsAudit.requirementAllocation.status === "VALID_REQUIREMENTS";
 
   const prerequisites = checkExternalEconomicsPrerequisites(input);
   const prerequisiteReviewItems = prerequisites.reviewItems.filter(
@@ -404,7 +407,7 @@ export function auditExternalEconomicsPlanWithPrerequisites(input) {
   const uncheckedRuleFamilies = prerequisites.uncheckedRuleFamilies;
   const status = prerequisites.violations.length
     ? prerequisites.status
-    : prerequisiteReviewItems.length
+    : prerequisiteReviewItems.length || !requirementsValid
       ? "REVIEW_REQUIRED"
       : "NOT_CHECKED";
 
@@ -414,8 +417,10 @@ export function auditExternalEconomicsPlanWithPrerequisites(input) {
     status,
     violations: prerequisites.violations,
     warnings: prerequisites.warnings,
+    requirementsValid,
     reviewItems: [
       ...prerequisiteReviewItems,
+      ...(requirementsValid ? [] : requirementsAudit.reviewItems.filter(item => item.code !== "RULE_FAMILY_NOT_CHECKED")),
       ...requirementsAudit.reviewItems.filter(item => uncheckedRuleFamilies.some(
         family => family.family === item.family
       ))
@@ -430,7 +435,7 @@ export function auditExternalEconomicsPlanComplete(input) {
   const prerequisitesAudit = auditExternalEconomicsPlanWithPrerequisites(input);
   // Schedule, load and timing checks need a usable requirement allocation; without one they cannot run
   // (uncheckedRuleFamilies then names them).
-  if (!prerequisitesAudit.prerequisiteValidation) {
+  if (!prerequisitesAudit.prerequisiteValidation || !prerequisitesAudit.requirementAllocation?.allocation) {
     return prerequisitesAudit;
   }
 
@@ -448,7 +453,8 @@ export function auditExternalEconomicsPlanComplete(input) {
     ...scheduleAndHorizon.reviewItems
   ];
   // A prerequisite question or violation no longer hides schedule, load or timing findings: both are reported.
-  const prerequisitesValid = prerequisitesAudit.prerequisiteValidation.status === "VALID_PREREQUISITES";
+  const prerequisitesValid = prerequisitesAudit.requirementsValid
+    && prerequisitesAudit.prerequisiteValidation.status === "VALID_PREREQUISITES";
   const prerequisiteViolations = prerequisitesAudit.violations;
   const status = !prerequisitesValid && (prerequisiteViolations.length || scheduleAndHorizon.valid)
     ? prerequisitesAudit.status : scheduleAndHorizon.status;

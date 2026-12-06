@@ -24,12 +24,6 @@ Last updated: Dec 5, 2026.
 - **Proof-of-completion details on course records (about 54 lines, estimate).** Code in `lib/decision-engine/student-facts.js` (lines about 70-97) and `lib/decision-engine/student-history.js` (about 8-16, 65-68, 109-125) handles course records that carry proof-of-completion fields such as `completionEvidence`. The app and the ChatGPT plugin never send those fields, so this code never ran in any test or student run. The policy rules list `completionEvidence` as a required input (`policy/rules/terms-load-graduation.json`, lines 722 and 1030), so removing the code means a policy decision first.
 - **Library code used only by tests (88 lines).** `lib/schedule/annual.js` (41 lines, used only by `tests/economics-schedule.test.js`), `lib/policy/equivalency-scope.js` (38 lines, only `tests/cp5a-plan-coverage.test.js`) and `lib/decision-engine/index.js` (pass-through file used only by 4 tests). The app never uses them. They can go only if the tests that use them go or are rewritten.
 
-## Follow-ups from the Dec 5, 2026 GPT audit fixes (PRs #145-#151, all merged)
-
-- **Move the last hard-coded student sentences into the message file** (`policy/messages/en-US.json`), wording unchanged: "Change undone." (`app/page.js` about line 1599), "This plan was regenerated." (about 1111), "That course could not be found in the selected plan." (about 1486), the fallback error sentences (about 1512-1517), and the "search incomplete" sentence (`lib/planning/searchDiagnostics.js` line 16). Found by the #149 review. Students see no change; it only makes future wording edits safe.
-- **Independent checker: one more early stop.** `auditExternalEconomicsPlanWithPrerequisites` (`tests/oracle/audit-external-plan.js` about lines 389-392) still skips the prerequisite and schedule checks when the requirement check raises a question. No panel plan hits this today (the panel test shows every plan checked in full). Fix the same way as #148 if a requirement question ever appears. Found by the #148 review.
-- **Screen and PDF use different titles for the future-years note:** "Courses in future years" on screen, "Future years" in the PDF and plugin (`app/components/planNotes.js`, `lib/planning/plan-notes.js`). Pick one title. Found by the #147 review.
-
 ## Outside the code
 
 - A real advisee tries "Take a different course" before Winter registration.

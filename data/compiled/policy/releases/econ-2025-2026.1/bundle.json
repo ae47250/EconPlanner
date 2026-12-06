@@ -3,7 +3,7 @@
   "catalogApplicability": [
     "2025-2026"
   ],
-  "contentHash": "sha256:8d8f8c497824692697b8c7c3e290835ae33a75f3cdff93b8ee7dd5214835827f",
+  "contentHash": "sha256:ad33dca7caa27b86391b3c0aac0b868450ca5d975b95a39ac0fe60d98f883967",
   "indexes": {
     "byCourse": {
       "BUSN 323": [
@@ -7043,11 +7043,17 @@
     "checklist.statisticsAlreadyFilled": "{course} isn’t needed for the major, because {statisticsCourse} already fills your Statistics requirement.",
     "course.approvalTagByAuthority": "{authority} approval needed",
     "edit.checksPass": "Plan checks pass.",
+    "edit.courseNotFound": "That course could not be found in the selected plan.",
     "edit.extraAdded": "Extra course added.",
     "edit.extraRemoved": "Extra course removed.",
     "edit.moved": "Moved to {term}.",
+    "edit.notValidated": "The plan edit could not be validated.",
+    "edit.plansNotComparable": "These plans can no longer be compared. Check that they use the same student answers and graduation goal.",
+    "edit.regenerated": "This plan was regenerated.",
     "edit.replaced": "{oldCourse} replaced by {newCourse} in {term}.",
     "edit.replacedFromTerm": "{oldCourse} in {oldTerm} replaced by {newCourse} in {term}.",
+    "edit.requirementUnmet": "This change does not meet a requirement. Ask your advisor which one.",
+    "edit.undone": "Change undone.",
     "edit.updated": "Course updated.",
     "elective.placeholderTitle": "any Economics course at the 200 level or higher. Choose it when the schedule is published.",
     "electivePlanning.limit": "At most one Economics elective may be planned in an unpublished Fall, Winter or May term. Extra electives require matching verified sections and all academic checks.",
@@ -7129,6 +7135,7 @@
     "noPlan.onlyOne": "Only one plan fits your situation.",
     "noPlan.reservedRoomManyTerms": "You saved room for {count} other courses across {termCount} terms. That leaves too little room for the major. Save room for fewer courses and try again, because you have {remaining} major {remainingNoun} left.",
     "noPlan.reservedRoomOneTerm": "You saved room for {count} other {courseNoun} in {term}. That leaves too little room for the major. Save room for fewer courses and try again, because you have {remaining} major {remainingNoun} left.",
+    "noPlan.searchIncomplete": "The planner could not finish checking all possible course arrangements. This does not mean that completion is impossible. The schedule requires another planning attempt or advisor review.",
     "offering.advisor": "The placement is based on preliminary offering evidence and needs schedule confirmation.",
     "offering.confirmed": "This course is listed in the active exact schedule.",
     "offering.confirmed.advisor": "The active exact schedule supports this placement.",
