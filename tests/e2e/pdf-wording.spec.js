@@ -205,7 +205,8 @@ test("PDF header lines start at the same edge and a checklist sentence gets its 
     return { statusLeft: status.getBoundingClientRect().left, targetLeft: target.getBoundingClientRect().left,
       noteText: note?.textContent || "", noteWidth: note?.getBoundingClientRect().width || 0, statusCellWidth: statusCell.getBoundingClientRect().width };
   });
-  expect(Math.abs(layout.targetLeft - layout.statusLeft)).toBeLessThan(1);
+  // Status and graduation target share one line (owner request 2026-12-05, to fit the checklist on page 1).
+  expect(layout.targetLeft).toBeGreaterThan(layout.statusLeft);
   expect(layout.noteText).toContain("ECO 114 isn’t marked completed, and ECO 214 needs it first.");
   expect(layout.noteWidth).toBeGreaterThan(layout.statusCellWidth * 1.5);
 });
