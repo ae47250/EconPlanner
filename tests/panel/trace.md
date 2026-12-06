@@ -194,6 +194,8 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 46, 47, 48, 49): Courses in terms without published schedules are tentative.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 13, 16, 18): ECO 113 — Principles of Microeconomics
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 13, 16): ECO 113 · Principles of Microeconomics — Section J: Tue/Thu, 10:00–11:45 a.m.; Section K: Mon/Wed/Fri, 8:00–9:10 a.m.
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24, 25, 26, 28, 30, 32, 36, 44, 46, 47, 49): ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.
+- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11, 16, 27, 39, 42, 47, 48): ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 11, 17, 19): ECO 114 — Principles of Macroeconomics
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 17, 19): ECO 114 · Principles of Macroeconomics — Tue/Thu, 8:00–9:45 a.m.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 27, 48): ECO 160 does not count toward the major because only one 100-level Economics elective can count.
@@ -254,8 +256,6 @@ Rule or reason code → policy message keys → panel students.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 21): GRID ROW: Study abroad
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Hanover College · Economics
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Hanover Core
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24, 25, 26, 28, 30, 32, 36, 44, 46, 47, 49): HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.
-- **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 11, 16, 27, 39, 42, 47, 48): HS ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 01, 02, 03, 10, 11, 32, 48): MAT 113 — Essential Pre-Calculus
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 02, 03, 10, 11, 32, 48): MAT 113 · Essential Pre-Calculus — Tue/Thu, 2:15–4:00 p.m.
 - **PDF** (lib/reports/economics-html.js, renderEconomicsHtml; students 19): MAT 121 — Calculus I
@@ -620,6 +620,8 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 46): ECO 113 (AP) · ECO 114 (AP) · MAT 121 (AP)
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05): ECO 113 (AP) · MAT 121 (AP)
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 47): ECO 113 (transfer) · ECO 114 · MAT 121 (transfer)
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24, 25, 26, 28, 30, 32, 36, 44, 46, 47, 49): ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 11, 16, 27, 39, 42, 47, 48): ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 16, 18): ECO 114 · ECO 213 · MAT 121
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 13): ECO 114 · MAT 121
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 17, 19): ECO 114 · Principles of Macroeconomics
@@ -683,8 +685,6 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 21): GRID ROW: Study abroad
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Hanover Core
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 08, 19, 46, 47, 48, 49): Highlight differences
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 12, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24, 25, 26, 28, 30, 32, 36, 44, 46, 47, 49): HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.
-- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 11, 16, 27, 39, 42, 47, 48): HS ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 50): Junior
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 07): Junior (custom graduation year)
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 08): Junior (graduating one year early)

@@ -157,7 +157,9 @@ test("an incomplete late-entry report never presents published offerings as stud
   assert.equal(report.majorRequirementsChecklist.unmetRequirements.length, 5);
   assert.ok(report.planNotes.some(note => note.id === "future"));
   const html = renderEconomicsHtml(report, template);
-  assert.match(html, /Incomplete candidate/);
+  // No plan, no plan name: the header goes straight to the date.
+  assert.doesNotMatch(html, /Incomplete candidate/);
+  assert.match(html, /<span data-field="plan-strategy"><\/span>Prepared/);
   assert.doesNotMatch(html, /class="course"/);
 });
 
