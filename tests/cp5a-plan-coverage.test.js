@@ -361,8 +361,9 @@ test("HTML and PDF renderers preserve structured HS/W2 codes with accessible bol
     planNotes: [{ id: "ccr-ace", title: "CCR/ACE information", description: "Core Curriculum Requirements (CCRs) / Areas of Competency and Engagement (ACEs)",
       items: degreeRequirementInformation.items.map(item => ({ code: item.code, text: item.detail })) }]
   }, template);
-  assert.match(html, /<strong>HS<\/strong>/);
-  assert.doesNotMatch(html, /<strong>W2<\/strong>/);
+  // The sentence names the area itself, so no bold area code is printed in front of it.
+  assert.doesNotMatch(html, /<strong>(?:HS|W2)<\/strong>/);
+  assert.match(html, /<li data-degree-designation-code="HS"><strong>ECO /);
   assert.match(html, /<li data-degree-designation-code="W2"><strong>ECO 461<\/strong> also counts toward your Writing 2 \(W2\) requirement\./);
   assert.match(html, /<span class="course" data-course-code="ECO 461" data-requirement-id="eco-capstone">ECO 461<\/span>/);
   assert.match(html, /Core Curriculum Requirements \(CCRs\)/);

@@ -112,7 +112,7 @@ test("Explore the Major label propagates into report JSON and HTML", () => {
   const html = renderEconomicsHtml(report, template);
   assert.equal(report.selectedPlan.label, "Explore the Major");
   assert.ok(report.candidateOutcomes.some(outcome => outcome.id === "explore-first" && outcome.label === "Explore the Major"));
-  assert.match(html, /data-field="plan-strategy">Explore the Major</);
+  assert.match(html, /data-field="plan-strategy">Explore the Major \| </);
 });
 
 test("dated preliminary evidence stays visible in report JSON and HTML", () => {

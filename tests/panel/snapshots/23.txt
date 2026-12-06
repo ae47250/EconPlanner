@@ -67,7 +67,7 @@ Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257, MAT 217 or PSY 21
 SCREEN > Plan: Balanced > Notes: More about this plan
 More about this plan
 Hanover Core
-HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
+ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
 ECO 461 also counts toward your Writing 2 (W2) requirement.
 ECO 234 partially counts toward Science and Mathematics (SM) and counts toward Quantitative Literacy (QL).
 Courses confirmed to be offered, with class times (as of November 22, 2026)
@@ -86,33 +86,26 @@ PDF > Plan: Balanced > Your Economics major plan
 Hanover College · Economics
 Your Economics major plan
 Panel Student 23 | Balanced | Prepared November 22, 2026 | Class standing: Senior
-This plan covers Winter 2027 through May 2027.
-EconPlanner is a planning guide, not an official degree audit.
+This plan covers Winter 2027 through May 2027. EconPlanner is a planning guide, not an official degree audit.
 Status: Needs confirmation
 Your catalog needs a petition for this plan. See the notes below for paperwork to file.
 Graduation target: May 2027
 PDF > Plan: Balanced > Grid
 Your plan by term
-TABLE HEADER: Year
-TABLE HEADER: Fall
-TABLE HEADER: Winter
-TABLE HEADER: May
-TERM: 2026/2027 Fall
+TABLE HEADER: YEAR
+TABLE HEADER: FALL
+TABLE HEADER: WINTER
+TABLE HEADER: MAY
+TERM: 2026–27 FALL
 GRID ROW: -
-TERM: 2026/2027 Winter
+TERM: 2026–27 Winter
 GRID ROW: ECO 321-J
+NOTE: Money and Financial Markets
 GRID ROW: ECO 461-J
-TERM: 2026/2027 May
+NOTE: Senior Seminar: Econometrics
+TERM: 2026–27 May
 GRID ROW: ECO 222-S
-ECO 321 — Money and Financial Markets
-ECO 461 — Senior Seminar: Econometrics
-ECO 222 — Economics of the European Union
-PDF > Plan: Balanced > What to check for this plan
-What to check for this plan
-Before you register
-We don’t know if there are open seats in ECO 321, ECO 461, and ECO 222. Check the registration system before you register.
-Check with your advisor
-Your 2023–24 catalog lists only ECO 257 or MAT 217 for the Statistics requirement, so PSY 217 needs an exception. Ask your advisor to help you file a petition with the Student Academic Assistance Committee. This is a routine request. Your 2023–24 catalog also required a comprehensive evaluation in Economics. The current major does not. Ask your advisor whether you still need to take it.
+NOTE: Economics of the European Union
 PDF > Plan: Balanced > Checklist
 Your Economics major checklist
 TABLE HEADER: Requirement
@@ -155,13 +148,18 @@ CHECKLIST CELL: Economics elective 4
 CHECKLIST CELL: ECO 222 — May 2027
 CHECKLIST CELL: Planned
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257 or MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
-Completed Planned
+PDF > Plan: Balanced > What to check for this plan
+What to check for this plan
+Before you register
+We don’t know if there are open seats in ECO 321, ECO 461, and ECO 222. Check the registration system before you register.
+Check with your advisor
+Your 2023–24 catalog lists only ECO 257 or MAT 217 for the Statistics requirement, so PSY 217 needs an exception. Ask your advisor to help you file a petition with the Student Academic Assistance Committee. This is a routine request. Your 2023–24 catalog also required a comprehensive evaluation in Economics. The current major does not. Ask your advisor whether you still need to take it.
 PDF > Plan: Balanced > Plan Notes
 Plan Notes
 Panel Student 23 | Balanced | Prepared November 22, 2026
 PDF > Plan: Balanced > Notes: Hanover Core
 Hanover Core
-HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
+ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
 ECO 461 also counts toward your Writing 2 (W2) requirement.
 ECO 234 partially counts toward Science and Mathematics (SM) and counts toward Quantitative Literacy (QL).
 PDF > Plan: Balanced > Notes: Courses confirmed to be offered, with class times (as of November 22, 2026)

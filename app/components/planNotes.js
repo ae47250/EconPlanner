@@ -55,7 +55,6 @@ function AdvisorAttention({ plan }) {
             {note.description && <p>{note.description}</p>}
             <ul>{note.items.map((item, index) => (
               <li key={index}>
-                {item.code === "HS" && <><strong>{item.code}</strong> </>}
                 {item.label && <><strong>{item.label}</strong>: </>}
                 {item.lines ? item.lines.map(line => note.id === "upcoming"
                   ? <UpcomingCourseEntry key={line} line={line} />

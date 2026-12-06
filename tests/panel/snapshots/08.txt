@@ -74,7 +74,7 @@ Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257, MAT 217 or PSY 21
 SCREEN > Plan: Balanced > Notes: More about this plan
 More about this plan
 Hanover Core
-HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
+ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
 ECO 461 also counts toward your Writing 2 (W2) requirement.
 ECO 234 partially counts toward Science and Mathematics (SM) and counts toward Quantitative Literacy (QL).
 Courses confirmed to be offered, with class times (as of November 22, 2026)
@@ -136,7 +136,7 @@ Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257, MAT 217 or PSY 21
 SCREEN > Plan: One Year Early > Notes: More about this plan
 More about this plan
 Hanover Core
-HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
+ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
 ECO 461 also counts toward your Writing 2 (W2) requirement.
 ECO 234 partially counts toward Science and Mathematics (SM) and counts toward Quantitative Literacy (QL).
 Courses confirmed to be offered, with class times (as of November 22, 2026)
@@ -155,38 +155,32 @@ PDF > Plan: Balanced > Your Economics major plan
 Hanover College · Economics
 Your Economics major plan
 Panel Student 08 | Balanced | Prepared November 22, 2026 | Class standing: Junior (graduating one year early)
-This plan covers Winter 2027 through May 2028.
-EconPlanner is a planning guide, not an official degree audit.
+This plan covers Winter 2027 through May 2028. EconPlanner is a planning guide, not an official degree audit.
 Status: Needs confirmation
 Your catalog needs a petition for this plan. See the notes below for paperwork to file.
 Graduation target: May 2028 (one year early: May 2027)
 PDF > Plan: Balanced > Grid
 Your plan by term
-TABLE HEADER: Year
-TABLE HEADER: Fall
-TABLE HEADER: Winter
-TABLE HEADER: May
-TERM: 2026/2027 Fall
+TABLE HEADER: YEAR
+TABLE HEADER: FALL
+TABLE HEADER: WINTER
+TABLE HEADER: MAY
+TERM: 2026–27 FALL
 GRID ROW: -
-TERM: 2026/2027 Winter
+TERM: 2026–27 Winter
 GRID ROW: -
-TERM: 2026/2027 May
+TERM: 2026–27 May
 GRID ROW: ECO 222-S
-TERM: 2027/2028 Fall
+NOTE: Economics of the European Union
+TERM: 2027–28 Fall
 GRID ROW: ECO elective (200+)
-TERM: 2027/2028 Winter
+TERM: 2027–28 Winter
 GRID ROW: ECO 461
-TERM: 2027/2028 May
+NOTE: Senior Seminar: Econometrics
+NOTE: Offered only in Winter.
+TERM: 2027–28 May
 GRID ROW: -
-ECO 222 — Economics of the European Union
 ECO elective (200+) — any Economics course at the 200 level or higher. Choose it when the schedule is published.
-ECO 461 — Senior Seminar: Econometrics Offered only in Winter.
-PDF > Plan: Balanced > What to check for this plan
-What to check for this plan
-Before you register
-We don’t know if there are open seats in ECO 222. Check the registration system before you register.
-Check with your advisor
-Your 2024–25 catalog lists only ECO 321 for the Finance requirement, so BUSN 323 needs an exception. Ask your advisor to help you file a petition with the Student Academic Assistance Committee. This is a routine request.
 PDF > Plan: Balanced > Checklist
 Your Economics major checklist
 TABLE HEADER: Requirement
@@ -229,13 +223,18 @@ CHECKLIST CELL: Economics elective 4
 CHECKLIST CELL: ECO elective (200+) — Fall 2027
 CHECKLIST CELL: Planned
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257 or MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
-Completed Planned
+PDF > Plan: Balanced > What to check for this plan
+What to check for this plan
+Before you register
+We don’t know if there are open seats in ECO 222. Check the registration system before you register.
+Check with your advisor
+Your 2024–25 catalog lists only ECO 321 for the Finance requirement, so BUSN 323 needs an exception. Ask your advisor to help you file a petition with the Student Academic Assistance Committee. This is a routine request.
 PDF > Plan: Balanced > Plan Notes
 Plan Notes
 Panel Student 08 | Balanced | Prepared November 22, 2026
 PDF > Plan: Balanced > Notes: Hanover Core
 Hanover Core
-HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
+ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
 ECO 461 also counts toward your Writing 2 (W2) requirement.
 ECO 234 partially counts toward Science and Mathematics (SM) and counts toward Quantitative Literacy (QL).
 PDF > Plan: Balanced > Notes: Courses confirmed to be offered, with class times (as of November 22, 2026)
@@ -249,39 +248,28 @@ PDF > Plan: One Year Early > Your Economics major plan
 Hanover College · Economics
 Your Economics major plan
 Panel Student 08 | One Year Early | Prepared November 22, 2026 | Class standing: Junior (graduating one year early)
-This plan covers Winter 2027 through May 2027.
-EconPlanner is a planning guide, not an official degree audit.
+This plan covers Winter 2027 through May 2027. EconPlanner is a planning guide, not an official degree audit.
 Status: Needs confirmation
 Before you register, confirm your senior standing in the notes below. The notes also list paperwork to file.
 Graduation target: May 2027
 Timeline: One year early
 PDF > Plan: One Year Early > Grid
 Your plan by term
-TABLE HEADER: Year
-TABLE HEADER: Fall
-TABLE HEADER: Winter
-TABLE HEADER: May
-TERM: 2026/2027 Fall
+TABLE HEADER: YEAR
+TABLE HEADER: FALL
+TABLE HEADER: WINTER
+TABLE HEADER: MAY
+TERM: 2026–27 FALL
 GRID ROW: -
-TERM: 2026/2027 Winter
+TERM: 2026–27 Winter
 GRID ROW: ECO 221-J
+NOTE: Environmental Economics
 GRID ROW: ECO 461-J
+NOTE: Senior Seminar: Econometrics
 NOTE: Ask your advisor and the Registrar to confirm senior standing
-TERM: 2026/2027 May
+TERM: 2026–27 May
 GRID ROW: ECO 222-S
-ECO 221 — Environmental Economics
-ECO 461 — Senior Seminar: Econometrics
-ECO 222 — Economics of the European Union
-PDF > Plan: One Year Early > What to check for this plan
-What to check for this plan
-Before you register
-We don’t know if there are open seats in ECO 221, ECO 461, and ECO 222. Check the registration system before you register.
-Check with your advisor
-This plan assumes you will have senior standing in 2026–2027. Ask your advisor and the Registrar to confirm you can take ECO 461 then.
-Your 2024–25 catalog lists only ECO 321 for the Finance requirement, so BUSN 323 needs an exception. Ask your advisor to help you file a petition with the Student Academic Assistance Committee. This is a routine request.
-PDF > Plan: One Year Early > For your advisor
-For your advisor
-Confirm the student will be eligible for ECO 461 in 2026–2027.
+NOTE: Economics of the European Union
 PDF > Plan: One Year Early > Checklist
 Your Economics major checklist
 TABLE HEADER: Requirement
@@ -326,13 +314,22 @@ CHECKLIST CELL: Economics elective 4
 CHECKLIST CELL: ECO 222 — May 2027
 CHECKLIST CELL: Planned
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257 or MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
-Completed Planned
+PDF > Plan: One Year Early > What to check for this plan
+What to check for this plan
+Before you register
+We don’t know if there are open seats in ECO 221, ECO 461, and ECO 222. Check the registration system before you register.
+Check with your advisor
+This plan assumes you will have senior standing in 2026–2027. Ask your advisor and the Registrar to confirm you can take ECO 461 then.
+Your 2024–25 catalog lists only ECO 321 for the Finance requirement, so BUSN 323 needs an exception. Ask your advisor to help you file a petition with the Student Academic Assistance Committee. This is a routine request.
+PDF > Plan: One Year Early > For your advisor
+For your advisor
+Confirm the student will be eligible for ECO 461 in 2026–2027.
 PDF > Plan: One Year Early > Plan Notes
 Plan Notes
 Panel Student 08 | One Year Early | Prepared November 22, 2026
 PDF > Plan: One Year Early > Notes: Hanover Core
 Hanover Core
-HS ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
+ECO 113 and ECO 114 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
 ECO 461 also counts toward your Writing 2 (W2) requirement.
 ECO 234 partially counts toward Science and Mathematics (SM) and counts toward Quantitative Literacy (QL).
 PDF > Plan: One Year Early > Notes: Courses confirmed to be offered, with class times (as of November 22, 2026)

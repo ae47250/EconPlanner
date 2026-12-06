@@ -87,7 +87,7 @@ Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257, MAT 217 or PSY 21
 SCREEN > Plan: Balanced > Notes: More about this plan
 More about this plan
 Hanover Core
-HS ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
+ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
 ECO 461 also counts toward your Writing 2 (W2) requirement.
 Courses confirmed to be offered, with class times (as of November 22, 2026)
 Winter 2027:
@@ -112,59 +112,45 @@ PDF > Plan: Balanced > Your Economics major plan
 Hanover College · Economics
 Your Economics major plan
 Panel Student 11 | Balanced | Prepared November 22, 2026 | Class standing: Junior
-This plan covers Winter 2027 through May 2028.
-EconPlanner is a planning guide, not an official degree audit.
+This plan covers Winter 2027 through May 2028. EconPlanner is a planning guide, not an official degree audit.
 Status: Needs confirmation
 Before you register, confirm the approval in the notes below. The notes also list paperwork to file.
 Graduation target: May 2028
 PDF > Plan: Balanced > Grid
 Your plan by term
-TABLE HEADER: Year
-TABLE HEADER: Fall
-TABLE HEADER: Winter
-TABLE HEADER: May
-TERM: 2026/2027 Fall
+TABLE HEADER: YEAR
+TABLE HEADER: FALL
+TABLE HEADER: WINTER
+TABLE HEADER: MAY
+TERM: 2026–27 FALL
 GRID ROW: -
-TERM: 2026/2027 Winter
+TERM: 2026–27 Winter
 GRID ROW: ECO 161-J
+NOTE: Foundations of Economics
 GRID ROW: ECO 221-J
+NOTE: Environmental Economics
 GRID ROW: MAT 113-J
-TERM: 2026/2027 May
+NOTE: Essential Pre-Calculus
+TERM: 2026–27 May
 GRID ROW: ECO 224-S
-TERM: 2027/2028 Fall
+NOTE: Introduction to Sustainability
+TERM: 2027–28 Fall
 GRID ROW: BUSN 323
+NOTE: Investments
 GRID ROW: ECO 114
+NOTE: Principles of Macroeconomics
 GRID ROW: ECO 213
-TERM: 2027/2028 Winter
+NOTE: Intermediate Microeconomics
+TERM: 2027–28 Winter
 GRID ROW: ECO 214
+NOTE: Intermediate Macroeconomics
 GRID ROW: ECO 461
+NOTE: Senior Seminar: Econometrics
+NOTE: Offered only in Winter.
 NOTE: ECO 461 instructor approval needed
-TERM: 2027/2028 May
+TERM: 2027–28 May
 GRID ROW: ECO elective (200+)
-ECO 161 — Foundations of Economics
-ECO 221 — Environmental Economics
-MAT 113 — Essential Pre-Calculus
-ECO 224 — Introduction to Sustainability
-BUSN 323 — Investments
-ECO 114 — Principles of Macroeconomics
-ECO 213 — Intermediate Microeconomics
-ECO 214 — Intermediate Macroeconomics
-ECO 461 — Senior Seminar: Econometrics Offered only in Winter.
 ECO elective (200+) — any Economics course at the 200 level or higher. Choose it when the schedule is published.
-PDF > Plan: Balanced > What to check for this plan
-What to check for this plan
-Finish these classes first
-Before taking ECO 213 in Fall 2027, finish MAT 113.
-Before taking ECO 214 in Winter 2028, finish ECO 114 and MAT 113.
-Before taking ECO 461 in Winter 2028, finish ECO 213.
-Before you register
-We don’t know if there are open seats in ECO 161, ECO 221, MAT 113, and ECO 224. Check the registration system before you register.
-Check with your advisor
-Taking ECO 214 and ECO 461 together in Winter 2028 needs approval from the ECO 461 instructor.
-Your 2024–25 catalog lists only ECO 321 for the Finance requirement, so BUSN 323 needs an exception. Ask your advisor to help you file a petition with the Student Academic Assistance Committee. This is a routine request.
-PDF > Plan: Balanced > For your advisor
-For your advisor
-Confirm the ECO 461 instructor approves taking ECO 214 and ECO 461 together in Winter 2028.
 PDF > Plan: Balanced > Checklist
 Your Economics major checklist
 TABLE HEADER: Requirement
@@ -207,13 +193,26 @@ CHECKLIST CELL: Economics elective 4
 CHECKLIST CELL: ECO elective (200+) — May 2028
 CHECKLIST CELL: Planned
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257 or MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
-Completed Planned
+PDF > Plan: Balanced > What to check for this plan
+What to check for this plan
+Finish these classes first
+Before taking ECO 213 in Fall 2027, finish MAT 113.
+Before taking ECO 214 in Winter 2028, finish ECO 114 and MAT 113.
+Before taking ECO 461 in Winter 2028, finish ECO 213.
+Before you register
+We don’t know if there are open seats in ECO 161, ECO 221, MAT 113, and ECO 224. Check the registration system before you register.
+Check with your advisor
+Taking ECO 214 and ECO 461 together in Winter 2028 needs approval from the ECO 461 instructor.
+Your 2024–25 catalog lists only ECO 321 for the Finance requirement, so BUSN 323 needs an exception. Ask your advisor to help you file a petition with the Student Academic Assistance Committee. This is a routine request.
+PDF > Plan: Balanced > For your advisor
+For your advisor
+Confirm the ECO 461 instructor approves taking ECO 214 and ECO 461 together in Winter 2028.
 PDF > Plan: Balanced > Plan Notes
 Plan Notes
 Panel Student 11 | Balanced | Prepared November 22, 2026
 PDF > Plan: Balanced > Notes: Hanover Core
 Hanover Core
-HS ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
+ECO 113, ECO 114, and ECO 161 each meet the Historical and Social Perspectives (HS) requirement, but only one counts. Take your second HS course outside Economics.
 ECO 461 also counts toward your Writing 2 (W2) requirement.
 PDF > Plan: Balanced > Notes: Past Economics course offerings
 Past Economics course offerings
