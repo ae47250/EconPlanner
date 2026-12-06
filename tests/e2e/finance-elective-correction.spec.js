@@ -3,6 +3,8 @@ import { execFileSync } from 'node:child_process';
 import { resetPlanner, chooseStanding, continueToCourses, setCourseStatus, generatePlans, visitPlan, reloadPlanner, openFixtureResult, plannerResultFixture } from './cp7-helpers.js';
 
 const message = 'You may petition to count BUSN 323 as an Economics elective. This plan does not count it yet. Talk with your advisor about the petition.';
+// With ECO 321 and BUSN 323 both taken, this registrar note (Dec 6, 2026) replaces the older notice above in plans.
+const planMessage = 'ECO 321 counts as your Finance course. BUSN 323 can also count as an Economics elective if the Student Academic Assistance Committee approves a petition. Then you would need one fewer Economics elective. Ask your advisor.';
 
 for (const device of ['desktop', 'mobile']) test(`${device}: finance correction survives generation, restoration and report rendering`, async ({ page }, testInfo) => {
   test.setTimeout(120000);
@@ -27,10 +29,11 @@ for (const device of ['desktop', 'mobile']) test(`${device}: finance correction 
   expect(plan).toBeTruthy();
   expect(plan.terms.flatMap(term => term.courses).some(course => course.requirementId?.startsWith('eco-elective') && ['ECO 321', 'BUSN 323'].includes(course.course))).toBe(false);
   const planCard = await visitPlan(page, plan.id);
-  await expect(planCard.locator('[data-plan-conditions]')).toContainText(message);
+  await expect(planCard.locator('[data-plan-conditions]')).toContainText(planMessage);
+  await expect(planCard.locator('[data-plan-conditions]')).not.toContainText(message);
   await reloadPlanner(page);
   await expect(page.getByRole('button', { name: 'Regenerate all plans', exact: true })).toBeEnabled();
-  await expect(page.locator(`article.comparison-plan-card[data-plan-id="${plan.id}"] [data-plan-conditions]`)).toContainText(message);
+  await expect(page.locator(`article.comparison-plan-card[data-plan-id="${plan.id}"] [data-plan-conditions]`)).toContainText(planMessage);
   await page.screenshot({ path: testInfo.outputPath('finance-correction.png'), fullPage: true, animations: 'disabled' });
 
   if (device === 'desktop') {
@@ -38,13 +41,14 @@ for (const device of ['desktop', 'mobile']) test(`${device}: finance correction 
     const htmlResponse = await page.request.post('/api/reports/economics', { data: body });
     expect(htmlResponse.status()).toBe(200);
     const html = await htmlResponse.text();
-    expect(html).toContain(message);
+    expect(html).toContain(planMessage);
+    expect(html).not.toContain(message);
     const renderer = await page.context().newPage();
     try {
       await renderer.setContent(html, { waitUntil: 'load' });
       const pdf = await renderer.pdf({ path: testInfo.outputPath('finance-correction.pdf'), format: 'Letter', printBackground: true, preferCSSPageSize: true, tagged: true });
       const text = execFileSync(process.env.PDFTOTEXT || 'pdftotext', ['-', '-'], { input: pdf }).toString().replace(/\s+/g, ' ');
-      expect(text).toContain(message);
+      expect(text).toContain(planMessage);
       expect(text).toContain('ECO 321');
       expect(text).toContain('BUSN 323');
     } finally { await renderer.close(); }
