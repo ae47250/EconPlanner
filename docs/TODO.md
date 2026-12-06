@@ -1,7 +1,24 @@
 # EconPlanner to-do list
 
 The owner's list of work not done yet. Add an item when it comes up; remove it when it is done and merged.
-Last updated: Dec 5, 2026.
+Last updated: Dec 6, 2026.
+
+## Ranked: what to do next (Dec 6, 2026)
+
+Most important first. Ranking is Claude's judgement, weighing harm to real students and deadlines.
+
+1. **Registrar petition rule (BUSN 323 and ECO 321).** Registrar: with both courses, ECO 321 counts as Finance and BUSN 323 counts as an Economics elective only with a SAC petition. Owner decisions (Dec 5-6, 2026): (a) normal plans add a note that the student can petition to count BUSN 323 as an elective; (b) when no plan fits otherwise, build the plan with the petition, plus an overload if needed, both marked as needing approval. Affects real advice before Winter registration.
+2. **A real advisee tries "Take a different course" before Winter registration** (outside the code; time-bound).
+3. **Add the 2027-28 course schedule when it comes out (end of February 2027)**, then re-run the next-year comparison (details under Test plan, step 3).
+4. **Student session kit** (think-aloud sessions on the wording). Only students can tell whether the sentences are understood.
+5. **Check whether slow plans are still slow** (Nov 25: up to about 31 s). The no-plan PDF now also re-runs the planner for two later years when the student is out of time (measured about 3-10 s extra).
+6. **Show the "a plan fits if you graduate in ..." line on the screen too.** It is in the PDF only (PR #153). Small.
+7. **Test plan step 2: one check per owner decision**, then the scheduled run every two weeks (build before summer 2027).
+8. **Move the last 58 or so sentences out of `app/page.js` and split the intake screen.** No change students see; makes later wording edits safe.
+9. **Independent checker: requirement-question early stop.** No student affected today.
+10. **Unused-code decisions** (proof-of-completion fields, 54 lines; library code used only by tests, 88 lines).
+11. **Test plan steps 4 and 5** (chains of plan edits; bug-planting run). Optional.
+12. **Small:** the PDF writes school years as "2026–27", the screen as "2026/2027"; the "One Year Early" box could in theory list two causes.
 
 ## Planned, not started
 
@@ -32,13 +49,11 @@ Last updated: Dec 5, 2026.
 ## Outside the code
 
 - A real advisee tries "Take a different course" before Winter registration.
-- Re-send the full test prompt to GPT, asking it to do only the parts marked "not done" (not yet confirmed as done).
 
 ## Carried from earlier notes (not re-checked on Dec 1, 2026; confirm each is still open before working on it)
 
 - Some possible plans are slow to generate (measured Nov 25 on older code: sophomore targeting 2028 about 31 s, junior targeting 2028 about 15 s). Look into speeding this up.
 - From GPT's PR #84 review: (a) make the fast "Not possible" answer explain itself from the rule's finding; (b) one shared "finish the plan" step instead of two copies; (c) optional: build export menus only for the selected plan.
-- Correct the BUSN 323 catalog title to "Investments". Needs a new catalog release because released catalogs are locked.
 
 ## Known small gap
 
