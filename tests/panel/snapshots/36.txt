@@ -88,27 +88,26 @@ PDF > Plan: Balanced > Your Economics major plan
 Hanover College · Economics
 Your Economics major plan
 Panel Student 36 | Balanced | Prepared November 22, 2026 | Class standing: Senior
-This plan covers Fall 2026 through May 2027.
-EconPlanner is a planning guide, not an official degree audit.
+This plan covers Fall 2026 through May 2027. EconPlanner is a planning guide, not an official degree audit.
 Status: Needs confirmation
 Your catalog needs a petition for this plan. See the notes below for paperwork to file.
 Graduation target: May 2027
 PDF > Plan: Balanced > Grid
 Your plan by term
-TABLE HEADER: Year
-TABLE HEADER: Fall
-TABLE HEADER: Winter
-TABLE HEADER: May
-TERM: 2026/2027 Fall 2026
+TABLE HEADER: YEAR
+TABLE HEADER: FALL
+TABLE HEADER: WINTER
+TABLE HEADER: MAY
+TERM: 2026–27 Fall 2026
 GRID ROW: MAT 217
+NOTE: Applied Statistics
 NOTE: Taking now
-TERM: 2026/2027 Winter
+TERM: 2026–27 Winter
 GRID ROW: ECO 461-J
-TERM: 2026/2027 May
+NOTE: Senior Seminar: Econometrics
+TERM: 2026–27 May
 GRID ROW: ECO 222-S
-MAT 217 — Applied Statistics
-ECO 461 — Senior Seminar: Econometrics
-ECO 222 — Economics of the European Union
+NOTE: Economics of the European Union
 PDF > Plan: Balanced > What to check for this plan
 What to check for this plan
 Finish these classes first
@@ -159,7 +158,6 @@ CHECKLIST CELL: Economics elective 4
 CHECKLIST CELL: ECO 222 — May 2027
 CHECKLIST CELL: Planned
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257 or MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
-Completed Taking now Planned
 PDF > Plan: Balanced > Plan Notes
 Plan Notes
 Panel Student 36 | Balanced | Prepared November 22, 2026

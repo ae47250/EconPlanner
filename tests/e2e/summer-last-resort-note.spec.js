@@ -50,5 +50,5 @@ test("a Summer last-resort course shows its approved note in comparison and PDF 
   const report = buildEconomicsReport({ student, mapping, schedule, economicsPlan: summerPlanResult, planBundle, preparedDate: "2026-07-30" });
   const html = renderEconomicsHtml(report, template);
   expect(html.match(new RegExp(summerLastResortNote(), "g")) || []).toHaveLength(1);
-  expect(html).toContain(`<span class="meta summer-term-note">${summerLastResortNote()}</span>`);
+  expect(html).toContain(`<span class="course-title summer-term-note">${summerLastResortNote()}</span>`);
 });

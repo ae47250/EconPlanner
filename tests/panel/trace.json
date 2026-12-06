@@ -141,32 +141,6 @@
       ]
     },
     {
-      "messageKey": "elective.placeholderTitle",
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
       "messageKey": "electives.extraNeededMany",
       "studentIds": [
         "41"
@@ -316,18 +290,6 @@
     },
     {
       "messageKey": "infeasibility.courseCapacityNoTerms",
-      "studentIds": [
-        "09",
-        "10",
-        "11",
-        "33",
-        "45",
-        "51",
-        "52"
-      ]
-    },
-    {
-      "messageKey": "infeasibility.electives.capacity",
       "studentIds": [
         "09",
         "10",
@@ -795,18 +757,6 @@
   "untracedSentences": [
     {
       "section": "PDF",
-      "sentence": "AP credit Planned",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "05",
-        "46"
-      ]
-    },
-    {
-      "section": "PDF",
       "sentence": "Ask your advisor and the Registrar to confirm you can take ECO 461 then.",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -1103,29 +1053,6 @@
         "47",
         "48",
         "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "BUSN 323 — Investments",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "11",
-        "13",
-        "16",
-        "17",
-        "19",
-        "21",
-        "46",
-        "47",
-        "48"
       ]
     },
     {
@@ -2908,66 +2835,6 @@
     },
     {
       "section": "PDF",
-      "sentence": "Completed Planned",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "07",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "39",
-        "42",
-        "44",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "Completed Taking now Planned",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "17",
-        "18",
-        "19",
-        "36"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "Completed Transfer credit Planned",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "47"
-      ]
-    },
-    {
-      "section": "PDF",
       "sentence": "Confirm the ECO 214 instructor approves taking MAT 113 and ECO 214 together in Winter 2027.",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -3167,22 +3034,6 @@
     },
     {
       "section": "PDF",
-      "sentence": "ECO 113 — Principles of Microeconomics",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "13",
-        "16",
-        "18"
-      ]
-    },
-    {
-      "section": "PDF",
       "sentence": "ECO 113 · Principles of Microeconomics — Section J: Tue/Thu, 10:00–11:45 a.m.; Section K: Mon/Wed/Fri, 8:00–9:10 a.m.",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -3254,23 +3105,6 @@
     },
     {
       "section": "PDF",
-      "sentence": "ECO 114 — Principles of Macroeconomics",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "11",
-        "17",
-        "19"
-      ]
-    },
-    {
-      "section": "PDF",
       "sentence": "ECO 114 · Principles of Macroeconomics — Tue/Thu, 8:00–9:45 a.m.",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -3299,21 +3133,6 @@
     },
     {
       "section": "PDF",
-      "sentence": "ECO 161 — Foundations of Economics",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "11",
-        "16",
-        "39",
-        "42",
-        "47"
-      ]
-    },
-    {
-      "section": "PDF",
       "sentence": "ECO 161 · Foundations of Economics — Tue/Thu, 12:20–2:05 p.m.",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -3325,65 +3144,6 @@
         "39",
         "42",
         "47"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "ECO 213 — Intermediate Microeconomics",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "09",
-        "10",
-        "11",
-        "13",
-        "14",
-        "15",
-        "17",
-        "19",
-        "21",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "ECO 214 — Intermediate Macroeconomics",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "09",
-        "10",
-        "11",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "28",
-        "30",
-        "32",
-        "46",
-        "47",
-        "48",
-        "49"
       ]
     },
     {
@@ -3404,32 +3164,6 @@
         "32",
         "47",
         "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "ECO 221 — Environmental Economics",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "07",
-        "08",
-        "11",
-        "12",
-        "14",
-        "17",
-        "18",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "44",
-        "48"
       ]
     },
     {
@@ -3455,42 +3189,6 @@
         "30",
         "32",
         "48"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "ECO 222 — Economics of the European Union",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "05",
-        "07",
-        "08",
-        "09",
-        "10",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "44"
       ]
     },
     {
@@ -3531,17 +3229,6 @@
     },
     {
       "section": "PDF",
-      "sentence": "ECO 224 — Introduction to Sustainability",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "11"
-      ]
-    },
-    {
-      "section": "PDF",
       "sentence": "ECO 224 · Introduction to Sustainability — Mon/Tue/Wed/Thu/Fri, 8:00–10:15 a.m.",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -3577,28 +3264,6 @@
     },
     {
       "section": "PDF",
-      "sentence": "ECO 321 — Money and Financial Markets",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "09",
-        "10",
-        "12",
-        "15",
-        "18",
-        "22",
-        "23",
-        "32",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "PDF",
       "sentence": "ECO 321 · Money and Financial Markets — Tue/Thu, 12:20–2:05 p.m.",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -3613,62 +3278,6 @@
         "22",
         "23",
         "32",
-        "46",
-        "47",
-        "48",
-        "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "ECO 461 — Senior Seminar: Econometrics",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "07",
-        "08",
-        "22",
-        "23",
-        "24",
-        "25",
-        "26",
-        "27",
-        "28",
-        "30",
-        "32",
-        "36",
-        "39",
-        "42",
-        "44"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "ECO 461 — Senior Seminar: Econometrics Offered only in Winter.",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "08",
-        "09",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
         "46",
         "47",
         "48",
@@ -3746,7 +3355,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "ECO elective (200+) — any Economics course at the 200 level or higher.",
+      "sentence": "ECO elective (200+)",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -4589,23 +4198,6 @@
     },
     {
       "section": "PDF",
-      "sentence": "MAT 113 — Essential Pre-Calculus",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "10",
-        "11",
-        "32",
-        "48"
-      ]
-    },
-    {
-      "section": "PDF",
       "sentence": "MAT 113 · Essential Pre-Calculus — Tue/Thu, 2:15–4:00 p.m.",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -4617,45 +4209,6 @@
         "10",
         "11",
         "32",
-        "48"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "MAT 121 — Calculus I",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "19"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "MAT 217 — Applied Statistics",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03",
-        "05",
-        "10",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19",
-        "21",
-        "36",
-        "42",
-        "46",
-        "47",
         "48"
       ]
     },
@@ -4781,6 +4334,34 @@
     },
     {
       "section": "PDF",
+      "sentence": "NOTE: Applied Statistics",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "10",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "21",
+        "36",
+        "42",
+        "46",
+        "47",
+        "48"
+      ]
+    },
+    {
+      "section": "PDF",
       "sentence": "NOTE: Ask your advisor and the Registrar to confirm senior standing",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -4795,6 +4376,17 @@
     },
     {
       "section": "PDF",
+      "sentence": "NOTE: Calculus I",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "19"
+      ]
+    },
+    {
+      "section": "PDF",
       "sentence": "NOTE: Check enrollment for MAT 217.",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -4802,6 +4394,324 @@
       },
       "studentIds": [
         "42"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "NOTE: Economics of the European Union",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "05",
+        "07",
+        "08",
+        "09",
+        "10",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "30",
+        "32",
+        "36",
+        "39",
+        "44"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "NOTE: Environmental Economics",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "07",
+        "08",
+        "11",
+        "12",
+        "14",
+        "17",
+        "18",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "30",
+        "32",
+        "44",
+        "48"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "NOTE: Essential Pre-Calculus",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "01",
+        "02",
+        "03",
+        "10",
+        "11",
+        "32",
+        "48"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "NOTE: Foundations of Economics",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "11",
+        "16",
+        "39",
+        "42",
+        "47"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "NOTE: Intermediate Macroeconomics",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "09",
+        "10",
+        "11",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "21",
+        "28",
+        "30",
+        "32",
+        "46",
+        "47",
+        "48",
+        "49"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "NOTE: Intermediate Microeconomics",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "09",
+        "10",
+        "11",
+        "13",
+        "14",
+        "15",
+        "17",
+        "19",
+        "21",
+        "46",
+        "47",
+        "48",
+        "49"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "NOTE: Introduction to Sustainability",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "11"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "NOTE: Investments",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "11",
+        "13",
+        "16",
+        "17",
+        "19",
+        "21",
+        "46",
+        "47",
+        "48"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "NOTE: Money and Financial Markets",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "09",
+        "10",
+        "12",
+        "15",
+        "18",
+        "22",
+        "23",
+        "32",
+        "46",
+        "47",
+        "48",
+        "49"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "NOTE: Offered only in Winter.",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "21",
+        "46",
+        "47",
+        "48",
+        "49"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "NOTE: Principles of Macroeconomics",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "11",
+        "17",
+        "19"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "NOTE: Principles of Microeconomics",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "01",
+        "02",
+        "03",
+        "13",
+        "16",
+        "18"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "NOTE: Senior Seminar: Econometrics",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "30",
+        "32",
+        "36",
+        "39",
+        "42",
+        "44",
+        "46",
+        "47",
+        "48",
+        "49"
       ]
     },
     {
@@ -5902,19 +5812,6 @@
     },
     {
       "section": "PDF",
-      "sentence": "Planned",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "01",
-        "02",
-        "03"
-      ]
-    },
-    {
-      "section": "PDF",
       "sentence": "Planning information",
       "source": {
         "file": "lib/reports/economics-html.js",
@@ -6082,7 +5979,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "TABLE HEADER: Fall",
+      "sentence": "TABLE HEADER: FALL",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6127,7 +6024,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "TABLE HEADER: May",
+      "sentence": "TABLE HEADER: MAY",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6262,7 +6159,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "TABLE HEADER: Winter",
+      "sentence": "TABLE HEADER: WINTER",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6307,7 +6204,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "TABLE HEADER: Year",
+      "sentence": "TABLE HEADER: YEAR",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6444,7 +6341,18 @@
     },
     {
       "section": "PDF",
-      "sentence": "TERM: 2026/2027 Fall",
+      "sentence": "TERM: 2026–27 Fall",
+      "source": {
+        "file": "lib/reports/economics-html.js",
+        "function": "renderEconomicsHtml"
+      },
+      "studentIds": [
+        "42"
+      ]
+    },
+    {
+      "section": "PDF",
+      "sentence": "TERM: 2026–27 FALL",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6475,7 +6383,6 @@
         "30",
         "32",
         "39",
-        "42",
         "44",
         "46",
         "47",
@@ -6485,7 +6392,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "TERM: 2026/2027 Fall 2026",
+      "sentence": "TERM: 2026–27 Fall 2026",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6499,7 +6406,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "TERM: 2026/2027 May",
+      "sentence": "TERM: 2026–27 May",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6544,7 +6451,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "TERM: 2026/2027 Winter",
+      "sentence": "TERM: 2026–27 Winter",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6589,7 +6496,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "TERM: 2027/2028 Fall",
+      "sentence": "TERM: 2027–28 Fall",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6620,7 +6527,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "TERM: 2027/2028 May",
+      "sentence": "TERM: 2027–28 May",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6651,7 +6558,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "TERM: 2027/2028 Winter",
+      "sentence": "TERM: 2027–28 Winter",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6682,7 +6589,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "TERM: 2028/2029 Fall",
+      "sentence": "TERM: 2028–29 Fall",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6701,7 +6608,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "TERM: 2028/2029 May",
+      "sentence": "TERM: 2028–29 May",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6720,7 +6627,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "TERM: 2028/2029 Winter",
+      "sentence": "TERM: 2028–29 Winter",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6739,7 +6646,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "TERM: 2029/2030 Fall",
+      "sentence": "TERM: 2029–30 Fall",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6752,7 +6659,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "TERM: 2029/2030 May",
+      "sentence": "TERM: 2029–30 May",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"
@@ -6765,7 +6672,7 @@
     },
     {
       "section": "PDF",
-      "sentence": "TERM: 2029/2030 Winter",
+      "sentence": "TERM: 2029–30 Winter",
       "source": {
         "file": "lib/reports/economics-html.js",
         "function": "renderEconomicsHtml"

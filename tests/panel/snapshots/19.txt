@@ -191,50 +191,50 @@ PDF > Plan: Balanced > Your Economics major plan
 Hanover College · Economics
 Your Economics major plan
 Panel Student 19 | Balanced | Prepared November 22, 2026 | Class standing: Sophomore
-This plan covers Fall 2026 through May 2029.
-EconPlanner is a planning guide, not an official degree audit.
+This plan covers Fall 2026 through May 2029. EconPlanner is a planning guide, not an official degree audit.
 Status: Needs advisor attention
 Graduation target: May 2029
 PDF > Plan: Balanced > Grid
 Your plan by term
-TABLE HEADER: Year
-TABLE HEADER: Fall
-TABLE HEADER: Winter
-TABLE HEADER: May
-TERM: 2026/2027 Fall 2026
+TABLE HEADER: YEAR
+TABLE HEADER: FALL
+TABLE HEADER: WINTER
+TABLE HEADER: MAY
+TERM: 2026–27 Fall 2026
 GRID ROW: ECO 213
+NOTE: Intermediate Microeconomics
 NOTE: ECO 213 instructor approval needed
 NOTE: Taking now
 GRID ROW: MAT 121
+NOTE: Calculus I
 NOTE: Taking now
-TERM: 2026/2027 Winter
+TERM: 2026–27 Winter
 GRID ROW: ECO 114-J
+NOTE: Principles of Macroeconomics
 GRID ROW: MAT 217-J
-TERM: 2026/2027 May
+NOTE: Applied Statistics
+TERM: 2026–27 May
 GRID ROW: ECO 222-S
-TERM: 2027/2028 Fall
+NOTE: Economics of the European Union
+TERM: 2027–28 Fall
 GRID ROW: ECO 214
+NOTE: Intermediate Macroeconomics
 GRID ROW: ECO elective (200+)
-TERM: 2027/2028 Winter
+TERM: 2027–28 Winter
 GRID ROW: ECO elective (200+)
-TERM: 2027/2028 May
+TERM: 2027–28 May
 GRID ROW: -
-TERM: 2028/2029 Fall
+TERM: 2028–29 Fall
 GRID ROW: BUSN 323
+NOTE: Investments
 GRID ROW: ECO elective (200+)
-TERM: 2028/2029 Winter
+TERM: 2028–29 Winter
 GRID ROW: ECO 461
-TERM: 2028/2029 May
+NOTE: Senior Seminar: Econometrics
+NOTE: Offered only in Winter.
+TERM: 2028–29 May
 GRID ROW: -
-ECO 213 — Intermediate Microeconomics
-MAT 121 — Calculus I
-ECO 114 — Principles of Macroeconomics
-MAT 217 — Applied Statistics
-ECO 222 — Economics of the European Union
-ECO 214 — Intermediate Macroeconomics
-ECO elective (200+) — any Economics course at the 200 level or higher. Choose it when the schedule is published.
-BUSN 323 — Investments
-ECO 461 — Senior Seminar: Econometrics Offered only in Winter.
+ECO elective (200+)
 PDF > Plan: Balanced > What to check for this plan
 What to check for this plan
 Finish these classes first
@@ -290,7 +290,6 @@ CHECKLIST CELL: Economics elective 4
 CHECKLIST CELL: ECO elective (200+) — Fall 2028
 CHECKLIST CELL: Planned
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257 or MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
-Completed Taking now Planned
 PDF > Plan: Balanced > Plan Notes
 Plan Notes
 Panel Student 19 | Balanced | Prepared November 22, 2026
@@ -312,50 +311,50 @@ PDF > Plan: Explore the Major > Your Economics major plan
 Hanover College · Economics
 Your Economics major plan
 Panel Student 19 | Explore the Major | Prepared November 22, 2026 | Class standing: Sophomore
-This plan covers Fall 2026 through May 2029.
-EconPlanner is a planning guide, not an official degree audit.
+This plan covers Fall 2026 through May 2029. EconPlanner is a planning guide, not an official degree audit.
 Status: Needs advisor attention
 Graduation target: May 2029
 PDF > Plan: Explore the Major > Grid
 Your plan by term
-TABLE HEADER: Year
-TABLE HEADER: Fall
-TABLE HEADER: Winter
-TABLE HEADER: May
-TERM: 2026/2027 Fall 2026
+TABLE HEADER: YEAR
+TABLE HEADER: FALL
+TABLE HEADER: WINTER
+TABLE HEADER: MAY
+TERM: 2026–27 Fall 2026
 GRID ROW: ECO 213
+NOTE: Intermediate Microeconomics
 NOTE: ECO 213 instructor approval needed
 NOTE: Taking now
 GRID ROW: MAT 121
+NOTE: Calculus I
 NOTE: Taking now
-TERM: 2026/2027 Winter
+TERM: 2026–27 Winter
 GRID ROW: ECO 114-J
+NOTE: Principles of Macroeconomics
 GRID ROW: MAT 217-J
-TERM: 2026/2027 May
+NOTE: Applied Statistics
+TERM: 2026–27 May
 GRID ROW: -
-TERM: 2027/2028 Fall
+TERM: 2027–28 Fall
 GRID ROW: ECO 214
+NOTE: Intermediate Macroeconomics
 GRID ROW: ECO elective (200+)
-TERM: 2027/2028 Winter
+TERM: 2027–28 Winter
 GRID ROW: ECO elective (200+)
-TERM: 2027/2028 May
+TERM: 2027–28 May
 GRID ROW: -
-TERM: 2028/2029 Fall
+TERM: 2028–29 Fall
 GRID ROW: BUSN 323
+NOTE: Investments
 GRID ROW: ECO elective (200+)
-TERM: 2028/2029 Winter
+TERM: 2028–29 Winter
 GRID ROW: ECO 461
+NOTE: Senior Seminar: Econometrics
+NOTE: Offered only in Winter.
 GRID ROW: ECO elective (200+)
-TERM: 2028/2029 May
+TERM: 2028–29 May
 GRID ROW: -
-ECO 213 — Intermediate Microeconomics
-MAT 121 — Calculus I
-ECO 114 — Principles of Macroeconomics
-MAT 217 — Applied Statistics
-ECO 214 — Intermediate Macroeconomics
-ECO elective (200+) — any Economics course at the 200 level or higher. Choose it when the schedule is published.
-BUSN 323 — Investments
-ECO 461 — Senior Seminar: Econometrics Offered only in Winter.
+ECO elective (200+)
 PDF > Plan: Explore the Major > What to check for this plan
 What to check for this plan
 Finish these classes first
@@ -410,7 +409,6 @@ CHECKLIST CELL: Economics elective 4
 CHECKLIST CELL: ECO elective (200+) — Winter 2029
 CHECKLIST CELL: Planned
 Math choices: MAT 113 or MAT 121. Statistics choices: ECO 257 or MAT 217 or PSY 217. Finance choices: ECO 321 or BUSN 323.
-Completed Taking now Planned
 PDF > Plan: Explore the Major > Plan Notes
 Plan Notes
 Panel Student 19 | Explore the Major | Prepared November 22, 2026

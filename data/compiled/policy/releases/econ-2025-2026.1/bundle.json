@@ -3,7 +3,7 @@
   "catalogApplicability": [
     "2025-2026"
   ],
-  "contentHash": "sha256:ad33dca7caa27b86391b3c0aac0b868450ca5d975b95a39ac0fe60d98f883967",
+  "contentHash": "sha256:df21304d269d29d4fc1a7283c548315ecf607325590b7f8c6803f53943204ac2",
   "indexes": {
     "byCourse": {
       "BUSN 323": [
@@ -7093,9 +7093,12 @@
     "infeasibility.capstone.seniorStanding": "ECO 461 requires senior standing and is offered only in Winter. Your graduation year alone does not establish senior standing. Ask your advisor and the Registrar to confirm it, or choose a later graduation year.",
     "infeasibility.courseCapacity": "You have {requiredCourses} {courseNoun} left and {remainingTerms} {termNoun} left by {term}. Even with a full course load each term, they cannot all fit. Choose a later graduation year or talk with your advisor.",
     "infeasibility.courseCapacityNoTerms": "You have {requiredCourses} {courseNoun} left and no terms left before {term}. Choose a later graduation year or talk with your advisor.",
-    "infeasibility.electives.capacity": "You need {remainingElectives} more Economics {electiveNoun}, but only {maximumElectives} can fit in {terms}. Choose a later graduation year or talk with your advisor.",
+    "infeasibility.electives.capacity": "You need {remainingElectives} more Economics {electiveNoun}, but only {maximumElectives} can fit in {terms}. {offerings} Choose a later graduation year or talk with your advisor.",
     "infeasibility.electives.conflict": "{leftCourse} and {rightCourse} also meet at the same time.",
     "infeasibility.electives.spring": "You still need {remainingElectives} Economics electives. No other eligible elective is offered in {winterTerm}. You can take only one of {springOptions} in {springTerm}.",
+    "infeasibility.electives.termOffers": "{term} offers only {courses}.",
+    "infeasibility.electives.termOffersNone": "{term} offers none you still need.",
+    "infeasibility.electives.termOffersRoom": "{term} offers {courses}, but has room for only {room}.",
     "infeasibility.finance.forced": "{financeCourse} counts only for Finance, never as an Economics elective.",
     "infeasibility.financeNoOffering": "You still need a Finance course ({courses}), but no available term by {target} offers one. Ask your advisor about a later graduation year.",
     "infeasibility.requiredOffering": "You still need {course}, but no available term by {target} offers it. Talk with your advisor about a later graduation year.",
@@ -7169,6 +7172,11 @@
     "prerequisite.move": "This destination must preserve prerequisite timing.",
     "prerequisite.report": "Prerequisites must be completed before the course unless a documented concurrency approval applies.",
     "prerequisite.student": "Finish the listed prerequisite before this course unless an approved exception applies.",
+    "report.noPlanEarliest": "A plan fits if you graduate in {term}. Choose that graduation year in EconPlanner to see it.",
+    "report.noPlanNextSteps": "What you can do",
+    "report.noPlanNoneLater": "No plan fits by {term} either. Talk with your advisor.",
+    "report.noPlanTitle": "Why no plan fits",
+    "report.noPlanVerdict": "No plan finishes the Economics major by {target}.",
     "report.planningGuide": "EconPlanner is a planning guide, not an official degree audit.",
     "requirement.advisor": "This rule defines a required Economics major or cognate slot.",
     "requirement.move": "The edited plan must continue to satisfy this requirement.",

@@ -80,8 +80,8 @@ test("incomplete candidates retain unmet eligibility separately without assertin
   assert.equal(checklist.unmetRequirements[0].id, "finance");
   assert.deepEqual(checklist.legend.map(state => state.label), []);
   const html = renderEconomicsHtml({ student: { displayName: "Fictional <student>", academicStanding: "senior" }, terms: [], unresolved: [], requirements: [], majorRequirementsChecklist: checklist, planConditions: [], planNotes: [] }, template);
-  assert.ok(html.includes("Requirements still needing a class"));
-  assert.match(html, /<h3>Requirements still needing a class<\/h3><ul><li>Finance<\/li><\/ul>/);
+  // The checklist row already says "Still needed"; the list that repeated it is gone.
+  assert.ok(!html.includes("Requirements still needing a class"));
   assert.doesNotMatch(html, /search is not finished/);
   assert.ok(html.includes("Still needed"));
   assert.ok(html.includes("Fictional &lt;student&gt;"));
@@ -139,7 +139,7 @@ test("shared prerequisite note orders target terms chronologically", () => {
 });
 
 test("escaped student placeholder-like text cannot replace report markup", () => {
-  const html = renderEconomicsHtml({ student: { displayName: "{{YEAR_BLOCKS_HTML}} <script>fictional</script>", academicStanding: "senior" }, terms: [], unresolved: [], planConditions: [], planNotes: [] }, template);
+  const html = renderEconomicsHtml({ student: { displayName: "{{YEAR_BLOCKS_HTML}} <script>fictional</script>", academicStanding: "senior" }, selectedPlan: { id: "balanced", label: "Balanced" }, terms: [], unresolved: [], planConditions: [], planNotes: [] }, template);
   assert.ok(html.includes("{{YEAR_BLOCKS_HTML}} &lt;script&gt;fictional&lt;/script&gt;"));
   assert.equal((html.match(/data-term-grid/g) || []).length, 1);
 });
