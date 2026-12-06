@@ -138,8 +138,7 @@
           "ECO 161"
         ],
         "requiredUnits": 2,
-        "differentDisciplinesRequired": true,
-        "economicsCoursesMayOnlyPartlySatisfy": true
+        "differentDisciplinesRequired": true
       },
       "W2": {
         "courses": [
@@ -149,8 +148,7 @@
       "SM": {
         "courses": [
           "ECO 234"
-        ],
-        "economicsCoursesMayOnlyPartlySatisfy": true
+        ]
       },
       "QL": {
         "courses": [

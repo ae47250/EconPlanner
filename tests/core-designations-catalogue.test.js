@@ -14,8 +14,11 @@ function catalogueAreas() {
   const areas = {};
   for (const line of catalogue.split("\n").filter(text => /^ECO \d{3} /.test(text))) {
     const course = line.slice(0, 7);
-    for (const match of line.matchAll(/atisfies (?:the )?([A-Z0-9]{2,3}) (?:Knowledge|Skills) in the Hanover Core/g)) {
-      (areas[match[1]] ||= new Set()).add(course);
+    // Every sentence that mentions satisfying something must be a wording this test understands.
+    for (const sentence of line.split(/(?<=\.)\s+/).filter(text => /satisf/i.test(text))) {
+      const core = sentence.match(/^(?:Partially )?[Ss]atisfies (?:the )?([A-Z0-9]{2,3}) (?:Knowledge|Skills) in the Hanover Core\.$/);
+      if (core) (areas[core[1]] ||= new Set()).add(course);
+      else assert.match(sentence, /^(?:Partially )?[Ss]atisfies (?:the )?[A-Z0-9]{2,3} (?:CCR|ACE)\.$/, `Unrecognized Core wording: ${sentence}`);
     }
   }
   return Object.fromEntries(Object.entries(areas).map(([area, courses]) => [area, [...courses].sort()]));
