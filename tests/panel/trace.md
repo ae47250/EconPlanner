@@ -48,6 +48,7 @@ Rule or reason code → policy message keys → panel students.
 - **noPlan.onlyOne** → 12
 - **noPlan.reservedRoomManyTerms** → 29, 50
 - **noPlan.reservedRoomOneTerm** → 29, 50
+- **petition.busn323Elective** → 25
 - **plan.mayOnlyElectives** → 01, 02, 03, 05, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 46, 47, 48, 49
 - **plan.upcomingTitle** → 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49
 - **planStatus.confirm** → 02, 03, 07, 08, 10, 11, 21, 28, 30

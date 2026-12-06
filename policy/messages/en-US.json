@@ -159,6 +159,7 @@
     "history.plannedNotMarkedChoice": "Your plan has {prerequisite} in {term}. If you already took {choices}, mark it Completed.",
     "history.plannedNotMarkedMany": "Your plan has {placements}. If you already took them, mark them Completed.",
     "checklist.concurrentPrerequisite": "{prerequisite} comes before {course}. Taking both in the same term needs the {course} instructor’s approval.",
+    "petition.busn323Elective": "ECO 321 counts as your Finance course. BUSN 323 can then count as an Economics elective only if the Student Academic Assistance Committee approves a petition. That would leave one elective fewer. Ask your advisor.",
     "catalog.exceptionNeeded": "Your {shortYear} catalog lists only {listed} for the {requirement} requirement, so {course} needs an exception.",
     "catalog.exceptionMayNeed": "Your {shortYear} catalog lists only {listed} for the {requirement} requirement, so {course} would need an exception.",
     "catalog.petitionAsk": "Ask your advisor to help you file a petition with the Student Academic Assistance Committee. This is a routine request.",

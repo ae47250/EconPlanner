@@ -431,6 +431,12 @@
       ]
     },
     {
+      "messageKey": "petition.busn323Elective",
+      "studentIds": [
+        "25"
+      ]
+    },
+    {
       "messageKey": "plan.mayOnlyElectives",
       "studentIds": [
         "01",
