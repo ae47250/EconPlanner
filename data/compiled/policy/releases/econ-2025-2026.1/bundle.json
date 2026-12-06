@@ -3,7 +3,7 @@
   "catalogApplicability": [
     "2025-2026"
   ],
-  "contentHash": "sha256:d5de73986b20675bb2f615575f2f515069ac133a79bbbdf7fbfc4643ebea6f4f",
+  "contentHash": "sha256:63546aa5d948896bb035d78fca3e4b21315a743ffe57e0d708f1774d8eb88eb1",
   "indexes": {
     "byCourse": {
       "BUSN 323": [
@@ -7159,7 +7159,7 @@
     "permission.move": "This destination needs the approval shown.",
     "permission.report": "This placement depends on matching approval.",
     "permission.student": "This course arrangement needs approval.",
-    "petition.busn323Elective": "ECO 321 counts as your Finance course. BUSN 323 can then count as an Economics elective only if the Student Academic Assistance Committee approves a petition. That would leave one elective fewer. Ask your advisor.",
+    "petition.busn323Elective": "ECO 321 counts as your Finance course. BUSN 323 can also count as an Economics elective if the Student Academic Assistance Committee approves a petition. Then you would need one fewer Economics elective. Ask your advisor.",
     "plan.futureYears": "Courses in terms without published schedules are tentative.{mayOnly} Check the schedule again when it is published.",
     "plan.mayOnlyElectives": "{courses} {verb} run only in May in past years. If you want to take {which}, keep a May term open.",
     "plan.upcomingTitle": "Courses confirmed to be offered, with class times (as of {date})",

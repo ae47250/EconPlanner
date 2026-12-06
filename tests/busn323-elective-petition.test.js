@@ -15,7 +15,8 @@ const done = ["ECO 113", "ECO 114", "ECO 213", "ECO 214", "MAT 121", "MAT 217", 
 test("with ECO 321 and BUSN 323 both done, the plan offers the BUSN 323 elective petition without counting on it", async () => {
   const plan = await firstPlan([...done, "ECO 321", "BUSN 323"]);
   const note = plan.planConditions.find(item => item.id === "busn-323-elective-petition");
-  assert.equal(note?.message, "ECO 321 counts as your Finance course. BUSN 323 can then count as an Economics elective only if the Student Academic Assistance Committee approves a petition. That would leave one elective fewer. Ask your advisor.");
+  assert.equal(note?.message, "ECO 321 counts as your Finance course. BUSN 323 can also count as an Economics elective if the Student Academic Assistance Committee approves a petition. Then you would need one fewer Economics elective. Ask your advisor.");
+  assert.ok(!plan.planConditions.some(item => /^You may petition to count BUSN 323/.test(item.message)), "the older petition notice must not show as well");
   assert.equal(plan.majorRequirementsChecklist.rows.find(row => row.id === "finance").course, "ECO 321");
   assert.ok(!plan.majorRequirementsChecklist.rows.some(row => row.id.startsWith("eco-elective") && row.course === "BUSN 323"));
 });

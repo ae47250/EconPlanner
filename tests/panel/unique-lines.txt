@@ -258,7 +258,7 @@
 09, 10, 12, 15, 18, 22, 23, 32, 46, 47, 48, 49	ECO 321 — Winter 2027
 09, 10, 12, 15, 18, 22, 23, 32, 46, 47, 48, 49	ECO 321 · Money and Financial Markets
 09, 10, 12, 15, 18, 22, 23, 32, 46, 47, 48, 49	ECO 321 · Money and Financial Markets — Tue/Thu, 12:20–2:05 p.m.
-25	ECO 321 counts as your Finance course. BUSN 323 can then count as an Economics elective only if the Student Academic Assistance Committee approves a petition. That would leave one elective fewer. Ask your advisor.
+25	ECO 321 counts as your Finance course. BUSN 323 can also count as an Economics elective if the Student Academic Assistance Committee approves a petition. Then you would need one fewer Economics elective. Ask your advisor.
 37	ECO 321 counts only for Finance, never as an Economics elective. You still need 2 Economics electives. No other eligible elective is offered in Winter 2027. You can take only one of ECO 222, ECO 224, ECO 234 in May 2027. ECO 222 and ECO 234 also meet at the same time.
 09, 10, 12, 15, 18, 22, 23, 32, 46, 47, 48, 49	ECO 321-J
 09, 10, 12, 15, 18, 22, 23, 32, 46, 47, 48, 49	ECO 321-J ▾ | Money and Financial Markets
@@ -552,7 +552,6 @@
 11, 16, 39, 42, 47	Planned Counts as your one 100-level elective.
 10, 32	Planned ECO 214 instructor approval needed
 11, 21, 28, 30, 32	Planned ECO 461 instructor approval needed
-25	Planning information
 01, 02, 03, 05, 19, 46, 47, 48, 49	Plans fewer major classes this year than Balanced. Classes that need another class first are scheduled later.
 02, 08	Possible
 01, 02, 03, 05, 11, 17, 19	Principles of Macroeconomics
@@ -679,7 +678,6 @@
 09	You have 8 required courses left and 2 terms left by May 2027. Even with a full course load each term, they cannot all fit. Choose a later graduation year or talk with your advisor.
 51	You have 9 required courses left and 2 terms left by May 2027. Even with a full course load each term, they cannot all fit. Choose a later graduation year or talk with your advisor.
 10, 11	You have 10 required courses left and 2 terms left by May 2027. Even with a full course load each term, they cannot all fit. Choose a later graduation year or talk with your advisor.
-25	You may petition to count BUSN 323 as an Economics elective. This plan does not count it yet. Talk with your advisor about the petition.
 41	You need 2 more Economics electives than the usual schedule offers to finish by May 2026. An extra Economics elective in Fall or Winter may be possible but isn’t confirmed, so ask your advisor.
 30	You planned 3 courses in Winter 2027 and left space for 2 more. The normal limit is 4. Your advisor approved up to 5.25.
 29	You saved room for 2 other courses in Winter 2027. That leaves too little room for the major. Save room for fewer courses and try again, because you have 4 major courses left.

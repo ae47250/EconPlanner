@@ -9,12 +9,6 @@
       ]
     },
     {
-      "messageKey": "allocation.financePetition",
-      "studentIds": [
-        "25"
-      ]
-    },
-    {
       "messageKey": "catalog.comprehensiveEvaluation",
       "studentIds": [
         "22",
@@ -5840,17 +5834,6 @@
         "47",
         "48",
         "49"
-      ]
-    },
-    {
-      "section": "PDF",
-      "sentence": "Planning information",
-      "source": {
-        "file": "lib/reports/economics-html.js",
-        "function": "renderEconomicsHtml"
-      },
-      "studentIds": [
-        "25"
       ]
     },
     {
