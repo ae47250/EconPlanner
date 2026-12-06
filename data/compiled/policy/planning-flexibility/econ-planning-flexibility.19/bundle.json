@@ -1,8 +1,8 @@
 {
   "activationStatus": "OWNER_APPROVED",
   "activeRuntimeMappingChanged": false,
-  "bundleVersion": "econ-planning-flexibility.18",
-  "contentHash": "sha256:1b04d18aba89fd990f4c6e3fd80dfee7606023fe4bfbb1138c306a1a37f8ac88",
+  "bundleVersion": "econ-planning-flexibility.19",
+  "contentHash": "sha256:9b85b6c900590706b6169e032267ddf2868d792c569bd2b344be0a3625faa194",
   "policy": {
     "acceleratedSeniorStanding": {
       "basis": "accelerated_plan_assumes_senior_standing_in_final_year",
@@ -334,8 +334,17 @@
             "ECO 161"
           ],
           "differentDisciplinesRequired": true,
-          "economicsCoursesMayOnlyPartlySatisfy": true,
           "requiredUnits": 2
+        },
+        "QL": {
+          "courses": [
+            "ECO 234"
+          ]
+        },
+        "SM": {
+          "courses": [
+            "ECO 234"
+          ]
         },
         "W2": {
           "courses": [
@@ -482,7 +491,7 @@
       "sourceRef": "OWNER-PANEL-REVIEW-2026-11-22#OD8",
       "spreadExceptionNote": false
     },
-    "policyVersion": "econ-planning-flexibility.18",
+    "policyVersion": "econ-planning-flexibility.19",
     "schemaVersion": "1.0.0",
     "sourceRefs": [
       "HANOVER-CATALOG-2026-2027#Hanover-Core-Curriculum",
@@ -536,7 +545,7 @@
     }
   },
   "provenance": {
-    "provenancePath": "policy/provenance/planning-flexibility.18.json",
+    "provenancePath": "policy/provenance/planning-flexibility.19.json",
     "sourcePath": "policy/rules/planning-flexibility.json",
     "sourceRefs": [
       "HANOVER-CATALOG-2026-2027#Hanover-Core-Curriculum",

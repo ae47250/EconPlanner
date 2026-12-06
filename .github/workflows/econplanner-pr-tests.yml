@@ -103,6 +103,7 @@ jobs:
             tests/cp4b-b-contracts.test.js \
             tests/cp5-bounded-reference.test.js \
             tests/cp5a-plan-coverage.test.js \
+            tests/core-designations-catalogue.test.js \
             tests/dsl.test.js \
             tests/economics-planning-profile-matrix.test.js \
             tests/economics-schedule.test.js \
