@@ -26,13 +26,14 @@
     "@vercel/firewall": "1.2.6",
     "mcp-handler": "2.4.0",
     "next": "16.2.9",
+    "pdf-lib": "1.17.1",
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@modelcontextprotocol/ext-apps": "2.0.4",
     "@axe-core/playwright": "4.12.1",
+    "@modelcontextprotocol/ext-apps": "2.0.4",
     "@playwright/test": "1.62.1",
     "ajv": "8.20.0",
     "esbuild": "0.28.2",

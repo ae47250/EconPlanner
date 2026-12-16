@@ -1148,6 +1148,38 @@ export default function Page() {
     }
   }
 
+  function saveFile(blob, filename) {
+    const objectUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = objectUrl;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 0);
+  }
+
+  // Fills the Registrar's form in the browser from the plan on screen. Nothing is sent anywhere or stored.
+  async function saveDeclarationForm(planId) {
+    const economics = economicsResult(report);
+    const plan = (economics?.economicsPlans || []).find(item => item.id === planId);
+    if (!plan) return;
+    setPdfStatus("Filling in your Major Declaration Form...");
+    try {
+      const [{ majorDeclarationPdf }, blank] = await Promise.all([
+        import("../lib/forms/major-declaration.js"),
+        fetch("/forms/registrar-major-declaration-form.pdf")
+      ]);
+      if (!blank.ok) throw new Error(`the Registrar's blank form did not load (error ${blank.status})`);
+      const bytes = await majorDeclarationPdf({ formBytes: await blank.arrayBuffer(), plan,
+        requirements: economics.requirements, titleOf: courseTitle });
+      saveFile(new Blob([bytes], { type: "application/pdf" }), "Major-Declaration-Form-Economics.pdf");
+      setPdfStatus("Major Declaration Form saved with your courses filled in. Open it, add your name, ID number, advisor and the term of each course you already took, then submit it to the Registrar online.");
+    } catch (error) {
+      setPdfStatus(`Your Major Declaration Form was not saved: ${error.message}. Check your connection and press the button again.`);
+    }
+  }
+
   async function downloadSelectedPlanPdf(planId = selectedPlanId) {
     if (pdfDownloadInFlightRef.current || planEditInFlightRef.current || generationInFlightRef.current) return;
     const selectedPlan = (economicsResult(report)?.economicsPlans || [])
@@ -1186,14 +1218,7 @@ export default function Page() {
 
       const blob = await response.blob();
       if (controller.signal.aborted) return;
-      const objectUrl = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = objectUrl;
-      link.download = "EconPlanner-Economics-Plan.pdf";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 0);
+      saveFile(blob, "EconPlanner-Economics-Plan.pdf");
       setPdfStatus("PDF ready. Download started.");
     } catch (error) {
       if (controller.signal.aborted) return;
@@ -1670,6 +1695,7 @@ export default function Page() {
           onRegenerate={() => mapMajors()}
           onRegeneratePlan={planId => mapMajors(null, planId)}
           onDownloadPdf={downloadSelectedPlanPdf}
+          onSaveDeclarationForm={saveDeclarationForm}
           downloadButtonRef={downloadButtonRef}
           isDownloadingPdf={isDownloadingPdf}
           pdfStatus={pdfStatus}

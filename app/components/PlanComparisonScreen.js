@@ -76,6 +76,7 @@ function PlanComparisonScreen({
   onRegenerate,
   onRegeneratePlan,
   onDownloadPdf,
+  onSaveDeclarationForm,
   downloadButtonRef,
   isDownloadingPdf,
   pdfStatus,
@@ -354,6 +355,8 @@ function PlanComparisonScreen({
                       downloadButtonRef.current = event.currentTarget;
                       onDownloadPdf(plan.id);
                     }}>{isDownloadingPdf ? "Creating PDF…" : `Download PDF Report: ${plan.label}`}</button>
+                  <button type="button" className="download-plan-button" disabled={invalid || isGenerating || isDownloadingPdf || Boolean(editingPlanCourseKey)}
+                    aria-label={`Save Major Declaration Form: ${plan.label}`} onClick={() => onSaveDeclarationForm(plan.id)}>{`Save Major Declaration Form: ${plan.label}`}</button>
                   <div className="comparison-plan-details">
                     <details className="comparison-disclosure"><summary>Things to keep in mind</summary>
                       <PlanConditions plan={plan} catalog={report?.catalog} hideHeading />

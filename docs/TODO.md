@@ -20,10 +20,21 @@ Last updated: Dec 16, 2026.
 - **2026-27 schedule corrected from the Registrar's file (Dec 16, this PR).** MAT 217 Winter K and L, MAT 121 Fall A seats, PSY 217 Fall A added. New check `tests/schedule-matches-hcplanner.test.js` fails when a major course's 2026-27 section is missing or has other days or times than HCplanner's schedule (built from the Registrar file). Course patterns for both years: `reviews/Econ-course-patterns-2025-27.md` in the Econplanner Project.
 - **Fewer Vercel builds (Dec 16).** All three apps skip the build when a change touches only docs or .md files.
 
+- **Explore round (Dec 16, this PR, HanoverGuide and HCplanner PRs of the same day).** From the review `reviews/Planner-explore-finalize-handoff-review-2026-12-16.md` in the Econplanner Project and the owner's decisions:
+  - **The plan PDF is never stored.** The PDF service returns the file and keeps nothing (`storeResult: false`).
+  - **Registrar's Major Declaration Form.** The plan screen has "Save Major Declaration Form". The Registrar's own fillable form (`public/forms/`, the same file as HCplanner's) is filled in the browser: Major, Bachelor of Arts, required courses, electives, ECO 461 on the Culminating Experience line, the cognate, credit, term and the instructor where the 2026-27 schedule names one. A slot with no course chosen is listed by slot name and term. Name, ID number, advisor, signatures and dates stay empty and typeable. Nothing is stored. Check: `tests/major-declaration-form.test.js`.
+  - **Chat rules.** Guide doors: tool calls run in order, the chat keeps the planner's earlier answers and notes, gives no pick of its own, says which option the panel shows, and points to the other door for what its own door cannot plan. HCplanner: alternatives are planned one at a time. EconPlanner door limit is 25 questions.
+  - **Standing chat test list:** `docs/chat-test-list.md`.
+
 ### Waiting
-- **HanoverGuide PR #19 is merged but not live.** Vercel refused the deployment: the free plan allows 100 deployments a day, and Dec 16 went over. Retry on Dec 17. In the same deployment, remove the description and instructor fields that `hc_chat.py` `accept()` passes through, if no plan carries them (course_info now supplies them). Then live-test in the Guide: (1) plans show the real course titles, (2) "What is the capital of Iceland?" gets the fixed refusal and no tool call.
+- **Not live yet (Vercel's 100-deployments-a-day limit, Dec 16):** PR #171 (meeting days and times in course_info), HanoverGuide PR #21 (how-to line, Send and New chat under the box) and this round. After deploying: refresh the EconPlanner MCP Connector's tools in ChatGPT, then run `docs/chat-test-list.md` in both Guide doors and in ChatGPT, and save one plan PDF and one Major Declaration Form from the live site.
 
 ### To do
+- **Unused code to remove: the stored-download path in `lib/pdf-creation-client.js`** (and its retry tests). The app no longer asks the PDF service to store anything, so that branch is never reached. Left in this round because removing it rewrites about ten tests.
+- **Chat rules inside ChatGPT.** EconPlanner's server instructions may only state facts (a test forbids reply wording), so the no-pick and which-option-is-shown rules live in the Guide. For ChatGPT they go into the plugin's skill through Plugin Creator. ChatGPT's own behaviour with comparisons has not been examined.
+- **Three more status sentences sit in `app/page.js`** (Major Declaration Form: filling, saved, not saved). Move with the others listed under "Follow-ups found Dec 5, 2026".
+- **Major Declaration Form, later:** a term for courses already taken (the app does not know it, so the form says "Completed", "AP credit" or "Transfer credit" and the student types the term), a second-major copy, and other majors (HCplanner item AE, which also waits on the minor form).
+- **Found in the Dec 16 review, not built:** the HCplanner door passes a failed plan call to its panel, and the Guide has no route for a comparison whose second call fails.
 - **Test course_info in a ChatGPT chat** (ask for a course's description and instructor).
 - **Owner decision: ECO 222 every May or every other May.** It ran in May 2027 only of the last two years. Claude's recommendation: every other year (next May 2029) until a third year of schedules exists.
 - **One shared schedule file for EconPlanner and HCplanner** (later). Today each app keeps its own copy; the new check catches drift.

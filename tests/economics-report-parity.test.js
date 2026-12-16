@@ -1,6 +1,5 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { POST as majorPost } from "../app/api/majors/map/route.js";
 import {
   handleEconomicsReportRequest,
@@ -144,22 +143,6 @@ async function reportHtml(student, selectedPlan) {
   return html;
 }
 
-function validStoredPdfResult(pdf) {
-  return {
-    status: "complete",
-    requestId: "task-17-request",
-    reportId: "r30_00000000-0000-4000-8000-000000000017",
-    caller: "econplanner",
-    durationMs: 1700,
-    pdfBytes: pdf.byteLength,
-    pageCount: 2,
-    sha256: createHash("sha256").update(pdf).digest("hex"),
-    links: {
-      download: "https://pdf-creator.example/reports/r30_00000000-0000-4000-8000-000000000017/download"
-    }
-  };
-}
-
 async function reportPdf(student, selectedPlan) {
   const pdf = new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x37]);
   let submitted = null;
@@ -170,10 +153,9 @@ async function reportPdf(student, selectedPlan) {
   }), {
     environment: PDF_ENVIRONMENT,
     fetchImpl: async (url, options) => {
-      if (url.pathname === "/api/v1/pdfs") {
-        submitted = JSON.parse(options.body);
-        return Response.json(validStoredPdfResult(pdf));
-      }
+      // The PDF service returns the file itself: EconPlanner asks it to store nothing (owner decision Dec 16, 2026).
+      assert.equal(url.pathname, "/api/v1/pdfs");
+      submitted = JSON.parse(options.body);
       return new Response(pdf, { headers: { "content-type": "application/pdf" } });
     }
   });
