@@ -477,8 +477,8 @@ export default function Page() {
             signal: controller.signal
           });
           if (!openedResponse.ok) throw new Error(openedResponse.status === 503
-            ? "This plan link could not be checked right now. Please try opening it again later."
-            : "This plan link is invalid, expired, or no longer matches current planning rules. Ask ChatGPT for a new link.");
+            ? policyMessages.messages["link.unavailable"]
+            : policyMessages.messages["link.invalid"]);
           const opened = await openedResponse.json();
           const openedForm = {
             ...initialForm,
@@ -497,12 +497,12 @@ export default function Page() {
           const generated = await generatedResponse.json();
           if (!generatedResponse.ok || !isValidGeneratedPlannerReport(generated)
             || generated.plannerFingerprint !== opened.plannerFingerprint) {
-            throw new Error("This plan link no longer passes current planning checks. Ask ChatGPT for a new link.");
+            throw new Error(policyMessages.messages["link.checksFailed"]);
           }
           const generatedPlans = economicsResult(generated).economicsPlans;
           if (!Array.isArray(opened.plans) || opened.plans.length !== generatedPlans.length
             || opened.plans.some(plan => !generatedPlans.some(candidate => candidate.id === plan.id))) {
-            throw new Error("This plan link does not contain a current plan. Ask ChatGPT for a new link.");
+            throw new Error(policyMessages.messages["link.noPlan"]);
           }
           let preparedReport = generated;
           for (const plan of opened.plans) preparedReport = replaceEconomicsPlan(preparedReport, plan.id, plan);
@@ -517,8 +517,8 @@ export default function Page() {
           });
           if (checked.kind !== "restored" || checked.session.selectedPlanId !== opened.planId) {
             throw new Error(checked.kind === "unavailable"
-              ? "This plan link could not be checked right now. Please try opening it again later."
-              : "This plan link no longer passes current planning checks. Ask ChatGPT for a new link.");
+              ? policyMessages.messages["link.unavailable"]
+              : policyMessages.messages["link.checksFailed"]);
           }
           if (cancelled || controller.signal.aborted) return;
           reportContextIdRef.current = reportContextId;
@@ -539,7 +539,7 @@ export default function Page() {
           setIsHydrated(true);
         } catch (error) {
           if (cancelled || controller.signal.aborted) return;
-          setLinkedPlanError(error.message || "This plan link could not be opened. Ask ChatGPT for a new link.");
+          setLinkedPlanError(error.message || policyMessages.messages["link.notOpened"]);
           setIsHydrated(true);
         }
         return;

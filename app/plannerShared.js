@@ -1,5 +1,6 @@
 "use client";
 
+import { COURSE_PREREQUISITES } from "../lib/planning/course-prerequisites.js";
 import { studentTermLabel } from "../lib/planning/student-language.js";
 import { buildPlanningSlots } from "../lib/planning/horizon.js";
 import { economicsResultFromReport } from "../lib/planning/uiState.js";
@@ -8,12 +9,6 @@ import economicsCourseData from "../data/normalized/economics/courses.json";
 
 const COURSE_CATALOG = economicsCourseData.courses || [];
 
-const COURSE_PREREQUISITES = Object.fromEntries(COURSE_CATALOG
-  .filter(course => (
-    (course.prerequisites?.all || []).length
-    || (course.prerequisites?.any || []).length
-  ))
-  .map(course => [course.code, course.prerequisites]));
 
 function isTaken(course) {
   return course.status === "completed" || course.status === "transfer";
