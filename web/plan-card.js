@@ -23,6 +23,10 @@ element("style", `
   .small { font-size: smaller; font-weight: normal; }
   details { margin: 12px 0; font-size: 14px; overflow-wrap: anywhere; }
   summary { cursor: pointer; font-weight: bold; }
+  .busy { font-size: 20px; font-weight: bold; color: white; background: #b3261e; padding: 14px 16px; border-radius: 8px; }
+  .busy::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 10px; vertical-align: -2px;
+    border: 3px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
   caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 `, document.head);
 const heading = element("h2", "Your economics major plans", document.body);
@@ -31,6 +35,9 @@ const lifetime = element("p", "This link works for one hour. After that, ask for
 lifetime.className = "small";
 const message = element("p", "Building your plan…", document.body);
 message.setAttribute("role", "status");
+const busy = () => { message.className = message.textContent === "Building your plan…" ? "busy" : ""; };
+if (globalThis.MutationObserver) new MutationObserver(busy).observe(message, { childList: true, characterData: true, subtree: true });
+busy();
 const content = element("div", undefined, document.body), footer = element("div", undefined, document.body);
 content.className = "scroll"; footer.className = "small";
 button.hidden = lifetime.hidden = summary.hidden = content.hidden = footer.hidden = true;
@@ -82,7 +89,7 @@ function drawStart(data) {
   const submit = element("button", "Build my plan", form); submit.type = "button";
   submit.onclick = async () => {
     if (!form.reportValidity()) return;
-    submit.disabled = true; message.textContent = "Building your plan…";
+    submit.disabled = true; submit.className = "busy"; message.textContent = submit.textContent = "Building your plan…";
     try {
       const today = new Date(), planningDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
       const reply = await app.callServerTool({ name: "generate_plans", arguments: { planningDate,
@@ -92,7 +99,7 @@ function drawStart(data) {
       draw(reply.structuredContent);
       if (reply.structuredContent?.stateToken) void shareContext(`${text}\nstateToken: ${reply.structuredContent.stateToken}\nPlan IDs: ${(reply.structuredContent.plans || []).map(plan => plan.id).join(", ")}`);
     } catch (error) { message.textContent = error.message; }
-    finally { submit.disabled = false; }
+    finally { submit.disabled = false; submit.className = ""; submit.textContent = "Build my plan"; }
   };
 }
 function draw(data) {
