@@ -214,12 +214,25 @@ test("the built card shows shared AP advice on a phone and retains plans after a
     await page.evaluate(result => document.querySelector("iframe").contentWindow.postMessage({ jsonrpc: "2.0",
       method: "ui/notifications/tool-result", params: result }, "*"), refused);
     await expect(card.getByRole("status")).toHaveText(refused.structuredContent.message);
+    await expect(card.getByRole("status")).toHaveText("That change could not be checked. Your plans are unchanged.");
+    expect(refused.content[0].text).toMatch(/^That term ID is not/);
     await expect(card.locator("table")).toHaveCount(1);
     const restored = await handlers.get("edit_plan")({ stateToken: data.stateToken, planId: data.plans[0].id });
     expect(restored.structuredContent.plans).toEqual(data.plans);
     await page.evaluate(result => document.querySelector("iframe").contentWindow.postMessage({ jsonrpc: "2.0",
       method: "ui/notifications/tool-result", params: result }, "*"), restored);
     await expect(card.getByRole("status")).toHaveText("");
+    const ordered = JSON.parse(JSON.stringify(generated));
+    ordered.structuredContent.plans[0].advice.classesToFinishFirst = ["Only in the first plan.", "Shared by both plans."];
+    ordered.structuredContent.plans[1].advice.classesToFinishFirst = ["Shared by both plans."];
+    await page.evaluate(result => document.querySelector("iframe").contentWindow.postMessage({ jsonrpc: "2.0",
+      method: "ui/notifications/tool-result", params: result }, "*"), ordered);
+    const keep = card.locator("details").first();
+    if (!(await keep.evaluate(element => element.open))) await card.getByText("Things to keep in mind", { exact: true }).click();
+    const items = await keep.locator("p").allInnerTexts();
+    const sharedAt = items.indexOf("Shared by both plans."), labelledAt = items.indexOf(`${data.plans[0].label}: Only in the first plan.`);
+    expect(sharedAt).toBeGreaterThanOrEqual(0);
+    expect(labelledAt).toBeGreaterThan(sharedAt);
     await expect(card.locator("table")).toHaveCount(1);
   } finally {
     if (previousOrigin === undefined) delete process.env.ECONPLANNER_PUBLIC_URL;

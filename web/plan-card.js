@@ -96,8 +96,9 @@ function draw(data) {
       if (!sentences.has(text)) sentences.set(text, new Set());
       sentences.get(text).add(index);
     } });
-    return [...sentences].map(([text, indices]) => indices.size === plans.length ? text
-      : `${[...indices].map(index => plans[index].label).join(", ")}: ${text}`);
+    const entries = [...sentences], all = ([, indices]) => indices.size === plans.length;
+    return [...entries.filter(all).map(([text]) => text), ...entries.filter(entry => !all(entry))
+      .map(([text, indices]) => `${[...indices].map(index => plans[index].label).join(", ")}: ${text}`)];
   };
   const disclosure = (title, groups) => {
     if (!groups.some(([, lines]) => lines.length)) return;

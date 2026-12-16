@@ -653,8 +653,10 @@ test("review 3: invalid plan, term and course IDs name their valid replacements"
       assert.equal(reply.structuredContent.stateToken, generated.stateToken);
       assert.equal(reply.structuredContent.openInEconPlannerUrl,
         openInEconPlannerUrl(generated.stateToken, input.planId === "missing" ? generated.plans[0].id : input.planId));
-    }
-    assert.equal(reply.structuredContent.message, expected);
+      assert.equal(reply.structuredContent.message, "That change could not be checked. Your plans are unchanged.");
+      assert.deepEqual(reply.structuredContent.errors, [expected]);
+      assert.equal(reply.content[0].text.split("\n\n")[0], expected);
+    } else assert.equal(reply.structuredContent.message, expected);
   }
 });
 
@@ -747,8 +749,16 @@ test("review 9: text-only clients get the choice labels and reasons", async () =
   const generated = await generatedChat(), source = placement(generated.plans.find(plan => plan.id === "balanced"), "ECO 321");
   const reply = await toolHandlers().get("course_options")({ stateToken: generated.stateToken, planId: "balanced", courseId: source.courseId });
   assert.ok(reply.structuredContent.choices.length > 0);
-  assert.equal(reply.content[0].text, ["Balanced", "Move to", ...reply.structuredContent.choices.map(item => `- ${item.label}${item.reason ? `: ${item.reason}` : ""}`),
-    "Not available", ...reply.structuredContent.unavailable.map(item => `- ${item.reason}`)].join("\n"));
+  const line = item => `- ${item.label}${item.reason ? `: ${item.reason}` : ""}`;
+  const moves = reply.structuredContent.choices.filter(item => item.edit.type === "move");
+  const others = reply.structuredContent.choices.filter(item => item.edit.type !== "move");
+  assert.ok(others.some(item => item.edit.type === "replace-move"));
+  assert.equal(reply.content[0].text, ["Balanced", ...(moves.length ? ["Move to", ...moves.map(line)] : []), ...others.map(line),
+    ...(reply.structuredContent.unavailable.length ? ["Not available", ...reply.structuredContent.unavailable.map(item => `- ${item.reason}`)] : [])].join("\n"));
+  const term = await toolHandlers().get("course_options")({ stateToken: generated.stateToken, planId: "balanced", termId: "spring-2027" });
+  assert.ok(term.structuredContent.choices.length > 0 && term.structuredContent.choices.every(item => item.edit.type === "add-extra"));
+  assert.ok(!term.content[0].text.split("\n").includes("Move to"));
+  assert.equal(term.content[0].text.split("\n").includes("Not available"), term.structuredContent.unavailable.length > 0);
 });
 
 

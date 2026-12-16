@@ -136,6 +136,7 @@
     "mcp.invalidCourse": "That course ID is not in {term}. Valid course IDs: {ids}.",
     "mcp.takingNow": "You are taking {course} now, so it stays in {term}.",
     "mcp.savedPlan": "Here is your plan from that step.",
+    "mcp.changeNotChecked": "That change could not be checked. Your plans are unchanged.",
     "mcp.reservationRange": "{term} allows 0 to 2 course units for other courses.",
     "mcp.mayReservationRange": "{term} allows 0 or 1 course unit for other courses.",
     "mcp.summerUnused": "The choice for {term} was not used because summer terms do not use these setup choices.",
