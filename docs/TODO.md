@@ -6,22 +6,28 @@ Last updated: Dec 16, 2026.
 ## Status: ChatGPT plugin and Hanover Guide work (Dec 16, 2026)
 
 ### Done
-- **Plan card for generate_plans (PR #156, merged Dec 15).** EconPlanner's server draws both plans in one fixed layout with the Open in EconPlanner button. Live test in ChatGPT passed: waiting line, card, button opens the plans on the website, short summary below the card.
-- **EconPlanner-plugin v0.6.5 (ChatGPT) uses course_options and edit_plan; live swap test passed (ECO 321 to BUSN 323)**
-- **Plugin parity round (PR #158).** New tool `edit_plan` (move, swap, add, remove a course; card after every change), new tool `course_options` (where a course can go, what can replace it, with the website's reasons), website setup choices added to `generate_plans` (custom graduation year, schedule already set, room for other courses, transfer and AP credit), and one AGENTS.md line on the card's own wording. `move_course` stays for now because the Hanover Guide calls it.
-- **Plugin round 3 (PR #159, merged Dec 16).** No-plan reasons, saved-plan viewing, refused-edit and setup parity, course-choice wording, fuller card advice, host-neutral links. Tester findings fixed in the same PR (course-choice headings, plain card message after a wrong ID, shared card lines first).
-- **Card address follows the card (PR #160, merged Dec 16).** ChatGPT keeps saved copies of a card by its address, so the address is now built from the card's contents. Live ChatGPT test after the merge shows the new card.
-- **Hanover Guide EconPlanner door (HanoverGuide PR #14, merged Dec 16).** Chat on the left, EconPlanner's own card on the right, live tools and instructions from the engine, Enter-to-send. Live test passed.
+- **Plan card for generate_plans (PR #156, merged Dec 15).** EconPlanner's server draws both plans in one fixed layout with the Open in EconPlanner button. Live test in ChatGPT passed.
+- **EconPlanner-plugin v0.6.5 (ChatGPT) uses course_options and edit_plan.** Live swap test passed (ECO 321 to BUSN 323).
+- **Plugin parity round (PR #158).** Tools `edit_plan` and `course_options`, website setup choices in `generate_plans`.
+- **Plugin round 3 (PR #159, merged Dec 16).** No-plan reasons, saved-plan viewing, refused-edit and setup parity, course-choice wording, fuller card advice, host-neutral links.
+- **Card address follows the card (PR #160, merged Dec 16).** ChatGPT now shows the new card after every change.
+- **Hanover Guide EconPlanner door (HanoverGuide PR #14, merged Dec 16).** Chat on the left, EconPlanner's own card on the right. Live test passed.
+- **Form round (PR #163 and HanoverGuide PR #16, merged Dec 16).** open_planner start form, move_course removed, the Guide door opens on EconPlanner's form. Live tests passed in ChatGPT and the Guide. Duplicate local folder ~/Documents/ChatGPT/EconPLANNER is gone.
+- **HCplanner door standardised (HanoverGuide PR #17, HCplanner PR #64, merged Dec 16).** The Guide no longer restyles HCplanner's form or checks a fingerprint. Plan-key messages say truthfully whether a key was dropped or never existed. Live test passed.
+- **Big red waiting banner (PR #167 and HanoverGuide PR #18, merged Dec 16).** "Building your plan…" and the Guide's waiting lines show in large white letters on red.
+- **Guide door layout (HanoverGuide PR #18, merged Dec 16).** Wider results panel, no intro screen flashing on reload. Live.
+- **Course facts tool `course_info` (PR #168, merged and live Dec 16).** Gives a course's catalogue description (with PDF page), its 2026-27 instructors from the schedule and its 2025-26 instructors from the registrar file, for every course in the major, including MAT 113, 121, 217, PSY 217 and BUSN 323. MAT 131 is not listed for the major in the 2026-27 catalogue. ECO 461 title fixed to "Senior Seminar: Econometrics". Live Guide test passed (ECO 321: description and Hamzeh A. Jaradat, Winter 2027). ChatGPT tools refreshed.
+- **Fewer Vercel builds (Dec 16).** All three apps skip the build when a change touches only docs or .md files.
 
-### In progress
-- Nothing.
+### Waiting
+- **HanoverGuide PR #19 is merged but not live.** Vercel refused the deployment: the free plan allows 100 deployments a day, and Dec 16 went over. Retry on Dec 17. In the same deployment, remove the description and instructor fields that `hc_chat.py` `accept()` passes through, if no plan carries them (course_info now supplies them). Then live-test in the Guide: (1) plans show the real course titles, (2) "What is the capital of Iceland?" gets the fixed refusal and no tool call.
 
 ### To do
-- **Done Dec 16: form round.** EconPlanner PR #163 (open_planner start form, move_course removed) and HanoverGuide PR #16 (door shows EconPlanner's form on open; Guide start screen, catalog_data.py and refresh-catalog.mjs deleted; form and chat take turns). Live tests passed in ChatGPT and the Guide, including a BUSN 323 swap by chat. Duplicate local folder ~/Documents/ChatGPT/EconPLANNER is gone.
-- **Done Dec 16: HCplanner door standardised (HanoverGuide PR #17, HCplanner PR #64).** The Guide no longer restyles HCplanner's form, sends home-made messages or checks a fingerprint, so HCplanner form updates reach the Guide by themselves. Both doors refuse a form without one <head> tag and say why. Plan-key messages now say truthfully whether a key was dropped (older than the last five) or never existed. Live test passed (Economics plan built, chat answered from it). Dropped: an "ask one question when unclear" line, until a real conversation shows the AI guessing.
-- **Delete merged branches:** codex/econ-card-door, codex/econ-form-door and codex/standard-hc-door (HanoverGuide), docs/agents-no-fingerprint (HCplanner), codex/open-planner and the docs/todo-* branches (EconPlanner).
-- **Check, then delete, old branches:** HanoverGuide has 6 (claude/accept-v47, claude/accept-v48, claude/agents-md, claude/trim-v47, claude/trim-v48, codex/hc-readonly-stage3) and HCplanner about 30. Some hold changes that are not on main, so each is checked first.
-- **Delete the old branch `codex/interactive-plan-card`** (commit a99810a, built on code from before PR #51; never merged). Owner to confirm.
+- **Test course_info in a ChatGPT chat** (ask for a course's description and instructor).
+- **Delete merged branches (checked Dec 16; Claude's session is not allowed to delete branches, so the owner runs the command).** HanoverGuide (10): claude/accept-v47, claude/accept-v48, claude/agents-md, claude/econ-wide-results, claude/scope-titles, claude/trim-v47, claude/trim-v48, codex/econ-card-door, codex/econ-form-door, codex/standard-hc-door. HCplanner (23): claude/agents-md, claude/econ-todo, claude/fixpass-prompt, claude/round3-mockups, claude/round4-prompt-fix, claude/todo-aj-done, claude/todo-ak-done, claude/todo-al1, claude/todo-ao-onelayout, claude/todo-bundle, claude/todo-core-lookup, claude/todo-display, claude/todo-explore, claude/todo-fix, claude/todo-hc-plugin, claude/todo-rewrite, claude/todo-round3-done, claude/todo-round3b-done, claude/todo-round4, codex/core-lookup, codex/round3-presentation, codex/round3b-document, docs/agents-no-fingerprint. Also this to-do branch, claude/todo-dec16, once merged.
+- **Never-merged branches, owner decides keep or delete:** codex/interactive-plan-card (EconPlanner, no pull request), codex/hc-readonly-stage3 (HanoverGuide PR #1 and HCplanner PR #20, both closed), claude/project-thread-cvetjj and whole-elective-slots (HCplanner, closed). Keep codex/round4 (HCplanner PR #60 is open).
+- **Career Advisor door** (one shared interview file).
+- **Teaching history before 2025-26** from the Course Extractor archive (later).
 - **Plan card:** a term missing from the middle of only one plan is drawn at the bottom of the card instead of in date order (seen only with synthetic data).
 - **Course-title matching for typed course names** (parked; needs an owner decision on how strict the matching is).
 - **Overload approval in chat:** left out of the parity round because it needs the student's academic probation status, which is personal information. Owner decides whether the plugin may ask for it.
