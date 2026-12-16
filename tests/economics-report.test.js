@@ -166,8 +166,7 @@ test("Economics report API sends inactive completed HTML to pdf-creator", async 
   const response = await handleEconomicsReportRequest(new Request("http://localhost/api/reports/economics", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ ...fixture, preparedDate: "2026-07-28", format: "pdf", storeResult: false, retentionDays: 1,
-      downloadOperationId: "00000000-0000-4000-8000-000000000001" })
+    body: JSON.stringify({ ...fixture, preparedDate: "2026-07-28", format: "pdf" })
   }), {
     environment: {
       PDF_CREATION_ENABLED: "true",
@@ -176,42 +175,27 @@ test("Economics report API sends inactive completed HTML to pdf-creator", async 
       PDF_CREATION_BYPASS_TOKEN: "preview-bypass"
     },
     fetchImpl: async (url, options) => {
-      if (url.pathname === "/api/v1/pdfs") {
-        assert.equal(url.href, "https://pdf-creator.example/api/v1/pdfs");
-        assert.equal(options.redirect, "error");
-        assert.equal(options.headers.Authorization, `Bearer ${"a".repeat(43)}`);
-        assert.equal(options.headers["x-vercel-protection-bypass"], "preview-bypass");
-        submitted = JSON.parse(options.body);
-        return Response.json({
-          status: "complete",
-          requestId: "request-1",
-          reportId: "r30_00000000-0000-4000-8000-000000000001",
-          caller: "econplanner",
-          durationMs: 2000,
-          pdfBytes: pdf.byteLength,
-          pageCount: 2,
-          sha256: pdfSha256,
-          links: {
-            download: "https://pdf-creator.example/reports/r30_00000000-0000-4000-8000-000000000001/download"
-          }
-        });
-      }
-      assert.equal(url.href, "https://pdf-creator.example/reports/r30_00000000-0000-4000-8000-000000000001/download");
+      assert.equal(url.href, "https://pdf-creator.example/api/v1/pdfs");
       assert.equal(options.redirect, "error");
+      assert.equal(options.headers.Authorization, `Bearer ${"a".repeat(43)}`);
       assert.equal(options.headers["x-vercel-protection-bypass"], "preview-bypass");
-      assert.equal(options.headers.Authorization, undefined);
-      return new Response(pdf, { headers: { "content-type": "application/pdf" } });
+      submitted = JSON.parse(options.body);
+      return new Response(pdf, { headers: { "content-type": "application/pdf", "X-PDF-Request-Id": "request-1",
+        "X-PDF-Caller": "econplanner", "X-PDF-Page-Count": "2", "X-PDF-SHA256": pdfSha256, "X-PDF-Duration-Ms": "2000" } });
     }
   });
 
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type"), /application\/pdf/);
   assert.match(response.headers.get("content-disposition"), /attachment/);
-  assert.equal(submitted.storeResult, true);
+  // Owner decision Dec 16, 2026: the PDF is never stored.
+  assert.equal(submitted.storeResult, false);
   assert.equal(submitted.storeHtml, false);
-  assert.equal(submitted.retentionDays, 30);
-  assert.equal(submitted.idempotencyKey, "econplanner:00000000-0000-4000-8000-000000000001");
-  assert.match(submitted.idempotencyKey, /^econplanner:[A-Za-z0-9._:-]{8,128}$/);
+  assert.equal("retentionDays" in submitted, false);
+  assert.equal("idempotencyKey" in submitted, false);
+  assert.equal(response.headers.get("x-pdf-request-id"), "request-1");
+  assert.equal(response.headers.get("x-pdf-sha256"), pdfSha256);
+  assert.equal(response.headers.get("x-pdf-report-id"), null);
   assert.match(submitted.html, /^<!doctype html>/i);
   assert.equal(/<script\b/i.test(submitted.html), false);
   assert.equal(/\son[a-z]+\s*=/i.test(submitted.html), false);

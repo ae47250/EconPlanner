@@ -430,7 +430,7 @@ async function runLiveProfile(profile, prepared, tools) {
       pdf = new Uint8Array(await response.arrayBuffer());
     } else {
       const result = await createPdfFromHtml(
-        { html: prepared.html, filename: `EconPlanner-${safeFileName(profile.id)}.pdf` },
+        { html: prepared.html, filename: `EconPlanner-${safeFileName(profile.id)}.pdf`, storeResult: false },
         { environment: process.env }
       );
       headers = verifyDiagnosticHeaders(result.diagnostics);
@@ -492,8 +492,7 @@ function verifyHttpHeaders(headers) {
     "X-PDF-Caller": headers.get("x-pdf-caller"),
     "X-PDF-Page-Count": headers.get("x-pdf-page-count"),
     "X-PDF-SHA256": headers.get("x-pdf-sha256"),
-    "X-PDF-Duration-Ms": headers.get("x-pdf-duration-ms"),
-    "X-PDF-Report-Id": headers.get("x-pdf-report-id")
+    "X-PDF-Duration-Ms": headers.get("x-pdf-duration-ms")
   });
 }
 
@@ -503,7 +502,6 @@ function verifyDiagnosticHeaders(diagnostics) {
   invariant(/^\d+$/.test(diagnostics?.["X-PDF-Page-Count"] || ""), "Invalid X-PDF-Page-Count.");
   invariant(/^[0-9a-f]{64}$/.test(diagnostics?.["X-PDF-SHA256"] || ""), "Invalid X-PDF-SHA256.");
   invariant(/^\d+$/.test(diagnostics?.["X-PDF-Duration-Ms"] || ""), "Invalid X-PDF-Duration-Ms.");
-  invariant(/^r(?:1|7|30)_[0-9a-f-]+$/i.test(diagnostics?.["X-PDF-Report-Id"] || ""), "Invalid X-PDF-Report-Id.");
   return {
     pageCount: Number(diagnostics["X-PDF-Page-Count"]),
     sha256: diagnostics["X-PDF-SHA256"]

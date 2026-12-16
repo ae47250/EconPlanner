@@ -84,7 +84,7 @@ export const comparisonStyles = css.global`
           outline-offset: 2px;
         }
         .regenerate-plans-button:disabled { cursor: wait; opacity: .65; }
-        .pdf-download-status { color: #33425d; font-size: 12px; }
+        .pdf-download-status, .declaration-form-status { color: #33425d; font-size: 12px; }
         .comparison-content {
           width: min(1460px, calc(100% - 3rem));
           margin: 0 auto;

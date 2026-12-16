@@ -333,7 +333,6 @@ export default function Page() {
   const latestReportRef = useRef(null);
   const pdfDownloadInFlightRef = useRef(false);
   const pdfDownloadAbortRef = useRef(null);
-  const pdfOperationRef = useRef(null);
   const generateButtonRef = useRef(null);
   const planEditTriggerRef = useRef(null);
   const downloadButtonRef = useRef(null);
@@ -362,6 +361,7 @@ export default function Page() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
   const [pdfStatus, setPdfStatus] = useState("");
+  const [declarationStatus, setDeclarationStatus] = useState(null);
   const [editingPlanCourseKey, setEditingPlanCourseKey] = useState("");
   const [planEditStatus, setPlanEditStatus] = useState("");
   const [planEditFeedback, setPlanEditFeedback] = useState(null);
@@ -746,7 +746,6 @@ export default function Page() {
     pdfDownloadAbortRef.current?.abort();
     pdfDownloadAbortRef.current = null;
     pdfDownloadInFlightRef.current = false;
-    pdfOperationRef.current = null;
     setIsDownloadingPdf(false);
     setPdfStatus("");
   }, [selectedPlanId, report, formData]);
@@ -1150,6 +1149,41 @@ export default function Page() {
     }
   }
 
+  function saveFile(blob, filename) {
+    const objectUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = objectUrl;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 0);
+  }
+
+  // Fills the Registrar's form in the browser from the plan on screen. Nothing is sent anywhere or stored.
+  async function saveDeclarationForm(planId) {
+    const economics = economicsResult(report);
+    const plan = (economics?.economicsPlans || []).find(item => item.id === planId);
+    if (!plan || declarationStatus?.busy) return;
+    setDeclarationStatus({ planId, busy: true, text: "Filling in your Major Declaration Form..." });
+    let form, blank;
+    try {
+      [form, blank] = await Promise.all([import("../lib/forms/major-declaration.js"), fetch("/forms/registrar-major-declaration-form.pdf")]);
+      if (!blank.ok) throw new Error(blank.status);
+    } catch {
+      setDeclarationStatus({ planId, text: "Your Major Declaration Form was not saved: the Registrar's blank form did not load. Check your connection and press the button again." });
+      return;
+    }
+    try {
+      const bytes = await form.majorDeclarationPdf({ formBytes: await blank.arrayBuffer(), plan,
+        requirements: economics.requirements, titleOf: courseTitle });
+      saveFile(new Blob([bytes], { type: "application/pdf" }), "Major-Declaration-Form-Economics.pdf");
+      setDeclarationStatus({ planId, text: "Major Declaration Form saved with your courses filled in. Open it, add your name, ID number, advisor and the term of each course you already took or are taking now, then submit it to the Registrar online." });
+    } catch {
+      setDeclarationStatus({ planId, text: "Your Major Declaration Form was not saved: a course on this plan could not be written on the form. Reload the page and press the button again. If it still fails, use Download PDF Report and fill in the Registrar's form by hand." });
+    }
+  }
+
   async function downloadSelectedPlanPdf(planId = selectedPlanId) {
     if (pdfDownloadInFlightRef.current || planEditInFlightRef.current || generationInFlightRef.current) return;
     const selectedPlan = (economicsResult(report)?.economicsPlans || [])
@@ -1164,27 +1198,22 @@ export default function Page() {
     pdfDownloadAbortRef.current = controller;
     setIsDownloadingPdf(true);
     setPdfStatus("Creating your PDF...");
-    if (pdfOperationRef.current?.selectedPlan?.id !== selectedPlan.id) pdfOperationRef.current = null;
-    if (!pdfOperationRef.current) {
-      pdfOperationRef.current = {
-        student: { ...formData, courses: selectedCourses(formData.courses, formData) },
-        preparedDate: formData.planCreationDate,
-        selectedPlan,
-        plans: economicsResult(report)?.economicsPlans || [],
-        format: "pdf",
-        downloadOperationId: crypto.randomUUID()
-      };
-    }
+    const pdfRequest = {
+      student: { ...formData, courses: selectedCourses(formData.courses, formData) },
+      preparedDate: formData.planCreationDate,
+      selectedPlan,
+      plans: economicsResult(report)?.economicsPlans || [],
+      format: "pdf"
+    };
     try {
       const response = await fetch("/api/reports/economics", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(pdfOperationRef.current),
+        body: JSON.stringify(pdfRequest),
         signal: controller.signal
       });
       if (!response.ok) {
         const result = await response.json().catch(() => ({}));
-        if (result.code === "PDF_REPORT_CHANGED") pdfOperationRef.current = null;
         throw new Error(result.error || "The PDF could not be created.");
       }
       if (!response.headers.get("content-type")?.toLowerCase().startsWith("application/pdf")) {
@@ -1193,16 +1222,8 @@ export default function Page() {
 
       const blob = await response.blob();
       if (controller.signal.aborted) return;
-      const objectUrl = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = objectUrl;
-      link.download = "EconPlanner-Economics-Plan.pdf";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 0);
+      saveFile(blob, "EconPlanner-Economics-Plan.pdf");
       setPdfStatus("PDF ready. Download started.");
-      pdfOperationRef.current = null;
     } catch (error) {
       if (controller.signal.aborted) return;
       setPdfStatus(studentFacingRequestError(error, "The PDF could not be created.", "The PDF service could not connect. Please try again.", "PDF creation"));
@@ -1678,9 +1699,11 @@ export default function Page() {
           onRegenerate={() => mapMajors()}
           onRegeneratePlan={planId => mapMajors(null, planId)}
           onDownloadPdf={downloadSelectedPlanPdf}
+          onSaveDeclarationForm={saveDeclarationForm}
           downloadButtonRef={downloadButtonRef}
           isDownloadingPdf={isDownloadingPdf}
           pdfStatus={pdfStatus}
+          declarationStatus={declarationStatus}
           onEditPlanCourse={editPlanCourse}
           onUndoPlanEdit={undoPlanEdit}
         />

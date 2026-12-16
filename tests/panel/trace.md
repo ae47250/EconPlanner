@@ -722,6 +722,9 @@ Rule or reason code → policy message keys → panel students.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 31): Review your courses
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 34, 37, 38): Review your graduation timeline and show this screen to your advisor.
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 29, 50): Save less room
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 32, 36, 39, 42, 44, 46, 47, 48, 49): Save Major Declaration Form: Balanced
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 01, 02, 03, 05, 19, 46, 47, 48, 49): Save Major Declaration Form: Explore the Major
+- **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 02, 08): Save Major Declaration Form: One Year Early
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 52): Senior
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 05, 19, 47, 48, 49): Sophomore
 - **SCREEN** (app/components/PlanComparisonScreen.js, PlanComparisonScreen; students 06): Sophomore (custom graduation year)

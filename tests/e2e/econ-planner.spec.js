@@ -1,4 +1,6 @@
 import { execFileSync } from "node:child_process";
+import { readFile } from "node:fs/promises";
+import { PDFDocument } from "pdf-lib";
 import { visitPlan } from "./cp7-helpers.js";
 import { test, expect } from "@playwright/test";
 import {
@@ -720,6 +722,25 @@ test("CP5 displays distinct Balanced, Explore the Major, and One Year Early plan
   expect(new Set(economics.economicsPlans.map(plan => JSON.stringify(plan.terms))).size).toBe(3);
   expect(economics.economicsCandidateOutcomes).toHaveLength(3);
   expect(economics.economicsCandidateOutcomes.every(outcome => outcome.candidatePool?.complete === false)).toBe(true);
+});
+
+test("Save Major Declaration Form saves the Registrar's form with the plan's courses and sends nothing to the server", async ({ page }) => {
+  await reviewBalanced(page);
+  const posts = [];
+  page.on("request", request => { if (request.method() !== "GET") posts.push(request.url()); });
+  const saved = page.waitForEvent("download");
+  await page.locator('article[data-plan-id="balanced"]').getByRole("button", { name: "Save Major Declaration Form: Balanced", exact: true }).click();
+  const download = await saved;
+  expect(download.suggestedFilename()).toBe("Major-Declaration-Form-Economics.pdf");
+  const status = page.locator('article[data-plan-id="balanced"] .declaration-form-status');
+  await expect(status).toContainText("Major Declaration Form saved");
+  await expect(status).toBeInViewport();
+  const form = (await PDFDocument.load(await readFile(await download.path()))).getForm();
+  expect(form.getTextField("Major").getText()).toBe("Economics");
+  expect(form.getTextField("CourseID 1").getText()).toBe("ECO 113");
+  expect(form.getTextField("CourseID 15").getText()).toBe("ECO 461");
+  expect(form.getTextField("Name").getText()).toBeUndefined();
+  expect(posts).toEqual([]);
 });
 
 test("PDF download recovers cleanly after failed and aborted requests", async ({ page }) => {

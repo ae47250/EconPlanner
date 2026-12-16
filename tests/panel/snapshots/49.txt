@@ -55,6 +55,8 @@ SCREEN > Plan: Balanced > More
 Regenerate this plan
 SCREEN > Plan: Balanced > More
 Download PDF Report: Balanced
+SCREEN > Plan: Balanced > More
+Save Major Declaration Form: Balanced
 SCREEN > Plan: Balanced > Notes: Things to keep in mind
 Things to keep in mind
 Classes to finish first
@@ -125,6 +127,8 @@ SCREEN > Plan: Explore the Major > More
 Regenerate this plan
 SCREEN > Plan: Explore the Major > More
 Download PDF Report: Explore the Major
+SCREEN > Plan: Explore the Major > More
+Save Major Declaration Form: Explore the Major
 SCREEN > Plan: Explore the Major > Notes: Things to keep in mind
 Things to keep in mind
 Classes to finish first
