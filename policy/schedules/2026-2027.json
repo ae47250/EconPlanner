@@ -10,7 +10,8 @@
     "SCHEDULE-2026-2027-MATH-FALL#image",
     "SCHEDULE-2026-2027-MATH-WINTER-MAY#image",
     "SCHEDULE-2026-2027-BUSINESS-FALL#image",
-    "OWNER-BUSN323-2026-2027-2026-09-28"
+    "OWNER-BUSN323-2026-2027-2026-09-28",
+    "OWNER-REGISTRAR-CSV-2026-2027-2026-12-16"
   ],
   "effectiveDate": "2026-09-28",
   "supersedes": "schedule-2026-2027-v2",
@@ -285,11 +286,11 @@
             "location": "Hanover College Science Center - 112"
           },
           "sourceRefs": [
-            "SCHEDULE-2026-2027-MATH-FALL#MAT-121-A"
+            "OWNER-REGISTRAR-CSV-2026-2027-2026-12-16"
           ],
           "instructor": "Nguyen, Duong",
           "seatsOpen": 15,
-          "capacity": 24,
+          "capacity": 20,
           "availabilityAsOf": null,
           "verificationDate": null
         },
@@ -411,6 +412,36 @@
           "capacity": 26,
           "availabilityAsOf": null,
           "verificationDate": null
+        },
+        {
+          "sectionId": "2026-FALL-PSY-217-A",
+          "course": "PSY 217",
+          "title": "Statistical Analysis",
+          "crossListedAs": [],
+          "units": 1,
+          "offeringExistence": "OFFERED",
+          "enrollmentState": "OPEN",
+          "meeting": {
+            "days": [
+              "MON",
+              "WED",
+              "FRI"
+            ],
+            "startTime": "12:00",
+            "endTime": "13:10",
+            "startDate": "2026-08-24",
+            "endDate": "2026-12-11",
+            "delivery": "UNKNOWN",
+            "location": null
+          },
+          "sourceRefs": [
+            "OWNER-REGISTRAR-CSV-2026-2027-2026-12-16"
+          ],
+          "instructor": "Saczawa, Mary",
+          "seatsOpen": null,
+          "capacity": 48,
+          "availabilityAsOf": null,
+          "verificationDate": null
         }
       ],
       "coverageScopes": [
@@ -433,6 +464,13 @@
           "coverage": "COMPLETE",
           "sourceRefs": [
             "OWNER-BUSN323-2026-2027-2026-09-28"
+          ]
+        },
+        {
+          "course": "PSY 217",
+          "coverage": "COMPLETE",
+          "sourceRefs": [
+            "OWNER-REGISTRAR-CSV-2026-2027-2026-12-16"
           ]
         }
       ]
@@ -792,9 +830,9 @@
             "location": ""
           },
           "sourceRefs": [
-            "SCHEDULE-2026-2027-MATH-WINTER-MAY#MAT-217-K"
+            "OWNER-REGISTRAR-CSV-2026-2027-2026-12-16"
           ],
-          "instructor": "Wahl, Barbara J.",
+          "instructor": "Jagels, Carl F.",
           "seatsOpen": 24,
           "capacity": 24,
           "availabilityAsOf": null,
@@ -810,20 +848,21 @@
           "enrollmentState": "OPEN",
           "meeting": {
             "days": [
-              "TUE",
-              "THU"
+              "MON",
+              "WED",
+              "FRI"
             ],
-            "startTime": "10:00",
-            "endTime": "11:45",
+            "startTime": "13:20",
+            "endTime": "14:30",
             "startDate": "2027-01-11",
             "endDate": "2027-04-23",
             "delivery": "IN_PERSON",
             "location": ""
           },
           "sourceRefs": [
-            "SCHEDULE-2026-2027-MATH-WINTER-MAY#MAT-217-L"
+            "OWNER-REGISTRAR-CSV-2026-2027-2026-12-16"
           ],
-          "instructor": "Isom, April",
+          "instructor": "Wahl, Barbara J.",
           "seatsOpen": 24,
           "capacity": 24,
           "availabilityAsOf": null,

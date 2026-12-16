@@ -67,6 +67,13 @@
       "sha256": "d3b5f859ad84aa1be4f2d29091a71c24062be7cc12dcb26347e3d48b3bfe2ed2",
       "visibleContent": "Owner authoritative statement: BUSN 323 is offered in Fall 2026 only. It is not offered in Winter 2027.",
       "reviewNote": "Statement and explicit course/year/term boundaries independently reviewed September 28, 2026. This is not a registrar screenshot or a recurring offering rule."
+    },
+    {
+      "sourceId": "REGISTRAR-CSV-2026-2027",
+      "path": "policy/provenance/owner-registrar-csv-2026-2027-2026-12-16.md",
+      "sha256": "629095fc5c79f82820870569b31ca929e107de798223284a000be3d74bc028f1",
+      "visibleContent": "Corrected 2026-27 rows from the Registrar's schedule file",
+      "reviewNote": "Owner supplied the Registrar file on December 16, 2026 and ruled it authoritative for conflicts."
     }
   ],
   "sections": [
@@ -382,11 +389,11 @@
       "availability": {
         "state": "open",
         "seatsOpen": 15,
-        "capacity": 24,
+        "capacity": 20,
         "asOf": null
       },
       "verificationDate": null,
-      "sourceReference": "data/raw/economics/schedule-2026-2027-math-fall.png",
+      "sourceReference": "policy/provenance/owner-registrar-csv-2026-2027-2026-12-16.md",
       "instructor": "Nguyen, Duong",
       "unknownFields": [
         "verificationDate",
@@ -672,8 +679,8 @@
         "asOf": null
       },
       "verificationDate": null,
-      "sourceReference": "data/raw/economics/schedule-2026-2027-math-winter-spring.png",
-      "instructor": "Wahl, Barbara J.",
+      "sourceReference": "policy/provenance/owner-registrar-csv-2026-2027-2026-12-16.md",
+      "instructor": "Jagels, Carl F.",
       "unknownFields": [
         "verificationDate",
         "availability.asOf"
@@ -694,11 +701,12 @@
       },
       "meeting": {
         "days": [
-          "Tue",
-          "Thu"
+          "Mon",
+          "Wed",
+          "Fri"
         ],
-        "startTime": "10:00 AM",
-        "endTime": "11:45 AM"
+        "startTime": "1:20 PM",
+        "endTime": "2:30 PM"
       },
       "availability": {
         "state": "open",
@@ -707,8 +715,8 @@
         "asOf": null
       },
       "verificationDate": null,
-      "sourceReference": "data/raw/economics/schedule-2026-2027-math-winter-spring.png",
-      "instructor": "Isom, April",
+      "sourceReference": "policy/provenance/owner-registrar-csv-2026-2027-2026-12-16.md",
+      "instructor": "Wahl, Barbara J.",
       "unknownFields": [
         "verificationDate",
         "availability.asOf"
@@ -1207,6 +1215,43 @@
       ],
       "sourceReference": "data/raw/economics/schedule-2026-2027-winter-may-revision-2.png",
       "canonicalIdentitySourceReference": "data/raw/economics/Econ_Major_Requirements_and_Prerequisites.md#ECO-234"
+    },
+    {
+      "term": "Fall",
+      "course": "PSY 217",
+      "canonicalCrossListIdentity": [
+        "PSY 217"
+      ],
+      "section": "A",
+      "title": "Statistical Analysis",
+      "units": 1,
+      "courseDates": {
+        "startDate": "2026-08-24",
+        "endDate": "2026-12-11"
+      },
+      "meeting": {
+        "days": [
+          "Mon",
+          "Wed",
+          "Fri"
+        ],
+        "startTime": "12:00 PM",
+        "endTime": "1:10 PM"
+      },
+      "availability": {
+        "state": "open",
+        "seatsOpen": null,
+        "capacity": 48,
+        "asOf": null
+      },
+      "verificationDate": null,
+      "sourceReference": "policy/provenance/owner-registrar-csv-2026-2027-2026-12-16.md",
+      "instructor": "Saczawa, Mary",
+      "unknownFields": [
+        "verificationDate",
+        "availability.seatsOpen",
+        "availability.asOf"
+      ]
     }
   ],
   "offeringConfirmations": [
@@ -1250,6 +1295,13 @@
           "coverage": "COMPLETE",
           "sourceRefs": [
             "OWNER-BUSN323-2026-2027-2026-09-28"
+          ]
+        },
+        {
+          "course": "PSY 217",
+          "coverage": "COMPLETE",
+          "sourceRefs": [
+            "OWNER-REGISTRAR-CSV-2026-2027-2026-12-16"
           ]
         }
       ]

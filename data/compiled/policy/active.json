@@ -9,9 +9,9 @@
           "compatibility/planning-constraints.json": "sha256:124afd60cfabc4ddc3936b519f63f5271be626a5a53b9c3ed5e9dd4f3f1f91b4",
           "compatibility/prerequisites.json": "sha256:165d06580b462972e60c5ac5292b2da0338c217840ecac00476b757f516cd245",
           "compatibility/requirements.json": "sha256:2cbd0e1a448cb84f087377079e875a12ebc616e12eab2840baa6eecc22898683",
-          "compatibility/schedule-2026-2027.json": "sha256:c5d790588a082e4a7076d5cb0e4d8b533aa7e66f54bce9cad7a88d887a5599b3"
+          "compatibility/schedule-2026-2027.json": "sha256:e6c9058235c322c2beda021b6cf9fb400c9dcb1c3d17baef13b127078b89ee1b"
         },
-        "contentHash": "sha256:ed339b4719c759304a146d48f41ecc7c3f5b1456ef7d3ace013ff5c1b3c0abdc",
+        "contentHash": "sha256:f689c4f413a8bdf223029585c307c66cb43eba81501f7d05a8e0793123e46716",
         "releasePath": "releases/econ-2025-2026.1/bundle.json"
       }
     }

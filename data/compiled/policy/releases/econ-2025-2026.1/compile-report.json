@@ -31,20 +31,20 @@
       "status": "GENERATED"
     },
     {
-      "canonicalHash": "sha256:c5d790588a082e4a7076d5cb0e4d8b533aa7e66f54bce9cad7a88d887a5599b3",
+      "canonicalHash": "sha256:e6c9058235c322c2beda021b6cf9fb400c9dcb1c3d17baef13b127078b89ee1b",
       "output": "compatibility/schedule-2026-2027.json",
       "runtimeOutput": "data/normalized/economics/schedule-2026-2027.json",
       "source": "canonical Knowledge Hub manifest inputs",
       "status": "GENERATED"
     }
   ],
-  "contentHash": "sha256:ed339b4719c759304a146d48f41ecc7c3f5b1456ef7d3ace013ff5c1b3c0abdc",
+  "contentHash": "sha256:f689c4f413a8bdf223029585c307c66cb43eba81501f7d05a8e0793123e46716",
   "counts": {
     "activeRules": 58,
     "courses": 31,
     "historicalOfferingRecords": 0,
-    "scheduleSections": 31,
-    "sources": 39,
+    "scheduleSections": 32,
+    "sources": 40,
     "unresolvedReviewRecords": 5
   },
   "determinism": {
