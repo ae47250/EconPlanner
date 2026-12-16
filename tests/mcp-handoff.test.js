@@ -970,6 +970,8 @@ test("course_info gives catalogue descriptions and both years' instructors, incl
   assert.equal(mat217.title, "Applied Statistics");
   assert.equal(mat217.taught2025_26.length, 8);
   assert.equal(psy217.title, "Statistical Analysis");
+  assert.deepEqual(psy217.taught2026_27, [{ term: "Fall 2026", section: "A", instructor: "Saczawa, Mary", meets: "Mon/Wed/Fri, 12:00–1:10 p.m." }]);
+  assert.match(reply.content[0].text, /Winter 2027 L: Wahl, Barbara J\. \(Mon\/Wed\/Fri, 1:20–2:30 p\.m\.\)/);
   assert.equal(eco315.description, null);
   assert.equal(unknown.known, false);
   const text = reply.content[0].text;
