@@ -1,5 +1,8 @@
 allowBuilds:
+  esbuild: false
   sharp: false
+overrides:
+  '@modelcontextprotocol/client': 2.4.0
 minimumReleaseAgeExclude:
   - '@playwright/test@1.62.1'
   - playwright-core@1.62.1
