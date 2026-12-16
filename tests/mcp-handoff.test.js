@@ -53,7 +53,7 @@ test("hosted MCP advertises the same two tools with a five-minute function limit
     assert.ok(tool._meta?.["openai/toolInvocation/invoking"]?.length <= 64);
     assert.ok(tool._meta?.["openai/toolInvocation/invoked"]?.length <= 64);
   }
-  assert.match(tools[0].description, /Ask for the declaration catalogue year first/);
+  assert.match(tools[0].description, /The catalogue year \(catalogYear\) is optional: leave it out unless the student states one/);
   assert.match(tools[1].description, /Use after generate_plans/);
 });
 
