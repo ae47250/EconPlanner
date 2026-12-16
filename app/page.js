@@ -1174,7 +1174,7 @@ export default function Page() {
       const bytes = await majorDeclarationPdf({ formBytes: await blank.arrayBuffer(), plan,
         requirements: economics.requirements, titleOf: courseTitle });
       saveFile(new Blob([bytes], { type: "application/pdf" }), "Major-Declaration-Form-Economics.pdf");
-      setPdfStatus("Major Declaration Form saved with your courses filled in. Open it, add your name, ID number, advisor and the term of each course you already took, then submit it to the Registrar online.");
+      setPdfStatus("Major Declaration Form saved with your courses filled in. Open it, add your name, ID number, advisor and the term of each course you already took or are taking now, then submit it to the Registrar online.");
     } catch (error) {
       setPdfStatus(`Your Major Declaration Form was not saved: ${error.message}. Check your connection and press the button again.`);
     }

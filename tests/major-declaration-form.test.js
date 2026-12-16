@@ -42,12 +42,13 @@ test("the saved form carries the plan's courses on the Registrar's own lines", a
   // Planned for a year with no published schedule: no instructor.
   assert.deepEqual(majorRow(form, 3), ["ECO 213", "Intermediate Microeconomics", "Required", "1", "Fall 2027", ""]);
   // Owner decision: a slot with no course chosen is listed by slot name and term.
-  assert.deepEqual(majorRow(form, 7), ["", "Economics elective (200+)", "Elective", "1", "Fall 2027", ""]);
+  assert.deepEqual(majorRow(form, 7), ["", "Economics elective", "Elective", "1", "Fall 2027", ""]);
   assert.deepEqual(majorRow(form, 11), ["", "", "", "", "", ""]);
   assert.deepEqual(["CourseID 15", "Elective 15", "15", "15_2", "Instructor 15"].map(name => text(form, name)),
     ["ECO 461", "Required", "1", "Winter 2029", ""]);
+  // The plan says "Taking now", which is not a term: the student types it.
   assert.deepEqual(["Course IDRow1", "Course Title 1", "or Electiv e 1", "Credit 1", "Term 1"].map(name => text(form, name)),
-    ["MAT 121", "Calculus I", "Required", "1", "Taking now"]);
+    ["MAT 121", "Calculus I", "Required", "1", ""]);
 });
 
 test("the student's own boxes stay empty and every box stays typeable", async () => {
