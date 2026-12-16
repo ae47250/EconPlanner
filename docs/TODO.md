@@ -32,8 +32,11 @@ Last updated: Dec 16, 2026.
 ### To do
 - **Unused code to remove: the stored-download path in `lib/pdf-creation-client.js`** (and its retry tests). The app no longer asks the PDF service to store anything, so that branch is never reached. Left in this round because removing it rewrites about ten tests.
 - **Chat rules inside ChatGPT.** EconPlanner's server instructions may only state facts (a test forbids reply wording), so the no-pick and which-option-is-shown rules live in the Guide. For ChatGPT they go into the plugin's skill through Plugin Creator. ChatGPT's own behaviour with comparisons has not been examined.
-- **Three more status sentences sit in `app/page.js`** (Major Declaration Form: filling, saved, not saved). Move with the others listed under "Follow-ups found Dec 5, 2026".
+- **Four more status sentences sit in `app/page.js`** (Major Declaration Form: filling, saved, and two not-saved reasons). Move with the others listed under "Follow-ups found Dec 5, 2026".
 - **Major Declaration Form, later:** a term for courses already taken (the app does not know it, so the form says "Completed", "AP credit" or "Transfer credit" and the student types the term), a second-major copy, and other majors (HCplanner item AE, which also waits on the minor form).
+- **Major Declaration Form, from the Dec 16 blind review, not built:** (1) open the saved form once in Adobe Acrobat and type a name (checked only in Chrome's PDF viewer); (2) for years with no published schedule the form prints the planned term as a plain term, and ECO 213 and ECO 214 can each land in Fall 2027 on different students' forms although only one runs then; (3) three titles differ slightly from the catalogue's wording (ECO 257, MAT 113, "Spring/May" for Spring Term).
+- **Hanover Guide, small:** at the limit the EconPlanner door's page line still reads "Trial limit reached. Start a new conversation." while the server's reason says 25 questions and New chat.
+- **Deploy order for this round:** EconPlanner first, then the Guide (the Guide's how-to line mentions the form button).
 - **Found in the Dec 16 review, not built:** the HCplanner door passes a failed plan call to its panel, and the Guide has no route for a comparison whose second call fails.
 - **Test course_info in a ChatGPT chat** (ask for a course's description and instructor).
 - **Owner decision: ECO 222 every May or every other May.** It ran in May 2027 only of the last two years. Claude's recommendation: every other year (next May 2029) until a third year of schedules exists.

@@ -430,7 +430,7 @@ async function runLiveProfile(profile, prepared, tools) {
       pdf = new Uint8Array(await response.arrayBuffer());
     } else {
       const result = await createPdfFromHtml(
-        { html: prepared.html, filename: `EconPlanner-${safeFileName(profile.id)}.pdf` },
+        { html: prepared.html, filename: `EconPlanner-${safeFileName(profile.id)}.pdf`, storeResult: false },
         { environment: process.env }
       );
       headers = verifyDiagnosticHeaders(result.diagnostics);

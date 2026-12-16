@@ -361,6 +361,7 @@ export default function Page() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
   const [pdfStatus, setPdfStatus] = useState("");
+  const [declarationStatus, setDeclarationStatus] = useState(null);
   const [editingPlanCourseKey, setEditingPlanCourseKey] = useState("");
   const [planEditStatus, setPlanEditStatus] = useState("");
   const [planEditFeedback, setPlanEditFeedback] = useState(null);
@@ -1163,20 +1164,23 @@ export default function Page() {
   async function saveDeclarationForm(planId) {
     const economics = economicsResult(report);
     const plan = (economics?.economicsPlans || []).find(item => item.id === planId);
-    if (!plan) return;
-    setPdfStatus("Filling in your Major Declaration Form...");
+    if (!plan || declarationStatus?.busy) return;
+    setDeclarationStatus({ planId, busy: true, text: "Filling in your Major Declaration Form..." });
+    let form, blank;
     try {
-      const [{ majorDeclarationPdf }, blank] = await Promise.all([
-        import("../lib/forms/major-declaration.js"),
-        fetch("/forms/registrar-major-declaration-form.pdf")
-      ]);
-      if (!blank.ok) throw new Error(`the Registrar's blank form did not load (error ${blank.status})`);
-      const bytes = await majorDeclarationPdf({ formBytes: await blank.arrayBuffer(), plan,
+      [form, blank] = await Promise.all([import("../lib/forms/major-declaration.js"), fetch("/forms/registrar-major-declaration-form.pdf")]);
+      if (!blank.ok) throw new Error(blank.status);
+    } catch {
+      setDeclarationStatus({ planId, text: "Your Major Declaration Form was not saved: the Registrar's blank form did not load. Check your connection and press the button again." });
+      return;
+    }
+    try {
+      const bytes = await form.majorDeclarationPdf({ formBytes: await blank.arrayBuffer(), plan,
         requirements: economics.requirements, titleOf: courseTitle });
       saveFile(new Blob([bytes], { type: "application/pdf" }), "Major-Declaration-Form-Economics.pdf");
-      setPdfStatus("Major Declaration Form saved with your courses filled in. Open it, add your name, ID number, advisor and the term of each course you already took or are taking now, then submit it to the Registrar online.");
-    } catch (error) {
-      setPdfStatus(`Your Major Declaration Form was not saved: ${error.message}. Check your connection and press the button again.`);
+      setDeclarationStatus({ planId, text: "Major Declaration Form saved with your courses filled in. Open it, add your name, ID number, advisor and the term of each course you already took or are taking now, then submit it to the Registrar online." });
+    } catch {
+      setDeclarationStatus({ planId, text: "Your Major Declaration Form was not saved: a course on this plan could not be written on the form. Reload the page and press the button again. If it still fails, use Download PDF Report and fill in the Registrar's form by hand." });
     }
   }
 
@@ -1699,6 +1703,7 @@ export default function Page() {
           downloadButtonRef={downloadButtonRef}
           isDownloadingPdf={isDownloadingPdf}
           pdfStatus={pdfStatus}
+          declarationStatus={declarationStatus}
           onEditPlanCourse={editPlanCourse}
           onUndoPlanEdit={undoPlanEdit}
         />
