@@ -9,17 +9,18 @@ Last updated: Dec 16, 2026.
 - **Plan card for generate_plans (PR #156, merged Dec 15).** EconPlanner's server draws both plans in one fixed layout with the Open in EconPlanner button. Live test in ChatGPT passed: waiting line, card, button opens the plans on the website, short summary below the card.
 - **EconPlanner-plugin v0.6.5 (ChatGPT) uses course_options and edit_plan; live swap test passed (ECO 321 to BUSN 323)**
 - **Plugin parity round (PR #158).** New tool `edit_plan` (move, swap, add, remove a course; card after every change), new tool `course_options` (where a course can go, what can replace it, with the website's reasons), website setup choices added to `generate_plans` (custom graduation year, schedule already set, room for other courses, transfer and AP credit), and one AGENTS.md line on the card's own wording. `move_course` stays for now because the Hanover Guide calls it.
+- **Plugin round 3 (PR #159, merged Dec 16).** No-plan reasons, saved-plan viewing, refused-edit and setup parity, course-choice wording, fuller card advice, host-neutral links. Tester findings fixed in the same PR (course-choice headings, plain card message after a wrong ID, shared card lines first).
+- **Card address follows the card (PR #160, merged Dec 16).** ChatGPT keeps saved copies of a card by its address, so the address is now built from the card's contents. Live ChatGPT test after the merge shows the new card.
+- **Hanover Guide EconPlanner door (HanoverGuide PR #14, merged Dec 16).** Chat on the left, EconPlanner's own card on the right, live tools and instructions from the engine, Enter-to-send. Live test passed.
 
 ### In progress
-- **Plugin round 3 (this PR, branch codex/plugin-round3):** no-plan reasons, saved-plan viewing, refused-edit and setup parity, course-choice wording, fuller card advice and host-neutral links.
-- **Hanover Guide EconPlanner door shows EconPlanner's card and reads the engine's tools and instructions, with Enter-to-send in the HCplanner door (HanoverGuide PR #14, branch codex/econ-card-door)**
-
-### Parked
-- **Hanover Guide second door that runs EconPlanner-plugin itself:** parked by the owner.
+- Nothing.
 
 ### To do
-- **After the Guide PR merges: delete move_course and its tests**
-- **Delete merged branch codex/plugin-parity**
+- **Next pair of rounds (form round), one prompt each:**
+  - EconPlanner: an `open_planner` card that shows EconPlanner's own start form (year, courses) and builds plans from it. In the same round, delete `move_course` and rewrite its seven tests in `tests/mcp-handoff.test.js` to use `edit_plan`, so their checks (study-abroad terms, notes, statuses after a move) are kept.
+  - Hanover Guide: show that form on page load, forward `generate_plans`, and delete the Guide's own start screen, `catalog_data.py`, `refresh-catalog.mjs` and the `move_course` hide entry in `hc_chat.py`.
+- **Delete merged branches:** codex/plugin-parity, codex/plugin-round3, fix/card-address (EconPlanner) and codex/econ-card-door (HanoverGuide).
 - **Delete the old branch `codex/interactive-plan-card`** (commit a99810a, built on code from before PR #51; never merged). Owner to confirm.
 - **Plan card:** a term missing from the middle of only one plan is drawn at the bottom of the card instead of in date order (seen only with synthetic data).
 - **Course-title matching for typed course names** (parked; needs an owner decision on how strict the matching is).
