@@ -8,9 +8,9 @@ import { verifyPlanningState } from "../lib/planning/mcp-state.js";
 import { planForEdit } from "../lib/planning/mcp-tools.js";
 import { buildPlanningSlots, resolvePlanningContext } from "../lib/planning/horizon.js";
 import { browserPlanView } from "../lib/planning/move-options-view.js";
-import { courseChangeChoices } from "../lib/planning/course-change-choices.js";
+import { courseChangeChoices, extraCourseUnavailableReason } from "../lib/planning/course-change-choices.js";
 import { studentDisplayMessages, studentFriendlyMoveCondition, studentFriendlyMoveDetails, studentFriendlyMoveNextStep,
-  studentFriendlyUnavailableReason, termWithYear } from "../lib/planning/student-language.js";
+  termWithYear } from "../lib/planning/student-language.js";
 import { runtimePolicyBundle } from "../lib/policy/compat-normalized.js";
 import { prepareProfile } from "../scripts/panel/profile.mjs";
 import { GET as getPlannerFingerprint, POST as runPlanner } from "../app/api/majors/map/route.js";
@@ -424,8 +424,7 @@ test("course_options matches the website extra-course list and every usable addi
     reason: studentFriendlyMoveCondition(item, item.course, messages), details: studentFriendlyMoveDetails(item),
     nextStep: studentFriendlyMoveNextStep(item, messages), edit: { type: "add-extra", toTermId: termId, course: item.course } })));
   assert.deepEqual(options.unavailable, [...new Set(items.filter(item => !usable.includes(item)).map(item =>
-    `${termWithYear(raw.terms.find(term => term.slotId === termId).term)}: ${[studentFriendlyUnavailableReason(item, messages),
-      studentFriendlyMoveNextStep(item, messages)].filter(Boolean).join(" ")}`))].map(reason => ({ reason })));
+    `${termWithYear(raw.terms.find(term => term.slotId === termId).term)}: ${extraCourseUnavailableReason(item, messages)}`))].map(reason => ({ reason })));
   for (const option of options.choices) assert.equal((await editChat(generated, option.edit)).accepted, true, JSON.stringify(option));
 });
 
@@ -485,9 +484,9 @@ test("generate_plans returns custom-graduation validation errors word for word",
   }
 });
 
-test("generation bounds non-major reservations before locking study-abroad terms", async () => {
+test("generation preserves valid non-major reservations before locking study-abroad terms", async () => {
   const input = { planningDate: "2026-11-21", standing: "freshman", courses: [],
-    reservedCourseUnits: { "winter-2027": 9, "fall-2027": -1, "spring-2027": 2, "winter-2029": 2, "summer-2027": 2 },
+    reservedCourseUnits: { "winter-2027": 2, "fall-2027": 0, "spring-2027": 1, "winter-2029": 2, "summer-2027": 2 },
     studyAbroadTerm: "winter-2029", studyAbroadMayOverlap: true };
   const generated = await generatedChat(input), { student } = await stored(generated.stateToken);
   assert.deepEqual(student.reservedCourseUnits, { "winter-2027": 2, "fall-2027": 0, "spring-2027": 1, "winter-2029": 4, "spring-2029": 1 });
@@ -549,7 +548,11 @@ test("all panel profiles using supported chat inputs stay within token limits", 
       courses: student.courses.map(course => ({ code: course.code, status: course.status,
         ...(course.source === "ap_credit" ? { source: "ap_credit" } : course.status === "transfer" ? { source: "transfer_equivalency_unapproved" } : {}) })) };
     const reply = await toolHandlers().get("generate_plans")(input);
-    assert.equal(reply.isError, false, `Panel ${profile.id}: ${reply.structuredContent.message}`);
+    if (profile.id === "50") {
+      assert.equal(reply.isError, true);
+      assert.equal(reply.structuredContent.message, "Winter 2027 allows 0 to 2 course units for other courses. Fall 2027 allows 0 to 2 course units for other courses. Winter 2028 allows 0 to 2 course units for other courses.");
+      assert.equal(reply.structuredContent.stateToken, undefined);
+    } else assert.equal(reply.isError, false, `Panel ${profile.id}: ${reply.structuredContent.message}`);
     if (!reply.structuredContent.stateToken) continue;
     const state = await stored(reply.structuredContent.stateToken), bytes = Buffer.byteLength(JSON.stringify(state));
     assert.deepEqual(state.displayPlans, JSON.parse(JSON.stringify(reply.structuredContent.plans)));
@@ -591,29 +594,31 @@ function toolDefinitions() {
   registerPlannerTools({ registerTool: (name, definition) => definitions.set(name, definition) }, { runPlanner, getPlannerFingerprint, secret: stateKey });
   return definitions;
 }
-const validSetupIds = () => buildPlanningSlots(resolvePlanningContext(parityStudent)).map(slot => slot.id);
+const validSetupIds = () => buildPlanningSlots(resolvePlanningContext(parityStudent)).filter(slot => !slot.isSummer).map(slot => slot.id);
 const termIdMessage = ids => `That term ID is not in this plan. Valid term IDs: ${ids.join(", ")}.`;
 
-test("review 1: setup key formats are checked in the schema and handler with valid IDs", async () => {
+test("review 1: setup key formats are checked once in the handler with valid IDs", async () => {
   const schema = toolDefinitions().get("generate_plans").inputSchema;
   for (const field of ["reservedCourseUnits", "scheduleSetByTerm"]) {
     const input = { ...parityInput, [field]: { "Winter 2027": field === "scheduleSetByTerm" ? true : 2 } };
     const parsed = schema.safeParse(input);
-    assert.equal(parsed.success, false);
-    assert.equal(parsed.error.issues[0].message, termIdMessage(validSetupIds()));
+    assert.equal(parsed.success, true);
+    assert.deepEqual(parsed.data, input);
     const reply = await toolHandlers().get("generate_plans")(input);
     assert.equal(reply.isError, true);
     assert.equal(reply.structuredContent.message, termIdMessage(validSetupIds()));
   }
 });
 
-test("review 1: a setup key outside the horizon is rejected with valid term IDs", async () => {
+test("review 1: outside-horizon reservations are rejected and inactive schedule choices are unused", async () => {
   for (const field of ["reservedCourseUnits", "scheduleSetByTerm"]) {
     const input = { ...parityInput, [field]: { "fall-2099": field === "scheduleSetByTerm" ? true : 1 } };
     const reply = await toolHandlers().get("generate_plans")(input);
-    assert.equal(reply.isError, true);
-    assert.equal(reply.structuredContent.message, termIdMessage(validSetupIds()));
-    assert.equal(toolDefinitions().get("generate_plans").inputSchema.safeParse(input).success, false);
+    assert.equal(reply.isError, field === "reservedCourseUnits");
+    assert.equal(reply.structuredContent.message, field === "reservedCourseUnits" ? termIdMessage(validSetupIds())
+      : "EconPlanner returned validated plans. The schedule-set choice for Fall 2099 was not used because it is not the current add/drop term.");
+    assert.equal(toolDefinitions().get("generate_plans").inputSchema.safeParse(input).success, true);
+    if (field === "scheduleSetByTerm") assert.deepEqual((await stored(reply.structuredContent.stateToken)).student.scheduleSetByTerm, {});
   }
 });
 
@@ -641,7 +646,14 @@ test("review 3: invalid plan, term and course IDs name their valid replacements"
   ];
   for (const [name, input, expected] of calls) {
     const reply = await toolHandlers().get(name)(input);
-    assert.equal(reply.isError, true);
+    assert.equal(reply.isError, name === "course_options");
+    if (name === "edit_plan") {
+      assert.equal(reply.structuredContent.accepted, false);
+      assert.deepEqual(reply.structuredContent.plans, generated.plans);
+      assert.equal(reply.structuredContent.stateToken, generated.stateToken);
+      assert.equal(reply.structuredContent.openInEconPlannerUrl,
+        openInEconPlannerUrl(generated.stateToken, input.planId === "missing" ? generated.plans[0].id : input.planId));
+    }
     assert.equal(reply.structuredContent.message, expected);
   }
 });
@@ -654,7 +666,7 @@ test("review 4: taking-now course has no edits and one current-term reason", asy
   assert.deepEqual(reply.structuredContent.unavailable, [{ reason: "You are taking ECO 113 now, so it stays in Fall 2026." }]);
 });
 
-test("review 5: all four failed edit types use the general change-rejection heading", async () => {
+test("review 5: all four failed edit types use the website rejection sentence", async () => {
   const generated = await generatedChat(), plan = generated.plans.find(plan => plan.id === "balanced");
   const source = placement(plan, "ECO 461"), finance = placement(plan, "ECO 321");
   for (const edit of [
@@ -665,7 +677,13 @@ test("review 5: all four failed edit types use the general change-rejection head
   ]) {
     const rejected = await editChat(generated, edit);
     assert.equal(rejected.accepted, false);
-    assert.equal(rejected.message, `Change rejected:\n\n${rejected.errors.map(error => `- ${error}`).join("\n")}`);
+    const state = await stored(generated.stateToken);
+    const response = await runPlanner(new Request("https://econplanner.test/api/majors/map", { method: "POST",
+      headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "validate-plan", student: state.student,
+        plan: state.plans.find(plan => plan.id === "balanced"), plans: state.plans, edit: { ...edit, planId: "balanced" } }) }));
+    const data = await response.json();
+    assert.equal(response.ok, false);
+    assert.equal(rejected.message, data.error);
     assert.equal(rejected.stateToken, generated.stateToken);
   }
 });
@@ -675,9 +693,7 @@ test("review 6: readable swap labels and deduplicated term reasons omit blocked 
   const source = placement(plan, "ECO 321"), course = raw.terms.flatMap(term => term.courses).find(course => course.course === "ECO 321");
   const reply = await toolHandlers().get("course_options")({ stateToken: generated.stateToken, planId: plan.id, courseId: source.courseId });
   const messages = studentDisplayMessages(runtimePolicyBundle());
-  const expected = course.moveDestinationOptions.filter(item => !["CURRENT", "ALLOWED", "CONDITIONAL"].includes(item.status))
-    .map(item => `${termWithYear(item.label)}: ${[studentFriendlyUnavailableReason({ ...item, movingCourse: course.course }, messages),
-      studentFriendlyMoveNextStep(item, messages)].filter(Boolean).join(" ")}`);
+  const expected = courseChangeChoices(course, messages).closed.map(item => item.terms ? `${item.terms}: ${item.reason}` : item.reason);
   assert.ok(expected.length > 0);
   assert.deepEqual(reply.structuredContent.unavailable, [...new Set(expected)].map(reason => ({ reason })));
   for (const choice of reply.structuredContent.choices) {
@@ -687,7 +703,7 @@ test("review 6: readable swap labels and deduplicated term reasons omit blocked 
   const term = raw.terms.find(term => term.slotId === "winter-2027");
   const extras = (await toolHandlers().get("course_options")({ stateToken: generated.stateToken, planId: plan.id, termId: term.slotId })).structuredContent;
   const reasons = term.extraCourseOptions.filter(item => !["ALLOWED", "CONDITIONAL"].includes(item.status))
-    .map(item => `${termWithYear(term.term)}: ${[studentFriendlyUnavailableReason(item, messages), studentFriendlyMoveNextStep(item, messages)].filter(Boolean).join(" ")}`);
+    .map(item => `${termWithYear(term.term)}: ${extraCourseUnavailableReason(item, messages)}`);
   assert.ok(reasons.length > 0);
   assert.deepEqual(extras.unavailable, [...new Set(reasons)].map(reason => ({ reason })));
   const handlers = new Map();
@@ -707,7 +723,7 @@ test("review 7: an extra course offers its exact removal edit and the card marks
   const plan = added.plans.find(plan => plan.id === "balanced"), extra = plan.terms.flatMap(term => term.courses).find(course => course.extra);
   const options = (await toolHandlers().get("course_options")({ stateToken: added.stateToken, planId: plan.id, courseId: extra.id })).structuredContent;
   const removal = options.choices.find(choice => choice.edit.type === "remove-extra");
-  assert.deepEqual(removal, { label: "Remove Extra course", reason: "Remove Extra course", status: "ALLOWED",
+  assert.deepEqual(removal, { label: "Remove Extra course", status: "ALLOWED",
     edit: { type: "remove-extra", fromTermId: "spring-2027", courseId: extra.id } });
   assert.equal((await editChat(added, removal.edit)).accepted, true);
   const node = tag => ({ tag, children: [], style: {}, textContent: "", append(child) { this.children.push(child); },
@@ -731,8 +747,8 @@ test("review 9: text-only clients get the choice labels and reasons", async () =
   const generated = await generatedChat(), source = placement(generated.plans.find(plan => plan.id === "balanced"), "ECO 321");
   const reply = await toolHandlers().get("course_options")({ stateToken: generated.stateToken, planId: "balanced", courseId: source.courseId });
   assert.ok(reply.structuredContent.choices.length > 0);
-  assert.equal(reply.content[0].text, ["Balanced", ...reply.structuredContent.choices.map(item => `- ${item.label}: ${item.reason}`),
-    ...reply.structuredContent.unavailable.map(item => `- ${item.reason}`)].join("\n"));
+  assert.equal(reply.content[0].text, ["Balanced", "Move to", ...reply.structuredContent.choices.map(item => `- ${item.label}${item.reason ? `: ${item.reason}` : ""}`),
+    "Not available", ...reply.structuredContent.unavailable.map(item => `- ${item.reason}`)].join("\n"));
 });
 
 
@@ -753,4 +769,166 @@ test("review S1-S4: initialize returns factual cross-tool instructions with a co
   assert.match(initialized.instructions, /status and source as the generate_plans schema describes/);
   assert.match(initialized.instructions, /EconPlanner's own reason/);
   assert.doesNotMatch(initialized.instructions, /\b(reply|respond|say|tell|tone|personality|summarize|summarise|wording)\b/i);
+});
+
+// Round 3: compare the chat projection with the existing website behavior.
+test("round 3 item 1: no-plan messages include website titles, reasons and input questions once", async () => {
+  const { noPlanPresentation } = await import("../lib/planning/no-plan-presentation.js");
+  const { COURSE_PREREQUISITES } = await import("../lib/planning/course-prerequisites.js");
+  const catalog = JSON.parse(await readFile(new URL("../data/normalized/economics/courses.json", import.meta.url), "utf8"));
+  assert.deepEqual(COURSE_PREREQUISITES, Object.fromEntries(catalog.courses
+    .filter(course => (course.prerequisites?.all || []).length || (course.prerequisites?.any || []).length)
+    .map(course => [course.code, course.prerequisites])));
+  for (const profileId of ["29", "31"]) {
+    const panel = JSON.parse(await readFile(new URL("./panel/students.json", import.meta.url), "utf8"));
+    const student = prepareProfile(panel.students.find(profile => profile.id === profileId), panel, runtimePolicyBundle());
+    const response = await toolHandlers().get("generate_plans")({ planningDate: student.planCreationDate, standing: student.academicStanding,
+      courses: student.courses, reservedCourseUnits: student.reservedCourseUnits });
+    const data = response.structuredContent, planning = data.planningResult;
+    assert.equal(response.isError, false);
+    assert.ok(planning && !data.plans?.length);
+    const view = noPlanPresentation(planning.category, planning.reason, planning.evidence, COURSE_PREREQUISITES);
+    const text = item => typeof item === "string" ? item : item.message || item.question || item.prompt || item.reason || item.label || item.code;
+    const expected = [...new Set([view.title, view.message, planning.evidence?.message,
+      ...(planning.evidence?.blockingReasons || []).map(item => item.message),
+      ...(planning.questions || []).map(text), ...(planning.actions || []).map(text)].filter(Boolean))].join("\n\n");
+    assert.ok(view.title && view.message && expected);
+    assert.equal(data.message, expected);
+    assert.ok(!data.message.includes(view.action));
+    if (profileId === "31") assert.equal(planning.reason, "UNMARKED_PREREQUISITE");
+  }
+  const blocked = await runPlanner(new Request("https://econplanner.test/api/majors/map", { method: "POST",
+    headers: { "content-type": "application/json" }, body: JSON.stringify({ student: { academicStanding: "freshman", courses: [] } }) }));
+  const payload = await blocked.json(), handlers = new Map();
+  assert.equal(payload.economicsPlanResult.category, "INPUT_BLOCKED");
+  registerPlannerTools({ registerTool: (name, _definition, handler) => handlers.set(name, handler) }, {
+    runPlanner: async () => Response.json(payload, { status: blocked.status }), getPlannerFingerprint, secret: stateKey
+  });
+  const reply = await handlers.get("generate_plans")(parityInput);
+  assert.equal(reply.isError, true);
+  assert.equal(reply.structuredContent.message, "We need one more detail before we can build your plan.\n\nReview the question below. Your previous answers are still saved.\n\nWhat date should this plan use?");
+});
+
+test("round 3 item 2: no edit returns an earlier token's saved card, including legacy tokens", async () => {
+  const generated = await generatedChat(), source = placement(generated.plans[0], "ECO 321"), raw = await checkedWebsite(generated.stateToken);
+  const option = raw.terms.flatMap(term => term.courses).find(course => course.course === "ECO 321")
+    .replacementDestinationOptions.find(option => option.course === "BUSN 323" && ["ALLOWED", "CONDITIONAL"].includes(option.status));
+  assert.ok(option);
+  const changed = await editChat(generated, { type: "replace-move", courseId: source.courseId,
+    fromTermId: source.termId, toTermId: option.toTermId, replacementCourse: "BUSN 323" });
+  assert.equal(changed.accepted, true);
+  assert.notDeepEqual(changed.plans, generated.plans);
+  const state = await stored(generated.stateToken); delete state.displayPlans;
+  for (const token of [generated.stateToken, encodeState(state, stateKey)]) {
+    const input = { stateToken: token, planId: generated.plans[0].id };
+    assert.equal(toolDefinitions().get("edit_plan").inputSchema.safeParse(input).success, true);
+    const reply = await toolHandlers().get("edit_plan")(input);
+    assert.equal(reply.isError, false);
+    assert.equal(reply.structuredContent.message, "Here is your plan from that step.");
+    assert.deepEqual(JSON.parse(JSON.stringify(reply.structuredContent.plans)), generated.plans);
+    assert.equal(reply.structuredContent.stateToken, token);
+    assert.equal(reply.structuredContent.openInEconPlannerUrl, openInEconPlannerUrl(token, generated.plans[0].id));
+  }
+  assert.match(toolDefinitions().get("edit_plan").description, /With no edit, returns the plans stored in stateToken/);
+  assert.match(SERVER_INSTRUCTIONS.split("\n")[1], /Call edit_plan without an edit to retrieve its saved plans/);
+});
+
+test("round 3 item 3: refusal message follows website error precedence and retains all errors", async () => {
+  const generated = await generatedChat(), source = placement(generated.plans[0], "ECO 321");
+  const cases = [
+    [422, { error: "That plan change cannot be saved. First cause.", validation: { errors: ["Other cause."] } }, "That plan change cannot be saved. First cause."],
+    [422, {}, "The plan edit could not be validated."],
+    [200, { plan: { validation: { valid: false, errors: ["Plan cause."] } }, validation: { errors: ["Other cause."] } }, "Plan cause."],
+    [200, { plan: { validation: { valid: false, errors: [] } } }, "This change does not meet a requirement. Ask your advisor which one."],
+    [200, { plan: { validation: { valid: true } }, planSetValidation: { valid: false, errors: ["Comparison cause."] } }, "Comparison cause."],
+    [200, { plan: { validation: { valid: true } }, planSetValidation: { valid: false, errors: [] } }, "These plans can no longer be compared. Check that they use the same student answers and graduation goal."]
+  ];
+  for (const [status, data, expected] of cases) {
+    const handlers = new Map();
+    registerPlannerTools({ registerTool: (name, _definition, handler) => handlers.set(name, handler) }, {
+      runPlanner: async () => Response.json(data, { status }), getPlannerFingerprint, secret: stateKey
+    });
+    const reply = await handlers.get("edit_plan")({ stateToken: generated.stateToken, planId: generated.plans[0].id,
+      edit: { type: "remove-extra", courseId: source.courseId, fromTermId: source.termId } });
+    assert.equal(reply.structuredContent.message, expected);
+    assert.equal(reply.structuredContent.accepted, false);
+    assert.deepEqual(reply.structuredContent.plans, generated.plans);
+    if (data.validation?.errors) assert.deepEqual(reply.structuredContent.errors,
+      [...data.validation.errors, ...(data.plan?.validation?.errors || [])]);
+  }
+});
+
+test("round 3 item 4: invalid limits refuse; summer and inactive schedule choices are unused", async () => {
+  for (const [id, units, expected] of [["spring-2027", 2, "May 2027 allows 0 or 1 course unit for other courses."],
+    ["winter-2027", 3, "Winter 2027 allows 0 to 2 course units for other courses."],
+    ["winter-2027", -1, "Winter 2027 allows 0 to 2 course units for other courses."]]) {
+    const reply = await toolHandlers().get("generate_plans")({ ...parityInput, reservedCourseUnits: { [id]: units } });
+    assert.equal(reply.isError, true);
+    assert.equal(reply.structuredContent.message, expected);
+    assert.equal(reply.structuredContent.stateToken, undefined);
+  }
+  for (const [fields, sentence] of [
+    [{ reservedCourseUnits: { "summer-2027": 3 } }, "The choice for Summer 2027 was not used because summer terms do not use these setup choices."],
+    [{ scheduleSetByTerm: { "winter-2027": true } }, "The schedule-set choice for Winter 2027 was not used because it is not the current add/drop term."]
+  ]) {
+    const generated = await generatedChat({ ...parityInput, ...fields });
+    assert.equal(generated.message, `EconPlanner returned validated plans. ${sentence}`);
+    const state = await stored(generated.stateToken);
+    assert.deepEqual(state.student.reservedCourseUnits, {});
+    assert.deepEqual(state.student.scheduleSetByTerm, {});
+    assert.deepEqual(generated.plans, (await generatedChat()).plans);
+  }
+});
+
+test("round 3 item 5: extra-course advice does not repeat its next step and removal text has no reason", async () => {
+  const item = { status: "BLOCKED", reasonCodes: ["TOTAL_COURSE_LIMIT_EXCEEDED"], reasonTerm: "Winter 2028", movingCourse: "ECO 113" };
+  const messages = studentDisplayMessages(runtimePolicyBundle());
+  assert.equal(extraCourseUnavailableReason(item, messages), "Term full. Move a course out first.");
+  const generated = await generatedChat(), added = await editChat(generated, { type: "add-extra", toTermId: "spring-2027", course: "ECO 222" });
+  const extra = added.plans[0].terms.flatMap(term => term.courses).find(course => course.extra);
+  const reply = await toolHandlers().get("course_options")({ stateToken: added.stateToken, planId: added.plans[0].id, courseId: extra.id });
+  assert.ok(reply.content[0].text.split("\n").includes("- Remove Extra course"));
+  assert.doesNotMatch(reply.content[0].text, /undefined|Remove Extra course:/);
+  assert.deepEqual(Object.keys(reply.structuredContent.choices.find(choice => choice.edit.type === "remove-extra")), ["label", "status", "edit"]);
+});
+
+test("round 3 item 7: one card disclosure shares advice and notes while labeling plan differences", async () => {
+  const generated = await generatedChat({ ...parityInput, courses: [{ code: "ECO 113", status: "completed", source: "ap_credit" },
+    { code: "MAT 121", status: "completed", source: "ap_credit" }] });
+  const advice = generated.plans[0].advice.checkWithYourAdvisor.find(line => line.startsWith("Confirm with your advisor"));
+  assert.ok(advice);
+  const note = generated.plans[0].notes.find(note => note.items.length);
+  assert.ok(note?.title && note.items[0]);
+  const shared = advice;
+  assert.equal(generated.plans.every(plan => plan.advice.checkWithYourAdvisor.includes(shared)), true);
+  const data = structuredClone(generated);
+  data.studentAdvisorContext = ["Could my courses abroad count?", "Could my courses abroad count?"];
+  data.plans[0].advice.checkWithYourAdvisor.push("Fictional plan-specific reminder.");
+  const node = tag => ({ tag, children: [], style: {}, textContent: "", append(child) { this.children.push(child); },
+    replaceChildren() { this.children = []; }, setAttribute(key, value) { this[key] = value; } });
+  const document = { head: node("head"), body: node("body"), createElement: node };
+  const script = (await readFile(new URL("../web/plan-card.js", import.meta.url), "utf8")).replace('import { App } from "@modelcontextprotocol/ext-apps";', "");
+  runInNewContext(script, { document, window: { openai: { toolOutput: data } }, App: class { connect() { return Promise.resolve(); } } });
+  const descendants = item => [item, ...item.children.flatMap(descendants)], nodes = descendants(document.body);
+  for (const title of ["Things to keep in mind", "More about this plan"]) {
+    const details = nodes.filter(item => item.tag === "details" && item.children.some(child => child.tag === "summary" && child.textContent === title));
+    assert.equal(details.length, 1); assert.equal(Boolean(details[0].open), false);
+  }
+  for (const sentence of [advice, shared, note.title, note.items[0], "Ask your advisor", "Could my courses abroad count?"])
+    assert.equal(nodes.filter(item => item.textContent === sentence).length, 1, sentence);
+  assert.equal(nodes.filter(item => item.textContent === `${data.plans[0].label}: Fictional plan-specific reminder.`).length, 1);
+});
+
+test("round 3 item 8: card and website plan-link messages name no host", async () => {
+  const card = await readFile(new URL("../web/plan-card.js", import.meta.url), "utf8");
+  const page = await readFile(new URL("../app/page.js", import.meta.url), "utf8");
+  const messages = JSON.parse(await readFile(new URL("../policy/messages/en-US.json", import.meta.url), "utf8")).messages;
+  assert.doesNotMatch(card, /ChatGPT/);
+  assert.doesNotMatch(page, /Ask ChatGPT/);
+  assert.ok(card.includes("This link works for one hour. After that, ask for a new plan."));
+  for (const key of ["invalid", "checksFailed", "noPlan", "notOpened"]) {
+    assert.ok(page.includes(`policyMessages.messages["link.${key}"]`));
+    assert.ok(messages[`link.${key}`].endsWith("Ask for a new plan link."));
+    assert.doesNotMatch(messages[`link.${key}`], /ChatGPT/);
+  }
 });

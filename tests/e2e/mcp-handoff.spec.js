@@ -155,3 +155,74 @@ test("expired, altered, and wrong-plan links show an error without loading a pla
     }
   }
 });
+
+test("the built card shows shared AP advice on a phone and retains plans after a refused edit", async ({ page, request }) => {
+  const { registerPlannerTools } = await import("../../lib/planning/mcp-tools.js");
+  const { PLAN_CARD_HTML } = await import("../../lib/planning/plan-card-html.js");
+  const handlers = new Map(), previousOrigin = process.env.ECONPLANNER_PUBLIC_URL;
+  process.env.ECONPLANNER_PUBLIC_URL = "https://econplanner.example";
+  const asResponse = async response => new Response(await response.body(), { status: response.status() });
+  registerPlannerTools({ registerTool: (name, _definition, handler) => handlers.set(name, handler) }, {
+    secret: process.env.ECONPLANNER_MCP_STATE_KEY,
+    runPlanner: async input => asResponse(await request.post("/api/majors/map", { data: await input.json() })),
+    getPlannerFingerprint: async () => asResponse(await request.get("/api/majors/map"))
+  });
+  try {
+    const generated = await handlers.get("generate_plans")({ planningDate: "2026-11-21", standing: "sophomore",
+      courses: [{ code: "ECO 113", status: "completed", source: "ap_credit" }, { code: "MAT 121", status: "completed", source: "ap_credit" }] });
+    expect(generated.isError).toBe(false);
+    const data = generated.structuredContent, advice = data.plans[0].advice.checkWithYourAdvisor[0];
+    const note = data.plans[0].notes.find(note => note.items.length);
+    expect(advice).toMatch(/^Confirm with your advisor/);
+    await page.goto("/");
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.setContent('<iframe title="Plan card" style="border:0;width:100%;height:1800px" sandbox="allow-scripts"></iframe>');
+    await page.evaluate(({ html, result }) => {
+      const frame = document.querySelector("iframe");
+      window.addEventListener("message", event => {
+        if (event.source !== frame.contentWindow) return;
+        const message = event.data;
+        if (message.method === "ui/initialize") frame.contentWindow.postMessage({ jsonrpc: "2.0", id: message.id,
+          result: { protocolVersion: message.params.protocolVersion, hostInfo: { name: "fictional-test", version: "1" },
+            hostCapabilities: { openLinks: {} }, hostContext: { theme: "light", displayMode: "inline" } } }, "*");
+        if (message.method === "ui/notifications/initialized") frame.contentWindow.postMessage({ jsonrpc: "2.0",
+          method: "ui/notifications/tool-result", params: result }, "*");
+        if (message.method === "ui/open-link") {
+          window.openedPlan = message.params.url;
+          frame.contentWindow.postMessage({ jsonrpc: "2.0", id: message.id, result: {} }, "*");
+        }
+      });
+      frame.srcdoc = html;
+    }, { html: PLAN_CARD_HTML, result: generated });
+    const card = page.frameLocator('iframe[title="Plan card"]');
+    await expect(card.getByRole("button", { name: "Open in EconPlanner" })).toBeVisible();
+    await expect(card.locator("details")).toHaveCount(2);
+    await expect(card.locator("details[open]")).toHaveCount(0);
+    await card.getByText("Things to keep in mind", { exact: true }).click();
+    await expect(card.getByText(advice, { exact: true })).toHaveCount(1);
+    await expect(card.getByText(advice, { exact: true })).toBeVisible();
+    await card.getByText("More about this plan", { exact: true }).click();
+    await expect(card.getByText(note.items[0], { exact: true })).toBeVisible();
+    expect(await card.locator("body").evaluate(body => body.scrollWidth <= innerWidth)).toBe(true);
+    await expect(card.locator("body")).not.toContainText("ChatGPT");
+    await expect(card.locator("body")).not.toContainText(data.stateToken);
+    await card.getByRole("button", { name: "Open in EconPlanner" }).click();
+    await expect.poll(() => page.evaluate(() => window.openedPlan)).toBe(data.openInEconPlannerUrl);
+    const refused = await handlers.get("edit_plan")({ stateToken: data.stateToken, planId: data.plans[0].id,
+      edit: { type: "add-extra", toTermId: "wrong-term", course: "ECO 222" } });
+    expect(refused.structuredContent.accepted).toBe(false);
+    await page.evaluate(result => document.querySelector("iframe").contentWindow.postMessage({ jsonrpc: "2.0",
+      method: "ui/notifications/tool-result", params: result }, "*"), refused);
+    await expect(card.getByRole("status")).toHaveText(refused.structuredContent.message);
+    await expect(card.locator("table")).toHaveCount(1);
+    const restored = await handlers.get("edit_plan")({ stateToken: data.stateToken, planId: data.plans[0].id });
+    expect(restored.structuredContent.plans).toEqual(data.plans);
+    await page.evaluate(result => document.querySelector("iframe").contentWindow.postMessage({ jsonrpc: "2.0",
+      method: "ui/notifications/tool-result", params: result }, "*"), restored);
+    await expect(card.getByRole("status")).toHaveText("");
+    await expect(card.locator("table")).toHaveCount(1);
+  } finally {
+    if (previousOrigin === undefined) delete process.env.ECONPLANNER_PUBLIC_URL;
+    else process.env.ECONPLANNER_PUBLIC_URL = previousOrigin;
+  }
+});

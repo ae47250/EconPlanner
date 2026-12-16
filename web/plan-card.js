@@ -18,11 +18,13 @@ element("style", `
   .different { border-left-color: var(--accent); }
   .scroll { overflow-x: auto; }
   .small { font-size: smaller; font-weight: normal; }
+  details { margin: 12px 0; font-size: 14px; overflow-wrap: anywhere; }
+  summary { cursor: pointer; font-weight: bold; }
   caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 `, document.head);
 const heading = element("h2", "Your economics major plans", document.body);
 const summary = element("p", "", document.body), button = element("button", "Open in EconPlanner", document.body);
-const lifetime = element("p", "This link works for one hour. After that, ask ChatGPT for a new plan.", document.body);
+const lifetime = element("p", "This link works for one hour. After that, ask for a new plan.", document.body);
 lifetime.className = "small";
 const message = element("p", "Building your plan…", document.body);
 message.setAttribute("role", "status");
@@ -88,6 +90,33 @@ function draw(data) {
     const note = element("span", plans[0].statusNote, summary); note.className = "small"; note.style.display = "block";
   }
   summary.hidden = !summary.textContent;
+  const shared = select => {
+    const sentences = new Map();
+    plans.forEach((plan, index) => { for (const text of select(plan).filter(text => text?.trim())) {
+      if (!sentences.has(text)) sentences.set(text, new Set());
+      sentences.get(text).add(index);
+    } });
+    return [...sentences].map(([text, indices]) => indices.size === plans.length ? text
+      : `${[...indices].map(index => plans[index].label).join(", ")}: ${text}`);
+  };
+  const disclosure = (title, groups) => {
+    if (!groups.some(([, lines]) => lines.length)) return;
+    const details = element("details", undefined, footer); element("summary", title, details);
+    for (const [heading, lines] of groups) if (lines.length) {
+      if (heading) element("h3", heading, details);
+      for (const line of lines) element("p", line, details);
+    }
+  };
+  if (data.studentAdvisorContext?.length) {
+    element("h3", "Ask your advisor", footer);
+    for (const line of new Set(data.studentAdvisorContext)) element("p", line, footer);
+  }
+  disclosure("Things to keep in mind", [["", shared(plan => [plan.advice?.note])],
+    ...[["Classes to finish first", "classesToFinishFirst"], ["Before you register", "beforeYouRegister"],
+      ["Check with your advisor", "checkWithYourAdvisor"]].map(([title, key]) => [title, shared(plan => plan.advice?.[key] || [])])]);
+  disclosure("More about this plan", [...new Set(plans.flatMap(plan => (plan.notes || []).map(note => note.title)))].map(title =>
+    [title, shared(plan => (plan.notes || []).filter(note => note.title === title)
+      .flatMap(note => [note.description, ...(note.items || []), note.caveat]))]));
   for (const [code, title] of definitions) element("div", `${code}: ${title}`, footer);
   element("p", data.planningGuide, footer);
   element("p", plans.length === 1 ? "Open it to print or save a PDF." : "See your plans side by side, print them, or save a PDF.", footer);

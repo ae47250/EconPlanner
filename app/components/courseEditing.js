@@ -1,10 +1,10 @@
 "use client";
 
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { isUnpublishedScheduleCondition, studentFriendlyUnavailableReason, studentFriendlyBlockedMessage, studentFriendlyMoveCondition, studentFriendlyMoveDetails, studentFriendlyMoveNextStep, studentTermLabel, termWithYear } from "../../lib/planning/student-language.js";
+import { isUnpublishedScheduleCondition, studentFriendlyBlockedMessage, studentFriendlyMoveCondition, studentFriendlyMoveDetails, studentTermLabel, termWithYear } from "../../lib/planning/student-language.js";
 import { planCourseIdentity, compactPlanCourse } from "../plannerShared.js";
 
-import { courseChangeChoices } from "../../lib/planning/course-change-choices.js";
+import { courseChangeChoices, extraCourseUnavailableReason } from "../../lib/planning/course-change-choices.js";
 
 const CourseMenuContext = createContext(null);
 
@@ -81,7 +81,7 @@ function ExtraCoursePicker({ plan, onEdit, busy, feedback }) {
           {usable.map(item => <button type="button" className="change-menu-option" key={item.course} disabled={busy} onClick={event => item.status === "CONDITIONAL" ? setSelected(item) : add(item,event.currentTarget)}>
             <span>{item.course === "ECO elective" ? "ECO elective (200+)" : item.course}</span><small>{item.title}</small>
           </button>)}
-        </section> : <p>{blocked ? studentFriendlyUnavailableReason(blocked, menu.policyMessages) : "No eligible extra course is available in this term."} {blocked && studentFriendlyMoveNextStep(blocked, menu.policyMessages)}</p>}
+        </section> : <p>{blocked ? extraCourseUnavailableReason(blocked, menu.policyMessages) : "No eligible extra course is available in this term."}</p>}
         {term.extraCourseHistory?.length > 0 && <details><summary>Previously scheduled — not confirmed</summary>
           <ul>{term.extraCourseHistory.map(item => <li key={item.course}>{item.course} · {item.title}</li>)}</ul>
         </details>}
