@@ -12900,6 +12900,82 @@
     },
     {
       "section": "SCREEN",
+      "sentence": "Save Major Declaration Form: Balanced",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "30",
+        "32",
+        "36",
+        "39",
+        "42",
+        "44",
+        "46",
+        "47",
+        "48",
+        "49"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "Save Major Declaration Form: Explore the Major",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "19",
+        "46",
+        "47",
+        "48",
+        "49"
+      ]
+    },
+    {
+      "section": "SCREEN",
+      "sentence": "Save Major Declaration Form: One Year Early",
+      "source": {
+        "file": "app/components/PlanComparisonScreen.js",
+        "function": "PlanComparisonScreen"
+      },
+      "studentIds": [
+        "02",
+        "08"
+      ]
+    },
+    {
+      "section": "SCREEN",
       "sentence": "Senior",
       "source": {
         "file": "app/components/PlanComparisonScreen.js",
