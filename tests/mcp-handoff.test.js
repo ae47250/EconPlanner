@@ -46,8 +46,8 @@ test("hosted MCP advertises the same two tools with a five-minute function limit
     assert.match(tool.description, /Hanover.*Economics major/);
     assert.match(tool.description, /seats/);
     assert.match(tool.description, /catalogue.year/);
-    assert.match(tool.description, /advisor/);
-    assert.match(tool.description, /link unchanged, never its raw URL/);
+    assert.doesNotMatch(tool.description, /For another major, say EconPlanner cannot help and suggest an advisor/);
+    assert.doesNotMatch(tool.description, /link unchanged, never its raw URL/);
     assert.ok(tool._meta?.["openai/toolInvocation/invoking"]?.length <= 64);
     assert.ok(tool._meta?.["openai/toolInvocation/invoked"]?.length <= 64);
   }
