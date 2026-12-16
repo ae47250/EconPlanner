@@ -44,7 +44,7 @@ async function redeem(stateToken, planId) {
   }));
 }
 
-test("hosted MCP advertises the four tools with a five-minute function limit", async () => {
+test("hosted MCP advertises the five tools with a five-minute function limit", async () => {
   assert.equal(maxDuration, 300);
   const response = await mcpRequest(new Request("https://econplanner-preview.vercel.app/api/mcp", {
     method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
@@ -54,7 +54,7 @@ test("hosted MCP advertises the four tools with a five-minute function limit", a
   const text = await response.text();
   const message = JSON.parse(text.match(/^data: (.*)$/m)[1]);
   const tools = message.result.tools;
-  assert.deepEqual(tools.map(tool => tool.name), ["generate_plans", "open_planner", "edit_plan", "course_options"]);
+  assert.deepEqual(tools.map(tool => tool.name), ["generate_plans", "open_planner", "course_info", "edit_plan", "course_options"]);
   for (const tool of tools) {
     assert.match(tool.description, /Hanover.*Economics major/);
     assert.match(tool.description, /seats/);
@@ -65,7 +65,7 @@ test("hosted MCP advertises the four tools with a five-minute function limit", a
     assert.ok(tool._meta?.["openai/toolInvocation/invoked"]?.length <= 64);
   }
   assert.match(tools[0].description, /The catalogue year \(catalogYear\) is optional: leave it out unless the student states one/);
-  assert.match(tools[2].description, /Checks a move/);
+  assert.match(tools[3].description, /Checks a move/);
 });
 
 async function cardRequest(method, params = {}) {
@@ -956,4 +956,24 @@ test("open_planner shares the website intake choices and card access", async () 
   const refused = await toolHandlers().get("edit_plan")({ stateToken: encodeState(state, stateKey), planId: generated.plans[0].id });
   assert.equal(refused.isError, true);
   assert.match(refused.content[0].text, /Generate fresh plans/);
+});
+
+test("course_info gives catalogue descriptions and both years' instructors, including courses outside Economics", async () => {
+  const tools = toolHandlers();
+  const reply = await tools.get("course_info")({ courses: ["ECO 321", "MAT 217", "PSY 217", "ECO 315", "ABC 101"] });
+  const [eco321, mat217, psy217, eco315, unknown] = reply.structuredContent.courses;
+  assert.equal(eco321.title, "Money & Financial Markets");
+  assert.match(eco321.description, /^Structure and operation of financial markets/);
+  assert.equal(eco321.cataloguePdfPage, 90);
+  assert.ok(eco321.taught2025_26.some(item => item.term === "Winter 2026" && item.instructor === "Jaradat, Hamzeh"));
+  assert.ok(eco321.taught2026_27.length > 0);
+  assert.equal(mat217.title, "Applied Statistics");
+  assert.equal(mat217.taught2025_26.length, 8);
+  assert.equal(psy217.title, "Statistical Analysis");
+  assert.equal(eco315.description, null);
+  assert.equal(unknown.known, false);
+  const text = reply.content[0].text;
+  assert.match(text, /Catalogue 2026-27, PDF page 90/);
+  assert.match(text, /The 2026-27 catalogue gives no description for this course\./);
+  assert.match(text, /ABC 101: EconPlanner has no record of this course\./);
 });

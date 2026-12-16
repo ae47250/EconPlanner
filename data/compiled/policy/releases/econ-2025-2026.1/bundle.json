@@ -3,7 +3,7 @@
   "catalogApplicability": [
     "2025-2026"
   ],
-  "contentHash": "sha256:cd4b596eb451a8129448c73ee3f2fb529080e8c2c5251a17d1f3d459a525fe8d",
+  "contentHash": "sha256:ed339b4719c759304a146d48f41ecc7c3f5b1456ef7d3ace013ff5c1b3c0abdc",
   "indexes": {
     "byCourse": {
       "BUSN 323": [
@@ -7118,6 +7118,9 @@
     "load.student": "This term has more than the preferred two Economics courses.",
     "mcp.actionFallback": "Review this planning item with your advisor.",
     "mcp.changeNotChecked": "That change could not be checked. Your plans are unchanged.",
+    "mcp.courseNoDescription": "The 2026-27 catalogue gives no description for this course.",
+    "mcp.courseNotScheduled": "not on the schedule that year.",
+    "mcp.courseUnknown": "EconPlanner has no record of this course. Check the code, for example ECO 321.",
     "mcp.invalidCourse": "That course ID is not in {term}. Valid course IDs: {ids}.",
     "mcp.invalidPlan": "That plan ID is not available. Valid plan IDs: {ids}.",
     "mcp.invalidTerm": "That term ID is not in this plan. Valid term IDs: {ids}.",

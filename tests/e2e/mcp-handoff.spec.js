@@ -261,6 +261,7 @@ test("the built start form shares choices and builds plans in place", async ({ p
       replies.push(reply); return reply;
     });
     await page.goto("/");
+    await page.waitForLoadState("networkidle");
     await page.setContent('<iframe title="Start form" sandbox="allow-scripts" style="width:100%;height:1800px"></iframe>');
     await page.evaluate(({ html, result }) => {
       window.contexts = [];

@@ -1,0 +1,383 @@
+{
+ "sources": {
+  "descriptions": "Hanover College Catalogue 2026-27, course descriptions (PDF page numbers)",
+  "instructors2025_26": "Hanover College Registrar, All_depts_2025-2026_registrar.csv, supplied by the Economics faculty advisor on Dec 16, 2026. Only course, term, section and instructor are kept.",
+  "instructors2026_27": "policy/schedules/2026-2027.json"
+ },
+ "courses": {
+  "BUSN 323": {
+   "catalogTitle": "Investments",
+   "description": "This course provides a fundamental understanding of the theory and concepts used in making investment decisions. It covers topics including financial markets, stock and bond valuation, capital market equilibrium, risk and return trade-offs, and portfolio theory.",
+   "cataloguePdfPage": 71,
+   "taught2025_26": [
+    {
+     "term": "Fall 2025",
+     "section": "A",
+     "instructor": "Riddick, John"
+    }
+   ]
+  },
+  "ECO 113": {
+   "catalogTitle": "Principles of Microeconomics",
+   "description": "Introduction to the basic principles and theories of microeconomics. Emphasis is given to studying individual behavior for both consumers and firms within the context of a market economy. Partially satisfies HS Knowledge in the Hanover Core. Partially satisfies the HS CCR.",
+   "cataloguePdfPage": 89,
+   "taught2025_26": [
+    {
+     "term": "Fall 2025",
+     "section": "A",
+     "instructor": "Dodge, Eric"
+    },
+    {
+     "term": "Fall 2025",
+     "section": "B",
+     "instructor": "Dodge, Eric"
+    },
+    {
+     "term": "Winter 2026",
+     "section": "J",
+     "instructor": "Dodge, Eric"
+    }
+   ]
+  },
+  "ECO 114": {
+   "catalogTitle": "Principles of Macroeconomics",
+   "description": "Overview of basic principles and theories associated with the establishment of market prices, national income determination, and fiscal and monetary policy. Partially satisfies HS Knowledge in the Hanover Core. Partially satisfies the HS CCR.",
+   "cataloguePdfPage": 89,
+   "taught2025_26": [
+    {
+     "term": "Fall 2025",
+     "section": "A",
+     "instructor": "Eiriksson, Agust"
+    },
+    {
+     "term": "Fall 2025",
+     "section": "B",
+     "instructor": "Jaradat, Hamzeh"
+    },
+    {
+     "term": "Winter 2026",
+     "section": "J",
+     "instructor": "Eiriksson, Agust"
+    },
+    {
+     "term": "Winter 2026",
+     "section": "K",
+     "instructor": "Eiriksson, Agust"
+    }
+   ]
+  },
+  "ECO 160": {
+   "catalogTitle": "Special Topics",
+   "description": null,
+   "cataloguePdfPage": 89,
+   "taught2025_26": []
+  },
+  "ECO 161": {
+   "catalogTitle": "Foundations of Economics",
+   "description": "Theories describing resource allocation in a market economy will be introduced. The individual behavior of both consumers and firms will be studied in the context of a market economy, along with an overview of basic principles related to national income determination and fiscal and monetary policy. Partially satisfies HS Knowledge in the Hanover Core. Partially satisfies the HS CCR.",
+   "cataloguePdfPage": 89,
+   "taught2025_26": [
+    {
+     "term": "Spring/May 2026",
+     "section": "S",
+     "instructor": "Eiriksson, Agust"
+    }
+   ]
+  },
+  "ECO 213": {
+   "catalogTitle": "Intermediate Microeconomics",
+   "description": "Examination of the basic assumptions and methods of analysis employed in microeconomics, with an emphasis on demand, production, cost, and market structures. Prerequisites: 113; MAT 113 or MAT 121.",
+   "cataloguePdfPage": 89,
+   "taught2025_26": [
+    {
+     "term": "Winter 2026",
+     "section": "J",
+     "instructor": "Dodge, Eric"
+    }
+   ]
+  },
+  "ECO 214": {
+   "catalogTitle": "Intermediate Macroeconomics",
+   "description": "Analysis of national income, employment, price level determination, and monetary and fiscal policies, emphasizing contemporary macroeconomic issues. Prerequisites: 114; MAT 113 or MAT 121",
+   "cataloguePdfPage": 89,
+   "taught2025_26": [
+    {
+     "term": "Fall 2025",
+     "section": "A",
+     "instructor": "Eiriksson, Agust"
+    }
+   ]
+  },
+  "ECO 221": {
+   "catalogTitle": "Environmental Economics",
+   "description": "A study of environmental issues, policies, and debates from an economic perspective. Introductory concepts such as negative externalities and public goods are expanded and integrated into modern economic models currently being used to study the impact that economic activity has upon the environment. Prerequisite: 113, 114, or 161.",
+   "cataloguePdfPage": 89,
+   "taught2025_26": [
+    {
+     "term": "Winter 2026",
+     "section": "J",
+     "instructor": "Dodge, Eric"
+    }
+   ]
+  },
+  "ECO 222": {
+   "catalogTitle": "Economics of the European Union",
+   "description": "An examination of the economics of the European Union (EU) and, in particular, the economics of the European Monetary Union (EMU). The main focus is on the economic costs and benefits of a monetary union, with specific reference to EMU member countries, and what member countries could do to maximize the benefits and/or minimize the costs. In addition, the EU governance structure will be examined as well as the role and purpose of various EU institutions. Prerequisite: Eco 114. Offered during Spring Term",
+   "cataloguePdfPage": 89,
+   "taught2025_26": []
+  },
+  "ECO 223": {
+   "catalogTitle": "Economics -Poverty & Discrimination",
+   "description": "This course explores how the discipline of economics can explain the causes and effects of poverty and discrimination on various segments of the population. Students will be introduced to economic theories of poverty and discrimination, measures of poverty and discrimination, and successes and failures of public policies designed to reduce poverty and discrimination in the U.S.",
+   "cataloguePdfPage": 89,
+   "taught2025_26": []
+  },
+  "ECO 224": {
+   "catalogTitle": "Introduction to Sustainability",
+   "description": "The course explores the general principles of sustainability theory and practice. Topics in the course may include: environmental economics and policy, population, energy, ecosystems, agriculture, water, environmental ethics, and environmental justice.",
+   "cataloguePdfPage": 90,
+   "taught2025_26": [
+    {
+     "term": "Spring/May 2026",
+     "section": "S",
+     "instructor": "Dodge, Eric"
+    }
+   ]
+  },
+  "ECO 234": {
+   "catalogTitle": "Rational Choices",
+   "description": "A course in making rational decisions, comprising the study of decision theory, game theory and social choice theory. A survey of basic principles and their application. Identical to PHI 234. Partially satisfies the SM Knowledge in the Hanover Core. Satisfies the QL Skills in the Hanover Core. Partially satisfies the SM CCR. Satisfies the QL ACE.",
+   "cataloguePdfPage": 90,
+   "taught2025_26": [
+    {
+     "term": "Fall 2025",
+     "section": "A",
+     "instructor": "Bates, Jared"
+    },
+    {
+     "term": "Spring/May 2026",
+     "section": "S",
+     "instructor": "Bates, Jared"
+    }
+   ]
+  },
+  "ECO 257": {
+   "catalogTitle": "Quantitative Meth. for Bus/Eco",
+   "description": "Introduction to the quantitative methods used in business and economics with an emphasis on their application. Methods studied include confidence intervals, hypothesis testing, correlation analysis, and simple linear regression. Prerequisite: 113 or 114.",
+   "cataloguePdfPage": 90,
+   "taught2025_26": []
+  },
+  "ECO 260": {
+   "catalogTitle": "Special Topics",
+   "description": null,
+   "cataloguePdfPage": 90,
+   "taught2025_26": []
+  },
+  "ECO 307": {
+   "catalogTitle": "Directed Study",
+   "description": "0.50 unit.",
+   "cataloguePdfPage": 90,
+   "taught2025_26": []
+  },
+  "ECO 315": {
+   "catalogTitle": null,
+   "description": null,
+   "cataloguePdfPage": null,
+   "taught2025_26": []
+  },
+  "ECO 316": {
+   "catalogTitle": null,
+   "description": null,
+   "cataloguePdfPage": null,
+   "taught2025_26": []
+  },
+  "ECO 321": {
+   "catalogTitle": "Money & Financial Markets",
+   "description": "Structure and operation of financial markets with emphasis on money creation by depository institutions and regulation by the Federal Reserve System. Prerequisite: 113 and 114.",
+   "cataloguePdfPage": 90,
+   "taught2025_26": [
+    {
+     "term": "Winter 2026",
+     "section": "J",
+     "instructor": "Jaradat, Hamzeh"
+    }
+   ]
+  },
+  "ECO 331": {
+   "catalogTitle": "Labor Economics",
+   "description": "Examines models of worker and employer decisions in labor markets. Both parties operate in the face of scarce resources, government regulation, changing demographic patterns, and other economic forces. Prerequisite: 213. Offered Spring Term with a one-week field trip in Washington, D.C.",
+   "cataloguePdfPage": 90,
+   "taught2025_26": []
+  },
+  "ECO 333": {
+   "catalogTitle": "International Trade & Finance",
+   "description": "Theory of foreign trade, effects of trade restriction, balance of payments analysis, foreign exchange markets, and individual country studies. Prerequisite: 114.",
+   "cataloguePdfPage": 90,
+   "taught2025_26": [
+    {
+     "term": "Fall 2025",
+     "section": "A",
+     "instructor": "Eiriksson, Agust"
+    }
+   ]
+  },
+  "ECO 335": {
+   "catalogTitle": "Managerial Economics",
+   "description": "Application of economic theory to business decision making based on the integration of microeconomics, mathematics, and statistics. Prerequisites: 213, 257, and Mat 112, 121, or equivalent.",
+   "cataloguePdfPage": 90,
+   "taught2025_26": []
+  },
+  "ECO 337": {
+   "catalogTitle": "Economic Development",
+   "description": "Examination of the concepts, practices, and problems of economic development, with particular emphasis on the less developed countries of Asia, Africa, and Latin America. Prerequisite: 113 or 114.",
+   "cataloguePdfPage": 90,
+   "taught2025_26": [
+    {
+     "term": "Winter 2026",
+     "section": "J",
+     "instructor": "Jaradat, Hamzeh"
+    }
+   ]
+  },
+  "ECO 357": {
+   "catalogTitle": "Internship:",
+   "description": "Designed to involve the student in an actual working environment using information and skills learned in the classroom. Prerequisites: 213, 214, and permission of Department.",
+   "cataloguePdfPage": 90,
+   "taught2025_26": [
+    {
+     "term": "Fall 2025",
+     "section": "A",
+     "instructor": "Dodge, Eric"
+    }
+   ]
+  },
+  "ECO 360": {
+   "catalogTitle": "Special Topics",
+   "description": null,
+   "cataloguePdfPage": 90,
+   "taught2025_26": []
+  },
+  "ECO 370": {
+   "catalogTitle": "Directed Study",
+   "description": null,
+   "cataloguePdfPage": 90,
+   "taught2025_26": []
+  },
+  "ECO 461": {
+   "catalogTitle": "Senior Seminar: Econometrics",
+   "description": "Application of econometric procedures in economic research. Each student completes a formal written piece of econometric research for public presentation. Prerequisites: 213, 214, and 257 or MAT 217. Satisfies the W2 Skills in the Hanover Core. Satisfies the W2 ACE.",
+   "cataloguePdfPage": 90,
+   "taught2025_26": [
+    {
+     "term": "Winter 2026",
+     "section": "J",
+     "instructor": "Eiriksson, Agust"
+    }
+   ]
+  },
+  "ECO 471": {
+   "catalogTitle": "Senior Thesis",
+   "description": "Preparation of a formal research paper on a topic of student choice. Recommended for students intending to pursue graduate study. Prerequisites: 213, 214, and 321.",
+   "cataloguePdfPage": 90,
+   "taught2025_26": []
+  },
+  "MAT 113": {
+   "catalogTitle": "Essential Precalculus",
+   "description": "A review of the precalculus topics which are essential for success in Calculus: inequalities; equations and their graphs; functions (polynomial, rational, trigonometric, exponential, and logarithmic). Includes an introduction to the concepts of limit, tangent line slope, and area beneath a curve. Prerequisite: MAT 101, placement at the Ready for Precalculus level, or concurrent enrollment in MAT 101. Does not count toward a major or minor in Mathematics.",
+   "cataloguePdfPage": 139,
+   "taught2025_26": [
+    {
+     "term": "Fall 2025",
+     "section": "A",
+     "instructor": "Setser, Jennifer"
+    },
+    {
+     "term": "Winter 2026",
+     "section": "J",
+     "instructor": "Setser, Jennifer"
+    }
+   ]
+  },
+  "MAT 121": {
+   "catalogTitle": "Calculus I",
+   "description": "An introduction to the theory of differential and integral calculus for functions of one variable. Includes the concepts of limit, continuity, derivatives, and indefinite integrals and definite integrals, culminating in the Fundamental Theorem of Calculus. Applications to related rates and optimization problems. Prerequisite: MAT 113, or placement at the Ready for Calculus level. Recommended: A strong background in algebra and trigonometry, or 113. Students are advised to take the departmental placement exam to assess their proficiency in algebra and trigonometry. Partially satisfies the SM Knowledge in the Hanover Core. Satisfies the QL Skills in the Hanover Core. Partially satisfies the SM CCR. Satisfies the QL ACE.",
+   "cataloguePdfPage": 139,
+   "taught2025_26": [
+    {
+     "term": "Fall 2025",
+     "section": "A",
+     "instructor": "Nguyen, Duong"
+    },
+    {
+     "term": "Fall 2025",
+     "section": "B",
+     "instructor": "Nguyen, Duong"
+    },
+    {
+     "term": "Winter 2026",
+     "section": "J",
+     "instructor": "Jagels, Carl"
+    }
+   ]
+  },
+  "MAT 217": {
+   "catalogTitle": "Applied Statistics",
+   "description": "Use of graphs and numerical summaries to describe data from individual variables and to investigate relationships among variables. Design of statistical experiments. Survey of fundamental concepts of probability, including sampling distributions. Use of sample data to estimate, and to test hypotheses about, unknown parameters. Does not count toward major. Partially satisfies the SM Knowledge in the Hanover Core. Satisfies the QL Skills in the Hanover Core. Partially satisfies the SM CCR. Satisfies the QL ACE.",
+   "cataloguePdfPage": 139,
+   "taught2025_26": [
+    {
+     "term": "Fall 2025",
+     "section": "A",
+     "instructor": "Jagels, Carl"
+    },
+    {
+     "term": "Fall 2025",
+     "section": "B",
+     "instructor": "Nguyen, Duong"
+    },
+    {
+     "term": "Fall 2025",
+     "section": "C",
+     "instructor": "Isom, April"
+    },
+    {
+     "term": "Spring/May 2026",
+     "section": "S",
+     "instructor": "Nguyen, Duong"
+    },
+    {
+     "term": "Winter 2026",
+     "section": "J",
+     "instructor": "Jagels, Carl"
+    },
+    {
+     "term": "Winter 2026",
+     "section": "K",
+     "instructor": "Jagels, Carl"
+    },
+    {
+     "term": "Winter 2026",
+     "section": "L",
+     "instructor": "Isom, April"
+    },
+    {
+     "term": "Winter 2026",
+     "section": "M",
+     "instructor": "Isom, April"
+    }
+   ]
+  },
+  "PSY 217": {
+   "catalogTitle": "Statistical Analysis",
+   "description": "Introduction to the theory and application of statistical analyses commonly used in the social and natural sciences. Based in probability theory, this course covers descriptive and inferential statistics, including multiple regression, ANOVA, and non-parametric statistics. Emphasis is placed on the practical application of these methods to real-world behavioral and biomedical data. Partially satisfies the SM Knowledge in the Hanover Core. Satisfies the QL Skills in the Hanover Core. Partially satisfies the SM CCR. Satisfies the QL ACE.",
+   "cataloguePdfPage": 157,
+   "taught2025_26": [
+    {
+     "term": "Fall 2025",
+     "section": "DS",
+     "instructor": "Saczawa, Mary"
+    }
+   ]
+  }
+ }
+}
