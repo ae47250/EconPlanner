@@ -3,6 +3,9 @@
   "locale": "en-US",
   "messages": {
     "mcp.startForm": "Choose your year and courses to build your Economics major plan.",
+    "mcp.courseUnknown": "EconPlanner has no record of this course. Check the code, for example ECO 321.",
+    "mcp.courseNoDescription": "The 2026-27 catalogue gives no description for this course.",
+    "mcp.courseNotScheduled": "not on the schedule that year.",
     "offering.summerLastResort": "Summer, online, last-resort option. It runs only if enough students enroll.",
     "allocation.advisor": "Review how this course is assigned across requirements.",
     "allocation.move": "This move must preserve the approved requirement assignment.",
