@@ -79,7 +79,13 @@ async function cardRequest(method, params = {}) {
   return message.result;
 }
 
-const cardUri = "ui://econplanner/plan-card-v1.html";
+const { PLAN_CARD_URI: cardUri } = await import("../lib/planning/mcp-tools.js");
+
+test("the card address changes whenever the card changes", async () => {
+  const { createHash } = await import("node:crypto");
+  const { PLAN_CARD_HTML } = await import("../lib/planning/plan-card-html.js");
+  assert.equal(cardUri, `ui://econplanner/plan-card-${createHash("sha256").update(PLAN_CARD_HTML).digest("hex").slice(0, 12)}.html`);
+});
 test("generate_plans and edit_plan advertise the card; move_course and course_options do not", async () => {
   const { tools } = await cardRequest("tools/list");
   for (const name of ["generate_plans", "edit_plan"]) {
