@@ -43,6 +43,8 @@
 
 ## Student panel
 
+- Owner exception: the plan card's student-facing sentences live in `web/plan-card.js` (built into `lib/planning/plan-card-html.js`), not `policy/messages/en-US.json`, so card changes do not change the planner fingerprint.
+
 - When you remove or replace a feature, delete its code and its tests. Do not just redirect to it. Git keeps the history.
 - Before reporting that a new or modified test or check passes, show that it fails on a deliberately planted error, then remove that error and verify the passing result.
 - Every new test file must be added to the test list in .github/workflows/econplanner-pr-tests.yml in the same PR. A test that is not on that list never runs on GitHub.

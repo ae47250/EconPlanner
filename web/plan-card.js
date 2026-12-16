@@ -40,7 +40,7 @@ function draw(data) {
     if (data?.message?.trim()) element("span", data.message, message).style.display = "block";
     return;
   }
-  url = data.openInEconPlannerUrl; drawn = true; message.textContent = "";
+  url = data.openInEconPlannerUrl; drawn = true; message.textContent = data.accepted === false ? data.message : "";
   button.hidden = lifetime.hidden = content.hidden = footer.hidden = false;
   heading.textContent = plans.length === 1 ? "Your economics major plan" : "Your economics major plans";
   const sameStatus = plans.every(plan => plan.status === plans[0].status), definitions = new Map();

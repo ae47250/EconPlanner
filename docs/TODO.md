@@ -1,5 +1,18 @@
 # EconPlanner to-do list
 
+## Done
+- Plan card for generate_plans (PR #156)
+
+## In progress
+- Plugin parity: website plan edits, course options and plan setup (`codex/plugin-parity`, this PR).
+
+## Waiting
+- Hanover Guide second door that runs EconPlanner-plugin itself (parked by owner)
+
+## To do
+- Switch the Hanover Guide's EconPlanner door from move_course to edit_plan, then delete move_course and its tests
+- Plan card: a term missing from the middle of only one plan is drawn at the bottom of the card instead of in date order (seen only with synthetic data)
+
 The owner's list of work not done yet. Add an item when it comes up; remove it when it is done and merged.
 Last updated: Dec 6, 2026.
 

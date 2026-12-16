@@ -2,6 +2,17 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { buildPlanCard } from "../scripts/build-plan-card.mjs";
+import { randomBytes } from "node:crypto";
+import { runInNewContext } from "node:vm";
+import { verifyPlanningState } from "../lib/planning/mcp-state.js";
+import { planForEdit } from "../lib/planning/mcp-tools.js";
+import { resolvePlanningContext } from "../lib/planning/horizon.js";
+import { browserPlanView } from "../lib/planning/move-options-view.js";
+import { courseChangeChoices } from "../lib/planning/course-change-choices.js";
+import { studentDisplayMessages, studentFriendlyMoveCondition, studentFriendlyMoveDetails, studentFriendlyMoveNextStep,
+  studentFriendlyUnavailableReason } from "../lib/planning/student-language.js";
+import { runtimePolicyBundle } from "../lib/policy/compat-normalized.js";
+import { prepareProfile } from "../scripts/panel/profile.mjs";
 import { GET as getPlannerFingerprint, POST as runPlanner } from "../app/api/majors/map/route.js";
 import { POST as openLinkedPlan } from "../app/api/mcp/open-plan/route.js";
 import { POST as mcpRequest, maxDuration } from "../app/api/mcp/route.js";
@@ -43,7 +54,7 @@ test("hosted MCP advertises the same two tools with a five-minute function limit
   const text = await response.text();
   const message = JSON.parse(text.match(/^data: (.*)$/m)[1]);
   const tools = message.result.tools;
-  assert.deepEqual(tools.map(tool => tool.name), ["generate_plans", "move_course"]);
+  assert.deepEqual(tools.map(tool => tool.name), ["generate_plans", "move_course", "edit_plan", "course_options"]);
   for (const tool of tools) {
     assert.match(tool.description, /Hanover.*Economics major/);
     assert.match(tool.description, /seats/);
@@ -69,14 +80,18 @@ async function cardRequest(method, params = {}) {
 }
 
 const cardUri = "ui://econplanner/plan-card-v1.html";
-test("only generate_plans advertises the card in both host metadata fields", async () => {
+test("generate_plans and edit_plan advertise the card; move_course and course_options do not", async () => {
   const { tools } = await cardRequest("tools/list");
-  const generate = tools.find(tool => tool.name === "generate_plans");
-  const move = tools.find(tool => tool.name === "move_course");
-  assert.equal(generate._meta.ui.resourceUri, cardUri);
-  assert.equal(generate._meta["openai/outputTemplate"], cardUri);
-  assert.equal(move._meta.ui, undefined);
-  assert.equal(move._meta["openai/outputTemplate"], undefined);
+  for (const name of ["generate_plans", "edit_plan"]) {
+    const tool = tools.find(tool => tool.name === name);
+    assert.equal(tool._meta.ui.resourceUri, cardUri);
+    assert.equal(tool._meta["openai/outputTemplate"], cardUri);
+  }
+  for (const name of ["move_course", "course_options"]) {
+    const tool = tools.find(tool => tool.name === name);
+    assert.equal(tool._meta.ui, undefined);
+    assert.equal(tool._meta["openai/outputTemplate"], undefined);
+  }
 });
 
 test("the real MCP route serves the plan card HTML resource", async () => {
@@ -257,4 +272,313 @@ test("the plugin returns the website's taking-now courses, advice and notes word
   assert.equal(moved.accepted, true);
   assert.deepEqual(moved.plan.takingNow, ["ECO 214"]);
   assert.ok(moved.plan.advice.checkWithYourAdvisor.some(sentence => /BUSN 323 needs an exception/.test(sentence)));
+});
+
+const parityInput = { planningDate: "2026-11-21", standing: "sophomore", catalogYear: "2025-2026",
+  courses: [{ code: "ECO 113", status: "completed" }, { code: "ECO 114", status: "completed" }] };
+const parityStudent = { planCreationDate: parityInput.planningDate, academicStanding: parityInput.standing,
+  majorDeclarationCatalogYear: parityInput.catalogYear, courses: parityInput.courses };
+const generationCache = new Map();
+async function generatedChat(input = parityInput) {
+  const key = JSON.stringify(input);
+  if (!generationCache.has(key)) generationCache.set(key, toolHandlers().get("generate_plans")(input));
+  const reply = await generationCache.get(key);
+  assert.equal(reply.isError, false, reply.structuredContent.message);
+  assert.ok(reply.structuredContent.plans?.length, reply.structuredContent.message);
+  return JSON.parse(JSON.stringify(reply.structuredContent));
+}
+async function stored(token) {
+  const verified = await verifyPlanningState(token, stateKey, getPlannerFingerprint);
+  assert.equal(verified.kind, "valid");
+  return verified.state;
+}
+async function website(body) {
+  const response = await runPlanner(new Request("https://econplanner.test/api/majors/map", {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body)
+  }));
+  const data = await response.json();
+  assert.equal(response.status, 200, data.error);
+  return data;
+}
+async function checkedWebsite(token, planId = "balanced") {
+  const state = await stored(token);
+  return browserPlanView((await website({ action: "validate-plan", student: state.student,
+    plans: state.plans, plan: state.plans.find(plan => plan.id === planId) })).plan);
+}
+async function editChat(generated, edit, planId = "balanced") {
+  const reply = await toolHandlers().get("edit_plan")({ stateToken: generated.stateToken, planId, edit });
+  assert.equal(reply.isError, false, reply.structuredContent.message);
+  return JSON.parse(JSON.stringify(reply.structuredContent));
+}
+
+test("edit_plan moves a course, returns the card's full plan list and preserves peer statuses", async () => {
+  const generated = await generatedChat({ planningDate: "2026-11-20", standing: "freshman", earlyGraduation: true,
+    courses: [{ code: "ECO 113", status: "in_progress" }] });
+  const source = placement(generated.plans.find(plan => plan.id === "balanced"), "MAT 113");
+  const moved = await editChat(generated, { type: "move", fromTermId: source.termId, courseId: source.courseId, toTermId: "winter-2027" });
+  assert.equal(moved.accepted, true, moved.message);
+  assert.equal(placement(moved.plans.find(plan => plan.id === "balanced"), "MAT 113").termId, "winter-2027");
+  assert.equal(moved.message, "Moved to Winter 2027.");
+  assert.deepEqual(moved.plans.filter(plan => plan.id !== "balanced"), generated.plans.filter(plan => plan.id !== "balanced"));
+  assert.deepEqual((await stored(moved.stateToken)).displayPlans, moved.plans);
+  assert.equal(moved.planningGuide, generated.planningGuide);
+  assert.equal(new URLSearchParams(new URL(moved.openInEconPlannerUrl).hash.slice(1)).get("openPlan"), moved.stateToken);
+});
+
+for (const catalogYear of ["2025-2026", "2024-2025"]) {
+  test(`edit_plan swaps ECO 321 for BUSN 323 on ${catalogYear} with the website's petition decision`, async () => {
+    const generated = await generatedChat({ ...parityInput, catalogYear });
+    const raw = await checkedWebsite(generated.stateToken), source = placement(generated.plans.find(plan => plan.id === "balanced"), "ECO 321");
+    const option = raw.terms.flatMap(term => term.courses).find(course => course.course === "ECO 321")
+      .replacementDestinationOptions.find(option => option.course === "BUSN 323" && ["ALLOWED", "CONDITIONAL"].includes(option.status));
+    assert.ok(option, "the source plan has an allowed BUSN 323 replacement");
+    const swapped = await editChat(generated, { type: "replace-move", fromTermId: source.termId, courseId: source.courseId,
+      toTermId: option.toTermId, replacementCourse: "BUSN 323" });
+    assert.equal(swapped.accepted, true, swapped.message);
+    const plan = swapped.plans.find(plan => plan.id === "balanced");
+    assert.equal(placement(plan, "BUSN 323").termId, option.toTermId);
+    assert.equal(Boolean(placement(plan, "ECO 321")), false);
+    assert.match(swapped.message, /ECO 321.*replaced by BUSN 323/);
+    const petition = JSON.stringify(plan.advice.checkWithYourAdvisor);
+    if (catalogYear === "2024-2025") assert.match(petition, /2024–25.*ECO 321.*BUSN 323.*petition/);
+    else assert.doesNotMatch(petition, /petition/);
+  });
+}
+
+async function sameTermReady() {
+  const generated = await generatedChat(), raw = await checkedWebsite(generated.stateToken);
+  const course = raw.terms.flatMap(term => term.courses).find(course => course.course !== "MAT 113"
+    && course.moveDestinationOptions.some(option => ["ALLOWED", "CONDITIONAL"].includes(option.status)));
+  assert.ok(course, "the legacy tool has a usable move");
+  const source = placement(generated.plans.find(plan => plan.id === "balanced"), course.course);
+  const destination = course.moveDestinationOptions.find(option => ["ALLOWED", "CONDITIONAL"].includes(option.status));
+  const moved = await toolHandlers().get("move_course")({ stateToken: generated.stateToken, planId: "balanced",
+    fromTermId: source.termId, courseId: source.courseId, toTermId: destination.id });
+  assert.equal(moved.structuredContent.accepted, true);
+  return JSON.parse(JSON.stringify({ ...moved.structuredContent,
+    plans: generated.plans.map(plan => plan.id === "balanced" ? moved.structuredContent.plan : plan) }));
+}
+
+test("edit_plan permits a same-term replacement", async () => {
+  const generated = await sameTermReady(), source = placement(generated.plans.find(plan => plan.id === "balanced"), "MAT 113");
+  const swapped = await editChat(generated, { type: "replace-move", fromTermId: source.termId, toTermId: source.termId,
+    courseId: source.courseId, replacementCourse: "MAT 121" });
+  assert.equal(swapped.accepted, true, swapped.message);
+  assert.equal(placement(swapped.plans.find(plan => plan.id === "balanced"), "MAT 121").termId, source.termId);
+});
+
+test("edit_plan adds and removes an extra course and exposes its editing markers", async () => {
+  const generated = await generatedChat();
+  const added = await editChat(generated, { type: "add-extra", toTermId: "spring-2027", course: "ECO 222" });
+  assert.equal(added.accepted, true, added.message);
+  assert.equal(added.message, "Extra course added.");
+  const extra = added.plans.find(plan => plan.id === "balanced").terms.find(term => term.id === "spring-2027").courses.find(course => course.extra);
+  assert.equal(extra.code, "ECO 222");
+  assert.ok(Array.isArray(extra.planningMarkers));
+  assert.equal(extra.fixedInProgress, false);
+  const removed = await editChat(added, { type: "remove-extra", fromTermId: "spring-2027", courseId: extra.id });
+  assert.equal(removed.accepted, true, removed.message);
+  assert.equal(removed.message, "Extra course removed.");
+  assert.equal(removed.plans.find(plan => plan.id === "balanced").terms.flatMap(term => term.courses).some(course => course.extra), false);
+});
+
+test("rejected edit_plan keeps the full original plans and token with the engine's reasons", async () => {
+  const generated = await generatedChat(), source = placement(generated.plans.find(plan => plan.id === "balanced"), "ECO 461");
+  for (const toTermId of ["spring-2027", source.termId]) {
+    const rejected = await editChat(generated, { type: "move", fromTermId: source.termId, courseId: source.courseId, toTermId });
+    assert.equal(rejected.accepted, false);
+    assert.deepEqual(rejected.plans, generated.plans);
+    assert.equal(rejected.stateToken, generated.stateToken);
+    assert.ok(rejected.errors.length > 0);
+    for (const error of rejected.errors) assert.ok(rejected.message.includes(error));
+    assert.equal((await redeem(rejected.stateToken, "balanced")).status, 200);
+  }
+});
+
+test("course_options matches the website course menu and every usable edit succeeds", async () => {
+  const generated = await generatedChat(), raw = await checkedWebsite(generated.stateToken);
+  const source = placement(generated.plans.find(plan => plan.id === "balanced"), "ECO 321");
+  const course = raw.terms.flatMap(term => term.courses).find(course => course.course === "ECO 321");
+  const messages = studentDisplayMessages(runtimePolicyBundle()), menu = courseChangeChoices(course, messages);
+  const options = (await toolHandlers().get("course_options")({ stateToken: generated.stateToken, planId: "balanced", courseId: source.courseId })).structuredContent;
+  assert.ok(menu.usable.length > 0);
+  assert.deepEqual(options.choices, menu.usable.map(item => ({ label: item.label, status: item.status,
+    reason: studentFriendlyMoveCondition(item, course.course, messages), details: studentFriendlyMoveDetails(item),
+    nextStep: studentFriendlyMoveNextStep(item, messages), edit: { ...item.edit, fromTermId: source.termId, courseId: source.courseId } })));
+  assert.deepEqual(options.guidance, menu.guidance);
+  assert.ok(options.unavailable.length > 0);
+  assert.ok(options.unavailable.every(item => Object.keys(item).join() === "reason" && item.reason.trim()));
+  for (const option of options.choices) assert.equal((await editChat(generated, option.edit)).accepted, true, JSON.stringify(option));
+  assert.deepEqual((await stored(generated.stateToken)).displayPlans, generated.plans, "read-only options leave the token unchanged");
+});
+
+test("course_options matches the website extra-course list and every usable addition succeeds", async () => {
+  const generated = await generatedChat(), raw = await checkedWebsite(generated.stateToken), termId = "spring-2027";
+  const items = raw.terms.find(term => term.slotId === termId).extraCourseOptions;
+  const messages = studentDisplayMessages(runtimePolicyBundle());
+  const options = (await toolHandlers().get("course_options")({ stateToken: generated.stateToken, planId: "balanced", termId })).structuredContent;
+  const usable = items.filter(item => ["ALLOWED", "CONDITIONAL"].includes(item.status));
+  assert.ok(usable.length > 0);
+  assert.deepEqual(options.choices, usable.map(item => ({ label: item.course, status: item.status,
+    reason: studentFriendlyMoveCondition(item, item.course, messages), details: studentFriendlyMoveDetails(item),
+    nextStep: studentFriendlyMoveNextStep(item, messages), edit: { type: "add-extra", toTermId: termId, course: item.course } })));
+  assert.deepEqual(options.unavailable, items.filter(item => !usable.includes(item)).map(item => ({
+    reason: [studentFriendlyUnavailableReason(item, messages), studentFriendlyMoveNextStep(item, messages)].filter(Boolean).join(" ") })));
+  for (const option of options.choices) assert.equal((await editChat(generated, option.edit)).accepted, true, JSON.stringify(option));
+});
+
+test("new tool schemas require each edit's own fields, exclude option edits and require exactly one option selector", () => {
+  const definitions = new Map();
+  registerPlannerTools({ registerTool: (name, definition) => definitions.set(name, definition) }, { runPlanner, getPlannerFingerprint, secret: stateKey });
+  const common = { stateToken: "a".repeat(40), planId: "balanced" }, schema = definitions.get("edit_plan").inputSchema;
+  const edits = [{ type: "move", fromTermId: "winter-2027", courseId: "finance", toTermId: "winter-2028" },
+    { type: "replace-move", fromTermId: "winter-2027", courseId: "finance", toTermId: "winter-2027", replacementCourse: "BUSN 323" },
+    { type: "add-extra", toTermId: "spring-2028", course: "ECO elective" },
+    { type: "remove-extra", fromTermId: "winter-2027", courseId: "extra-economics-1" }];
+  for (const edit of edits) {
+    assert.equal(schema.safeParse({ ...common, edit }).success, true);
+    for (const field of Object.keys(edit).filter(key => key !== "type")) {
+      const missing = { ...edit }; delete missing[field];
+      assert.equal(schema.safeParse({ ...common, edit: missing }).success, false, `${edit.type} needs ${field}`);
+    }
+  }
+  assert.equal(schema.safeParse({ ...common, edit: { type: "option", courseId: "finance", optionId: "BUSN 323" } }).success, false);
+  const options = definitions.get("course_options").inputSchema;
+  assert.equal(options.safeParse(common).success, false);
+  assert.equal(options.safeParse({ ...common, courseId: "finance", termId: "winter-2027" }).success, false);
+  assert.equal(options.safeParse({ ...common, courseId: "finance" }).success, true);
+  assert.equal(options.safeParse({ ...common, termId: "winter-2027" }).success, true);
+});
+
+const setupCases = [
+  ["custom graduation", { customGraduationEnabled: true, customExpectedGraduationYear: "2030", earlyGraduation: true },
+    { customGraduationEnabled: true, customExpectedGraduationYear: "2030", planningPace: "standard" }],
+  ["schedule already set", { planningDate: "2026-08-24", scheduleSetByTerm: { "fall-2026": true, "winter-2027": true } },
+    { planCreationDate: "2026-08-24", scheduleSetByTerm: { "fall-2026": true } }],
+  ["reserved course units", { reservedCourseUnits: { "winter-2027": 1, "spring-2027": 1 } },
+    { reservedCourseUnits: { "winter-2027": 1, "spring-2027": 1 } }],
+  ["AP credit", { courses: [{ code: "ECO 113", status: "completed", source: "ap_credit" }, parityInput.courses[1]] },
+    { courses: [{ code: "ECO 113", status: "completed", source: "ap_credit" }, parityInput.courses[1]] }],
+  ["transfer credit", { courses: [{ code: "ECO 113", status: "transfer", source: "transfer_equivalency_unapproved" }, parityInput.courses[1]] },
+    { courses: [{ code: "ECO 113", status: "transfer", source: "transfer_equivalency_unapproved" }, parityInput.courses[1]] }]
+];
+for (const [label, chatFields, websiteFields] of setupCases) {
+  test(`generate_plans ${label} matches the website's student object`, async () => {
+    const generated = await generatedChat({ ...parityInput, ...chatFields });
+    const state = await stored(generated.stateToken), student = { ...parityStudent, ...websiteFields };
+    const raw = (await website({ student })).programs.find(program => program.program.id === "economics-base").economicsPlans;
+    assert.deepEqual(state.plans, raw.map(planForEdit));
+    for (const [key, value] of Object.entries(websiteFields)) assert.deepEqual(state.student[key], value);
+  });
+}
+
+test("generate_plans returns custom-graduation validation errors word for word", async () => {
+  for (const year of [undefined, "2026", "2032", "not a year"]) {
+    const input = { ...parityInput, customGraduationEnabled: true, customExpectedGraduationYear: year };
+    const expected = resolvePlanningContext({ ...parityStudent, customGraduationEnabled: true, customExpectedGraduationYear: year }).customGraduationValidation.errors[0];
+    assert.ok(expected);
+    const reply = await toolHandlers().get("generate_plans")(input);
+    assert.equal(reply.isError, true);
+    assert.equal(reply.structuredContent.message, expected);
+  }
+});
+
+test("generation bounds non-major reservations before locking study-abroad terms", async () => {
+  const input = { planningDate: "2026-11-21", standing: "freshman", courses: [],
+    reservedCourseUnits: { "winter-2027": 9, "fall-2027": -1, "spring-2027": 2, "winter-2029": 2, "summer-2027": 2, "fall-2099": 1 },
+    studyAbroadTerm: "winter-2029", studyAbroadMayOverlap: true };
+  const generated = await generatedChat(input), { student } = await stored(generated.stateToken);
+  assert.deepEqual(student.reservedCourseUnits, { "winter-2027": 2, "fall-2027": 0, "spring-2027": 1, "winter-2029": 4, "spring-2029": 1 });
+  assert.equal(student.reservationMemory["winter-2029"], 2);
+  assert.deepEqual(generated.studyAbroadTermIds, ["winter-2029", "spring-2029"]);
+});
+
+test("display courses preserve fixed-in-progress and planning markers from the website", async () => {
+  const generated = await generatedChat({ planningDate: "2026-08-24", standing: "freshman",
+    courses: [{ code: "ECO 113", status: "in_progress" }] });
+  const state = await stored(generated.stateToken);
+  let fixed = 0;
+  for (const plan of state.plans) for (const term of plan.terms) for (const course of term.courses) {
+    const displayed = generated.plans.find(item => item.id === plan.id).terms.find(item => item.id === term.slotId).courses
+      .find(item => item.id === (course.requirementId || `${course.course}-${course.source || "course"}`));
+    assert.equal(displayed.fixedInProgress, course.fixedInProgress === true);
+    assert.equal(displayed.extra, course.extra === true);
+    assert.deepEqual(displayed.planningMarkers, course.planningMarkers || []);
+    if (course.fixedInProgress) fixed++;
+  }
+  assert.ok(fixed > 0);
+});
+
+test("edit_plan restores peer display statuses after an unchanged move_course token", async () => {
+  const generated = await sameTermReady(), source = placement(generated.plans.find(plan => plan.id === "balanced"), "MAT 113");
+  assert.equal((await stored(generated.stateToken)).displayPlans, undefined);
+  const token = generated.stateToken;
+  const swapped = await editChat({ ...generated, stateToken: token }, { type: "replace-move", fromTermId: source.termId,
+    toTermId: source.termId, courseId: source.courseId, replacementCourse: "MAT 121" });
+  assert.equal(swapped.accepted, true, swapped.message);
+  assert.deepEqual(swapped.plans.filter(plan => plan.id !== "balanced").map(plan => [plan.id, plan.status, plan.statusNote]),
+    generated.plans.filter(plan => plan.id !== "balanced").map(plan => [plan.id, plan.status, plan.statusNote]));
+});
+
+test("generation refuses states exceeding either raw-byte or encoded-token limits", async () => {
+  const raw = await website({ student: parityStudent });
+  for (const large of ["x".repeat(210_000), randomBytes(80_000).toString("base64")]) {
+    const copy = structuredClone(raw); copy.programs[0].economicsPlans[0].advisorActions = [large];
+    const handlers = new Map();
+    registerPlannerTools({ registerTool: (name, _definition, handler) => handlers.set(name, handler) }, {
+      runPlanner: async () => Response.json(copy), getPlannerFingerprint, secret: stateKey
+    });
+    const reply = await handlers.get("generate_plans")(parityInput);
+    assert.equal(reply.isError, true);
+    assert.equal(reply.structuredContent.message, "The plan is too large to continue in chat.");
+    assert.equal(reply.structuredContent.stateToken, undefined);
+  }
+});
+
+test("all panel profiles using supported chat inputs stay within token limits", async t => {
+  const panel = JSON.parse(await readFile(new URL("./panel/students.json", import.meta.url), "utf8"));
+  let largest = { characters: 0 }, count = 0;
+  for (const profile of panel.students) {
+    const student = prepareProfile(profile, panel, runtimePolicyBundle());
+    const input = { planningDate: student.planCreationDate, standing: student.academicStanding, earlyGraduation: student.planningPace === "one_year_early",
+      customGraduationEnabled: student.customGraduationEnabled, customExpectedGraduationYear: student.customExpectedGraduationYear,
+      scheduleSetByTerm: student.scheduleSetByTerm, reservedCourseUnits: student.reservedCourseUnits,
+      studyAbroadTerm: student.studyAbroadTerm || undefined, studyAbroadMayOverlap: student.studyAbroadMayOverlap,
+      courses: student.courses.map(course => ({ code: course.code, status: course.status,
+        ...(course.source === "ap_credit" ? { source: "ap_credit" } : course.status === "transfer" ? { source: "transfer_equivalency_unapproved" } : {}) })) };
+    const reply = await toolHandlers().get("generate_plans")(input);
+    assert.equal(reply.isError, false, `Panel ${profile.id}: ${reply.structuredContent.message}`);
+    if (!reply.structuredContent.stateToken) continue;
+    const state = await stored(reply.structuredContent.stateToken), bytes = Buffer.byteLength(JSON.stringify(state));
+    assert.deepEqual(state.displayPlans, JSON.parse(JSON.stringify(reply.structuredContent.plans)));
+    assert.ok(bytes <= 200_000 && reply.structuredContent.stateToken.length <= 100_000);
+    count++;
+    if (reply.structuredContent.stateToken.length > largest.characters) largest = { student: profile.id, characters: reply.structuredContent.stateToken.length, bytes };
+  }
+  assert.ok(count > 0);
+  t.diagnostic(`Largest supported-input panel token: ${JSON.stringify(largest)}; ${count}/${panel.students.length} profiles returned plans`);
+});
+
+
+test("the card shows a rejected edit's reason above its unchanged plan rows", async () => {
+  const node = tag => ({ tag, children: [], style: {}, textContent: "", append(child) { this.children.push(child); },
+    replaceChildren() { this.children = []; }, setAttribute(key, value) { this[key] = value; } });
+  const document = { head: node("head"), body: node("body"), createElement: node };
+  const generated = await generatedChat(), source = placement(generated.plans.find(plan => plan.id === "balanced"), "ECO 461");
+  const rejected = await editChat(generated, { type: "move", fromTermId: source.termId, courseId: source.courseId, toTermId: "spring-2027" });
+  const script = (await readFile(new URL("../web/plan-card.js", import.meta.url), "utf8"))
+    .replace('import { App } from "@modelcontextprotocol/ext-apps";', "");
+  runInNewContext(script, { document, window: { openai: { toolOutput: rejected } },
+    App: class { connect() { return Promise.resolve(); } } });
+  const message = document.body.children.find(child => child.role === "status");
+  const content = document.body.children.find(child => child.className === "scroll");
+  assert.equal(message.textContent, rejected.message);
+  assert.ok(document.body.children.indexOf(message) < document.body.children.indexOf(content));
+  const descendants = item => [item, ...item.children.flatMap(descendants)];
+  assert.equal(content.hidden, false);
+  assert.ok(descendants(content).some(item => item.tag === "table"));
+  for (const plan of rejected.plans) assert.ok(descendants(content).some(item => item.textContent === plan.label));
+  for (const course of rejected.plans.flatMap(plan => plan.terms.flatMap(term => term.courses))) {
+    assert.ok(descendants(content).some(item => item.textContent === course.code));
+  }
 });
