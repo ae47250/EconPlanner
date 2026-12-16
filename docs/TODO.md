@@ -20,7 +20,9 @@ Last updated: Dec 16, 2026.
 - **Next pair of rounds (form round), one prompt each:**
   - EconPlanner: an `open_planner` card that shows EconPlanner's own start form (year, courses) and builds plans from it. In the same round, delete `move_course` and rewrite its seven tests in `tests/mcp-handoff.test.js` to use `edit_plan`, so their checks (study-abroad terms, notes, statuses after a move) are kept.
   - Hanover Guide: show that form on page load, forward `generate_plans`, and delete the Guide's own start screen, `catalog_data.py`, `refresh-catalog.mjs` and the `move_course` hide entry in `hc_chat.py`.
-- **Delete merged branches:** codex/plugin-parity, codex/plugin-round3, fix/card-address (EconPlanner) and codex/econ-card-door (HanoverGuide).
+- **Order for the form round:** (1) Codex EconPlanner round (prompt 1, running now in ~/Documents/ChatGPT/EconPLANNER), Claude reviews the PR, owner OKs the merge. (2) Delete the duplicate local folder ~/Documents/ChatGPT/EconPLANNER once its check shows files: 0. The one local copy kept is ~/Developer/Projects/EconPlanner. Point Codex's EconPlanner project there. (3) Codex Guide round (prompt 2), Claude reviews, owner OKs the merge, Claude tests the live door. After every merge, sync the local copies.
+- **Delete merged branch codex/econ-card-door (HanoverGuide).** Other EconPlanner branches from Dec 15-16 are already gone.
+- **Check, then delete, old branches:** HanoverGuide has 6 (claude/accept-v47, claude/accept-v48, claude/agents-md, claude/trim-v47, claude/trim-v48, codex/hc-readonly-stage3) and HCplanner about 30. Some hold changes that are not on main, so each is checked first.
 - **Delete the old branch `codex/interactive-plan-card`** (commit a99810a, built on code from before PR #51; never merged). Owner to confirm.
 - **Plan card:** a term missing from the middle of only one plan is drawn at the bottom of the card instead of in date order (seen only with synthetic data).
 - **Course-title matching for typed course names** (parked; needs an owner decision on how strict the matching is).
