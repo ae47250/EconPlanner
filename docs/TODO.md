@@ -17,6 +17,7 @@ Last updated: Dec 16, 2026.
 - **Big red waiting banner (PR #167 and HanoverGuide PR #18, merged Dec 16).** "Building your plan…" and the Guide's waiting lines show in large white letters on red.
 - **Guide door layout (HanoverGuide PR #18, merged Dec 16).** Wider results panel, no intro screen flashing on reload. Live.
 - **Course facts tool `course_info` (PR #168, merged and live Dec 16).** Gives a course's catalogue description (with PDF page), its 2026-27 instructors from the schedule and its 2025-26 instructors from the registrar file, for every course in the major, including MAT 113, 121, 217, PSY 217 and BUSN 323. MAT 131 is not listed for the major in the 2026-27 catalogue. ECO 461 title fixed to "Senior Seminar: Econometrics". Live Guide test passed (ECO 321: description and Hamzeh A. Jaradat, Winter 2027). ChatGPT tools refreshed.
+- **2026-27 schedule corrected from the Registrar's file (Dec 16, this PR).** MAT 217 Winter K and L, MAT 121 Fall A seats, PSY 217 Fall A added. New check `tests/schedule-matches-hcplanner.test.js` fails when a major course's 2026-27 section is missing or has other days or times than HCplanner's schedule (built from the Registrar file). Course patterns for both years: `reviews/Econ-course-patterns-2025-27.md` in the Econplanner Project.
 - **Fewer Vercel builds (Dec 16).** All three apps skip the build when a change touches only docs or .md files.
 
 ### Waiting
@@ -24,10 +25,9 @@ Last updated: Dec 16, 2026.
 
 ### To do
 - **Test course_info in a ChatGPT chat** (ask for a course's description and instructor).
-- **Delete merged branches (checked Dec 16; Claude's session is not allowed to delete branches, so the owner runs the command).** HanoverGuide (10): claude/accept-v47, claude/accept-v48, claude/agents-md, claude/econ-wide-results, claude/scope-titles, claude/trim-v47, claude/trim-v48, codex/econ-card-door, codex/econ-form-door, codex/standard-hc-door. HCplanner (23): claude/agents-md, claude/econ-todo, claude/fixpass-prompt, claude/round3-mockups, claude/round4-prompt-fix, claude/todo-aj-done, claude/todo-ak-done, claude/todo-al1, claude/todo-ao-onelayout, claude/todo-bundle, claude/todo-core-lookup, claude/todo-display, claude/todo-explore, claude/todo-fix, claude/todo-hc-plugin, claude/todo-rewrite, claude/todo-round3-done, claude/todo-round3b-done, claude/todo-round4, codex/core-lookup, codex/round3-presentation, codex/round3b-document, docs/agents-no-fingerprint. Also this to-do branch, claude/todo-dec16, once merged.
-- **Never-merged branches, owner decides keep or delete:** codex/interactive-plan-card (EconPlanner, no pull request), codex/hc-readonly-stage3 (HanoverGuide PR #1 and HCplanner PR #20, both closed), claude/project-thread-cvetjj and whole-elective-slots (HCplanner, closed). Keep codex/round4 (HCplanner PR #60 is open).
+- **Owner decision: ECO 222 every May or every other May.** It ran in May 2027 only of the last two years. Claude's recommendation: every other year (next May 2029) until a third year of schedules exists.
+- **One shared schedule file for EconPlanner and HCplanner** (later). Today each app keeps its own copy; the new check catches drift.
 - **Career Advisor door** (one shared interview file).
-- **Teaching history before 2025-26** from the Course Extractor archive (later).
 - **Plan card:** a term missing from the middle of only one plan is drawn at the bottom of the card instead of in date order (seen only with synthetic data).
 - **Course-title matching for typed course names** (parked; needs an owner decision on how strict the matching is).
 - **Overload approval in chat:** left out of the parity round because it needs the student's academic probation status, which is personal information. Owner decides whether the plugin may ask for it.
