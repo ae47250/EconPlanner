@@ -8,11 +8,9 @@ Last updated: Dec 15, 2026.
 ### Done
 - **Plan card for generate_plans (PR #156, merged Dec 15).** EconPlanner's server draws both plans in one fixed layout with the Open in EconPlanner button. Live test in ChatGPT passed: waiting line, card, button opens the plans on the website, short summary below the card.
 - **EconPlanner-plugin v0.6.4** (ChatGPT): tells ChatGPT not to retype the schedule or link under the card. EconPlanner MCP Connector tools refreshed after the deploy.
+- **Plugin parity round (PR #158).** New tool `edit_plan` (move, swap, add, remove a course; card after every change), new tool `course_options` (where a course can go, what can replace it, with the website's reasons), website setup choices added to `generate_plans` (custom graduation year, schedule already set, room for other courses, transfer and AP credit), and one AGENTS.md line on the card's own wording. `move_course` stays for now because the Hanover Guide calls it.
 
-### In progress
-- **Plugin parity round (Codex, branch `codex/plugin-parity`).** Goal: the ChatGPT plugin does everything the website does, in words. New tool `edit_plan` (move, swap, add, remove a course; card after every change), new tool `course_options` (where a course can go, what can replace it, with the website's reasons), website setup choices added to `generate_plans` (custom graduation year, schedule already set, room for other courses, transfer and AP credit), plus one AGENTS.md line on the card's own wording. `move_course` stays for now because the Hanover Guide calls it.
-
-### Waiting (start after the parity round merges)
+### Waiting (next, now that the parity round is merged)
 - **ChatGPT plugin:** refresh the connector's tools, then one Plugin Creator edit so EconPlanner-plugin uses `course_options` and `edit_plan`.
 - **Hanover Guide round (one Codex prompt, repo ae47250/HanoverGuide):** (1) the EconPlanner door's right-hand panel shows EconPlanner's own card, the way the HCplanner door shows HCplanner's screen; (2) the door switches from `move_course` to `edit_plan` and `course_options`; (3) keep the door's start screen (year and course buttons); (4) the HCplanner door sends on Enter like the other doors.
 - **Then delete `move_course` and its tests** here, once nothing calls it.

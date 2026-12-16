@@ -40,7 +40,7 @@ function draw(data) {
     if (data?.message?.trim()) element("span", data.message, message).style.display = "block";
     return;
   }
-  url = data.openInEconPlannerUrl; drawn = true; message.textContent = "";
+  url = data.openInEconPlannerUrl; drawn = true; message.textContent = data.accepted === false ? data.message : "";
   button.hidden = lifetime.hidden = content.hidden = footer.hidden = false;
   heading.textContent = plans.length === 1 ? "Your economics major plan" : "Your economics major plans";
   const sameStatus = plans.every(plan => plan.status === plans[0].status), definitions = new Map();
@@ -75,6 +75,7 @@ function draw(data) {
         differences ||= different;
         const entry = element("div", undefined, cell); entry.className = "course" + (different ? " different" : "");
         element("strong", course.code, entry);
+        if (course.extra) element("small", "Extra", entry);
         if (/\d/.test(course.code)) element("div", course.title, entry);
         else if (!definitions.has(course.code)) definitions.set(course.code, course.title);
       }
