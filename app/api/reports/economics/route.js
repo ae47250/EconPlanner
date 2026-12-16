@@ -24,9 +24,6 @@ export async function handleEconomicsReportRequest(request, dependencies = {}) {
         limit: courseHistoryLimit.limit
       }, { status: 413, headers: { "Cache-Control": "no-store" } });
     }
-    if (body?.downloadOperationId !== undefined && !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.downloadOperationId)) {
-      return Response.json({ error: "Start a new PDF download.", code: "INVALID_DOWNLOAD_OPERATION" }, { status: 400, headers: { "Cache-Control": "no-store" } });
-    }
     const report = await buildEconomicsReportFromStudent(
       submittedStudent,
       body?.preparedDate,
@@ -39,8 +36,8 @@ export async function handleEconomicsReportRequest(request, dependencies = {}) {
     const html = renderEconomicsHtml(report, template);
     if (body?.format === "pdf") {
       const result = await createPdfFromHtml(
-        { html, filename: "EconPlanner-Economics-Plan.pdf", storeResult: true, retentionDays: 30,
-          downloadOperationId: body.downloadOperationId },
+        // Owner decision Dec 16, 2026: the PDF is returned to the student and never stored.
+        { html, filename: "EconPlanner-Economics-Plan.pdf", storeResult: false },
         dependencies
       );
       return new Response(result.pdf, {

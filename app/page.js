@@ -333,7 +333,6 @@ export default function Page() {
   const latestReportRef = useRef(null);
   const pdfDownloadInFlightRef = useRef(false);
   const pdfDownloadAbortRef = useRef(null);
-  const pdfOperationRef = useRef(null);
   const generateButtonRef = useRef(null);
   const planEditTriggerRef = useRef(null);
   const downloadButtonRef = useRef(null);
@@ -746,7 +745,6 @@ export default function Page() {
     pdfDownloadAbortRef.current?.abort();
     pdfDownloadAbortRef.current = null;
     pdfDownloadInFlightRef.current = false;
-    pdfOperationRef.current = null;
     setIsDownloadingPdf(false);
     setPdfStatus("");
   }, [selectedPlanId, report, formData]);
@@ -1164,27 +1162,22 @@ export default function Page() {
     pdfDownloadAbortRef.current = controller;
     setIsDownloadingPdf(true);
     setPdfStatus("Creating your PDF...");
-    if (pdfOperationRef.current?.selectedPlan?.id !== selectedPlan.id) pdfOperationRef.current = null;
-    if (!pdfOperationRef.current) {
-      pdfOperationRef.current = {
-        student: { ...formData, courses: selectedCourses(formData.courses, formData) },
-        preparedDate: formData.planCreationDate,
-        selectedPlan,
-        plans: economicsResult(report)?.economicsPlans || [],
-        format: "pdf",
-        downloadOperationId: crypto.randomUUID()
-      };
-    }
+    const pdfRequest = {
+      student: { ...formData, courses: selectedCourses(formData.courses, formData) },
+      preparedDate: formData.planCreationDate,
+      selectedPlan,
+      plans: economicsResult(report)?.economicsPlans || [],
+      format: "pdf"
+    };
     try {
       const response = await fetch("/api/reports/economics", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(pdfOperationRef.current),
+        body: JSON.stringify(pdfRequest),
         signal: controller.signal
       });
       if (!response.ok) {
         const result = await response.json().catch(() => ({}));
-        if (result.code === "PDF_REPORT_CHANGED") pdfOperationRef.current = null;
         throw new Error(result.error || "The PDF could not be created.");
       }
       if (!response.headers.get("content-type")?.toLowerCase().startsWith("application/pdf")) {
@@ -1202,7 +1195,6 @@ export default function Page() {
       link.remove();
       window.setTimeout(() => URL.revokeObjectURL(objectUrl), 0);
       setPdfStatus("PDF ready. Download started.");
-      pdfOperationRef.current = null;
     } catch (error) {
       if (controller.signal.aborted) return;
       setPdfStatus(studentFacingRequestError(error, "The PDF could not be created.", "The PDF service could not connect. Please try again.", "PDF creation"));

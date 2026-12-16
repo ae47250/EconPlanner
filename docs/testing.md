@@ -50,4 +50,4 @@ The matrix reports generated and uncovered cells; record both. The full mode inc
 4. Run fictional production smoke/regression journeys, including accepted/rejected moves, reload and report JSON/HTML agreement. Preserve existing user browser storage by using isolated contexts.
 5. Report deployment identity, completed coverage, failures and limitations. If no automatic deployment appears, report it explicitly; do not declare the release complete. Trigger a manual production deployment only with authorization.
 
-Preserve 30-day PDF retention and disabled HTML storage. A local PDF dry run does not prove hosted PDF delivery or retention expiry.
+PDFs are returned to the student and never stored (owner decision Dec 16, 2026). Keep HTML storage disabled. A local PDF dry run does not prove hosted PDF delivery or retention expiry.
