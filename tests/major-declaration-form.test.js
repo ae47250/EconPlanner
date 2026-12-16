@@ -61,6 +61,19 @@ test("the student's own boxes stay empty and every box stays typeable", async ()
   assert.equal(form.getTextField("Name").isReadOnly(), false);
 });
 
+test("text wider than its line is made smaller, never cut off", async () => {
+  const rows = [{ id: "eco-elective-1", status: "planned", term: "Spring/May 2027", course: "ECO 222", alternatives: [] }];
+  const courses = [{ requirementId: "eco-elective-1", title: "Quantitative Methods for Business/Economics and More" }];
+  const pdf = await PDFDocument.load(await fill({ plan: { terms: [{ courses }], majorRequirementsChecklist: { rows } } }));
+  const font = await pdf.embedFont("Helvetica");
+  for (const name of ["Title 1", "1_2", "CourseID 1"]) {
+    const field = pdf.getForm().getTextField(name);
+    const size = Number(field.acroField.getDefaultAppearance().match(/([\d.]+) Tf/)[1]);
+    assert.ok(size <= 9, `${name} is ${size} point`);
+    assert.ok(font.widthOfTextAtSize(field.getText(), size) <= field.acroField.getWidgets()[0].getRectangle().width - 3.9, `${name} is cut off`);
+  }
+});
+
 test("every catalogue title and every scheduled instructor can be written on the form", async () => {
   const instructors = [...new Set(JSON.stringify(schedule).match(/"instructor":"[^"]+"/g).map(item => JSON.parse(`{${item}}`).instructor))];
   assert.ok(instructors.length > 5);
