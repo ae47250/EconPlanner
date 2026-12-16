@@ -30,7 +30,6 @@ Last updated: Dec 16, 2026.
 - **Not live yet (Vercel's 100-deployments-a-day limit, Dec 16):** PR #171 (meeting days and times in course_info), HanoverGuide PR #21 (how-to line, Send and New chat under the box) and this round. After deploying: refresh the EconPlanner MCP Connector's tools in ChatGPT, then run `docs/chat-test-list.md` in both Guide doors and in ChatGPT, and save one plan PDF and one Major Declaration Form from the live site.
 
 ### To do
-- **Unused code to remove: the stored-download path in `lib/pdf-creation-client.js`** (and its retry tests). The app no longer asks the PDF service to store anything, so that branch is never reached. Left in this round because removing it rewrites about ten tests.
 - **Chat rules inside ChatGPT.** EconPlanner's server instructions may only state facts (a test forbids reply wording), so the no-pick and which-option-is-shown rules live in the Guide. For ChatGPT they go into the plugin's skill through Plugin Creator. ChatGPT's own behaviour with comparisons has not been examined.
 - **Four more status sentences sit in `app/page.js`** (Major Declaration Form: filling, saved, and two not-saved reasons). Move with the others listed under "Follow-ups found Dec 5, 2026".
 - **Major Declaration Form, later:** a term for courses already taken (the app does not know it, so the form says "Completed", "AP credit" or "Transfer credit" and the student types the term), a second-major copy, and other majors (HCplanner item AE, which also waits on the minor form).
@@ -83,6 +82,8 @@ Most important first. Ranking is Claude's judgement, weighing harm to real stude
   - **Step 5 (optional): bug-planting run.** StrykerJS plants small deliberate errors in the no-plan and plan-note code to see which ones no test catches. Run once in Claude's workspace, not in GitHub.
 
 ## Unused-code items needing an owner decision (from the Dec 4, 2026 code measurement)
+
+- **Kept on purpose (owner, Dec 16, 2026): the stored-PDF path in `lib/pdf-creation-client.js` and its tests.** The app asks the PDF service to store nothing, so this branch is not reached today. The owner may switch storage back on later. Do not remove it in a clean-up.
 
 - **Proof-of-completion details on course records (about 54 lines, estimate).** Code in `lib/decision-engine/student-facts.js` (lines about 70-97) and `lib/decision-engine/student-history.js` (about 8-16, 65-68, 109-125) handles course records that carry proof-of-completion fields such as `completionEvidence`. The app and the ChatGPT plugin never send those fields, so this code never ran in any test or student run. The policy rules list `completionEvidence` as a required input (`policy/rules/terms-load-graduation.json`, lines 722 and 1030), so removing the code means a policy decision first.
 - **Library code used only by tests (88 lines).** `lib/schedule/annual.js` (41 lines, used only by `tests/economics-schedule.test.js`), `lib/policy/equivalency-scope.js` (38 lines, only `tests/cp5a-plan-coverage.test.js`) and `lib/decision-engine/index.js` (pass-through file used only by 4 tests). The app never uses them. They can go only if the tests that use them go or are rewritten.
