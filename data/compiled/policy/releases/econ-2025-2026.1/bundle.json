@@ -3,7 +3,7 @@
   "catalogApplicability": [
     "2025-2026"
   ],
-  "contentHash": "sha256:0204578e36751367fafc6c2cd89b9e7d99c92cb54189fcb38fef5773b5ebf94d",
+  "contentHash": "sha256:cd4b596eb451a8129448c73ee3f2fb529080e8c2c5251a17d1f3d459a525fe8d",
   "indexes": {
     "byCourse": {
       "BUSN 323": [
@@ -7128,6 +7128,7 @@
     "mcp.reservationRange": "{term} allows 0 to 2 course units for other courses.",
     "mcp.savedPlan": "Here is your plan from that step.",
     "mcp.scheduleUnused": "The schedule-set choice for {term} was not used because it is not the current add/drop term.",
+    "mcp.startForm": "Choose your year and courses to build your Economics major plan.",
     "mcp.summerUnused": "The choice for {term} was not used because summer terms do not use these setup choices.",
     "mcp.takingNow": "You are taking {course} now, so it stays in {term}.",
     "move.advisorCheck": "An advisor needs to check this move, because it depends on an approval or record EconPlanner can’t confirm.",

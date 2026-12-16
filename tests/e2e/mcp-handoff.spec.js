@@ -239,3 +239,75 @@ test("the built card shows shared AP advice on a phone and retains plans after a
     else process.env.ECONPLANNER_PUBLIC_URL = previousOrigin;
   }
 });
+
+test("the built start form shares choices and builds plans in place", async ({ page, request }) => {
+  const { registerPlannerTools } = await import("../../lib/planning/mcp-tools.js");
+  const { PLAN_CARD_HTML } = await import("../../lib/planning/plan-card-html.js");
+  const handlers = new Map();
+  registerPlannerTools({ registerTool: (name, _definition, handler) => handlers.set(name, handler) }, {
+    secret: process.env.ECONPLANNER_MCP_STATE_KEY,
+    runPlanner: async input => { const response = await request.post("/api/majors/map", { data: await input.json() });
+      return new Response(await response.body(), { status: response.status() }); },
+    getPlannerFingerprint: async () => new Response(await (await request.get("/api/majors/map")).body())
+  });
+  const calls = [], replies = [];
+  const previousOrigin = process.env.ECONPLANNER_PUBLIC_URL;
+  process.env.ECONPLANNER_PUBLIC_URL = "https://econplanner.example";
+  try {
+    await page.exposeFunction("buildFromCard", async args => {
+      calls.push(args);
+      const reply = calls.length === 1 ? { isError: true, content: [{ type: "text", text: "Fictional planner refusal." }] }
+        : await handlers.get("generate_plans")(args);
+      replies.push(reply); return reply;
+    });
+    await page.goto("/");
+    await page.setContent('<iframe title="Start form" sandbox="allow-scripts" style="width:100%;height:1800px"></iframe>');
+    await page.evaluate(({ html, result }) => {
+      window.contexts = [];
+      const frame = document.querySelector("iframe");
+      window.addEventListener("message", async event => {
+        if (event.source !== frame.contentWindow) return;
+        const message = event.data, reply = result => frame.contentWindow.postMessage({ jsonrpc: "2.0", id: message.id, result }, "*");
+        if (message.method === "ui/initialize") reply({ protocolVersion: message.params.protocolVersion,
+          hostInfo: { name: "fictional-test", version: "1" }, hostCapabilities: { serverTools: {}, updateModelContext: {} },
+          hostContext: { theme: "light", displayMode: "inline" } });
+        if (message.method === "ui/notifications/initialized") frame.contentWindow.postMessage({ jsonrpc: "2.0",
+          method: "ui/notifications/tool-result", params: result }, "*");
+        if (message.method === "ui/update-model-context") { window.contexts.push(message.params);
+          frame.contentWindow.postMessage({ jsonrpc: "2.0", id: message.id, error: { code: -32601, message: "Context unavailable" } }, "*"); }
+        if (message.method === "tools/call") {
+          window.toolCall = message.params;
+          reply(await window.buildFromCard(message.params.arguments));
+        }
+      });
+      frame.srcdoc = html;
+    }, { html: PLAN_CARD_HTML, result: await handlers.get("open_planner")({}) });
+    const card = page.frameLocator('iframe[title="Start form"]');
+    await expect(card.getByRole("group", { name: /^ECO 213:/ })).not.toBeVisible();
+    await card.getByText("More courses", { exact: true }).click();
+    await card.getByRole("group", { name: /^ECO 213:/ }).getByLabel("Completed", { exact: true }).check();
+    await card.getByLabel("None yet", { exact: true }).check();
+    await expect(card.getByRole("group", { name: /^ECO 213:/ }).getByLabel("Completed", { exact: true })).not.toBeChecked();
+    await card.getByRole("combobox", { name: "Year", exact: true }).selectOption("freshman");
+    await card.getByRole("group", { name: /^ECO 113:/ }).getByLabel("Completed", { exact: true }).check();
+    await card.getByRole("group", { name: /^MAT 113:/ }).getByLabel("Taking now", { exact: true }).check();
+    await expect.poll(() => page.evaluate(() => window.contexts.at(-1)?.content[0].text)).toMatch(/Freshman[\s\S]*ECO 113: Completed[\s\S]*MAT 113: Taking now/);
+    const today = await page.evaluate(() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; });
+    await card.getByRole("button", { name: "Build my plan" }).click();
+    await expect.poll(() => calls.length).toBe(1);
+    expect(calls[0]).toEqual({ planningDate: today, standing: "freshman", courses: [
+      { code: "ECO 113", status: "completed" }, { code: "MAT 113", status: "in_progress" }] });
+    expect(await page.evaluate(() => window.toolCall.name)).toBe("generate_plans");
+    await expect(card.getByRole("status")).toHaveText("Fictional planner refusal.");
+    await card.getByRole("button", { name: "Build my plan" }).click();
+    await expect.poll(() => calls.length).toBe(2);
+    expect(calls[1]).toEqual(calls[0]);
+    await expect(card.locator("table")).toBeVisible({ timeout: 60000 });
+    await expect.poll(() => page.evaluate(() => window.contexts.at(-1)?.content[0].text)).toMatch(/stateToken: [A-Za-z0-9_-]+\nPlan IDs: balanced/);
+    expect(await page.evaluate(() => window.contexts.at(-1).content[0].text)).toBe(
+      `${replies[1].content.filter(item => item.type === "text").map(item => item.text).join("\n")}\nstateToken: ${replies[1].structuredContent.stateToken}\nPlan IDs: ${replies[1].structuredContent.plans.map(plan => plan.id).join(", ")}`);
+  } finally {
+    if (previousOrigin === undefined) delete process.env.ECONPLANNER_PUBLIC_URL;
+    else process.env.ECONPLANNER_PUBLIC_URL = previousOrigin;
+  }
+});
