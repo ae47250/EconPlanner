@@ -1,7 +1,8 @@
 import { createMcpHandler } from "mcp-handler";
 import { checkRateLimit } from "@vercel/firewall";
 import { GET as getPlannerFingerprint, POST as runPlanner } from "../majors/map/route.js";
-import { registerPlannerTools } from "../../../lib/planning/mcp-tools.js";
+import { registerPlannerTools, PLAN_CARD_URI } from "../../../lib/planning/mcp-tools.js";
+import { PLAN_CARD_HTML } from "../../../lib/planning/plan-card-html.js";
 import { publicSiteOrigin, validStateKey } from "../../../lib/planning/mcp-state.js";
 
 export const runtime = "nodejs";
@@ -23,6 +24,9 @@ async function handle(request) {
 
   const handler = createMcpHandler(server => {
     registerPlannerTools(server, { runPlanner, getPlannerFingerprint, secret });
+    server.registerResource("plan-card", PLAN_CARD_URI, { mimeType: "text/html;profile=mcp-app" }, async () => ({ contents: [{
+      uri: PLAN_CARD_URI, mimeType: "text/html;profile=mcp-app", text: PLAN_CARD_HTML, _meta: { ui: { prefersBorder: true } }
+    }] }));
   }, { serverInfo: { name: "econplanner", version: "0.1.0" } });
   return handler(request);
 }

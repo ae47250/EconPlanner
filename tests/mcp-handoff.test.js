@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { buildPlanCard } from "../scripts/build-plan-card.mjs";
 import { GET as getPlannerFingerprint, POST as runPlanner } from "../app/api/majors/map/route.js";
 import { POST as openLinkedPlan } from "../app/api/mcp/open-plan/route.js";
 import { POST as mcpRequest, maxDuration } from "../app/api/mcp/route.js";
@@ -53,6 +55,45 @@ test("hosted MCP advertises the same two tools with a five-minute function limit
   }
   assert.match(tools[0].description, /Ask for the declaration catalogue year first/);
   assert.match(tools[1].description, /Use after generate_plans/);
+});
+
+async function cardRequest(method, params = {}) {
+  const response = await mcpRequest(new Request("https://econplanner-preview.vercel.app/api/mcp", {
+    method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 2, method, params })
+  }));
+  assert.equal(response.status, 200);
+  const message = JSON.parse((await response.text()).match(/^data: (.*)$/m)[1]);
+  assert.equal(message.error, undefined);
+  return message.result;
+}
+
+const cardUri = "ui://econplanner/plan-card-v1.html";
+test("only generate_plans advertises the card in both host metadata fields", async () => {
+  const { tools } = await cardRequest("tools/list");
+  const generate = tools.find(tool => tool.name === "generate_plans");
+  const move = tools.find(tool => tool.name === "move_course");
+  assert.equal(generate._meta.ui.resourceUri, cardUri);
+  assert.equal(generate._meta["openai/outputTemplate"], cardUri);
+  assert.equal(move._meta.ui, undefined);
+  assert.equal(move._meta["openai/outputTemplate"], undefined);
+});
+
+test("the real MCP route serves the plan card HTML resource", async () => {
+  const { contents } = await cardRequest("resources/read", { uri: cardUri });
+  assert.equal(contents.length, 1);
+  assert.equal(contents[0].uri, cardUri);
+  assert.equal(contents[0].mimeType, "text/html;profile=mcp-app");
+  assert.equal(contents[0]._meta.ui.prefersBorder, true);
+  assert.match(contents[0].text, /^<!doctype html>/);
+  assert.ok(contents[0].text.includes("Building your plan…"));
+  const { PLAN_CARD_HTML } = await import("../lib/planning/plan-card-html.js");
+  assert.equal(contents[0].text, PLAN_CARD_HTML);
+});
+
+test("the generated plan card matches its source and build script", async () => {
+  const saved = await readFile(new URL("../lib/planning/plan-card-html.js", import.meta.url), "utf8");
+  assert.equal(saved === await buildPlanCard(), true, "Run pnpm run build:plan-card to refresh the generated card");
 });
 
 test("pilot planning and move decisions stay the same and return encrypted handoff links", async () => {
