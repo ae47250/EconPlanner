@@ -1,6 +1,7 @@
 "use client";
 
 import { editResultEnding } from "../lib/planning/edit-result-ending.js";
+import { SELECTABLE_COURSE_CATALOG, STANDING_CHOICES, DEFAULT_CATALOG_YEAR } from "../lib/planning/intake-choices.js";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { hanoverOnlyStatusAllowed } from "../lib/planning/hanover-only-courses.js";
@@ -42,8 +43,6 @@ const NON_SELECTABLE_COURSE_CODES = new Set(COURSE_CATALOG
 const AP_CREDIT_ALLOWED_COURSE_CODES = new Set(COURSE_CATALOG
   .filter(course => course.apEligible)
   .map(course => course.code));
-
-const SELECTABLE_COURSE_CATALOG = COURSE_CATALOG.filter(course => course.studentSelectable !== false);
 
 // Owner decision (Nov 25, 2026, policy/provenance/owner-eco461-completed-2026-11-25.md):
 // a Hanover-only course (ECO 461) can be marked Completed, at Hanover only, by seniors only.
@@ -205,7 +204,7 @@ function plannerInputSignature(formData) {
 const initialForm = {
   displayName: "",
   academicStanding: "",
-  majorDeclarationCatalogYear: "",
+  majorDeclarationCatalogYear: DEFAULT_CATALOG_YEAR,
   planningPace: PLANNING_PACES.STANDARD,
   planCreationDate: "",
   planCreationDateEdited: false,
@@ -1738,12 +1737,7 @@ export default function Page() {
                 <fieldset>
                   <legend className="cp7-question-label">{standingQuestion}</legend>
                   <div className="standing-options" role="group" aria-label="Class standing">
-                    {[
-                      ["freshman", "Freshman"],
-                      ["sophomore", "Sophomore"],
-                      ["junior", "Junior"],
-                      ["senior", "Senior"]
-                    ].map(([value, label]) => (
+                    {STANDING_CHOICES.map(({ value, label }) => (
                       <button
                         type="button"
                         id={`standing-${value}`}

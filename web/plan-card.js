@@ -14,6 +14,9 @@ element("style", `
   th[scope="col"] { min-width: 9em; }
   button { width: 100%; min-height: 44px; background: var(--accent); color: white;
     font: inherit; font-weight: bold; border: 0; border-radius: 8px; cursor: pointer; }
+  form label { display: inline-block; padding: 8px; }
+  form select { display: block; min-height: 44px; max-width: 100%; font: inherit; }
+  form fieldset { min-width: 0; margin: 8px 0; }
   .course { border-left: 3px solid transparent; padding-left: 6px; margin: 6px 0; }
   .different { border-left-color: var(--accent); }
   .scroll { overflow-x: auto; }
@@ -33,7 +36,67 @@ content.className = "scroll"; footer.className = "small";
 button.hidden = lifetime.hidden = summary.hidden = content.hidden = footer.hidden = true;
 let url, drawn = false;
 const noPlan = "No plan to show here. The message below explains why.";
+async function shareContext(text) {
+  try { await app.updateModelContext({ content: [{ type: "text", text }] }); } catch { /* The form works without host context. */ }
+}
+function drawStart(data) {
+  heading.textContent = "Build your Economics major plan";
+  button.hidden = lifetime.hidden = summary.hidden = footer.hidden = true;
+  content.hidden = false; content.replaceChildren(); footer.replaceChildren(); message.textContent = "";
+  const form = element("form", undefined, content), choices = new Map();
+  const select = (label, items, blank) => {
+    const wrapper = element("label", label, form), input = element("select", undefined, wrapper);
+    element("option", blank, input).value = "";
+    for (const item of items) element("option", item.label, input).value = item.value;
+    return input;
+  };
+  const standing = select("Year", data.standing, "Choose your year"); standing.required = true;
+  const catalog = select("Catalogue year (optional)", data.catalogYears, "EconPlanner's default catalogue");
+  element("p", "Choose Completed or Taking now for courses you have taken.", form);
+  const noneLabel = element("label", undefined, form), none = element("input", undefined, noneLabel);
+  none.type = "checkbox"; element("span", "None yet", noneLabel);
+  const first = element("div", undefined, form), more = element("details", undefined, form);
+  element("summary", "More courses", more);
+  const inputs = [];
+  for (const course of data.courses) {
+    const group = element("fieldset", undefined, course.first ? first : more);
+    element("legend", `${course.code}: ${course.title}`, group);
+    for (const [value, label] of [["completed", "Completed"], ["in_progress", "Taking now"]]) {
+      const wrapper = element("label", undefined, group), input = element("input", undefined, wrapper);
+      input.type = "checkbox"; input.value = value; input.dataset.code = course.code;
+      element("span", label, wrapper); inputs.push(input);
+      input.onchange = () => {
+        if (input.checked) { choices.set(course.code, value); none.checked = false; }
+        else choices.delete(course.code);
+        for (const peer of inputs.filter(item => item.dataset.code === course.code)) peer.checked = choices.get(course.code) === peer.value;
+      };
+    }
+  }
+  const courses = () => [...choices].map(([code, status]) => ({ code, status }));
+  none.onchange = () => { if (none.checked) { choices.clear(); for (const input of inputs) input.checked = false; } };
+  form.onchange = () => { void shareContext([
+    `Year: ${standing.selectedOptions[0].textContent}.`, `Catalogue year: ${catalog.selectedOptions[0].textContent}.`,
+    ...courses().map(course => `${course.code}: ${course.status === "completed" ? "Completed" : "Taking now"}.`),
+    none.checked ? "None yet." : ""
+  ].filter(Boolean).join("\n")); };
+  const submit = element("button", "Build my plan", form); submit.type = "button";
+  submit.onclick = async () => {
+    if (!form.reportValidity()) return;
+    submit.disabled = true; message.textContent = "Building your plan…";
+    try {
+      const today = new Date(), planningDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+      const reply = await app.callServerTool({ name: "generate_plans", arguments: { planningDate,
+        standing: standing.value, ...(catalog.value ? { catalogYear: catalog.value } : {}), courses: courses() } });
+      const text = (reply.content || []).filter(item => item.type === "text").map(item => item.text).join("\n");
+      if (reply.isError) { message.textContent = text || reply.structuredContent?.message; return; }
+      draw(reply.structuredContent);
+      if (reply.structuredContent?.stateToken) void shareContext(`${text}\nstateToken: ${reply.structuredContent.stateToken}\nPlan IDs: ${(reply.structuredContent.plans || []).map(plan => plan.id).join(", ")}`);
+    } catch (error) { message.textContent = error.message; }
+    finally { submit.disabled = false; }
+  };
+}
 function draw(data) {
+  if (data?.view === "start-form") { drawStart(data); return; }
   const plans = data?.plans || [];
   content.replaceChildren(); footer.replaceChildren(); summary.textContent = "";
   button.hidden = lifetime.hidden = summary.hidden = content.hidden = footer.hidden = true;
