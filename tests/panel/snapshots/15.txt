@@ -86,7 +86,7 @@ ECO 214 · Intermediate Macroeconomics
 ECO 321 · Money and Financial Markets
 — Tue/Thu, 12:20–2:05 p.m.
 MAT 217 · Applied Statistics
-— Section J: Mon/Wed/Fri, 9:20–10:30 a.m.; Section K: Mon/Wed/Fri, 10:40–11:50 a.m.; Section L: Tue/Thu, 10:00–11:45 a.m.; Section M: Tue/Thu, 12:20–2:05 p.m.
+— Section J: Mon/Wed/Fri, 9:20–10:30 a.m.; Section K: Mon/Wed/Fri, 10:40–11:50 a.m.; Section L: Mon/Wed/Fri, 1:20–2:30 p.m.; Section M: Tue/Thu, 12:20–2:05 p.m.
 May 2027:
 ECO 222 · Economics of the European Union
 — Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
@@ -196,7 +196,7 @@ Courses confirmed to be offered, with class times (as of November 22, 2026)
 Winter 2027:
 ECO 214 · Intermediate Macroeconomics — Tue/Thu, 10:00–11:45 a.m.
 ECO 321 · Money and Financial Markets — Tue/Thu, 12:20–2:05 p.m.
-MAT 217 · Applied Statistics — Section J: Mon/Wed/Fri, 9:20–10:30 a.m.; Section K: Mon/Wed/Fri, 10:40–11:50 a.m.; Section L: Tue/Thu, 10:00–11:45 a.m.; Section M: Tue/Thu, 12:20–2:05 p.m.
+MAT 217 · Applied Statistics — Section J: Mon/Wed/Fri, 9:20–10:30 a.m.; Section K: Mon/Wed/Fri, 10:40–11:50 a.m.; Section L: Mon/Wed/Fri, 1:20–2:30 p.m.; Section M: Tue/Thu, 12:20–2:05 p.m.
 May 2027:
 ECO 222 · Economics of the European Union — Mon/Tue/Wed/Thu/Fri, 10:15 a.m.–12:30 p.m.
 PDF > Plan: Balanced > Notes: Courses in future years

@@ -3,7 +3,7 @@
   "catalogApplicability": [
     "2025-2026"
   ],
-  "contentHash": "sha256:ed339b4719c759304a146d48f41ecc7c3f5b1456ef7d3ace013ff5c1b3c0abdc",
+  "contentHash": "sha256:f689c4f413a8bdf223029585c307c66cb43eba81501f7d05a8e0793123e46716",
   "indexes": {
     "byCourse": {
       "BUSN 323": [
@@ -5740,6 +5740,13 @@
             "sourceRefs": [
               "OWNER-BUSN323-2026-2027-2026-09-28"
             ]
+          },
+          {
+            "course": "PSY 217",
+            "coverage": "COMPLETE",
+            "sourceRefs": [
+              "OWNER-REGISTRAR-CSV-2026-2027-2026-12-16"
+            ]
           }
         ],
         "displayLabel": "Fall 2026",
@@ -6015,7 +6022,7 @@
           },
           {
             "availabilityAsOf": null,
-            "capacity": 24,
+            "capacity": 20,
             "course": "MAT 121",
             "crossListedAs": [],
             "enrollmentState": "OPEN",
@@ -6037,7 +6044,7 @@
             "seatsOpen": 15,
             "sectionId": "2026-FALL-MAT-121-A",
             "sourceRefs": [
-              "SCHEDULE-2026-2027-MATH-FALL#MAT-121-A"
+              "OWNER-REGISTRAR-CSV-2026-2027-2026-12-16"
             ],
             "title": "Calculus I",
             "units": 1,
@@ -6129,6 +6136,36 @@
               "SCHEDULE-2026-2027-MATH-FALL#MAT-217-B"
             ],
             "title": "Applied Statistics",
+            "units": 1,
+            "verificationDate": null
+          },
+          {
+            "availabilityAsOf": null,
+            "capacity": 48,
+            "course": "PSY 217",
+            "crossListedAs": [],
+            "enrollmentState": "OPEN",
+            "instructor": "Saczawa, Mary",
+            "meeting": {
+              "days": [
+                "MON",
+                "WED",
+                "FRI"
+              ],
+              "delivery": "UNKNOWN",
+              "endDate": "2026-12-11",
+              "endTime": "13:10",
+              "location": null,
+              "startDate": "2026-08-24",
+              "startTime": "12:00"
+            },
+            "offeringExistence": "OFFERED",
+            "seatsOpen": null,
+            "sectionId": "2026-FALL-PSY-217-A",
+            "sourceRefs": [
+              "OWNER-REGISTRAR-CSV-2026-2027-2026-12-16"
+            ],
+            "title": "Statistical Analysis",
             "units": 1,
             "verificationDate": null
           }
@@ -6652,7 +6689,7 @@
             "course": "MAT 217",
             "crossListedAs": [],
             "enrollmentState": "OPEN",
-            "instructor": "Wahl, Barbara J.",
+            "instructor": "Jagels, Carl F.",
             "meeting": {
               "days": [
                 "MON",
@@ -6670,7 +6707,7 @@
             "seatsOpen": 24,
             "sectionId": "2027-WINTER-MAT-217-K",
             "sourceRefs": [
-              "SCHEDULE-2026-2027-MATH-WINTER-MAY#MAT-217-K"
+              "OWNER-REGISTRAR-CSV-2026-2027-2026-12-16"
             ],
             "title": "Applied Statistics",
             "units": 1,
@@ -6682,24 +6719,25 @@
             "course": "MAT 217",
             "crossListedAs": [],
             "enrollmentState": "OPEN",
-            "instructor": "Isom, April",
+            "instructor": "Wahl, Barbara J.",
             "meeting": {
               "days": [
-                "TUE",
-                "THU"
+                "MON",
+                "WED",
+                "FRI"
               ],
               "delivery": "IN_PERSON",
               "endDate": "2027-04-23",
-              "endTime": "11:45",
+              "endTime": "14:30",
               "location": "",
               "startDate": "2027-01-11",
-              "startTime": "10:00"
+              "startTime": "13:20"
             },
             "offeringExistence": "OFFERED",
             "seatsOpen": 24,
             "sectionId": "2027-WINTER-MAT-217-L",
             "sourceRefs": [
-              "SCHEDULE-2026-2027-MATH-WINTER-MAY#MAT-217-L"
+              "OWNER-REGISTRAR-CSV-2026-2027-2026-12-16"
             ],
             "title": "Applied Statistics",
             "units": 1,
@@ -8413,6 +8451,24 @@
         "sourceType": "OWNER_CONFIRMATION",
         "statement": "A dated preliminary schedule may guide course-to-term planning only for its documented academic year, terms, and courses. Its omissions do not prove non-offering or block a plan. It supplies no verified section or seat information. Without such evidence, a labeled term-level workload projection is permitted but does not assert an actual offering. A verified exact schedule supersedes preliminary evidence within its covered scope; saved plans must be revalidated when it arrives.",
         "supersedes": "Earlier academic-year-TBC-only wording for unpublished offering projections"
+      },
+      {
+        "academicYear": "2026-2027",
+        "authority": "Project owner; Hanover Registrar 2026-27 schedule file supplied by the owner",
+        "authorityBoundary": "2026-27 sections of MAT 217 K and L (Winter), MAT 121 A and PSY 217 A (Fall), as listed in the note",
+        "confirmedOn": "2026-12-16",
+        "effective": {
+          "from": "2026-08-24",
+          "through": "2027-05-28"
+        },
+        "path": "policy/provenance/owner-registrar-csv-2026-2027-2026-12-16.md",
+        "reviewedOn": "2026-12-16",
+        "reviewer": "Project owner",
+        "sha256": "629095fc5c79f82820870569b31ca929e107de798223284a000be3d74bc028f1",
+        "sourceId": "OWNER-REGISTRAR-CSV-2026-2027-2026-12-16",
+        "sourceType": "OWNER_CONFIRMATION",
+        "statement": "For conflicts, the Registrar's 2026-27 schedule file is authoritative.",
+        "supersedes": "The rows named in the note from SCHEDULE-2026-2027-MATH-FALL and SCHEDULE-2026-2027-MATH-WINTER-MAY"
       },
       {
         "authority": "Project owner and verified Hanover catalog provision",

@@ -636,6 +636,24 @@
       },
       "supersedes": "the sentence in S2 of OWNER-TIEBREAKER-DECISIONS-2026-11-24 that preserves all other Summer classifications and labels",
       "supersessionScope": "Summer course offeringStatus and feasibility only; all other ranking key positions, Summer ranking behavior, seat availability, schedule integrity, and schedule provenance remain unchanged"
+    },
+    {
+      "sourceId": "OWNER-REGISTRAR-CSV-2026-2027-2026-12-16",
+      "sourceType": "OWNER_CONFIRMATION",
+      "authority": "Project owner; Hanover Registrar 2026-27 schedule file supplied by the owner",
+      "authorityBoundary": "2026-27 sections of MAT 217 K and L (Winter), MAT 121 A and PSY 217 A (Fall), as listed in the note",
+      "path": "policy/provenance/owner-registrar-csv-2026-2027-2026-12-16.md",
+      "confirmedOn": "2026-12-16",
+      "reviewedOn": "2026-12-16",
+      "reviewer": "Project owner",
+      "sha256": "629095fc5c79f82820870569b31ca929e107de798223284a000be3d74bc028f1",
+      "academicYear": "2026-2027",
+      "statement": "For conflicts, the Registrar's 2026-27 schedule file is authoritative.",
+      "effective": {
+        "from": "2026-08-24",
+        "through": "2027-05-28"
+      },
+      "supersedes": "The rows named in the note from SCHEDULE-2026-2027-MATH-FALL and SCHEDULE-2026-2027-MATH-WINTER-MAY"
     }
   ],
   "authorityHierarchy": [
