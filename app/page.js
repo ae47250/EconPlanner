@@ -1,5 +1,6 @@
 "use client";
 
+import { editResultEnding } from "../lib/planning/edit-result-ending.js";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { hanoverOnlyStatusAllowed } from "../lib/planning/hanover-only-courses.js";
@@ -16,7 +17,7 @@ import permissionPolicy from "../policy/rules/permissions-exceptions.json";
 import policyMessages from "../policy/messages/en-US.json";
 import { historicalPrerequisiteCourseMessage } from "../lib/planning/historical-prerequisites.js";
 import { planningRequirementsNote } from "../lib/catalog/planning-requirements-note.js";
-import { courseApprovalTag, courseNeedsApproval, displayMessage, pluralize, studentTermLabel } from "../lib/planning/student-language.js";
+import { displayMessage, pluralize, studentTermLabel } from "../lib/planning/student-language.js";
 import { plannerStyles } from "./styles/plannerStyles";
 import { COURSE_CATALOG, COURSE_PREREQUISITES, isTaken, courseTitle, economicsResult, planCourseIdentity, planningSlotsLabel } from "./plannerShared.js";
 import { PlanComparisonScreen } from "./components/PlanComparisonScreen.js";
@@ -1534,18 +1535,6 @@ export default function Page() {
         const changedCourseId = changedCourse ? planCourseIdentity(changedCourse) : edit.courseId;
         // Approvals this change created, on the changed course or on a course it now shares a term with.
         const messages = { ...policyMessages.messages, ...(sourceReport?.policyMessages || {}) };
-        // An approval is new when the same course, prerequisite and term did not already need it before this change.
-        const approvalKeys = plan => new Set(plan.terms.flatMap(term => term.courses.flatMap(course => (course.approvalRequired || [])
-          .map(item => `${course.course}|${item.prerequisite || ""}|${item.authority || ""}|${term.slotId || term.term}`))));
-        const before = approvalKeys(sourcePlan);
-        const isNewApproval = (course, item, term) => !before.has(`${course.course}|${item.prerequisite || ""}|${item.authority || ""}|${term.slotId || term.term}`);
-        // Each new approval says why: the instructor sentence the course checklist uses, or the short tag otherwise.
-        const newApprovals = [...new Set(data.plan.terms.flatMap(term => term.courses.filter(courseNeedsApproval).flatMap(course => {
-          const items = course.approvalRequired || [];
-          if (!items.length) return sourcePlan.terms.some(old => old.courses.some(item => item.course === course.course && courseNeedsApproval(item))) ? [] : [courseApprovalTag(course, messages)];
-          return items.filter(item => isNewApproval(course, item, term)).map(item => item.type === "instructor" && item.prerequisite
-            ? displayMessage(messages, "checklist.concurrentPrerequisite", { prerequisite: item.prerequisite, course: course.course }) : `${courseApprovalTag(course, messages)}.`);
-        })))];
         const termName = term => term?.term ? studentTermLabel(term.term) : "the selected term";
         const courseName = code => code === "ECO elective" ? "ECO elective (200+)" : code;
         const termMoved = edit.toTermId && edit.toTermId !== edit.fromTermId;
@@ -1555,9 +1544,7 @@ export default function Page() {
           : edit.type === "replace-move" ? displayMessage(messages, termMoved ? "edit.replacedFromTerm" : "edit.replaced", {
             oldCourse: courseName(selectedCourse.course), oldTerm: termName(sourceTerm), newCourse: courseName(edit.replacementCourse), term: termName(targetTerm) })
           : displayMessage(messages, "edit.updated");
-        const unpublished = changedCourse?.publicationStatus === "PLANNING_PROJECTION";
-        const ending = [...newApprovals.map(text => text.replace(/\.?$/, ".")),
-          unpublished ? displayMessage(messages, "offering.unpublishedSchedule") : newApprovals.length ? "" : displayMessage(messages, "edit.checksPass")].filter(Boolean).join(" ");
+        const ending = editResultEnding(sourcePlan, data.plan, changedCourse, messages);
         const resultMessage = `${action} ${ending}`.trim();
         setPlanEditStatus("");
         setPlanEditFeedback({ planId: sourcePlan.id, fromTermId: edit.toTermId || edit.fromTermId, courseId: changedCourseId, message: resultMessage, controlKey: `${sourcePlan.id}:${changedCourseId}:change` });

@@ -75,6 +75,7 @@ function draw(data) {
         differences ||= different;
         const entry = element("div", undefined, cell); entry.className = "course" + (different ? " different" : "");
         element("strong", course.code, entry);
+        if (course.extra) element("small", "Extra", entry);
         if (/\d/.test(course.code)) element("div", course.title, entry);
         else if (!definitions.has(course.code)) definitions.set(course.code, course.title);
       }
