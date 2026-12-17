@@ -69,7 +69,9 @@ function drawStart(data, earlier) {
   const first = element("div", undefined, form), more = element("details", undefined, form);
   element("summary", "More courses", more);
   const inputs = [];
+  let section;
   for (const course of data.courses) {
+    if (!course.first && course.section && course.section !== section) element("h3", section = course.section, more);
     const group = element("fieldset", undefined, course.first ? first : more);
     element("legend", `${course.code}: ${course.title}`, group);
     for (const [value, label] of [["completed", "Completed"], ["in_progress", "Taking now"]]) {

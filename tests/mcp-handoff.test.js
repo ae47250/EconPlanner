@@ -971,15 +971,26 @@ test("round 3 item 8: card and website plan-link messages name no host", async (
 
 test("open_planner shares the website intake choices and card access", async () => {
   const { SELECTABLE_COURSE_CATALOG, STANDING_CHOICES, CATALOG_YEAR_CHOICES, FIRST_SHOWN_CODES } = await import("../lib/planning/intake-choices.js");
+  const sectionCodes = (courses, name) => courses.filter(course => course.section === name).map(course => course.code);
   const reply = await toolHandlers().get("open_planner")({});
   assert.equal(reply.structuredContent.view, "start-form");
   assert.deepEqual(reply.structuredContent.standing, STANDING_CHOICES);
   assert.deepEqual(reply.structuredContent.catalogYears, CATALOG_YEAR_CHOICES);
-  assert.deepEqual(reply.structuredContent.courses, SELECTABLE_COURSE_CATALOG.map(({ code, title }) => ({ code, title, first: FIRST_SHOWN_CODES.includes(code) })));
+  // Every selectable course once, with its title, in the website's sections and order (owner, Dec 16, 2026).
+  const courses = reply.structuredContent.courses;
+  assert.deepEqual(courses.map(({ code, title, first }) => ({ code, title, first })).sort((a, b) => a.code.localeCompare(b.code)),
+    SELECTABLE_COURSE_CATALOG.map(({ code, title }) => ({ code, title, first: FIRST_SHOWN_CODES.includes(code) })).sort((a, b) => a.code.localeCompare(b.code)));
+  assert.deepEqual([...new Set(courses.map(course => course.section))],
+    ["Required Economics foundations", "Mathematics and statistics", "Finance", "Other Economics courses"]);
+  assert.deepEqual(sectionCodes(courses, "Required Economics foundations"), ["ECO 113", "ECO 114", "ECO 213", "ECO 214"]);
+  assert.deepEqual(sectionCodes(courses, "Mathematics and statistics"), ["MAT 113", "MAT 121", "MAT 217", "ECO 257", "PSY 217"]);
+  assert.deepEqual(sectionCodes(courses, "Finance"), ["ECO 321", "BUSN 323"]);
+  assert.deepEqual(sectionCodes(courses, "Other Economics courses").slice(0, 3), ["ECO 160", "ECO 161", "ECO 221"]);
   assert.ok(reply.structuredContent.courses.every(course => course.code !== "ECO 461"));
   assert.deepEqual(reply.structuredContent.courses.filter(course => course.first).map(course => course.code).sort(), [...FIRST_SHOWN_CODES].sort());
   const page = await readFile(new URL("../app/page.js", import.meta.url), "utf8");
   assert.match(page, /import \{ SELECTABLE_COURSE_CATALOG, STANDING_CHOICES, DEFAULT_CATALOG_YEAR \} from "..\/lib\/planning\/intake-choices.js"/);
+  for (const title of new Set(courses.map(course => course.section))) assert.ok(page.includes(`>${title}<`) || page.includes(`"${title}"`), title);
   const meta = toolDefinitions().get("generate_plans")._meta;
   assert.deepEqual(meta.ui.visibility, ["model", "app"]);
   assert.equal(meta["openai/widgetAccessible"], true);
