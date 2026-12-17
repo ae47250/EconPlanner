@@ -134,7 +134,7 @@
     "edit.checksPass": "Plan checks pass.",
     "noPlan.searchIncomplete": "The planner could not finish checking all possible course arrangements. This does not mean that completion is impossible. The schedule requires another planning attempt or advisor review.",
     "edit.undone": "Change undone.",
-    "edit.regenerated": "This plan was regenerated.",
+    "edit.regenerated": "This plan is back to the planner's own version. Any changes you made to it are gone.",
     "mcp.invalidPlan": "That plan ID is not available. Valid plan IDs: {ids}.",
     "mcp.invalidTerm": "That term ID is not in this plan. Valid term IDs: {ids}.",
     "mcp.invalidCourse": "That course ID is not in {term}. Valid course IDs: {ids}.",

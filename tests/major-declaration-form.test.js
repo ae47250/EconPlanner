@@ -33,7 +33,8 @@ test("rows follow the 2026-27 catalogue: required courses, then electives, then 
 });
 
 test("the saved form carries the plan's courses on the Registrar's own lines", async () => {
-  const form = (await PDFDocument.load(await fill())).getForm();
+  const saved = await PDFDocument.load(await fill()), form = saved.getForm();
+  assert.equal(saved.getTitle(), "Major Declaration Form");
   assert.equal(text(form, "Major"), "Economics");
   assert.equal(form.getCheckBox("Check Box8").isChecked(), true, "Bachelor of Arts");
   assert.deepEqual(majorRow(form, 1), ["ECO 113", "Principles of Microeconomics", "Required", "1", "Completed", ""]);

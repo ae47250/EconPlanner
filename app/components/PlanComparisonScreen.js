@@ -350,7 +350,7 @@ function PlanComparisonScreen({
                   <ExtraCoursePicker plan={plan} onEdit={onEditPlanCourse} busy={Boolean(editingPlanCourseKey) || isGenerating || isDownloadingPdf}
                     feedback={planEditFeedback?.planId === plan.id && planEditFeedback.failed && !feedbackCourse ? planEditFeedback : null} />
                   <button type="button" className="comparison-undo" disabled={isGenerating || Boolean(editingPlanCourseKey) || isDownloadingPdf}
-                    aria-label={`Regenerate this plan: ${plan.label}`} onClick={() => onRegeneratePlan(plan.id)}>Regenerate this plan</button>
+                    aria-label={`Undo all my changes to this plan: ${plan.label}`} onClick={() => onRegeneratePlan(plan.id)}>Undo all my changes to this plan</button>
                   <button type="button" className="download-plan-button" disabled={invalid || isGenerating || isDownloadingPdf || Boolean(editingPlanCourseKey)}
                     aria-label={`Download PDF Report: ${plan.label}`} onClick={event => {
                       downloadButtonRef.current = event.currentTarget;

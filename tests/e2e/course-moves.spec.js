@@ -1079,13 +1079,13 @@ test('one Add button per plan selects a term and an eligible Extra course, and r
   const cards = page.locator('.comparison-plan-card');
   const other = cards.nth(1);
   const regenerated = validationResponse(page);
-  await other.getByRole('button', {name:/^Regenerate this plan:/}).click();
+  await other.getByRole('button', {name:/^Undo all my changes to this plan:/}).click();
   expect((await regenerated).status()).toBe(200);
-  await expect(other).toContainText('This plan was regenerated.');
+  await expect(other).toContainText("This plan is back to the planner's own version.");
   expect(await scheduleText()).toBe(before);
   await expect(page.getByRole('button', {name:'Regenerate all plans',exact:true})).toBeVisible();
   const resetResponse = validationResponse(page);
-  await balanced.getByRole('button', {name:'Regenerate this plan: Balanced',exact:true}).click();
+  await balanced.getByRole('button', {name:'Undo all my changes to this plan: Balanced',exact:true}).click();
   expect((await resetResponse).status()).toBe(200);
   await expect(balanced.locator('[data-requirement-id^="extra-economics-"]')).toHaveCount(0);
 });

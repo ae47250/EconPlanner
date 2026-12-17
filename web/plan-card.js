@@ -17,22 +17,26 @@ element("style", `
   form label { display: inline-block; padding: 8px; }
   form select { display: block; min-height: 44px; max-width: 100%; font: inherit; }
   form fieldset { min-width: 0; margin: 8px 0; }
-  .course { border-left: 3px solid transparent; padding-left: 6px; margin: 6px 0; }
-  .different { border-left-color: var(--accent); }
+  .course { width: min(100%, 17em); box-sizing: border-box; margin: 6px 0; padding: 7px 10px; border-radius: 6px;
+    border: 1px solid light-dark(#808b9b, #8f9aab); background: light-dark(#f2f5f9, #262b33); }
+  td + td, th[scope="col"] + th { border-left: 1px solid color-mix(in srgb, currentColor 30%, transparent); padding-left: 16px; }
   .scroll { overflow-x: auto; }
   .small { font-size: smaller; font-weight: normal; }
   details { margin: 12px 0; font-size: 14px; overflow-wrap: anywhere; }
   summary { cursor: pointer; font-weight: bold; }
-  .busy { font-size: 20px; font-weight: bold; color: white; background: #b3261e; padding: 14px 16px; border-radius: 8px; }
+  .busy { font-size: 20px; font-weight: bold; color: white; background: #14665e; padding: 14px 16px; border-radius: 8px; }
   .busy::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 10px; vertical-align: -2px;
     border: 3px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
+  .year th { border-top: 3px solid var(--accent); padding-top: 12px; font-size: 16px; }
+  button.plain { background: none; color: var(--accent); border: 2px solid var(--accent); margin-top: 8px; }
   caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 `, document.head);
 const heading = element("h2", "Your economics major plans", document.body);
 const summary = element("p", "", document.body), button = element("button", "Open in EconPlanner", document.body);
 const lifetime = element("p", "This link works for one hour. After that, ask for a new plan.", document.body);
 lifetime.className = "small";
+const change = element("button", "Change my year or courses", document.body); change.className = "plain"; change.hidden = true;
 const message = element("p", "Building your plan…", document.body);
 message.setAttribute("role", "status");
 const busy = () => { message.className = message.textContent === "Building your plan…" ? "busy" : ""; };
@@ -41,14 +45,14 @@ busy();
 const content = element("div", undefined, document.body), footer = element("div", undefined, document.body);
 content.className = "scroll"; footer.className = "small";
 button.hidden = lifetime.hidden = summary.hidden = content.hidden = footer.hidden = true;
-let url, drawn = false;
+let url, drawn = false, startData, entered;
 const noPlan = "No plan to show here. The message below explains why.";
 async function shareContext(text) {
   try { await app.updateModelContext({ content: [{ type: "text", text }] }); } catch { /* The form works without host context. */ }
 }
-function drawStart(data) {
+function drawStart(data, earlier) {
   heading.textContent = "Build your Economics major plan";
-  button.hidden = lifetime.hidden = summary.hidden = footer.hidden = true;
+  button.hidden = lifetime.hidden = summary.hidden = footer.hidden = change.hidden = true;
   content.hidden = false; content.replaceChildren(); footer.replaceChildren(); message.textContent = "";
   const form = element("form", undefined, content), choices = new Map();
   const select = (label, items, blank) => {
@@ -65,7 +69,9 @@ function drawStart(data) {
   const first = element("div", undefined, form), more = element("details", undefined, form);
   element("summary", "More courses", more);
   const inputs = [];
+  let section;
   for (const course of data.courses) {
+    if (!course.first && course.section && course.section !== section) element("h3", section = course.section, more);
     const group = element("fieldset", undefined, course.first ? first : more);
     element("legend", `${course.code}: ${course.title}`, group);
     for (const [value, label] of [["completed", "Completed"], ["in_progress", "Taking now"]]) {
@@ -79,7 +85,16 @@ function drawStart(data) {
       };
     }
   }
-  const courses = () => [...choices].map(([code, status]) => ({ code, status }));
+  // Shown again after a plan: the earlier answers are filled in. An entry the student leaves alone keeps what came with it (AP or transfer credit).
+  const shown = course => course.status === "in_progress" ? "in_progress" : "completed", kept = new Map((earlier?.courses || []).map(course => [course.code, course]));
+  if (earlier) {
+    standing.value = earlier.standing || ""; catalog.value = earlier.catalogYear || "";
+    for (const course of kept.values()) choices.set(course.code, shown(course));
+    for (const input of inputs) input.checked = choices.get(input.dataset.code) === input.value;
+    none.checked = !choices.size;
+    element("p", "This builds a new plan from these answers. For study abroad or early graduation, ask the chat again afterwards.", form).className = "small";
+  }
+  const courses = () => [...choices].map(([code, status]) => kept.has(code) && shown(kept.get(code)) === status ? kept.get(code) : { code, status });
   none.onchange = () => { if (none.checked) { choices.clear(); for (const input of inputs) input.checked = false; } };
   form.onchange = () => { void shareContext([
     `Year: ${standing.selectedOptions[0].textContent}.`, `Catalogue year: ${catalog.selectedOptions[0].textContent}.`,
@@ -89,7 +104,7 @@ function drawStart(data) {
   const submit = element("button", "Build my plan", form); submit.type = "button";
   submit.onclick = async () => {
     if (!form.reportValidity()) return;
-    submit.disabled = true; submit.className = "busy"; message.textContent = submit.textContent = "Building your plan…";
+    submit.disabled = true; submit.className = "busy"; message.textContent = ""; submit.textContent = "Building your plan…";
     try {
       const today = new Date(), planningDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
       const reply = await app.callServerTool({ name: "generate_plans", arguments: { planningDate,
@@ -103,10 +118,11 @@ function drawStart(data) {
   };
 }
 function draw(data) {
-  if (data?.view === "start-form") { drawStart(data); return; }
+  if (data?.view === "start-form") { startData = data; drawStart(data); return; }
   const plans = data?.plans || [];
   content.replaceChildren(); footer.replaceChildren(); summary.textContent = "";
   button.hidden = lifetime.hidden = summary.hidden = content.hidden = footer.hidden = true;
+  entered = data?.entered || entered; change.hidden = !entered;
   if (!plans.length || !data.openInEconPlannerUrl) {
     heading.textContent = "Your economics major plan"; message.textContent = data?.message?.trim() ? "No plan to show here." : noPlan;
     if (data?.message?.trim()) element("span", data.message, message).style.display = "block";
@@ -127,10 +143,14 @@ function draw(data) {
     if (!sharedNote && plan.statusNote?.trim()) element("div", plan.statusNote, cell).className = "small";
   }
   const body = element("tbody", undefined, table);
-  let differences = false;
   const termList = new Map();
   for (const plan of plans) for (const term of plan.terms) if (!termList.has(term.id)) termList.set(term.id, term);
+  let year;
   for (const term of termList.values()) {
+    if (term.academicYear && term.academicYear !== year) {
+      const yearRow = element("tr", undefined, body), cell = element("th", year = term.academicYear, yearRow);
+      yearRow.className = "year"; cell.colSpan = plans.length; cell.scope = "rowgroup";
+    }
     const terms = plans.map(plan => plan.terms.find(item => item.id === term.id));
     const courses = terms.map(item => item?.courses || []), all = courses.flat();
     const published = all.every(course => course.publicationStatus === "PUBLISHED_SCHEDULE");
@@ -143,9 +163,7 @@ function draw(data) {
     for (const list of courses) {
       const cell = element("td", list.length ? undefined : "No economics course", row);
       for (const course of list) {
-        const different = !courses.every(other => other.some(item => item.code === course.code));
-        differences ||= different;
-        const entry = element("div", undefined, cell); entry.className = "course" + (different ? " different" : "");
+        const entry = element("div", undefined, cell); entry.className = "course";
         element("strong", course.code, entry);
         if (course.extra) element("small", "Extra", entry);
         if (/\d/.test(course.code)) element("div", course.title, entry);
@@ -153,9 +171,7 @@ function draw(data) {
       }
     }
   }
-  const status = sameStatus ? plans[0].status : "";
-  const explanation = plans.length > 1 && differences ? "A purple bar marks what is different." : "";
-  summary.textContent = status && explanation ? `${status.replace(/\.$/, "")}. ${explanation}` : status || explanation;
+  summary.textContent = sameStatus ? plans[0].status : "";
   if (sharedNote && plans[0].statusNote?.trim()) {
     const note = element("span", plans[0].statusNote, summary); note.className = "small"; note.style.display = "block";
   }
@@ -197,6 +213,13 @@ button.onclick = async () => {
     if ((await app.openLink({ url })).isError) throw Error();
     message.textContent = "";
   } catch { message.textContent = "EconPlanner didn't open. Tap the button again."; }
+};
+change.onclick = async () => {
+  try {
+    startData ||= (await app.callServerTool({ name: "open_planner", arguments: {} })).structuredContent;
+    if (startData?.view !== "start-form") throw Error();
+    drawStart(startData, entered);
+  } catch { startData = undefined; message.textContent = "The form didn't open. Tap Change my year or courses again."; }
 };
 const unavailable = () => { if (!drawn && message.textContent === "Building your plan…") {
   heading.textContent = "Your economics major plan"; message.textContent = noPlan; } };
