@@ -46,7 +46,7 @@ GRID ROW: ECO elective (200+) ▾
 SCREEN > Plan: Balanced > More
 Add Econ course
 SCREEN > Plan: Balanced > More
-Regenerate this plan
+Undo all my changes to this plan
 SCREEN > Plan: Balanced > More
 Download PDF Report: Balanced
 SCREEN > Plan: Balanced > More

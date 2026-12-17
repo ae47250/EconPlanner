@@ -922,6 +922,38 @@ test("round 3 item 7: one card disclosure shares advice and notes while labeling
   assert.equal(nodes.filter(item => item.textContent === `${data.plans[0].label}: Fictional plan-specific reminder.`).length, 1);
 });
 
+test("card: years are separated, courses carry no difference bar, and Change my year or courses returns to the form with the earlier answers", async () => {
+  const input = { planningDate: "2026-12-16", standing: "sophomore", courses: [
+    { code: "ECO 113", status: "completed", source: "ap_credit" }, { code: "ECO 114", status: "completed" }, { code: "MAT 121", status: "in_progress" }] };
+  const generated = await generatedChat(input);
+  assert.deepEqual(generated.entered, { standing: "sophomore", catalogYear: "", courses: input.courses });
+  assert.ok(generated.plans.every(plan => plan.terms.every(term => /^\d{4}\/\d{4}$/.test(term.academicYear))));
+  const node = tag => ({ tag, children: [], style: {}, dataset: {}, textContent: "", append(child) { this.children.push(child); },
+    replaceChildren() { this.children = []; }, setAttribute(key, value) { this[key] = value; }, reportValidity: () => true });
+  const document = { head: node("head"), body: node("body"), createElement: node };
+  const calls = [], start = (await toolHandlers().get("open_planner")({})).structuredContent;
+  class App { connect() { return Promise.resolve(); } updateModelContext() { return Promise.resolve(); }
+    async callServerTool(call) { calls.push(call); return call.name === "open_planner" ? { structuredContent: start } : { isError: true, content: [{ type: "text", text: "stopped by the test" }] }; } }
+  const script = (await readFile(new URL("../web/plan-card.js", import.meta.url), "utf8")).replace('import { App } from "@modelcontextprotocol/ext-apps";', "");
+  runInNewContext(script, { document, window: { openai: { toolOutput: generated } }, App });
+  const descendants = item => [item, ...item.children.flatMap(descendants)], all = () => descendants(document.body);
+  assert.equal(all().filter(item => item.tag === "th" && /^\d{4}\/\d{4}$/.test(item.textContent)).map(item => item.textContent).join(", "),
+    [...new Set(generated.plans.flatMap(plan => plan.terms.map(term => term.academicYear)))].sort().join(", "));
+  assert.equal(all().some(item => /purple bar/.test(item.textContent) || /different/.test(item.className || "")), false);
+  const change = all().find(item => item.tag === "button" && item.textContent === "Change my year or courses");
+  assert.equal(change.hidden, false);
+  await change.onclick();
+  assert.deepEqual(calls.map(call => call.name), ["open_planner"]);
+  assert.equal(all().filter(item => item.tag === "select")[0].value, "sophomore");
+  assert.equal(all().filter(item => item.tag === "input" && item.dataset.code && item.checked).map(item => `${item.dataset.code}:${item.value}`).sort().join(", "),
+    "ECO 113:completed, ECO 114:completed, MAT 121:in_progress");
+  // Building again sends an entry the student left alone exactly as it came, AP credit included.
+  await all().find(item => item.tag === "button" && item.textContent === "Build my plan").onclick();
+  assert.equal(calls[1].name, "generate_plans");
+  assert.equal(calls[1].arguments.standing, "sophomore");
+  assert.deepEqual(JSON.parse(JSON.stringify(calls[1].arguments.courses)), input.courses);
+});
+
 test("round 3 item 8: card and website plan-link messages name no host", async () => {
   const card = await readFile(new URL("../web/plan-card.js", import.meta.url), "utf8");
   const page = await readFile(new URL("../app/page.js", import.meta.url), "utf8");

@@ -54,7 +54,7 @@ GRID ROW: No Economics course this term
 SCREEN > Plan: Balanced > More
 Add Econ course
 SCREEN > Plan: Balanced > More
-Regenerate this plan
+Undo all my changes to this plan
 SCREEN > Plan: Balanced > More
 Download PDF Report: Balanced
 SCREEN > Plan: Balanced > More
@@ -134,7 +134,7 @@ GRID ROW: No Economics course this term
 SCREEN > Plan: Explore the Major > More
 Add Econ course
 SCREEN > Plan: Explore the Major > More
-Regenerate this plan
+Undo all my changes to this plan
 SCREEN > Plan: Explore the Major > More
 Download PDF Report: Explore the Major
 SCREEN > Plan: Explore the Major > More
