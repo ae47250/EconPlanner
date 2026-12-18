@@ -36,6 +36,7 @@ Last updated: Dec 16, 2026.
 - **Live demo in the HCplanner door, Dec 16 night (entered from the Guide's front page, fictional Economics student).** Passed: build a plan (10 s), Mathematics or Business minor (14 s, matched the panel), Economics and Political Science double major (13 s), who teaches ECO 114 and when (4 s, all four sections match the Registrar's 2026-27 file), an off-topic question (refused), study abroad ("HCplanner can't plan that yet", points to EconPlanner). Failed, then fixed in HanoverGuide PR #26: the all-minors question above.
 
 ### To do
+- **On-screen plan rule (as in the HCplanner door, Dec 18, 2026):** the Guide fills in the plan on screen for ordinary edits; an earlier plan-N only when the student asks to go back or compare.
 - **Chat rules inside ChatGPT.** EconPlanner's server instructions may only state facts (a test forbids reply wording), so the no-pick and which-option-is-shown rules live in the Guide. For ChatGPT they go into the plugin's skill through Plugin Creator. ChatGPT's own behaviour with comparisons has not been examined.
 - **Four more status sentences sit in `app/page.js`** (Major Declaration Form: filling, saved, and two not-saved reasons). Move with the others listed under "Follow-ups found Dec 5, 2026".
 - **Major Declaration Form, later:** a term for courses already taken (the app does not know it, so the form says "Completed", "AP credit" or "Transfer credit" and the student types the term), a second-major copy, and other majors (HCplanner item AE, which also waits on the minor form).
